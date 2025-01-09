@@ -142,6 +142,7 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 #minor cleanup
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 
+
 PARAMETER temperature 0.7
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
