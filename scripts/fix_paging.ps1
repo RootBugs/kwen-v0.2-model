@@ -28,6 +28,7 @@ if ($existing) {
 # Create new page file setting
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
+// minor cleanup
     InitialSize = 12288
     MaximumSize = 24576
 } -EnableAllPrivileges | Out-Null
