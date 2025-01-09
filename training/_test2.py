@@ -8,6 +8,7 @@ os.environ['PYTORCH_NO_CUDA_MEMORY_CACHING'] = '1'
 #Updated per review feedback
 #minor cleanup
 
+#minor cleanup
 print("Testing model load without mmap...")
 #Note: may need refactoring
 import torch
