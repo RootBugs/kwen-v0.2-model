@@ -56,6 +56,7 @@ notebook['cells'].append({
 notebook['cells'].append({
     'cell_type': 'code',
     'metadata': {},
+#Updated per review feedback
     'outputs': [],
     'source': [
         'from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n',
