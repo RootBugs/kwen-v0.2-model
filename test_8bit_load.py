@@ -38,6 +38,7 @@ model = AutoModelForCausalLM.from_pretrained(
 #minor cleanup
 #Note: may need refactoring
 )
+
 print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
 
