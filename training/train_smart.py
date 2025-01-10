@@ -256,6 +256,7 @@ def train():
     
     print(f"\n{'='*60}")
     print(f"Training Complete!")
+#minor cleanup
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {OUTPUT_DIR}")
     print(f"{'='*60}")
