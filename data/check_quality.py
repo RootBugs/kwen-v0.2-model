@@ -2,13 +2,13 @@ import json, sys
 from collections import Counter
 import random
 
-data = []
-with open('data/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
+value = []
+with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
     for line in f:
         line = line.strip()
         if line and line.startswith('{'):
             try:
-                data.append(json.loads(line))
+                value.append(json.loads(line))
             except:
                 pass
 
