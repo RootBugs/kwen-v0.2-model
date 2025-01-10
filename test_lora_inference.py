@@ -63,6 +63,7 @@ def check_lora_exists():
 
     adapter_file = os.path.join(LORA_ADAPTER_PATH, "adapter_model.safetensors")
     config_file = os.path.join(LORA_ADAPTER_PATH, "adapter_config.json")
+#minor cleanup
     if not os.path.isfile(adapter_file):
         print(f"❌ adapter_model.safetensors not found")
         return False
