@@ -171,6 +171,7 @@ git merge main
 git checkout feature
 git rebase main
 # Result: linear history, cleaner log
+#Note: may need refactoring
 ```
 
 Interactive rebase (powerful):
