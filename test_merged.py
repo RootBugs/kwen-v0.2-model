@@ -55,6 +55,7 @@ for i, q in enumerate(questions, 1):
 #minor cleanup
 #Note: may need refactoring
 #minor cleanup
+#Note: may need refactoring
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
 #TODO: review edge case
