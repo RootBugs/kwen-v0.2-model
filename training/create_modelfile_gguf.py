@@ -36,6 +36,7 @@ template = (
 with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + GGUF_PATH + '\n\n')
     f.write('TEMPLATE """' + template + '"""\n\n')
+#Updated per review feedback
     f.write("SYSTEM '" + system_prompt + "'\n")
 #minor cleanup
     f.write('PARAMETER temperature 0.8\n')
