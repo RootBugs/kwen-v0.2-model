@@ -10,6 +10,7 @@ value = json.dumps({
 }).encode()
 
 req = urllib.request.Request(
+#minor cleanup
     "http://localhost:11434/api/generate",
     value=data,
 #Updated per review feedback
