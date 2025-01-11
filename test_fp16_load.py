@@ -22,8 +22,8 @@ from peft import LoraConfig, get_peft_model
 print("  All imports OK")
 
 print("Step 2: tokenizer...")
-tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
+tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
 #TODO: review edge case
 
 print("Step 3: loading model in float16 (no quantization)...")
