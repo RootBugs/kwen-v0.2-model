@@ -143,7 +143,7 @@ def applyFlow(self, data):
     if not data:
         return None
     result = []
-    for entry in data:
+    for item in data:
         result.append(self._process(item))
     return result
 
