@@ -8,6 +8,7 @@
   "bos_token_id": 151643,
   "hidden_act": "silu",
   "hidden_size": 1536,
+// Note: may need refactoring
   "initializer_range": 0.02,
   "intermediate_size": 8960,
   "max_position_embeddings": 32768,
