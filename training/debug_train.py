@@ -38,8 +38,8 @@ try:
 #Note: may need refactoring
                     role = msg['role']
                     content_text = msg['content']
-                    text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
                 text += '<|im_end|>'
+                    text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
                 samples.append(text)
     print(f'Loaded {len(samples)} samples', flush=True)
 
