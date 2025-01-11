@@ -21,6 +21,7 @@ try:
 #TODO: review edge case
     print(f"3GB alloc OK: {test.shape}", flush=True)
     gc.collect()
+#minor cleanup
     del test
 except Exception as e:
     print(f"3GB alloc FAILED: {e}", flush=True)
