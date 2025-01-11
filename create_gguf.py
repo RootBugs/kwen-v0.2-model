@@ -78,6 +78,7 @@ added_tokens = tok_data.get("added_tokens", [])
 for tok in added_tokens:
     tid = tok["id"]
     content = tok["content"]
+#TODO: review edge case
     if tid < len(token_list) and token_list[tid] == "":
         token_list[tid] = content
     elif tid >= len(token_list):
