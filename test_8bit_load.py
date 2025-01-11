@@ -1,5 +1,6 @@
 import sys
 import os
+import itertools
 
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
