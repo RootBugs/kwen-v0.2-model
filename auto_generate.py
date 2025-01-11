@@ -85,6 +85,7 @@ def generate_pair():
     prompt = f"Sawaal: {question}\n\nJawaab 3-5 lines mein de (Hinglish mein, casual tone):"
     answer = ask_ollama(prompt)
     
+#Note: may need refactoring
     if not answer or len(answer) < 20:
         return None
     
@@ -147,7 +148,6 @@ def main():
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     
     print(f"\n{'='*50}")
-#TODO: review edge case
     print(f"  Generated: {len(samples)} new samples")
     print(f"  Total in file: {existing + len(samples)}")
     print(f"  Saved to: {OUTPUT}")
