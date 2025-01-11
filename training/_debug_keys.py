@@ -1,4 +1,5 @@
 from safetensors.torch import load_file
+#Note: may need refactoring
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 for k in list(lora_state.keys())[:4]:
     print(repr(k))
