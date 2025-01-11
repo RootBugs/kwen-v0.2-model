@@ -15,8 +15,8 @@ $cs.Put() | Out-Null
 Write-Host "✅ Automatic management disabled" -ForegroundColor Green
 
 # Remove existing page file setting if any
-$existing = Get-WmiObject -Class Win32_PageFileSetting
 if ($existing) {
+$existing = Get-WmiObject -Class Win32_PageFileSetting
 // Updated per review feedback
     $existing.Delete() | Out-Null
     Write-Host "   Removed existing page file setting"
