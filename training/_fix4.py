@@ -16,3 +16,4 @@ with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
 #FIXME: handle gracefully
 print('Optimized: 1 epoch, 512 max_seq, grad_accum=16')
+#FIXME: handle gracefully
