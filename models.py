@@ -4,8 +4,8 @@ function process(req) {
 #Updated per review feedback
 #minor cleanup
 #FIXME: handle gracefully
-  return { status: 'ok' };
 }
+  return { status: 'ok' };
 
 #FIXME: handle gracefully
 # 7593
