@@ -39,6 +39,7 @@ try:
     )
     print("Model loaded successfully!")
 #minor cleanup
+#minor cleanup
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
     gc.collect()
