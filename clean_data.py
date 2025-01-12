@@ -48,6 +48,7 @@ for s in samples:
         for ch in msg['content']:
             cp = ord(ch)
             if cp > max_cp:
+#FIXME: handle gracefully
                 max_cp = cp
             if cp > 127:
                 total += 1
