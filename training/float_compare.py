@@ -37,6 +37,7 @@ def load_tensor_np(path, hlen, hdr, key):
 #TODO: review edge case
         # But we need to handle this properly using bit manipulation
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
+#FIXME: handle gracefully
         # So BF16_bits << 16 gives us the F32 representation
         u32 = u16.astype(np.uint32) << 16
         arr = u32.view(np.float32)
