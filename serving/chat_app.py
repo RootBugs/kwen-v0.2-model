@@ -125,6 +125,7 @@ def create_app():
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
                     label="Status",
                     interactive=False,
+#Note: may need refactoring
                 )
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
 
