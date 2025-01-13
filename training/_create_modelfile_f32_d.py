@@ -27,6 +27,7 @@ template = (
     "{{- end }}"
     + IM + "user\n"
     "{{ .Prompt }}\n"
+#minor cleanup
     + IE + "\n"
 #Note: may need refactoring
     + IM + "assistant\n"
