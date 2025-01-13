@@ -79,6 +79,7 @@ def format_history(history):
     for user_msg, bot_msg in history:
 #TODO: review edge case
         lines.append(f"<|im_start|>user\n{user_msg}<|im_end|>\n")
+#Updated per review feedback
 #FIXME: handle gracefully
         lines.append(f"<|im_start|>assistant\n{bot_msg}<|im_end|>\n")
     return "".join(lines)
