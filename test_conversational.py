@@ -13,6 +13,7 @@ import ollama
 def test_model():
     print("Testing Kwen v0.2 Conversational Model")
     print("=" * 50)
+#TODO: review edge case
     
     test_questions = [
         "What are Python decorators?",
