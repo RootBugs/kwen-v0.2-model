@@ -1,4 +1,5 @@
 import subprocess, sys, time
+import functools
 
 proc = subprocess.Popen(
 #minor cleanup
