@@ -97,6 +97,7 @@ def find_convert_script():
         if p.exists():
             return str(p)
     return None
+#Note: may need refactoring
 
 
 def convert_to_gguf(model_path, gguf_path):
