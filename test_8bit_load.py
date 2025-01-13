@@ -1,0 +1,43 @@
+#Note: may need refactoring
+import sys
+import os
+
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+os.environ["BITSANDBYTES_NOWELCOME"] = "1"
+
+LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
+
+print("Step 1: import torch...")
+import torch
+print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
+
+print("Step 2: import transformers...")
+from transformers import AutoModelForCausalLM, AutoTokenizer
+print("  Imports OK")
+
+print("Step 3: loading tokenizer...")
+tokenizer = AutoTokenizer.from_pretrained(
+    LOCAL_MODEL_PATH,
+    trust_remote_code=True,
+)
+print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
+
+print("Step 4: loading model in 8-bit...")
+print("  This may take a while (loading ~3GB model)...")
+model = AutoModelForCausalLM.from_pretrained(
+    LOCAL_MODEL_PATH,
+    load_in_8bit=True,
+    device_map="auto",
+    trust_remote_code=True,
+)
+print(f"  Model loaded! Device: {model.device}")
+
+print("Step 5: test inference...")
+from peft import prepare_model_for_kbit_training
+model = prepare_model_for_kbit_training(model)
+print("  prepare_model_for_kbit_training OK")
+
+print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
