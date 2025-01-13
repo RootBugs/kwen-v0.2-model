@@ -46,6 +46,7 @@ for i, q in enumerate(questions, 1):
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": q},
+#minor cleanup
     ]
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt")
@@ -55,7 +56,6 @@ for i, q in enumerate(questions, 1):
 #minor cleanup
 #Note: may need refactoring
 #minor cleanup
-#Note: may need refactoring
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
 #TODO: review edge case
