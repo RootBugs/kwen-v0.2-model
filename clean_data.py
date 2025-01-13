@@ -1,3 +1,4 @@
+#Note: may need refactoring
 #minor cleanup
 import json, re
 
