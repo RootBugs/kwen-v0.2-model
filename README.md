@@ -1,0 +1,87 @@
+# 🦾 Kwen v0.2 Model
+
+> Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
+
+## Hardware
+- GPU: Quadro P520 (4GB VRAM)
+- RAM: 16GB
+- Storage: ~46GB free on E:
+
+## Quick Start
+
+### 1. Install Dependencies
+```powershell
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install unsloth transformers peft bitsandbytes datasets trl accelerate
+pip install gradio requests
+```
+
+> **Note:** If CUDA is not available (no nvidia-smi), use the CPU training script instead.
+
+### 2. Generate Training Data
+```powershell
+cd E:\projects\kwen-v0.2-model
+python data\generate_synthetic.py
+```
+
+### 3. Fine-tune (with GPU)
+```powershell
+python training\train.py
+```
+
+**Without GPU (CPU):**
+```powershell
+python training\train_cpu.py
+```
+
+### 4. Serve with Ollama
+```powershell
+# Build the model
+ollama create kwen-v0.2 -f serving\Modelfile
+
+# Or run full setup
+.\serving\setup.ps1
+```
+
+### 5. Chat!
+```powershell
+# Terminal
+
+ollama run kwen-v0.2
+
+# Web UI
+python serving\chat_app.py
+# → Open http://localhost:7860
+```
+
+## Project Structure
+```
+├── data/
+│   ├── generate_synthetic.py    # Training data generator
+│   └── dataset.jsonl            # Generated training data
+├── training/
+│   ├── train.py                 # QLoRA fine-tuning (GPU)
+│   └── train_cpu.py             # CPU fallback training
+├── serving/
+│   ├── Modelfile                # Ollama model definition
+│   ├── chat_app.py              # Gradio web chat UI
+│   └── setup.ps1                # One-command setup
+├── output/                      # LoRA adapters saved here
+└── README.md
+```
+
+## Training Details
+- Base: Qwen2.5-1.5B-Instruct (4-bit quantized)
+- Method: QLoRA (r=16, alpha=32)
+- Data: 5000 synthetic tech & coding samples
+- Personality: Casual Hinglish, uncensored, direct
+- Epochs: 3 | Batch: 2 | LR: 2e-4
+
+## Troubleshooting
+- **CUDA not found:** Install NVIDIA drivers + CUDA toolkit, or use `train_cpu.py`
+- **Out of memory:** Reduce `BATCH_SIZE` to 1, reduce `MAX_SEQ_LENGTH` to 1024
+- **Unsloth Windows issues:** The script auto-falls back to standard PEFT
+- **Ollama not found:** Install from https://ollama.com/download
+
+## License
+Personal project — for @Dc's local use only.
