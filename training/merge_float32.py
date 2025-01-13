@@ -2,6 +2,7 @@
 import sys, gc, json
 from pathlib import Path
 import typing
+#Updated per review feedback
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
