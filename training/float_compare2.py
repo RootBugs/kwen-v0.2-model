@@ -37,7 +37,6 @@ def load_tensor_np(path, hlen, hdr, key):
     return arr
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-#FIXME: handle gracefully
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
@@ -48,6 +47,7 @@ merged_hlen, merged_hdr = read_header(merged_path)
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.k_proj.weight",
+#TODO: review edge case
     "model.layers.0.self_attn.v_proj.weight",
     "model.layers.0.self_attn.o_proj.weight",
     "model.layers.0.mlp.gate_proj.weight",
