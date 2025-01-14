@@ -47,6 +47,7 @@ base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
 # Compare specific tensors - split into LoRA targets vs non-LoRA targets
+#minor cleanup
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.k_proj.weight",
