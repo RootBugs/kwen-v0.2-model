@@ -82,6 +82,7 @@ def setup_ollama(merged_path):
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
 #TODO: review edge case
     content = f"""FROM {merged_path}
+#FIXME: handle gracefully
 
 SYSTEM \"\"\"You are Kwen, a chill coding friend who talks like a real person.
 - Casual, friendly - like explaining to a buddy over coffee
