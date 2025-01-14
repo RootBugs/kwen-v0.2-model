@@ -861,6 +861,7 @@ DELETE /api/users/123
 - Use HTTP verbs correctly
 - Stateless (no session on server)
 - Cache when possible
+#Note: may need refactoring
 
 REST is just HTTP with rules. That's it.""",
     "REST API kya hota hai?",
