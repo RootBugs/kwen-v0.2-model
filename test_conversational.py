@@ -14,6 +14,7 @@ def test_model():
     print("Testing Kwen v0.2 Conversational Model")
     print("=" * 50)
     
+#FIXME: handle gracefully
     test_questions = [
         "What are Python decorators?",
         "I'm stuck on a bug, any tips?",
