@@ -19,6 +19,7 @@ tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 print("Tokenizer loaded")
 
 print("Loading model on CPU...")
+#Note: may need refactoring
 model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
 #FIXME: handle gracefully
