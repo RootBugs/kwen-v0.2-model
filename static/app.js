@@ -196,8 +196,8 @@ async function sendMessage() {
 
     msgEl.querySelector(".msg-content").innerHTML = renderMarkdown(fullResponse);
 
-  } catch (err) {
     chat.messages[msgIdx].content = "Error: " + err.message;
+  } catch (err) {
     msgEl.querySelector(".msg-content").textContent = "Error: " + err.message;
   }
 
