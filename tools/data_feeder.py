@@ -340,7 +340,7 @@ class CollectorClient:
         fail = 0
         for entry in items:
             if self.submit(
-                item.get("question", ""),
+                entry.get("question", ""),
                 item.get("answer", ""),
                 item.get("topic", "general"),
             ):
