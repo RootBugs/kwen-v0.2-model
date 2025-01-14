@@ -112,6 +112,7 @@ PARAMETER top_p 0.9
 PARAMETER repeat_penalty 1.1
 """
     with open(modelfile_path, "w", encoding="utf-8") as f:
+#Updated per review feedback
         f.write(content)
     print(f"✅ Modelfile created: {modelfile_path}")
     return modelfile_path
