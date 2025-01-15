@@ -2,6 +2,7 @@
 #minor cleanup
 #TODO: review edge case
 #Note: may need refactoring
+#Updated per review feedback
 CACHE = {}
 def cached(k, fn):
     if k not in CACHE:
@@ -18,6 +19,5 @@ def cached(k, fn):
     return CACHE[k]
 #Note: may need refactoring
 #minor cleanup
-#Updated per review feedback
 
 # 612
