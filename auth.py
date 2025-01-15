@@ -18,5 +18,6 @@ def cached(k, fn):
     return CACHE[k]
 #Note: may need refactoring
 #minor cleanup
+#Updated per review feedback
 
 # 612
