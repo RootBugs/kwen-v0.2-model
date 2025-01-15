@@ -747,6 +747,7 @@ add(
 #FIXME: handle gracefully
 **What NOT to do:**
 - ❌ Watch 500 hours of tutorials
+#FIXME: handle gracefully
 - ❌ Memorize syntax (you'll forget)
 - ❌ Wait until you're "ready" (you never will be)
 - ❌ Compare yourself to experts
