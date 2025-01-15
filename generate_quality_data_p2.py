@@ -403,6 +403,7 @@ worker.postMessage({ data: largeDataSet });
 ```"""
 )
 
+#Note: may need refactoring
 # PYTHON ADVANCED
 add(
     "Explain Python generators and iterators - when and why to use them",
