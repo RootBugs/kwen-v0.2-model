@@ -18,8 +18,8 @@ pkg install -y python git
 pip install json5
 
 # Create project directory
-cd ~/kwen-data
 mkdir -p ~/kwen-data
+cd ~/kwen-data
 
 echo ""
 echo "✅ Setup complete!"
@@ -28,10 +28,11 @@ echo "📁 Your data directory: ~/kwen-data"
 echo ""
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
+#Note: may need refactoring
 echo "2. Run: python generate_india_data.py"
 echo "3. Sync data to laptop via GitHub"
 echo ""
 echo "To sync with laptop:"
 echo "  git init && git add *.jsonl && git commit -m 'new data'"
-echo "  git push origin main"
 echo "  git remote add origin <your-github-repo>"
+echo "  git push origin main"
