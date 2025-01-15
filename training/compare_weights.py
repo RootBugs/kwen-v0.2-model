@@ -1,0 +1,50 @@
+import os
+
+from safetensors.torch import load_file
+
+# Find the base model safetensors
+base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
+merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+
+print("=== Base model files ===")
+for f in os.listdir(base_dir):
+    if f.endswith('.safetensors'):
+        print(f"  {f}")
+
+print("\n=== Merged model files ===")
+for f in os.listdir(merged_dir):
+    if f.endswith('.safetensors'):
+        print(f"  {f}")
+
+# Load base model weights (sharded)
+base_weights = {}
+for f in os.listdir(base_dir):
+    if f.endswith('.safetensors'):
+        data = load_file(os.path.join(base_dir, f))
+        for k, v in data.items():
+            if 'layers.0.self_attn.q_proj.weight' in k:
+                base_weights[k] = v
+                print(f"Found base: {k} -> {f}")
+
+# Load merged model weights
+merged_weights = {}
+for f in os.listdir(merged_dir):
+    if f.endswith('.safetensors'):
+        data = load_file(os.path.join(merged_dir, f))
+        for k, v in data.items():
+            if 'layers.0.self_attn.q_proj.weight' in k:
+                merged_weights[k] = v
+                print(f"Found merged: {k} -> {f}")
+
+# Compare
+for k in base_weights:
+    if k in merged_weights:
+        diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
+        print(f"\n{k}:")
+        print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
+        print(f"  Merged range: [{merged_weights[k].float().min():.6f}, {merged_weights[k].float().max():.6f}]")
+        print(f"  Mean absolute diff: {diff.item():.6f}")
+        if diff.item() > 0.001:
+            print("  *** WEIGHTS DIFFER - LoRA WAS applied ***")
+        else:
+            print("  *** WEIGHTS SAME - LoRA was NOT applied ***")
