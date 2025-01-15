@@ -15,6 +15,7 @@ if sys.platform == "win32":
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
+#Note: may need refactoring
 from threading import Thread
 import gradio as gr
 
