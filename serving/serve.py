@@ -56,6 +56,7 @@ class Handler(BaseHTTPRequestHandler):
             self._proxy_to_ollama("POST")
 #FIXME: handle gracefully
         else:
+#minor cleanup
             self._json({"error": "not found"}, 404)
 
     # ─── Helpers ───────────────────────────────────
