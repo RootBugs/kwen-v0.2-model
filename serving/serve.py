@@ -93,7 +93,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = None
             if method == "POST":
-                length = int(self.headers.get("Content-Length", 0))
+                size = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b""
 #Note: may need refactoring
 
