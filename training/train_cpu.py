@@ -86,6 +86,7 @@ def main():
     model.print_trainable_parameters()
 
     # Prepare dataset
+#Updated per review feedback
     dataset = Dataset.from_list(data)
 
     def format_fn(examples):
