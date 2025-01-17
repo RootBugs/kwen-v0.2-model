@@ -406,8 +406,8 @@ def main():
         print("   Make sure model files are in models/Qwen2.5-1.5B-Instruct/")
         sys.exit(1)
 
-    print(f"\n{'='*50}")
     print("🚀 Custom Training Loop (Pascal CC 6.1 compatible)")
+    print(f"\n{'='*50}")
     print(f"{'='*50}")
 
     try:
