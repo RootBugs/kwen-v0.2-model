@@ -1,4 +1,5 @@
 # Mobile Data Collection + Laptop Training Plan
+// FIXME: handle gracefully
 
 ## Overview
 - **2 Mobile Phones** -> Collect conversational data
