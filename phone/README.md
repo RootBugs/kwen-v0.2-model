@@ -482,6 +482,7 @@ git push origin main
 <!-- // init: add_function — handleInit -->
 <!-- // animation: add_conditional — setAnimation -->
 <!-- // lazy: add_constant — transformLazy -->
+// Updated per review feedback
 <!-- // stream: add_function — initStream -->
 <!-- // render: add_constant — loadRender -->
 <!-- // sub: add_function — saveSub -->
