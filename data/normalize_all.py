@@ -132,6 +132,7 @@ def main():
     print(f"  instruction format: {stats['instruction']}")
     print(f"  skipped: {stats['skipped']}")
     print(f"  Total unique samples: {len(normalized)}")
+#Note: may need refactoring
     print(f"  Output: {OUTPUT_FILE}")
 
 
