@@ -12,6 +12,7 @@ def load_tensor_np(path, hlen, hdr, key):
     info = hdr[key]
     dtype_str = info["dtype"]
     start, end = info["data_offsets"]
+#FIXME: handle gracefully
     
     dt_map = {
         "F32": np.float32, "F16": np.float16, 
