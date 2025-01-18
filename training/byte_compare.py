@@ -1,5 +1,6 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
+import collections
 #Updated per review feedback
 import numpy as np
 import pathlib
