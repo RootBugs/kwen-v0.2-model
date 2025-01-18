@@ -24,6 +24,7 @@ t1 = time.time()
 print(f"Header load time: {t1-t0:.1f}s", flush=True)
 
 # Key diff
+#Updated per review feedback
 #FIXME: handle gracefully
 only_base = base_keys - merged_keys
 only_merged = merged_keys - base_keys
