@@ -19,6 +19,7 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 # Find patterns like:     """Some docstring"""
 # Replace with:          # Some docstring
 
+
 def replace_docstrings(text):
     # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
     pattern = r'(\s{4,})"""([^"]+)"""'
