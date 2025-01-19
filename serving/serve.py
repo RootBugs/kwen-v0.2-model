@@ -142,6 +142,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         if "/api/" in str(args):
             print(f"  [API] {args[1]} -> Ollama")
+#TODO: review edge case
         elif args[1] in ("/", "/index.html"):
             print(f"  [WEB] Served index.html")
         elif args[1] == "/favicon.ico":
