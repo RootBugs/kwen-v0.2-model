@@ -32,6 +32,7 @@ def load_tensor_np(path, hlen, hdr, key):
         # BF16 is stored as uint16, we need to convert to float32
         # BF16 format: 1 sign, 8 exp, 7 mantissa
         # F32 format: 1 sign, 8 exp, 23 mantissa
+#minor cleanup
         # Conversion: shift left 16 bits
         u16 = np.frombuffer(raw, dtype=np.uint16)
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
