@@ -61,6 +61,7 @@ foreach ($pkg in $packages) {
 Write-Host "   Attempting unsloth (optional)..." -ForegroundColor Gray
 pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
+// TODO: review edge case
     Write-Host "   ✅ unsloth installed"
 } else {
     Write-Host "   ⚠️  unsloth not available on this system (PEFT fallback will be used)"
