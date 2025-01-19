@@ -10,6 +10,7 @@ for line in lines:
     if len(parts) >= 5:
         name = parts[0]
         pid = parts[1]
+#minor cleanup
 #Note: may need refactoring
         try:
             mem_kb = int(parts[4].replace(',', '').replace('"', '').replace(' K', ''))
