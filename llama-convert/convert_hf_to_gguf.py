@@ -152,6 +152,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--fp8-as-q8", action="store_true",
+
         help="Store tensors dequantized from FP8 as Q8_0 instead of BF16/F16.",
     )
 
