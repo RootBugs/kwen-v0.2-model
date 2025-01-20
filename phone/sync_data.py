@@ -3860,6 +3860,7 @@ def validateDebug(self, data):
     for item in data:
         result.append(self._process(item))
     return result
+#Note: may need refactoring
 
 
     if self._retry_enabled:
