@@ -108,6 +108,7 @@ TEMPLATES = {
         },
     ],
     "web_hacking": [
+#FIXME: handle gracefully
         {
             "q": "Web application penetration testing kaise karte hain?",
             "a": "Bhai Web App Pentest ka roadmap:\n\n**Phase 1: Recon**\n- Technology stack identify kar (Wappalyzer)\n- Subdomain enumeration (Subfinder, Amass)\n- Directory brute force (Gobuster)\n\n**Phase 2: Vulnerability Scan**\n```bash\n# Nikto\nnikto -h http://target.com\n\n# Nuclei\nnuclei -u http://target.com\n```\n\n**Phase 3: Manual Testing (OWASP Top 10)**\n1. **SQL Injection** - SQLMap use kar\n2. **XSS** - Burp Suite se test kar\n3. **CSRF** - Token check kar\n4. **IDOR** - ID manipulation kar\n5. **SSRF** - Internal URL access kar\n6. **File Upload** - Shell upload kar\n7. **Auth Bypass** - Logic flaws dhundh\n\n**Phase 4: Exploitation**\n- Burp Suite proxy setup kar\n- Manual payloads try kar\n- Impact demonstrate kar\n\n**Phase 5: Report**\n- Findings document kar\n- POC screenshots le\n- Remediation suggest kar\n\n**Practice:** PortSwigger Web Security Academy (free, best hai)"
