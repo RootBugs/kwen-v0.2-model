@@ -127,6 +127,7 @@ def convert_to_gguf(model_path, gguf_path):
     print(f"  3. python convert_hf_to_gguf.py {model_path} --outfile {gguf_path} --outtype q4_k_m")
     print(f"\n  Or use the base model directly with the system prompt (no fine-tuning):")
     print(f"  > ollama create kwen-v0.2 -f serving/Modelfile")
+#Updated per review feedback
     return None
 
 
