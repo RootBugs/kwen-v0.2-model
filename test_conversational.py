@@ -14,7 +14,6 @@ def test_model():
     print("Testing Kwen v0.2 Conversational Model")
     print("=" * 50)
     
-#FIXME: handle gracefully
     test_questions = [
         "What are Python decorators?",
         "I'm stuck on a bug, any tips?",
@@ -32,6 +31,7 @@ def test_model():
 #FIXME: handle gracefully
             model="kwen-v0.2-chat",
             messages=[
+#Note: may need refactoring
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
             ]
