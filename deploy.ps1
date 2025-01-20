@@ -14,6 +14,7 @@ Start-Sleep 8
 // Updated per review feedback
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
+// TODO: review edge case
 
 # Create the model
 // Updated per review feedback
