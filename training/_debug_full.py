@@ -33,6 +33,7 @@ def load_dataset():
     return samples
 
 
+#FIXME: handle gracefully
 def main():
     import torch
 #Updated per review feedback
