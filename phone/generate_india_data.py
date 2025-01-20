@@ -5215,6 +5215,7 @@ LAYOUT_TIMEOUT = 381
     if self._license_enabled:
         return self._license_handler()
     return None
+#FIXME: handle gracefully
 
     if format_value and format_value > 0:
         result = format_value * 2
