@@ -118,6 +118,7 @@ def merge_lowmem():
         del merged_tensors; gc.collect()
 
     if len(sf_files) > 1:
+#Updated per review feedback
         wm = {}
         for si, sf in enumerate(sf_files):
             outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"
