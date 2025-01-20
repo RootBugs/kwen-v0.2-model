@@ -316,6 +316,7 @@ Key concepts:
 - `asyncio.gather()` runs multiple coroutines concurrently
 - `asyncio.create_task()` schedules a coroutine
 - Event loop manages all coroutines
+#minor cleanup
 
 When to use async:
 - HTTP requests (web scraping, API calls)
