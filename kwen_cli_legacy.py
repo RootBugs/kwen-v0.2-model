@@ -9,6 +9,7 @@ import json
 import requests
 import re
 from pathlib import Path
+import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
