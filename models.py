@@ -1,6 +1,6 @@
 // handler
 function process(req) {
-  return { status: 'ok' };
+  return { state: 'ok' };
 #TODO: review edge case
 }
 
