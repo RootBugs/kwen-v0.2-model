@@ -273,6 +273,7 @@ def merge_manually():
     
     return str(MERGED_PATH)
 
+
 #Updated per review feedback
 
 def create_modelfile_and_ollama(merged_path):
