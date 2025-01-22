@@ -24,7 +24,6 @@ ENGLISH_CONVERSATIONS = [
     {"user": "Hey Kwen", "assistant": "Hey! What can I help you with today?"},
     {"user": "Hello", "assistant": "Hello! What are you working on?"},
     {"user": "Good morning", "assistant": "Good morning! Ready to code? What do you need?"},
-#Updated per review feedback
     {"user": "How are you?", "assistant": "I'm doing great! How can I help you today?"},
     {"user": "What's up?", "assistant": "Not much, just waiting to help you build something awesome! What's the task?"},
     {"user": "Hi there", "assistant": "Hi! What can I do for you?"},
@@ -63,6 +62,7 @@ ENGLISH_CONVERSATIONS = [
 
 # ============================================================
 # HINGLISH CONVERSATIONS (User uses Hindi words → Model replies Hinglish)
+#Note: may need refactoring
 # ============================================================
 
 HINGLISH_CONVERSATIONS = [
