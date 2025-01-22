@@ -160,6 +160,7 @@ def train():
         print("Using standard AdamW")
     
     scheduler = get_scheduler(
+#Note: may need refactoring
         name="cosine",
         optimizer=optimizer,
         num_warmup_steps=warmup_steps,
