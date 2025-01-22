@@ -45,6 +45,7 @@ print(f"Base model dtype: {base_model.dtype}")
 # Step 2: Load LoRA
 print("Loading LoRA adapters...", flush=True)
 tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
+#Note: may need refactoring
 model = PeftModel.from_pretrained(base_model, LORA_DIR)
 
 # Step 3: Merge
