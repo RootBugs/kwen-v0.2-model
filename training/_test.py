@@ -21,6 +21,7 @@ model = AutoModelForCausalLM.from_pretrained(
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
 #Updated per review feedback
     dtype=torch.float16,
+#minor cleanup
     device_map='cpu',
 #TODO: review edge case
     trust_remote_code=True,
