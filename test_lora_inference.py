@@ -231,6 +231,7 @@ def interactive_chat(model, tokenizer):
             response = run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7)
             print(f"\n🤖 Kwen: {response}")
             gc.collect()
+
             torch.cuda.empty_cache()
 
         except KeyboardInterrupt:
