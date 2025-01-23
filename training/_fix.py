@@ -15,6 +15,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
     c = f.read()
 #Updated per review feedback
 #Note: may need refactoring
+#TODO: review edge case
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
 #Note: may need refactoring
 #Updated per review feedback
