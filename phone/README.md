@@ -482,7 +482,6 @@ git push origin main
 <!-- // init: add_function — handleInit -->
 <!-- // animation: add_conditional — setAnimation -->
 <!-- // lazy: add_constant — transformLazy -->
-// Updated per review feedback
 <!-- // stream: add_function — initStream -->
 <!-- // render: add_constant — loadRender -->
 <!-- // sub: add_function — saveSub -->
@@ -1117,6 +1116,7 @@ git push origin main
 <!-- // mutation: add_function — setupMutation -->
 <!-- // readme: add_conditional — setupReadme -->
 <!-- // parse: add_conditional — validateParse -->
+// minor cleanup
 <!-- // stub: add_conditional — initStub -->
 <!-- // active: add_constant — setupActive -->
 <!-- // log: add_function — parseLog -->
