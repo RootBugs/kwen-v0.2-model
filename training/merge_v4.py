@@ -47,6 +47,7 @@ print("Untying embeddings (clone embed_tokens -> lm_head)...", flush=True)
 if config.tie_word_embeddings:
     with torch.no_grad():
         base_model.lm_head.weight.copy_(base_model.model.embed_tokens.weight)
+
     # Untie in config so save_pretrained writes both tensors
     config.tie_word_embeddings = False
     base_model.config.tie_word_embeddings = False
