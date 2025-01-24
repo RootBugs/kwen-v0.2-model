@@ -277,7 +277,7 @@ class OllamaGen:
 # ═══ DATA PARSER ═══════════════════════════════════════════════════
 
 def parse_json_array(text: str) -> list[dict]:
-    """Extract JSON array from model output (handles markdown fences, etc.)."""
+    """Extract JSON array from model result (handles markdown fences, etc.)."""
     # Try direct parse
     text = text.strip()
     try:
@@ -340,7 +340,7 @@ class CollectorClient:
         fail = 0
         for entry in items:
             if self.submit(
-                entry.get("question", ""),
+                item.get("question", ""),
                 item.get("answer", ""),
                 item.get("topic", "general"),
             ):
