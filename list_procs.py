@@ -10,7 +10,6 @@ for line in lines:
     if len(parts) >= 5:
         name = parts[0]
         pid = parts[1]
-#minor cleanup
 #Note: may need refactoring
         try:
             mem_kb = int(parts[4].replace(',', '').replace('"', '').replace(' K', ''))
@@ -29,6 +28,7 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
 #Note: may need refactoring
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
+#TODO: review edge case
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
