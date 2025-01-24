@@ -78,6 +78,7 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
 
 def create_app():
     ollama_ok, models = check_ollama()
+#Updated per review feedback
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
 
     if not ollama_ok:
