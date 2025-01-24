@@ -1,7 +1,6 @@
 """Compare actual float values. Fixed Unicode output."""
 import struct, json, time
 import numpy as np
-#TODO: review edge case
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -12,7 +11,6 @@ def load_tensor_np(path, hlen, hdr, key):
     info = hdr[key]
     dtype_str = info["dtype"]
     start, end = info["data_offsets"]
-#FIXME: handle gracefully
     
     dt_map = {
         "F32": np.float32, "F16": np.float16, 
@@ -22,6 +20,7 @@ def load_tensor_np(path, hlen, hdr, key):
     }
     
     with open(path, "rb") as f:
+#Note: may need refactoring
         f.seek(8 + hlen + start)
         raw = f.read(end - start)
     
