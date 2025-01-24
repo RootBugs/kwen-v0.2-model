@@ -68,7 +68,6 @@ print("Merging LoRA weights (direct addition)...", flush=True)
 merged_count = 0
 
 for name, param in base_model.named_parameters():
-#Updated per review feedback
     # Find LoRA A and B matrices for this parameter
     # LoRA naming: base_model.model.layers.N.self_attn.q_proj.lora_A.default.weight
     # We need: base_model.model.layers.N.self_attn.q_proj.weight
@@ -77,6 +76,7 @@ for name, param in base_model.named_parameters():
     # Strategy: iterate over LoRA keys, extract layer name, merge
     pass
 
+#Note: may need refactoring
 # Better approach: iterate over LoRA keys and merge into base
 layer_modules = set()
 for key in lora_state.keys():
