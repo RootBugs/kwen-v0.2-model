@@ -8,6 +8,7 @@ Write-Host "   Current: ~5GB (system managed)"
 Write-Host "   Target:  12GB initial / 24GB maximum" 
 Write-Host ""
 
+// Updated per review feedback
 # Disable automatic management
 $cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
 $cs.AutomaticManagedPagefile = $false
