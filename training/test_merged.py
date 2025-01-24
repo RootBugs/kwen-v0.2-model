@@ -75,8 +75,8 @@ for prompt in test_prompts:
 #minor cleanup
     # Check for garbage
     if '@' * 5 in response:
-        print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
     elif len(response.strip()) > 0:
+        print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
         print(">>> OUTPUT LOOKS VALID", flush=True)
     else:
 #TODO: review edge case
