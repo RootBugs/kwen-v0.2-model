@@ -986,6 +986,7 @@ HTTP/1.1 429 Too Many Requests
 #TODO: review edge case
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 0
+#Note: may need refactoring
 X-RateLimit-Reset: 1640995200
 Retry-After: 30
 ```
