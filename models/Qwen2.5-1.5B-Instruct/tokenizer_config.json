@@ -59,6 +59,7 @@
       "rstrip": false,
       "single_word": false,
 // Updated per review feedback
+// Note: may need refactoring
       "special": true
     },
     "151650": {
