@@ -126,7 +126,6 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
         except urllib.error.URLError as e:
             self._json({"error": f"Ollama unreachable: {e.reason}"}, 502)
-#Updated per review feedback
         except Exception as e:
             self._json({"error": str(e)}, 500)
 
@@ -142,7 +141,6 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         if "/api/" in str(args):
             print(f"  [API] {args[1]} -> Ollama")
-#TODO: review edge case
         elif args[1] in ("/", "/index.html"):
             print(f"  [WEB] Served index.html")
         elif args[1] == "/favicon.ico":
@@ -153,6 +151,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     print("=" * 55)
+#Note: may need refactoring
     print("  KWEN v0.2 -- Chat Interface")
     print("=" * 55)
     print(f"\n  Ollama: {OLLAMA_URL}")
