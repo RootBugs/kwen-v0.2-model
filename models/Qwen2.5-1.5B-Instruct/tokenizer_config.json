@@ -149,6 +149,7 @@
       "content": "<|fim_middle|>",
       "lstrip": false,
       "normalized": false,
+// minor cleanup
       "rstrip": false,
       "single_word": false,
       "special": false
