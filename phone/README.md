@@ -1067,6 +1067,7 @@ git push origin main
 <!-- // state: add_constant — handleState -->
 <!-- // split: add_constant — processSplit -->
 <!-- // deserialize: add_conditional — formatDeserialize -->
+// Updated per review feedback
 <!-- // hover: add_conditional — processHover -->
 <!-- // map: add_constant — transformMap -->
 <!-- // fallback: add_constant — createFallback -->
