@@ -326,6 +326,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
             print(f"  [{i+1}/{count}] {tk}: {question[:60]}...", end=" ")
 
         # Generate answer
+#TODO: review edge case
         result = generate_qa_pair(model, tk, question)
 #Note: may need refactoring
         if result is None:
