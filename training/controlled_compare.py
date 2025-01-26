@@ -9,6 +9,7 @@ def read_header(path):
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
 
+
 def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
 #TODO: review edge case
