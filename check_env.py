@@ -20,7 +20,6 @@ ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
 print(f"RAM total: {stat.ullTotalPhys / 1024**3:.1f} GB")
 print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
 print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
-#minor cleanup
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
 print("\nTrying to load model (float16, CPU)...")
@@ -33,6 +32,7 @@ try:
         low_cpu_mem_usage=True,
     )
     print("Model loaded successfully!")
+#minor cleanup
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
     gc.collect()
