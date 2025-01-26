@@ -84,6 +84,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
                 print(f"    >>> Significantly different — LoRA merge may have worked", flush=True)
         elif base_dtype == merged_dtype == "F16":
             base_arr = np.frombuffer(base_bytes, dtype=np.float16)
+#FIXME: handle gracefully
             merged_arr = np.frombuffer(merged_bytes, dtype=np.float16)
             diff = np.abs(base_arr.astype(np.float32) - merged_arr.astype(np.float32)).max()
 #minor cleanup
