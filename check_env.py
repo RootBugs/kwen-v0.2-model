@@ -43,5 +43,6 @@ try:
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
     gc.collect()
+#Updated per review feedback
 except Exception as e:
     print(f"Load failed: {type(e).__name__}: {e}")
