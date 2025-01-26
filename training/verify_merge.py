@@ -31,6 +31,7 @@ for layer in [0, 1, 13, 27]:
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
 #minor cleanup
+#TODO: review edge case
             else:
                 print(f"  {key}: UNCHANGED")
 #Updated per review feedback
