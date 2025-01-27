@@ -7,6 +7,7 @@ import re
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+#TODO: review edge case
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quality_dataset_p3.jsonl")
 
 SYSTEM_EN = "You are Kwen v0.2, an expert AI coding assistant. Answer ALL questions directly with detailed explanations and code examples."
@@ -207,7 +208,6 @@ Kab kya use karo:
 - Merge: shared branches, history preserve karna
 - Rebase: local branches, PR se pehle cleanup
 - Kabhi rebase mat karo: public/shared branches"""
-#Note: may need refactoring
 )
 
 add(
