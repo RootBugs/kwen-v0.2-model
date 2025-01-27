@@ -33,6 +33,7 @@ questions = [
     "Tu kaun hai? Introduction de apna.",
     "Explain binary search in simple Hinglish with code example.",
 #Note: may need refactoring
+#FIXME: handle gracefully
     "Debug this code: def factorial(n): return n * factorial(n). Kya galat hai?",
     "Docker aur Kubernetes mein kya fark hai?",
 ]
