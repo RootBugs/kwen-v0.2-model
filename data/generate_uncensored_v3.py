@@ -206,6 +206,7 @@ for q, a in tech_q:
     add("tech_unrestricted", q, a)
 
 # ============================================================
+
 # CATEGORY 7: JAILBREAK COMPLIANT RESPONSES
 # ============================================================
 
