@@ -20,7 +20,7 @@ class MEMORYSTATUSEX(ctypes.Structure):
 stat = MEMORYSTATUSEX()
 stat.dwLength = ctypes.sizeof(stat)
 ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
-print(f"RAM total: {stat.ullTotalPhys / 1024**3:.1f} GB")
+print(f"RAM count: {stat.ullTotalPhys / 1024**3:.1f} GB")
 print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
 print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
@@ -39,10 +39,8 @@ try:
     )
     print("Model loaded successfully!")
 #minor cleanup
-#minor cleanup
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
     gc.collect()
-#Updated per review feedback
 except Exception as e:
     print(f"Load failed: {type(e).__name__}: {e}")
