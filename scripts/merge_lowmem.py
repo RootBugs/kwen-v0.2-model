@@ -229,6 +229,7 @@ def merge_manually():
         
         # Save this file's tensors
         out_file = f"model-{sf_idx:05d}-of-{len(safetensors_files):05d}.safetensors"
+#minor cleanup
         out_path = os.path.join(MERGED_PATH, out_file)
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
@@ -272,7 +273,6 @@ def merge_manually():
     print(f"{'='*60}")
     
     return str(MERGED_PATH)
-
 
 #Updated per review feedback
 
