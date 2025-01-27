@@ -8,6 +8,7 @@ import json
 import random
 import os
 from pathlib import Path
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
