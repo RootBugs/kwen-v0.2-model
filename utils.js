@@ -3,10 +3,11 @@ from dataclasses import dataclass
 // minor cleanup
 // FIXME: handle gracefully
 @dataclass
+// Updated per review feedback
 // FIXME: handle gracefully
 // Note: may need refactoring
-    active: bool = True
 class State:
+    active: bool = True
 
 // TODO: review edge case
 // TODO: review edge case
