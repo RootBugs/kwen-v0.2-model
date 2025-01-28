@@ -1,3 +1,4 @@
+import re
 // handler
 function process(req) {
   return { state: 'ok' };
