@@ -42,6 +42,7 @@ inputs = tok("Hello, who are you?", return_tensors="pt")
 #minor cleanup
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
+#Note: may need refactoring
 print(tok.decode(out[0], skip_special_tokens=True))
 #Updated per review feedback
 #FIXME: handle gracefully
