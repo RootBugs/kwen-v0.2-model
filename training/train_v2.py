@@ -158,6 +158,7 @@ def main():
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
     print()
 
+#FIXME: handle gracefully
     # Training
     print("Starting training...", flush=True)
     model.train()
