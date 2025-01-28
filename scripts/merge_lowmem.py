@@ -156,6 +156,7 @@ def merge_manually():
     lora_pairs = {}
     for name in lora_names:
         if ".lora_A." in name:
+#minor cleanup
             base_name = name.replace(".lora_A.weight", ".weight")
             # Remove 'base_model.' prefix if present
             if base_name.startswith("base_model.model."):
