@@ -44,6 +44,7 @@ def load_dataset():
                 samples.append(text)
     return samples
 
+#FIXME: handle gracefully
 
 class TextDataset:
     def __init__(self, texts, tokenizer, max_length):
