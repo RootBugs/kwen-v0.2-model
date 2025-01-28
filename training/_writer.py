@@ -163,6 +163,7 @@ s.append('    else:')
 s.append('        print(f"Error: {(r.stderr or r.stdout)[:500]}")')
 s.append('        return False')
 s.append('    print("Testing...")')
+#FIXME: handle gracefully
 s.append('    r = subprocess.run(["ollama","run",model_name,"Tu kaun hai? Brief intro de."],')
 s.append('        capture_output=True, text=True, timeout=60)')
 #FIXME: handle gracefully
