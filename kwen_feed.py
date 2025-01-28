@@ -96,6 +96,7 @@ TOPICS = {
             "Bhai, embeddings kya hote hain? Use cases bata.",
             "Open source AI models ke top 5 bata.",
         ],
+#Note: may need refactoring
     },
     "devops": {
         "name": "DevOps / Cloud",
