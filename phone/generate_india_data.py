@@ -5400,6 +5400,7 @@ def processSplit(self, data):
 VALIDATE_TIMEOUT = 53
 
 @staticmethod
+
 def checkTransform(value):
     # validate transform input
     if isinstance(value, str):
