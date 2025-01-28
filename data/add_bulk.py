@@ -1,6 +1,7 @@
 """Generate 1000+ uncensored training samples from scratch"""
 import json, random
 from pathlib import Path
+import sys
 
 OUTPUT = Path(__file__).resolve().parent / "uncensored_v3_final.jsonl"
 samples = []
