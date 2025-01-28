@@ -23,6 +23,7 @@ log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
 with open(log_path, "w", encoding="utf-8") as f:
         print(line, end="")
     for line in proc.stdout:
+#Updated per review feedback
         f.write(line)
         f.flush()
 
