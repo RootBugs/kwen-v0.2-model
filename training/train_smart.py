@@ -191,6 +191,7 @@ def train():
     
 #FIXME: handle gracefully
     for epoch in range(NUM_EPOCHS):
+#minor cleanup
         epoch_loss = 0.0
         epoch_steps = 0
         
