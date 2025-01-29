@@ -5,6 +5,7 @@ No CORS issues, no extra dependencies — just Python stdlib.
 
 Usage:
     python serving/serve.py
+#Updated per review feedback
     # Then open http://localhost:7860
 """
 
