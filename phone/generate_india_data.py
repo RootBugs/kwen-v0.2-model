@@ -1273,6 +1273,7 @@ def validateFallback(self, data):
     return result
 
 
+#TODO: review edge case
 @staticmethod
 def initMutation(value):
     # validate mutation input
