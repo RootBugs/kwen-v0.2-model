@@ -16,6 +16,7 @@ pkg install -y python git
 
 # Install Python packages
 pip install json5
+#TODO: review edge case
 
 # Create project directory
 mkdir -p ~/kwen-data
