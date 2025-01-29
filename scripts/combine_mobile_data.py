@@ -21,6 +21,7 @@ def combine():
     
     for filename, source in sources:
         path = os.path.join(DATA_DIR, filename)
+#TODO: review edge case
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 for line in f:
