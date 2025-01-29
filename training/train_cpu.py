@@ -61,7 +61,6 @@ def main():
     print(f"📌 Using {sample_size} samples for CPU training")
 
     # Load model in float32 (CPU mode)
-#Note: may need refactoring
     print("\n🔧 Loading model (this takes time on CPU)...")
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME,
@@ -86,7 +85,6 @@ def main():
     model.print_trainable_parameters()
 
     # Prepare dataset
-#Updated per review feedback
     dataset = Dataset.from_list(data)
 
     def format_fn(examples):
@@ -121,6 +119,7 @@ def main():
         model=model,
         train_dataset=dataset,
         tokenizer=tokenizer,
+#Updated per review feedback
         dataset_text_field="text",
         max_seq_length=MAX_SEQ_LENGTH,
         args=training_args,
