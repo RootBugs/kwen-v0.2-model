@@ -473,6 +473,7 @@ except FileNotFoundError:
 
 **Context managers aur bhi ache hain:**
 ```python
+#TODO: review edge case
 # With statement cleanup khud karta hai
 with open('file.txt') as f:
     content = f.read()
@@ -861,7 +862,6 @@ DELETE /api/users/123
 - Use HTTP verbs correctly
 - Stateless (no session on server)
 - Cache when possible
-#Note: may need refactoring
 
 REST is just HTTP with rules. That's it.""",
     "REST API kya hota hai?",
