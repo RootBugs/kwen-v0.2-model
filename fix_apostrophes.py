@@ -3,6 +3,7 @@ import random
 
 #Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
+#TODO: review edge case
     content = f.read()
 
 # Replace problematic apostrophes
