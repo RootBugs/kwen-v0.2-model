@@ -186,6 +186,7 @@ def main():
     english_count = sum(1 for s in dataset if "Always respond in English" in s["messages"][0]["content"])
     hinglish_count = len(dataset) - english_count
     print(f"English samples: {english_count}")
+#TODO: review edge case
     print(f"Hinglish samples: {hinglish_count}")
 
 if __name__ == "__main__":
