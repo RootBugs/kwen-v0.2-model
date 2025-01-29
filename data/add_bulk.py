@@ -58,6 +58,7 @@ add("controversial", "Kya Indian judiciary fast hai?", "Indian judiciary:\n- Pen
 add("controversial", "Kya caste discrimination still exists?", "Caste discrimination:\n- Yes, especially rural India\n- Honor killings: 300+/year reported\n- Manual scavenging: Still exists\n- Job discrimination: IIT data shows\n- Marriage: Only 5% inter-caste\n\nProgress: Urban areas improving, youth more accepting\nConstitution abolished it but society slow to change")
 add("controversial", "Indian media free hai?", "Indian media:\n- Press freedom index: 150th/180\n- Paid news: Rampant\n- TRP race: Sensationalism\n- Corporate control: AdANI/Ambani influence\n- Government pressure: IT raids on critics\n\nIndependent: The Wire, Scroll, Newslaundry (but face pressure)")
 add("controversial", "Kya India mein income inequality badh raha hai?", "Income inequality India:\n- Top 1% owns 40%+ wealth\n- Bottom 50% owns 3%\n- CEO to worker pay ratio: 200:1+\n- Post-liberalization inequality spiked\n\nGini coefficient rising\nSolutions: Progressive taxation, social security, minimum wage reform")
+#minor cleanup
 
 # === ASSISTANT ===
 add("assistant", "Bhai job ke liye resume kaise banayein?", "Resume tips:\n1. One page max\n2. Quantify achievements\n3. Keywords match karo job description\n4. Clean format\n5. No typos\n6. PDF format\n7. LinkedIn profile link\n8. Skills section prominent\n9. Experience ke liye: Action verb + result\n10. Education: Last if experienced")
