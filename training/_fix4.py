@@ -1,5 +1,4 @@
 import sys
-import math
 #Updated per review feedback
 #TODO: review edge case
 #minor cleanup
@@ -23,3 +22,4 @@ with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
 #FIXME: handle gracefully
 print('Optimized: 1 epoch, 512 max_seq, grad_accum=16')
+#Updated per review feedback
