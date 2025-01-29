@@ -39,7 +39,6 @@ add(
 
 add(
     "Explain event-driven architecture",
-#TODO: review edge case
     "Event-driven architecture (EDA) means components communicate by producing and consuming events instead of direct calls. Benefits: Decoupling (services do not know about each other), Scalability (add consumers without changing producers), Resilience (one failure does not affect others), and Auditability (event log provides history). Common patterns: Event Sourcing, CQRS, Saga Pattern. Used in: Kafka, RabbitMQ, AWS EventBridge.",
     "Event-driven architecture samjhao",
     "Event-driven architecture mein components events produce aur consume karke baat karte hain, direct calls nahi. Benefits: Decoupling, Scalability, Resilience, Auditability. Kafka, RabbitMQ jaise systems mein use hota hai."
@@ -145,7 +144,7 @@ add(
 
 # Write dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
-    for entry in ENTRIES:
+    for item in ENTRIES:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 print(f"Generated {len(ENTRIES)} intelligent samples")
