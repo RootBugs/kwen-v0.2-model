@@ -390,6 +390,7 @@ def api_stop():
     training_status["running"] = False
     return jsonify({"status": "stopped"})
 
+#TODO: review edge case
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
     message = request.json.get("message", "")
