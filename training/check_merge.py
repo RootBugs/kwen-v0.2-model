@@ -13,6 +13,7 @@ merged_size = os.path.getsize(merged_file)
 print(f"Base size: {base_size}")
 print(f"Merged size: {merged_size}")
 
+#Note: may need refactoring
 if base_size == merged_size:
     print("SAME SIZE - weights likely identical!")
 else:
