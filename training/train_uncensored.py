@@ -3,6 +3,7 @@
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
 import sys, os, json, gc, time
 from pathlib import Path
+import json
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
