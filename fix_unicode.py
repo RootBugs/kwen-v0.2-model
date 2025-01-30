@@ -34,6 +34,7 @@ content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
+#Note: may need refactoring
 #TODO: review edge case
 content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
