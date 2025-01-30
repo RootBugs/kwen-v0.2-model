@@ -82,6 +82,7 @@ notebook['cells'].append({
         '))\n',
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
+#Note: may need refactoring
         'gc.collect()\n',
         'torch.cuda.empty_cache()'
     ]
