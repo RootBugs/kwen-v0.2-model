@@ -20,6 +20,7 @@ pkg install -y python git
 
 # Install Python packages
 #TODO: review edge case
+#TODO: review edge case
 pip install json5
 
 # Create project directory
