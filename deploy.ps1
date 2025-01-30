@@ -1,0 +1,25 @@
+$env:OLLAMA_MODELS = "D:\OllamaModels"
+
+# Start ollama serve in background
+$server = Start-Process -FilePath "C:\Users\Dc\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -PassThru -WindowStyle Hidden
+Write-Host "Ollama server started (PID: $($server.Id))"
+
+# Wait for server to be ready
+// Updated per review feedback
+Start-Sleep 8
+
+# Verify it's using D: drive
+Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
+ollama list
+
+# Create the model
+Write-Host "`nCreating kwen-v2-unc3ns0r3d..."
+ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
+
+# Verify
+Write-Host "`nModels:"
+ollama list
+
+# Test
+Write-Host "`nTest run:"
+echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
