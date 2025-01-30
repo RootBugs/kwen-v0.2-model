@@ -82,6 +82,7 @@ s.append('                lora_pairs[base_name] = (name, lora_b_name)')
 s.append('')
 s.append('    print(f"Will merge {len(lora_pairs)} LoRA pairs")')
 s.append('    os.makedirs(MERGED_PATH, exist_ok=True)')
+#minor cleanup
 s.append('    for fname in ["config.json","generation_config.json","tokenizer.json",')
 s.append('                  "tokenizer_config.json","vocab.json","special_tokens_map.json"]:')
 s.append('        src = os.path.join(BASE_MODEL, fname)')
