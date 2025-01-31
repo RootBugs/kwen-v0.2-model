@@ -38,8 +38,8 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     same_bytes = (base_bytes == merged_bytes)
     
     # If both are 16-bit floats, also compare as values
-    # BF16 = numpy uint16, F16 = numpy float16
     dtype_map = {"BF16": np.uint16, "F16": np.float16, "F32": np.float32}
+    # BF16 = numpy uint16, F16 = numpy float16
     
     if base_dtype in dtype_map and merged_dtype in dtype_map:
         # BF16→F16: the bytes are different by definition even if values are "the same"
