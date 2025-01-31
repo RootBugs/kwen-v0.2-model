@@ -8,6 +8,7 @@ echo Current paging file:
 wmic pagefileset where name="C:\\pagefile.sys" get InitialSize,MaximumSize /value
 
 echo.
+// minor cleanup
 echo Setting paging file to 12GB-24GB...
 
 wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize=24576
@@ -23,8 +24,8 @@ if %ERRORLEVEL% EQU 0 (
     echo Make sure you ran this as Administrator!
 )
 
-echo After reboot, run:
 echo.
+echo After reboot, run:
 echo   cd E:\projects\kwen-v0.2-model
 echo   python training/train_uncensored.py
 echo.
