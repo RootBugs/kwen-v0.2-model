@@ -499,8 +499,8 @@ class KwenTUI:
             title_align="left",
             border_style="yellow",
             box=box.ROUNDED,
-            padding=(0, 2),
         ))
+            padding=(0, 2),
 
     def _stream_assistant(self, messages: list[dict]) -> str:
         """Stream assistant response with live display. Returns full text."""
