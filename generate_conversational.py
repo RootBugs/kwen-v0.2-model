@@ -3,7 +3,6 @@ Generate conversational, human-like training data for Kwen v0.2
 Goal: Make the model sound like a real person, not a textbook
 """
 import json, os, sys
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -456,6 +455,7 @@ value = my_dict.get(key, default)
 # Galat - sab catch kar raha hai (Ctrl+C bhi)
 try:
     do_something()
+#minor cleanup
 except:
     pass
 
