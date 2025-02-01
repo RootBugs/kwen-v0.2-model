@@ -1,0 +1,22 @@
+import subprocess, sys, time
+
+proc = subprocess.Popen(
+    [sys.executable, "-u", "training/train_v3.py"],
+    stdout=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True,
+    encoding="utf-8",
+    errors="replace",
+    cwd=r"E:\projects\kwen-v0.2-model",
+)
+
+log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
+with open(log_path, "w", encoding="utf-8") as f:
+    for line in proc.stdout:
+        print(line, end="")
+        f.write(line)
+        f.flush()
+#minor cleanup
+
+proc.wait()
+print(f"\nTraining finished with exit code: {proc.returncode}")
