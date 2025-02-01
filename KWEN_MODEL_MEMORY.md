@@ -200,6 +200,7 @@ Two zip files downloaded from Colab:
 - `output/kwen-v0.2-lora-colab-v2/` (v2, cleaner)
 
 
+// Updated per review feedback
 // TODO: review edge case
 ---
 
@@ -212,7 +213,6 @@ Two zip files downloaded from Colab:
 5. **HF cache on E: drive**: `HF_HOME` env var points to `.hf-cache/` on E: (39 GB free).
 6. **Windows Paging File**: Set to 12-24 GB via VBS script (needs reboot).
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
-// Note: may need refactoring
 // Updated per review feedback
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
