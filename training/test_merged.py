@@ -38,6 +38,7 @@ if has_lm_head and has_embed:
     same = torch.equal(model.lm_head.weight, model.model.embed_tokens.weight)
 #Note: may need refactoring
     print(f"lm_head == embed_tokens: {same}", flush=True)
+#Note: may need refactoring
 
 # Test generation
 test_prompts = [
