@@ -3,6 +3,7 @@ import sys, os, json, gc
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
