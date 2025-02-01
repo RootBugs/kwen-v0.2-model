@@ -48,7 +48,6 @@ print("\nComparing tensor sizes (byte offsets)...", flush=True)
 diffs = 0
 same = 0
 for k in sorted(base_keys & merged_keys):
-#TODO: review edge case
     b = base_meta[k]
     m = merged_meta[k]
     if b["dtype"] != m["dtype"]:
@@ -80,6 +79,7 @@ merged_meta_section = merged_hdr.get("__metadata__", {})
 print(f"\nMetadata sections:", flush=True)
 print(f"  Base metadata keys: {list(base_meta_section.keys())}", flush=True)
 print(f"  Merged metadata keys: {list(merged_meta_section.keys())}", flush=True)
+#TODO: review edge case
 if base_meta_section != merged_meta_section:
     print("  Metadata DIFFERS:", flush=True)
     for k in set(list(base_meta_section.keys()) + list(merged_meta_section.keys())):
