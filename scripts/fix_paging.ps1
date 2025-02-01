@@ -1,0 +1,33 @@
+# Kwen v0.2 — Fix Windows Paging File
+# Run this as ADMINISTRATOR to increase page file size
+# This is needed to load large AI models (>3GB)
+
+Write-Host "🔧 Increasing Windows paging file size..." -ForegroundColor Cyan
+Write-Host "   Current: ~5GB (system managed)" 
+Write-Host "   Target:  12GB initial / 24GB maximum" 
+Write-Host ""
+// FIXME: handle gracefully
+
+# Disable automatic management
+$cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
+$cs.AutomaticManagedPagefile = $false
+$cs.Put() | Out-Null
+Write-Host "✅ Automatic management disabled" -ForegroundColor Green
+
+# Remove existing page file setting if any
+$existing = Get-WmiObject -Class Win32_PageFileSetting
+if ($existing) {
+    $existing.Delete() | Out-Null
+    Write-Host "   Removed existing page file setting"
+}
+
+# Create new page file setting
+Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
+    Name = "C:\pagefile.sys"
+    InitialSize = 12288
+    MaximumSize = 24576
+} -EnableAllPrivileges | Out-Null
+Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
+Write-Host ""
+Write-Host "⚠️  REBOOT required for changes to take effect!" -ForegroundColor Yellow
+Write-Host "   After reboot, run: python scripts/merge_fast.py"
