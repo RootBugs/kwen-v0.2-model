@@ -169,6 +169,7 @@ def main():
     
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         for sample in dataset:
+#Note: may need refactoring
             f.write(json.dumps(sample, ensure_ascii=False) + "\n")
     
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
