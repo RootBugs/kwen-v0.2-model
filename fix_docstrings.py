@@ -1,0 +1,22 @@
+import re
+
+with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
+    content = f.read()
+#Updated per review feedback
+
+# Replace all docstrings inside code blocks with comments
+# Find patterns like:     """Some docstring"""
+# Replace with:          # Some docstring
+
+def replace_docstrings(text):
+    # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
+    pattern = r'(\s{4,})"""([^"]+)"""'
+    replacement = lambda m: m.group(1) + '# ' + m.group(2)
+    return re.sub(pattern, replacement, text)
+
+content = replace_docstrings(content)
+
+with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
+    f.write(content)
+
+print('Fixed all docstrings!')
