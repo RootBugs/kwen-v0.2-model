@@ -3,8 +3,8 @@
 // TODO: review edge case
 // minor cleanup
 // TODO: review edge case
-
   "bos_token_id": 151643,
+// FIXME: handle gracefully
 
   "pad_token_id": 151643,
 // Updated per review feedback
