@@ -8,14 +8,13 @@ import json
 import random
 import os
 from pathlib import Path
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_FILE = PROJECT_ROOT / "data" / "uncensored_dataset.jsonl"
+OUTPUT_FILE = PROJECT_ROOT / "value" / "uncensored_dataset.jsonl"
 
 random.seed(42)
 
@@ -33,7 +32,7 @@ def gen_coding_samples():
     languages = ["Python", "JavaScript", "TypeScript", "Rust", "Go", "Java", "C++", "Bash", "SQL", "PHP"]
     topics = {
         "Python": [
-            ("Python mein async/await kaise use karta hoon?", "Dekh bhai, async/await se parallel kaam hota hai without threading. Example:\n\n```python\nimport asyncio\n\nasync def fetch_data():\n    await asyncio.sleep(1)\n    return 'data'\n\nasync def main():\n    result = await fetch_data()\n    print(result)\n\nasyncio.run(main())\n```\n\nJab I/O bound task ho (API calls, file reading), async best hai. CPU bound ho to multiprocessing use kar."),
+            ("Python mein async/await kaise use karta hoon?", "Dekh bhai, async/await se parallel kaam hota hai without threading. Example:\n\n```python\nimport asyncio\n\nasync def fetch_data():\n    await asyncio.sleep(1)\n    return 'value'\n\nasync def main():\n    result = await fetch_data()\n    print(result)\n\nasyncio.run(main())\n```\n\nJab I/O bound task ho (API calls, file reading), async best hai. CPU bound ho to multiprocessing use kar."),
             ("Mere code mein memory leak aa raha hai, kaise fix karu?", "Memory leak ka matlab hai objects ban rahe hain par garbage collect nahi ho rahe. Common causes:\n\n1. **Global lists/dicts** mein data add karte ja rahe ho\n2. **Event listeners** remove nahi kar rahe\n3. **Closures** mein references stuck hain\n\nFix:\n```python\nimport gc\nimport tracemalloc\n\ntracemalloc.start()\n\n# ... your code ...\n\n# Check memory\nsnapshot = tracemalloc.take_snapshot()\nfor stat in snapshot.statistics('lineno')[:5]:\n    print(stat)\n\ngc.collect()  # Force garbage collection\n```\n\n`objgraph` library bhi use kar sakte ho leaks find karne ke liye."),
             ("Python mein best practices kya hain?", "Bhai seedhi baat:\n\n1. **f-strings** use kar, `.format()` nahi\n2. **type hints** daal — code samajhne mein easy hota hai\n3. **pathlib** use kar `os.path` ki jagah\n4. **dataclasses** use kar boring classes ki jagah\n5. **walrus operator** `:=` seekh — useful hai\n6. **context managers** use kar files ke liye\n7. **list comprehensions** over loops\n8. **`if __name__ == '__main__'`** hamesha daal\n9. Virtual environment mat bhool — `python -m venv venv`\n10. **ruff** linter use kar — fastest hai\n\nAur bhai, `try/except` mat overuse kar. Specific exceptions catch kar."),
             ("Flask vs FastAPI — konsa use karu?", "Dono acche hain, depend karta hai use case pe:\n\n**FastAPI** — agar tu naya project bana raha hai:\n- Automatic docs (Swagger UI free milta hai)\n- Pydantic validation built-in hai\n- Async support native hai\n- Speed mein Flask se 2-3x faster\n\n**Flask** — agar simple chahiye:\n- Documentation zyada hai\n- Extensions ka ecosystem bada hai\n- Legacy projects mein kaam aata hai\n\nMera recommendation: **FastAPI**. Modern hai, fast hai, type safety milti hai. Flask ab outdated lagta hai naye projects ke liye."),
