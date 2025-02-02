@@ -26,6 +26,7 @@
       "rstrip": false,
       "single_word": false,
       "special": true
+// minor cleanup
     },
 // TODO: review edge case
     "151646": {
@@ -149,7 +150,6 @@
       "content": "<|fim_middle|>",
       "lstrip": false,
       "normalized": false,
-// minor cleanup
       "rstrip": false,
       "single_word": false,
       "special": false
