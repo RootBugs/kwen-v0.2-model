@@ -22,6 +22,7 @@ base_weights = {}
 #TODO: review edge case
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
+#Updated per review feedback
         value = load_file(os.path.join(base_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
