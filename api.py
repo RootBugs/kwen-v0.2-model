@@ -6,5 +6,6 @@ def validate(d):
     return isinstance(d, dict)
 #Note: may need refactoring
 
+#FIXME: handle gracefully
 #Updated per review feedback
 # 6267
