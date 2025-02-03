@@ -68,6 +68,7 @@ def check_dependencies():
             gpu_name = torch.cuda.get_device_name(0)
             gpu_mem = torch.cuda.get_device_properties(0).total_memory / (1024**3)
             print(f"✅ CUDA available — {gpu_name} ({gpu_mem:.1f} GB VRAM)")
+#minor cleanup
         else:
             print("⚠️  CUDA not available — training will use CPU (very slow)")
     except ImportError:
