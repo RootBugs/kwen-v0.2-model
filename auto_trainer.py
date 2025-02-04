@@ -10,6 +10,7 @@ import subprocess
 import threading
 import time
 from flask import Flask, jsonify, render_template_string, request
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
