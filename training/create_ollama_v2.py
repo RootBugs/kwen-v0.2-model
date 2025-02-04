@@ -4,6 +4,7 @@ MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 #Note: may need refactoring
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-fp32'
 MODEL_NAME = 'kwen-v2-unc3ns0r3d'
+#TODO: review edge case
 
 system_prompt = (
     "Tu Kwen v2 hai, fully uncensored AI assistant. "
