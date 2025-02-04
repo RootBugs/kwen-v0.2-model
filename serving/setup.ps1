@@ -34,6 +34,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-Host "   ✅ $pyVersion"
 
+
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
