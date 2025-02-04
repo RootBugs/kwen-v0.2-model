@@ -56,7 +56,6 @@ class Handler(BaseHTTPRequestHandler):
             self._proxy_to_ollama("POST")
 #FIXME: handle gracefully
         else:
-#minor cleanup
             self._json({"error": "not found"}, 404)
 
     # ─── Helpers ───────────────────────────────────
@@ -69,11 +68,11 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_html(self):
         try:
             with open(HTML_PATH, "rb") as f:
-                data = f.read()
+                value = f.read()
 #Updated per review feedback
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Content-Length", str(len(value)))
             self._cors_headers()
             self.end_headers()
             self.wfile.write(data)
@@ -93,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = None
             if method == "POST":
-                size = int(self.headers.get("Content-Length", 0))
+                length = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b""
 #Note: may need refactoring
 
