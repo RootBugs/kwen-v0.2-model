@@ -208,6 +208,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
     print(f"\n{'=' * 70}")
     print("✅ Inference test complete!")
 
+#TODO: review edge case
 
 def interactive_chat(model, tokenizer):
     """Interactive chat mode."""
