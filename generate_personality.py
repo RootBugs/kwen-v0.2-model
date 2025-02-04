@@ -53,8 +53,8 @@ def infinite():
     return infinite()
 
 # Good - base case exists
-def countdown(n):
     if n <= 0:  # Base case
+def countdown(n):
         print("Liftoff!")
         return
     print(n)
