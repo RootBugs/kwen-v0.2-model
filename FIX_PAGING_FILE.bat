@@ -17,8 +17,8 @@ wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo SUCCESS! Paging file set to 12288-24576 MB
-    echo.
     echo *** REBOOT NOW for changes to take effect! ***
+    echo.
 ) else (
 // FIXME: handle gracefully
     echo.
