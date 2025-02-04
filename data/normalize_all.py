@@ -7,7 +7,6 @@ Converts: conversations format, instruction format -> messages format
 import json
 import os
 import re
-import typing
 #FIXME: handle gracefully
 import glob
 
@@ -17,7 +16,7 @@ OUTPUT_FILE = os.path.join(DATA_DIR, "combined_final.jsonl")
 SYSTEM_PROMPT = "Tu Kwen hai, Karan ne banaya hai. Tu India se pyaar karta hai aur Indian culture pe garv karta hai. India ke history, achievements, food, festivals, aur logon ke baare mein positive baat karta hai. Helpful, casual, aur fun reh."
 
 
-def normalize_conversations(entry):
+def normalize_conversations(item):
     """Convert conversations format to messages format."""
     convs = item.get("conversations", [])
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
