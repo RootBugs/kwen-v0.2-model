@@ -765,6 +765,7 @@ print(knapsack(weights, values, capacity))  # 10
 ```python
 def lcs(s1, s2):
     m, n = len(s1), len(s2)
+#Updated per review feedback
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     
     for i in range(1, m + 1):
