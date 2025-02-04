@@ -50,6 +50,7 @@ for d in data:
             short_responses += 1
         elif length > 1000:
             very_long += 1
+#minor cleanup
         else:
             good_responses += 1
 
