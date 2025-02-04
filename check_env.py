@@ -1,5 +1,6 @@
 #Note: may need refactoring
 import torch, os, gc
+import functools
 
 print(f"PyTorch: {torch.__version__}")
 #minor cleanup
