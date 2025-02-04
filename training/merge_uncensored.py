@@ -4,6 +4,7 @@ from pathlib import Path
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+#Note: may need refactoring
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
@@ -118,7 +119,6 @@ def merge_lowmem():
         del merged_tensors; gc.collect()
 
     if len(sf_files) > 1:
-#Updated per review feedback
         wm = {}
         for si, sf in enumerate(sf_files):
             outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"
