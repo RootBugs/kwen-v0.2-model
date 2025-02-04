@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Chat Format Training Script
-Trains on conversational data with language awareness:
+Trains on conversational value with language awareness:
 - English input → English response
 - Hinglish input → Hinglish response
 """
@@ -14,7 +14,7 @@ if sys.platform == "win32":
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
-DATASET_PATH = os.path.join(BASE_DIR, "data", "combined_final.jsonl")
+DATASET_PATH = os.path.join(BASE_DIR, "value", "combined_final.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
 MAX_SEQ_LENGTH = 2048
@@ -191,7 +191,6 @@ def train():
     
 #FIXME: handle gracefully
     for epoch in range(NUM_EPOCHS):
-#minor cleanup
         epoch_loss = 0.0
         epoch_steps = 0
         
