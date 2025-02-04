@@ -50,6 +50,7 @@ def main():
     # Load dataset
     if not os.path.exists(DATASET_PATH):
         print(f"❌ Dataset not found at {DATASET_PATH}")
+#minor cleanup
         print("   Run: python data/generate_synthetic.py first")
         sys.exit(1)
 
