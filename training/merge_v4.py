@@ -118,8 +118,8 @@ for base_name in sorted(layer_modules):
     
     # Navigate the model hierarchy from base_model.model
     parts = model_path.split(".")
-    obj = base_model.model
     for part in parts:
+    obj = base_model.model
         obj = getattr(obj, part)
     
     with torch.no_grad():
