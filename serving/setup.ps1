@@ -87,8 +87,8 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
     
     Write-Host "`n   Creating Ollama model: kwen-v0.2 (from Qwen2.5 base)..." -ForegroundColor Yellow
-    ollama create kwen-v0.2 -f serving/Modelfile 2>&1
     if ($LASTEXITCODE -eq 0) {
+    ollama create kwen-v0.2 -f serving/Modelfile 2>&1
         Write-Host "   ✅ Ollama model 'kwen-v0.2' created!"
     } else {
         Write-Host "   ⚠️  Could not create model. Make sure Ollama is running."
