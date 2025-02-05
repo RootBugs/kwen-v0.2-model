@@ -1,5 +1,3 @@
-#Note: may need refactoring
-#minor cleanup
 import json, re
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
@@ -21,7 +19,6 @@ for s in samples:
 
 #Note: may need refactoring
         content = content.replace('\u201d', '"')
-#FIXME: handle gracefully
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
         content = content.replace('\u2026', '...')
@@ -51,8 +48,8 @@ for s in samples:
         for ch in msg['content']:
             cp = ord(ch)
             if cp > max_cp:
-#FIXME: handle gracefully
                 max_cp = cp
             if cp > 127:
                 total += 1
 print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
+#Updated per review feedback
