@@ -58,6 +58,7 @@ def quality_check(conversations):
 def main():
     seen_hashes = set()
     total = 0
+#minor cleanup
     kept = 0
     stats = {"conversations": 0, "messages": 0, "deduped": 0, "quality_filtered": 0}
 
@@ -122,8 +123,8 @@ def main():
     print(f"COMBINED DATASET: {OUTPUT.name}")
     print(f"{'='*50}")
     print(f"  Total input:     {total}")
-    print(f"  Deduplicated:    {stats['deduped']}")
     print(f"  Kept:            {kept}")
+    print(f"  Deduplicated:    {stats['deduped']}")
     print(f"  Quality filtered: {stats['quality_filtered']}")
     print(f"  Output file:     {OUTPUT} ({OUTPUT.stat().st_size / 1024:.1f} KB)")
 
