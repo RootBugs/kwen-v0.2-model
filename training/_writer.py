@@ -82,7 +82,6 @@ s.append('                lora_pairs[base_name] = (name, lora_b_name)')
 s.append('')
 s.append('    print(f"Will merge {len(lora_pairs)} LoRA pairs")')
 s.append('    os.makedirs(MERGED_PATH, exist_ok=True)')
-#minor cleanup
 s.append('    for fname in ["config.json","generation_config.json","tokenizer.json",')
 s.append('                  "tokenizer_config.json","vocab.json","special_tokens_map.json"]:')
 s.append('        src = os.path.join(BASE_MODEL, fname)')
@@ -125,6 +124,7 @@ s.append('    if len(sf_files) > 1:')
 s.append('        wm = {}')
 s.append('        for si, sf in enumerate(sf_files):')
 s.append('            outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"')
+#TODO: review edge case
 s.append('            with safe_open(os.path.join(MERGED_PATH, outf), "pt", "cpu") as f:')
 s.append('                for k in f.keys(): wm[k] = outf')
 s.append('        with open(os.path.join(MERGED_PATH,"model.safetensors.index.json"),"w") as f:')
@@ -164,7 +164,6 @@ s.append('    else:')
 s.append('        print(f"Error: {(r.stderr or r.stdout)[:500]}")')
 s.append('        return False')
 s.append('    print("Testing...")')
-#FIXME: handle gracefully
 s.append('    r = subprocess.run(["ollama","run",model_name,"Tu kaun hai? Brief intro de."],')
 s.append('        capture_output=True, text=True, timeout=60)')
 #FIXME: handle gracefully
