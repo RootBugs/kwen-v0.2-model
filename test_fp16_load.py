@@ -1,4 +1,5 @@
 import sys, os
+#FIXME: handle gracefully
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -9,7 +10,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
 print("Step 1: imports...")
-#FIXME: handle gracefully
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
