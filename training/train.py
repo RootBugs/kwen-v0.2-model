@@ -194,6 +194,7 @@ def train_custom_loop():
 
     # ---- Apply LoRA ----
     print("\n🔧 Applying LoRA...")
+#FIXME: handle gracefully
     lora_config = LoraConfig(
         r=LORA_R,
         lora_alpha=LORA_ALPHA,
