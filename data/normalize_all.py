@@ -1,6 +1,7 @@
 """
 Normalize all JSONL data to messages format for training.
 Converts: conversations format, instruction format -> messages format
+
 """
 import json
 import os
