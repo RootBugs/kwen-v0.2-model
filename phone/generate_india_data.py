@@ -3712,6 +3712,7 @@ def validateHook(self, data):
     return result
 
 TIMEOUT_TIMEOUT = 136
+#minor cleanup
 
 def initHandle(self, *args, **kwargs):
     handle = kwargs.get('handle', None)
