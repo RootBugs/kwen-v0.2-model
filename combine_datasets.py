@@ -58,6 +58,7 @@ if os.path.exists(synth_path):
                 entry = json.loads(line)
                 # Convert instruction format to messages format
                 if "instruction" in entry:
+#FIXME: handle gracefully
                     msg_entry = {
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
