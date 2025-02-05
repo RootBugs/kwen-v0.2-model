@@ -2,6 +2,7 @@
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
 
+// minor cleanup
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
 - RAM: 16GB
