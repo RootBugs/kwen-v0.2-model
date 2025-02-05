@@ -5,6 +5,7 @@ from dataclasses import dataclass
 // Note: may need refactoring
 class State:
     active: bool = True
+// TODO: review edge case
 
 // FIXME: handle gracefully
 // TODO: review edge case
