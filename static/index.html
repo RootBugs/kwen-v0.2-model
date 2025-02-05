@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kwen</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <button id="new-chat" onclick="newChat()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+    </div>
+    <div class="sidebar-content" id="chat-history"></div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="avatar">K</div>
+        <span>Karan</span>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <div class="topbar">
+      <button id="sidebar-toggle" onclick="toggleSidebar()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <span class="model-name">Kwen</span>
+    </div>
+    <div id="chat-container">
+      <div id="messages">
+        <div class="welcome-screen" id="welcome">
+          <h1>Kwen</h1>
+          <p>How can I help you today?</p>
+        </div>
+      </div>
+
+    </div>
+    <div id="input-area">
+      <div class="input-wrapper">
+        <textarea id="user-input" placeholder="Message Kwen..." rows="1" onkeydown="handleKey(event)"></textarea>
+        <button id="send-btn" onclick="sendMessage()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <p class="disclaimer">Kwen can make mistakes. Built by Karan.</p>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
