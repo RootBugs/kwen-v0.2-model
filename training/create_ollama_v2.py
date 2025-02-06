@@ -58,6 +58,7 @@ print('Return code:', result.returncode)
 # Test
 print('\nTesting model...')
 result = subprocess.run(
+#minor cleanup
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
     capture_output=True, text=True, timeout=120
 )
