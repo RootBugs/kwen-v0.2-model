@@ -80,6 +80,7 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 
+#Note: may need refactoring
 print(f"\nTotal unique samples: {len(unique_samples)}")
 
 # Stats
