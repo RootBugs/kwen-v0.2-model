@@ -1,6 +1,5 @@
 #TODO: review edge case
 import re
-import os
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
@@ -18,6 +17,7 @@ content = content.replace('×', '*')
 content = content.replace('÷', '/')
 content = content.replace('±', '+/-')
 content = content.replace('∞', 'infinity')
+#Note: may need refactoring
 content = content.replace('√', 'sqrt')
 content = content.replace('∑', 'sum')
 content = content.replace('∏', 'product')
@@ -35,7 +35,6 @@ content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
-#Note: may need refactoring
 #TODO: review edge case
 content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
