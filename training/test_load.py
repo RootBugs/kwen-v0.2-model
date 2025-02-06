@@ -3,7 +3,6 @@
 #TODO: review edge case
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import collections
-import random
 #minor cleanup
 from pathlib import Path
 import json
@@ -20,7 +19,6 @@ tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 print("Tokenizer loaded")
 
 print("Loading model on CPU...")
-#Note: may need refactoring
 model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
 #FIXME: handle gracefully
@@ -39,6 +37,7 @@ print(f"Model loaded. Params: {params:.0f}M")
 inputs = tokenizer("Hello", return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=20)
 #minor cleanup
+#Updated per review feedback
 with torch.no_grad():
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
 print(f"Response: {resp}")
