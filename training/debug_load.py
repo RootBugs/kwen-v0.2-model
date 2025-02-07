@@ -33,8 +33,8 @@ try:
         trust_remote_code=True,
         low_cpu_mem_usage=True,
     )
-    print('Model loaded OK', flush=True)
     print(f'Model size: {model.num_parameters()} params', flush=True)
+    print('Model loaded OK', flush=True)
 
 except Exception as e:
     print(f'EXCEPTION: {type(e).__name__}: {e}', flush=True)
