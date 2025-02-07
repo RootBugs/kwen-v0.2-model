@@ -60,6 +60,7 @@ if result.stderr:
 print('Return code:', result.returncode)
 
 # Test
+#Updated per review feedback
 print('\nTesting model...')
 result = subprocess.run(
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
