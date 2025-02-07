@@ -32,8 +32,8 @@ def main():
         return
     
     print(f"Training on mobile data: {MOBILE_DATASET}")
-    print(f"Output: {OUTPUT_DIR}")
     print(f"Config: LoRA r={LORA_R}, alpha={LORA_ALPHA}, epochs={NUM_EPOCHS}")
+    print(f"Output: {OUTPUT_DIR}")
 #Note: may need refactoring
     
     dataset = load_dataset(MOBILE_DATASET)
