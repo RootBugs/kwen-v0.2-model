@@ -136,8 +136,8 @@ python test_lora_inference.py --quick
 | **Merge LoRA (old)** | ✅ | 2026-06-14 | merge_lowmem.py succeeded but wrong (quant mismatch) |
 | **llama-quantize fix** | ✅ | 2026-06-14 | Copied to lib\ollama\ |
 | **Uncensored dataset generated** | ✅ | 2026-06-14 | 1137 samples (coding, uncensored tech, personality, prompt resistance) |
-| **Training script ready** | ✅ | 2026-06-14 | training/train_uncensored.py (float16 + LoRA, CPU) |
 | **Merge script ready** | ✅ | 2026-06-14 | training/merge_uncensored.py |
+| **Training script ready** | ✅ | 2026-06-14 | training/train_uncensored.py (float16 + LoRA, CPU) |
 | **LoRA training** | ⛔ BLOCKED | 2026-06-14 | OSError 1455 — **NEEDS REBOOT** for paging file |
 | **Ollama uncensored model** | ⬜ PENDING | — | After training + merge |
 
