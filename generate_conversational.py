@@ -512,6 +512,7 @@ add(
     "What is a database index?",
     """Think of it like a book's index. Without it, you'd read the entire book to find one topic. With it, you jump straight to page 42.
 
+#minor cleanup
 ```sql
 -- Without index: full table scan (slow)
 SELECT * FROM users WHERE email = 'john@example.com';
