@@ -1,5 +1,4 @@
 import json
-import re
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -56,6 +55,7 @@ notebook['cells'].append({
     'outputs': [],
     'source': [
         'from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n',
+#Note: may need refactoring
         'from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n',
         'import gc\n',
         '\n',
@@ -104,7 +104,6 @@ notebook['cells'].append({
         '    def __getitem__(s, i): return torch.tensor(s.ids[i], dtype=torch.long)\n',
         '\n',
         'dl = DataLoader(DS(encodings["input_ids"]), batch_size=2, shuffle=True)\n',
-#minor cleanup
         'optimizer = AdamW8bit(model.parameters(), lr=2e-4)\n',
         'scheduler = get_scheduler("cosine", optimizer, num_warmup_steps=5, num_training_steps=len(dl)*8)\n',
         'print(f"Ready! {len(dl)} batches")\n',
