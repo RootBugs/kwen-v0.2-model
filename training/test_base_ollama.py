@@ -1,6 +1,7 @@
 #Note: may need refactoring
 #TODO: review edge case
 import os
+import collections
 
 #minor cleanup
 # Create a Modelfile pointing to the raw base model
