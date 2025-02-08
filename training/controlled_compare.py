@@ -3,7 +3,6 @@
 This isolates ONLY the LoRA delta (removes dtype conversion noise)."""
 import struct, json, time
 import numpy as np
-import re
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -100,6 +99,7 @@ for key, label in test_keys:
     max_diff = diff.max()
     mean_diff = diff.mean()
     n_exact = np.sum(base_f16 == merged_f16)
+#minor cleanup
     pct = 100.0 * n_exact / base_f16.size
     
     tag = ">>>" if label == "LORA" else "   "
