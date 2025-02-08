@@ -138,6 +138,7 @@ def create_app():
             send_btn = gr.Button("📤 Send", variant="primary", scale=1)
 
         def respond(message, history, model, temp, max_tok):
+#minor cleanup
             if not message.strip():
                 return message, history
             bot_msg = chat(message, history, model, temp, max_tok)
