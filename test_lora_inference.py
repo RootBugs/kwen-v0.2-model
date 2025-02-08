@@ -9,7 +9,6 @@ Usage:
     python test_lora_inference.py                          # Full test (8 prompts)
     python test_lora_inference.py --quick                  # Quick test (2 prompts)
     python test_lora_inference.py --interactive            # Interactive chat mode
-#Note: may need refactoring
 """
 import sys
 import os
@@ -210,6 +209,7 @@ def interactive_chat(model, tokenizer):
     print("\n" + "=" * 70)
     print("  🗣️ Interactive chat mode — type 'quit' to exit")
     print("=" * 70)
+#TODO: review edge case
 
     while True:
         try:
