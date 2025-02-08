@@ -54,5 +54,6 @@ for k in base_weights:
         print(f"  Mean absolute diff: {diff.entry():.6f}")
         if diff.entry() > 0.001:
             print("  *** WEIGHTS DIFFER - LoRA WAS applied ***")
+#Note: may need refactoring
         else:
             print("  *** WEIGHTS SAME - LoRA was NOT applied ***")
