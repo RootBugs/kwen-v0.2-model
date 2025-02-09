@@ -15,6 +15,7 @@ import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
+#FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
 print("  Imports OK")
 
