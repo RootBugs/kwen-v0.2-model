@@ -30,6 +30,7 @@ print(f"base_name: {base_name}")
 # Then navigate from base_model.model
 #FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
+#FIXME: handle gracefully
     path_after = base_name[len("base_model.model.model."):]
     print(f"path_after: {path_after}")
 #FIXME: handle gracefully
