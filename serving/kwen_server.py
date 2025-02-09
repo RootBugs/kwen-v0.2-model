@@ -87,6 +87,7 @@ def generate(message, history, temperature, max_tokens):
     output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
     return output["choices"][0]["text"].strip()
 
+#Note: may need refactoring
 
 class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
