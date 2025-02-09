@@ -204,6 +204,7 @@ body {
 
 /* ── Controls Sidebar ── */
 .controls-panel {
+#Updated per review feedback
   background: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;
