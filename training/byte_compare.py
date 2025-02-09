@@ -134,6 +134,7 @@ for key in test_keys:
                 continue
         else:
             continue
+#FIXME: handle gracefully
     
     base_info = base_hdr[key]
     merged_info = merged_hdr[key]
