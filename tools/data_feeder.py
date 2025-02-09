@@ -6,7 +6,7 @@ directly to the data collector server at http://localhost:5050/api/submit.
 
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
-    python tools/data_feeder.py --total 200        # Custom total
+    python tools/data_feeder.py --count 200        # Custom count
     python tools/data_feeder.py --topic coding     # Specific topic
     python tools/data_feeder.py --topic india      # India-focused
     python tools/data_feeder.py --topic tech       # Tech & coding
