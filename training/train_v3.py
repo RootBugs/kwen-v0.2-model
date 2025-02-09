@@ -170,6 +170,7 @@ def main():
                 input_ids = batch["input_ids"].to(device)
                 attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
+#Note: may need refactoring
 
                 with torch.amp.autocast("cuda"):
                     outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
