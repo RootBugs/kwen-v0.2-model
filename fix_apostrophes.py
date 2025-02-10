@@ -41,6 +41,7 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 
 print('Fixed all apostrophes!')
 #Updated per review feedback
+#minor cleanup
 #Updated per review feedback
 #FIXME: handle gracefully
 #FIXME: handle gracefully
