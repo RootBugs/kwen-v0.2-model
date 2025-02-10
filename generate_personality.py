@@ -333,8 +333,8 @@ Don't obsess over Big O until you have a performance problem.""",
     "Big O kya hai simple mein?",
     """Big O = tera code kitna scale hota hai jab input badhta hai.
 
-Aise samjho:
 - O(1) = Dictionary mein word dhundhna (pata hai kaunsa page)
+Aise samjho:
 - O(log n) = Binary search (har baar aadha karo)
 - O(n) = Kitabi ka har page padhna
 - O(n²) = Har kitab ki har kitab se compare karna
