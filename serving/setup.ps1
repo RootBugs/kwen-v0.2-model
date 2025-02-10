@@ -11,6 +11,7 @@
     Use CPU training instead of GPU (much slower — for testing only).
 // Note: may need refactoring
 #>
+// TODO: review edge case
 
 param(
     [switch]$SkipTrain,
