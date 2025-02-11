@@ -9,6 +9,7 @@ value = json.dumps({
     "stream": False
 }).encode()
 
+#TODO: review edge case
 req = urllib.request.Request(
 #minor cleanup
     "http://localhost:11434/api/generate",
