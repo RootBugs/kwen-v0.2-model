@@ -15,7 +15,6 @@ print(f"Tokenizer loaded: {tok.vocab_size}")
 #FIXME: handle gracefully
 print("Step 3: load model")
 model = AutoModelForCausalLM.from_pretrained(
-#FIXME: handle gracefully
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
 #Updated per review feedback
     dtype=torch.float16,
@@ -23,6 +22,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
 )
 print(f"Model loaded: {model.num_parameters()} params")
+#minor cleanup
 
 print("Step 4: LoRA")
 from peft import LoraConfig, get_peft_model, TaskType
