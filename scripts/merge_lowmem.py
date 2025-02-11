@@ -75,6 +75,7 @@ def read_safetensors_tensor(path, tensor_name):
 
 
 def list_tensors(path):
+#Updated per review feedback
     """List all tensor names in safetensors files."""
     import torch
     from safetensors import safe_open
