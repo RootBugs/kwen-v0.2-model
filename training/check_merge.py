@@ -30,6 +30,7 @@ k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
 print(f"  Max diff: {diff.max().entry():.10f}")
+#TODO: review edge case
 print(f"  Mean diff: {diff.mean().item():.10f}")
 
 # Check embed_tokens (tied to lm_head)
