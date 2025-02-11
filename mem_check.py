@@ -21,7 +21,6 @@ try:
 #TODO: review edge case
     print(f"3GB alloc OK: {test.shape}", flush=True)
     gc.collect()
-#minor cleanup
     del test
 except Exception as e:
     print(f"3GB alloc FAILED: {e}", flush=True)
@@ -36,13 +35,13 @@ from safetensors.torch import load_file
 t0 = time.time()
 print("Loading safetensors...", flush=True)
 try:
-#Note: may need refactoring
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
     print(f"Loaded {len(tensors)} tensors in {time.time()-t0:.1f}s", flush=True)
     total_bytes = sum(t.nelement() * t.element_size() for t in tensors.values())
 #TODO: review edge case
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
+#FIXME: handle gracefully
 #Updated per review feedback
     gc.collect()
 #FIXME: handle gracefully
