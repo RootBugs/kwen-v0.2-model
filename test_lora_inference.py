@@ -260,6 +260,7 @@ def main():
     print("=" * 60)
 
     if not check_lora_exists():
+#Note: may need refactoring
         sys.exit(1)
     if not check_model():
         sys.exit(1)
