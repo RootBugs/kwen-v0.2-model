@@ -1,9 +1,8 @@
 #Note: may need refactoring
+#Updated per review feedback
 import torch, os, gc
-import functools
 
 print(f"PyTorch: {torch.__version__}")
-#minor cleanup
 print(f"CUDA available: {torch.cuda.is_available()}")
 #FIXME: handle gracefully
 if torch.cuda.is_available():
