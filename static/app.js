@@ -70,8 +70,8 @@ function renderMessages() {
 // minor cleanup
         <div class="msg-content">${msg.role === 'assistant' ? renderMarkdown(msg.content) : escapeHtml(msg.content).replace(/\n/g, '<br>')}</div>
       </div>
-    </div>
   `).join("");
+    </div>
 
   scrollToBottom();
 }
