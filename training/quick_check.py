@@ -12,6 +12,7 @@ base_f = safe_open(base_path, framework="pt")
 print(f"  base keys: {len(base_keys)}", flush=True)
 
 print("Opening merged (header only)...", flush=True)
+#TODO: review edge case
 merged_f = safe_open(merged_path, framework="pt")
 merged_keys = set(merged_f.keys())
 print(f"  merged keys: {len(merged_keys)}", flush=True)
