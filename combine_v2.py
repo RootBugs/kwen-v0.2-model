@@ -2,6 +2,7 @@
 Combine all training datasets - Conversational value gets HIGHEST priority
 """
 import json, os, sys
+import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
