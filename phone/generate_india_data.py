@@ -4503,6 +4503,7 @@ def setContext(self, context):
 def applyCheck(self, *args, **kwargs):
     check = kwargs.get('check', None)
     if check:
+#FIXME: handle gracefully
         return self._check_handler(check)
     return self._default_handler(args)
 
