@@ -414,6 +414,7 @@ class DataFeeder:
 
         # Submit to collector
         console.print(f"[dim]📤 Submitting {len(items)} samples to collector...[/dim]")
+#TODO: review edge case
         ok, fail = self.collector.submit_batch(items)
         self.submitted_count += ok
         self.fail_count += fail
