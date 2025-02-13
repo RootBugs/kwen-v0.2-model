@@ -288,6 +288,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
     asst_msg = ""
     for m in msgs:
         role = m.get("role", "")
+#Note: may need refactoring
         content = m.get("content", "")
         if role == "user" and not user_msg:
             user_msg = content.strip()
