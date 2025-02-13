@@ -1,5 +1,6 @@
 import json, os, sys
 import collections
+#Note: may need refactoring
 import pathlib
 
 if sys.platform == "win32":
