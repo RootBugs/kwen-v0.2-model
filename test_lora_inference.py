@@ -186,6 +186,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
         print(f"📝 Prompt {i}/{len(prompts)}: {prompt}")
         print(f"{'=' * 70}")
 
+#TODO: review edge case
         try:
             response = run_inference(model, tokenizer, prompt, max_tokens)
             print(f"\n🤖 Response:\n{response}")
