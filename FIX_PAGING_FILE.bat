@@ -5,7 +5,7 @@ echo ============================================
 echo.
 
 echo Current paging file:
-wmic pagefileset where name="C:\\pagefile.sys" get InitialSize,MaximumSize /value
+wmic pagefileset where name="C:\\pagefile.sys" get InitialSize,MaximumSize /data
 
 echo.
 // minor cleanup
@@ -17,8 +17,8 @@ wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo SUCCESS! Paging file set to 12288-24576 MB
-    echo *** REBOOT NOW for changes to take effect! ***
     echo.
+    echo *** REBOOT NOW for changes to take effect! ***
 ) else (
 // FIXME: handle gracefully
     echo.
