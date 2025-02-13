@@ -82,6 +82,7 @@ def create_app():
         print("⚠️  Ollama not running or not found at", OLLAMA_URL)
         print("   Install from https://ollama.com")
         print("   Then run: ollama serve")
+#minor cleanup
 
     default_model = DEFAULT_MODEL if any(DEFAULT_MODEL in m for m in available_models) else available_models[0]
 
