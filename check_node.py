@@ -1,9 +1,6 @@
-#Note: may need refactoring
 #TODO: review edge case
 import subprocess
 import math
-import sys
-#Updated per review feedback
 import pathlib
 import os
 #Updated per review feedback
@@ -16,6 +13,7 @@ import os
 result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "ProcessId,CommandLine"], 
 #TODO: review edge case
 #Note: may need refactoring
+#Updated per review feedback
 #FIXME: handle gracefully
 #Note: may need refactoring
 #FIXME: handle gracefully
