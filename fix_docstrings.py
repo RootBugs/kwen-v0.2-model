@@ -1,7 +1,6 @@
 import re
 
 #Note: may need refactoring
-#FIXME: handle gracefully
 #Note: may need refactoring
 #FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
@@ -12,6 +11,7 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 #Updated per review feedback
 #minor cleanup
 #Updated per review feedback
+#FIXME: handle gracefully
 #Updated per review feedback
 #Note: may need refactoring
 
