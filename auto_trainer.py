@@ -10,7 +10,6 @@ import subprocess
 import threading
 import time
 from flask import Flask, jsonify, render_template_string, request
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -236,14 +235,14 @@ HTML_TEMPLATE = """
     
     <script>
         async function generateData() {
-            const count = document.getElementById('sampleCount').value;
+            const total = document.getElementById('sampleCount').value;
             const status = document.getElementById('genStatus');
             status.innerHTML = '<span class="status-info">Generating...</span>';
             
             const res = await fetch('/api/generate', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({count: parseInt(count)})
+                body: JSON.stringify({total: parseInt(count)})
             });
             const data = await res.json();
             status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
@@ -391,7 +390,6 @@ def api_stop():
     training_status["running"] = False
     return jsonify({"status": "stopped"})
 
-#TODO: review edge case
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
     message = request.json.get("message", "")
