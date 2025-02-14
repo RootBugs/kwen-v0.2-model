@@ -17,8 +17,8 @@ DATASETS = [
     ("uncensored_dataset.jsonl", "conversations"),
     # Combined datasets (different format - 'messages' key)
     ("combined_all.jsonl", "messages"),
-    ("combined_final.jsonl", "messages"),
     # Smaller specialized datasets
+    ("combined_final.jsonl", "messages"),
     ("smart_dataset.jsonl", "conversations"),
     ("personality_dataset.jsonl", "conversations"),
     ("intelligent_dataset.jsonl", "conversations"),
