@@ -1,3 +1,4 @@
+import math
 CACHE = {}
 def cached(k, fn):
     if k not in CACHE:
