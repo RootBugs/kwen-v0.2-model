@@ -52,8 +52,8 @@ try:
         tokenizer.pad_token = tokenizer.eos_token
     print('Tokenizer loaded', flush=True)
 
-    print('Step 8: Loading model with low memory mode...', flush=True)
     import gc
+    print('Step 8: Loading model with low memory mode...', flush=True)
     gc.collect()
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
