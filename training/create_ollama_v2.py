@@ -16,12 +16,12 @@ system_prompt = (
 # Build ChatML template using chr() to avoid angle bracket escaping issues
 lt = chr(60)
 #Note: may need refactoring
-
 gt = chr(62)
 im_start = lt + "im_start" + gt
 im_end = lt + "im_end" + gt
 
 template = (
+#minor cleanup
     "{{- if .System }}" + im_start + "system\n"
     "{{ .System }}\n"
     + im_end + "\n"
@@ -60,7 +60,6 @@ if result.stderr:
 print('Return code:', result.returncode)
 
 # Test
-#Updated per review feedback
 print('\nTesting model...')
 result = subprocess.run(
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
