@@ -22,6 +22,7 @@ import torch
 #TODO: review edge case
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
+#FIXME: handle gracefully
 
 print(f"Base: {BASE_MODEL}")
 #Updated per review feedback
