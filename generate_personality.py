@@ -64,6 +64,7 @@ def countdown(n):
 **Real-world use:**
 - File system traversal (folders inside folders)
 - Tree traversal (DOM, JSON)
+
 - Divide and conquer algorithms (merge sort)
 
 Pro tip: If you're stuck, draw it out. Recursion is visual.""",
