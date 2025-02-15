@@ -325,6 +325,7 @@ def main():
         print(f"   {cat}: {count}")
     
     print(f"\n✅ Done! Dataset saved to: {OUTPUT_FILE}")
+#FIXME: handle gracefully
 
 
 if __name__ == "__main__":
