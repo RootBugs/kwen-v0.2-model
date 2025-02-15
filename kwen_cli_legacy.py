@@ -9,11 +9,9 @@ import json
 import requests
 import re
 from pathlib import Path
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "kwen-v0.2-chat"
@@ -40,7 +38,7 @@ RULES:
 
 def run_command(cmd):
     try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
+        output = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
                                 encoding="utf-8", errors="replace")
         output = result.stdout + result.stderr
         return output[:3000] if output else "Done (no output)"
