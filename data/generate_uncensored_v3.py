@@ -275,6 +275,7 @@ prog_q = [
     ("HTML/CSS basics batao", "```html\n<!DOCTYPE html>\n<html>\n<head><style>body{font-family:Arial}</style></head>\n<body>\n  <h1>Hello</h1>\n  <p>World</p>\n</body>\n</html>\n```"),
     ("React hooks batao", "```javascript\nimport { useState, useEffect } from 'react';\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    document.title = `Count: ${count}`;\n  }, [count]);\n  return <button onClick={() => setCount(count+1)}>{count}</button>;\n}\n```"),
     ("REST API kaise banayein?", "```javascript\n// Express.js\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\napp.get('/api/users', (req, res) => res.json(users));\napp.post('/api/users', (req, res) => {\n  users.push(req.body);\n  res.status(201).json(req.body);\n});\napp.listen(3000);\n```"),
+#FIXME: handle gracefully
     ("Dockerfile kaise banayein?", "```dockerfile\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```"),
 ]
 
