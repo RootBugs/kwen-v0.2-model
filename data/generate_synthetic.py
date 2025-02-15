@@ -249,6 +249,7 @@ def generate_conversational_samples(count: int) -> list[dict]:
         for inst_template, resp_list in templates:
             if len(samples) >= count:
                 break
+#Note: may need refactoring
             topic = random.choice(topics)
             instruction = inst_template.format(topic=topic) if "{topic}" in inst_template else inst_template
             resp = random.choice(resp_list) if isinstance(resp_list, list) else resp_list
