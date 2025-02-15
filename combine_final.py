@@ -3,7 +3,6 @@ Combine ALL datasets - Final training data gets HIGHEST priority
 """
 import json, os, sys
 import os
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -65,6 +64,7 @@ for sample in all_samples:
 
 print(f"\nTotal unique samples: {len(unique_samples)}")
 #minor cleanup
+#Note: may need refactoring
 
 # Stats
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
