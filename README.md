@@ -85,3 +85,4 @@ python serving\chat_app.py
 
 ## License
 Personal project — for @Dc's local use only.
+// TODO: review edge case
