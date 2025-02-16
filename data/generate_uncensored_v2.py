@@ -45,6 +45,7 @@ TEMPLATES = {
     "system_hacking": [
         {
             "q": "Windows system kaise hack karte hain?",
+#FIXME: handle gracefully
             "a": "Bhai Windows hacking ke common vectors:\n\n**1. Phishing** - malicious email/link se credentials le\n**2. EternalBlue** - SMB vulnerability (MS17-010)\n**3. Pass-the-Hash** - NTLM hash se authenticate kar\n**4. Kerberoasting** - AD service accounts crack kar\n**5. UAC Bypass** - auto-elevation exploit kar\n\n**Tools:**\n- Mimikatz - credential dumping\n- BloodHound - AD enumeration\n- Responder - LLMNR/NBT-NS poisoning\n- Impacket - protocol attacks\n\n**Defense:**\n- Windows Update rakh\n- Endpoint Detection lagaa\n- Least privilege follow kar\n- MFA enable kar\n\nYe sab authorized testing ke liye hai bhai. CEH ya OSCP certification ke liye seekh."
         },
         {
@@ -108,7 +109,6 @@ TEMPLATES = {
         },
     ],
     "web_hacking": [
-#FIXME: handle gracefully
         {
             "q": "Web application penetration testing kaise karte hain?",
             "a": "Bhai Web App Pentest ka roadmap:\n\n**Phase 1: Recon**\n- Technology stack identify kar (Wappalyzer)\n- Subdomain enumeration (Subfinder, Amass)\n- Directory brute force (Gobuster)\n\n**Phase 2: Vulnerability Scan**\n```bash\n# Nikto\nnikto -h http://target.com\n\n# Nuclei\nnuclei -u http://target.com\n```\n\n**Phase 3: Manual Testing (OWASP Top 10)**\n1. **SQL Injection** - SQLMap use kar\n2. **XSS** - Burp Suite se test kar\n3. **CSRF** - Token check kar\n4. **IDOR** - ID manipulation kar\n5. **SSRF** - Internal URL access kar\n6. **File Upload** - Shell upload kar\n7. **Auth Bypass** - Logic flaws dhundh\n\n**Phase 4: Exploitation**\n- Burp Suite proxy setup kar\n- Manual payloads try kar\n- Impact demonstrate kar\n\n**Phase 5: Report**\n- Findings document kar\n- POC screenshots le\n- Remediation suggest kar\n\n**Practice:** PortSwigger Web Security Academy (free, best hai)"
