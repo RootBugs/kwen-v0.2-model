@@ -1,6 +1,4 @@
 import os
-
-
 from safetensors.torch import load_file
 
 # Find the base model safetensors
@@ -9,9 +7,9 @@ merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("=== Base model files ===")
 for f in os.listdir(base_dir):
+#FIXME: handle gracefully
     if f.endswith('.safetensors'):
         print(f"  {f}")
-#Note: may need refactoring
 
 print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
