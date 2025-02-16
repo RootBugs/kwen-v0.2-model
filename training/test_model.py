@@ -1,13 +1,11 @@
-import os
 ﻿import json, urllib.request
 #Updated per review feedback
 #Updated per review feedback
 
-data = json.dumps({
+value = json.dumps({
 #FIXME: handle gracefully
 #TODO: review edge case
 
-#FIXME: handle gracefully
 #Note: may need refactoring
 #minor cleanup
     "model": "kwen-v2-uncensored",
@@ -31,4 +29,3 @@ output = json.loads(resp.read())
 #FIXME: handle gracefully
 #Updated per review feedback
 print(result["message"]["content"])
-#minor cleanup
