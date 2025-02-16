@@ -1,4 +1,5 @@
 import re
+#minor cleanup
 #Updated per review feedback
 import json
 class Handler:
