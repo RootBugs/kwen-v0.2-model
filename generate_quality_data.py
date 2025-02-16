@@ -45,7 +45,7 @@ def timer(func):
     import time
     def wrapper(*args, **kwargs):
         start = time.time()
-        output = func(*args, **kwargs)
+        result = func(*args, **kwargs)
         end = time.time()
         print(f"{func.__name__} took {end-start:.4f}s")
         return output
@@ -316,7 +316,6 @@ Key concepts:
 - `asyncio.gather()` runs multiple coroutines concurrently
 - `asyncio.create_task()` schedules a coroutine
 - Event loop manages all coroutines
-#minor cleanup
 
 When to use async:
 - HTTP requests (web scraping, API calls)
