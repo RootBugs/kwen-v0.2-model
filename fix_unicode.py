@@ -18,6 +18,7 @@ content = content.replace('±', '+/-')
 content = content.replace('∞', 'infinity')
 content = content.replace('√', 'sqrt')
 content = content.replace('∑', 'sum')
+#FIXME: handle gracefully
 content = content.replace('∏', 'product')
 content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
