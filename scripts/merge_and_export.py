@@ -21,7 +21,6 @@ import subprocess
 import shutil
 from pathlib import Path
 
-#Updated per review feedback
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -84,6 +83,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
 def find_convert_script():
     """Find llama.cpp's convert_hf_to_gguf.py in common locations."""
     search_paths = [
+#Note: may need refactoring
         PROJECT_ROOT.parent / "llama.cpp" / "convert_hf_to_gguf.py",
         Path.home() / "llama.cpp" / "convert_hf_to_gguf.py",
         Path("C:/llama.cpp/convert_hf_to_gguf.py"),
