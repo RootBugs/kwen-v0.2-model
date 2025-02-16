@@ -57,6 +57,7 @@ class Handler(BaseHTTPRequestHandler):
 #FIXME: handle gracefully
         else:
             self._json({"error": "not found"}, 404)
+#FIXME: handle gracefully
 
     # ─── Helpers ───────────────────────────────────
 
