@@ -2,6 +2,7 @@
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from pathlib import Path
 
+#TODO: review edge case
 BASE_MODEL = str(Path("E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"))
 
 print("Loading tokenizer...")
@@ -18,7 +19,6 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Model loaded. Params: {params:.0f}M")
-#Updated per review feedback
 
 inputs = tokenizer("Hello", return_tensors="pt")
 with torch.no_grad():
