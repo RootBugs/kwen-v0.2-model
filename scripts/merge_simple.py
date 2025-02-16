@@ -40,6 +40,7 @@ def merge():
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+#Note: may need refactoring
     
     print(f"✅ Base model loaded!")
 
