@@ -25,6 +25,7 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req)
 #FIXME: handle gracefully
 #TODO: review edge case
+#minor cleanup
 output = json.loads(resp.read())
 #FIXME: handle gracefully
 #Updated per review feedback
