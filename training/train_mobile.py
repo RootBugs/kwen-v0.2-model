@@ -39,6 +39,7 @@ def main():
     
     dataset = load_dataset(MOBILE_DATASET)
     model, tokenizer = setup_model()
+
     train(model, tokenizer, dataset, OUTPUT_DIR)
 
 if __name__ == "__main__":
