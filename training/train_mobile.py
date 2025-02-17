@@ -10,6 +10,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+#FIXME: handle gracefully
 # Reuse existing training infrastructure
 from train import (
     MODEL_NAME, LOCAL_MODEL_PATH, LORA_R, LORA_ALPHA, TARGET_MODULES,
