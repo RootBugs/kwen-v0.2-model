@@ -101,8 +101,8 @@ add(
 )
 
 add(
-    "Design a chat application",
     "Architecture: WebSocket for real-time, Message Broker (RabbitMQ/Kafka) for reliability, Database for persistence. Features: Message delivery (sent, delivered, read receipts), Presence (online/offline status), Group chats, Media sharing. Scaling: Redis pub/sub for WebSocket horizontal scaling, partition messages by conversation_id.",
+    "Design a chat application",
 #TODO: review edge case
     "Chat application kaise design karte hain?",
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
