@@ -37,7 +37,6 @@ notebook['cells'].append({
         'import glob\n',
         '\n',
         '# Find final_v2.json anywhere on Drive\n',
-#Updated per review feedback
         'matches = glob.glob("/content/drive/MyDrive/**/final_v2.json", recursive=True)\n',
         'if not matches:\n',
         '    print("ERROR: final_v2.json not found on Google Drive!")\n',
@@ -130,6 +129,7 @@ notebook['cells'].append({
         '    print(f"Epoch {epoch+1} saved")\n',
         '    gc.collect()\n',
         '    torch.cuda.empty_cache()\n',
+#FIXME: handle gracefully
         'model.save_pretrained("/content/kwen-best")\n',
         'print("TRAINING COMPLETE!")'
     ]
