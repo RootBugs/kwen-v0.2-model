@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kwen v0.2 — Fine-Tuned</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-body: #0b0b14;
+    --bg-card: #12121e;
+    --bg-user: linear-gradient(135deg, #1a2448, #241a42);
+    --bg-bot: #18182a;
+    --bg-input: #16162a;
+    --bg-hover: #1e1e34;
+    --border: #28284a;
+    --border-light: #32325a;
+    --text: #e8e8f2;
+    --text-sec: #9090b8;
+    --text-muted: #5a5a7a;
+    --accent: #00d4aa;
+    --accent2: #00a8d8;
+    --accent3: #7c4ae0;
+    --accent-glow: rgba(0,212,170,0.12);
+    --accent-dim: rgba(0,212,170,0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-full: 9999px;
+    --shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  body {
+    background: var(--bg-body);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(124,74,224,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,212,170,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(0,168,216,0.05) 0%, transparent 50%);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+  /* ── Layout ── */
+  .app { max-width: 1200px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; padding: 0 1rem; }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 2rem 1rem 0.5rem;
+    position: relative;
+  }
+  header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #00d4aa, #00a8d8, #7c4ae0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header .sub {
+    color: var(--text-sec);
+<!-- TODO: review edge case -->
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+    font-weight: 400;
+  }
+  header .badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+    flex-wrap: wrap;
+  }
+  header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.15rem 0.8rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  header .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); display: inline-block; }
+  header .divider {
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 1.2rem auto 0;
+  }
+
+  /* ── Main Container ── */
+  .main {
+    flex: 1;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    min-height: 0;
+  }
+
+  /* ── Chat Area ── */
+  .chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    scroll-behavior: smooth;
+  }
+  .messages:empty::after {
+    content: "Type a message to start chatting with Kwen!";
+    display: block;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 4rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── Message Bubbles ── */
+  .msg {
+    max-width: 82%;
+    padding: 0.75rem 1rem;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    animation: msgIn 0.35s ease forwards;
+    position: relative;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--bg-user);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: var(--bg-bot);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    border-left: 3px solid var(--accent);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .msg .label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+    opacity: 0.6;
+  }
+  .msg.user .label { text-align: right; color: var(--accent2); }
+  .msg.bot .label { color: var(--accent); }
+
+  /* Code in messages */
+  .msg pre {
+    background: #0a0a16;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .msg code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.85em;
+  }
+  .msg :not(pre) > code {
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+  .msg p { margin: 0.4rem 0; }
+  .msg p:first-child { margin-top: 0; }
+  .msg p:last-child { margin-bottom: 0; }
+  .msg ul, .msg ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+  .msg li { margin: 0.2rem 0; }
+  .msg strong { color: #fff; }
+  .msg a { color: var(--accent2); text-decoration: none; }
+  .msg a:hover { text-decoration: underline; }
+
+  /* ── Typing Indicator ── */
+  .typing {
+    align-self: flex-start;
+    background: var(--bg-bot);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 18px 4px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: msgIn 0.3s ease;
+  }
+  .typing span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.4s infinite both;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink {
+    0%,100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  /* ── Input Area ── */
+  .input-area {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-body);
+  }
+  .input-area textarea {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.7rem 1rem;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 44px;
+    max-height: 120px;
+  }
+  .input-area textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .input-area textarea::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .input-area .btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0 1.5rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(0,212,170,0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+  .input-area .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,212,170,0.4);
+  }
+  .input-area .btn:active { transform: translateY(0); }
+  .input-area .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ── Controls Sidebar ── */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .sidebar .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .sidebar .card h3 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-sec);
+    margin-bottom: 0.8rem;
+  }
+  .sidebar .control {
+    margin-bottom: 0.8rem;
+  }
+  .sidebar .control:last-child { margin-bottom: 0; }
+  .sidebar .control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-sec);
+    margin-bottom: 0.4rem;
+  }
+  .sidebar .control label .val {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .sidebar input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-light);
+    outline: none;
+  }
+  .sidebar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: transform 0.15s;
+  }
+  .sidebar input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+  .sidebar .status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .sidebar .status-row .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sidebar .status-row .dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .sidebar .status-row .dot.off { background: #f0a500; box-shadow: 0 0 8px rgba(240,165,0,0.5); }
+  .sidebar .clear-btn {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-sec);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .sidebar .clear-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 0.8rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  /* ── Error Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #d32f2f;
+    color: #fff;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ── Welcome Animations ── */
+  .welcome-msg {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+  }
+  .welcome-msg .icon { font-size: 3rem; margin-bottom: 0.5rem; }
+  .welcome-msg p { font-size: 0.9rem; max-width: 400px; margin: 0 auto; line-height: 1.5; }
+  .welcome-msg .hints {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  .welcome-msg .hints button {
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    padding: 0.4rem 0.9rem;
+    color: var(--text-sec);
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .welcome-msg .hints button:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-glow);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .main { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .sidebar .card { flex: 1; min-width: 150px; }
+    header h1 { font-size: 1.8rem; }
+    .msg { max-width: 92%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1>🦾 Kwen v0.2</h1>
+    <p class="sub">LoRA fine-tuned Qwen2.5-1.5B — Your local coding buddy</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span> Fine-Tuned ✓</span>
+      <span class="badge" id="deviceBadge" style="border-color:var(--border);color:var(--text-sec)">⚡ Loading...</span>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <div class="main">
+    <!-- Chat -->
+    <div class="chat-area">
+      <div class="messages" id="messages">
+        <div class="welcome-msg" id="welcome">
+          <div class="icon">💬</div>
+          <p>Ask me anything — coding, system design, debugging, ya koi bhi tech sawaal!</p>
+          <div class="hints">
+            <button onclick="sendQuick('Tu kaun hai? Introduction de apna.')">👋 Introduction</button>
+            <button onclick="sendQuick('Binary search explain karo with code example')">🔍 Binary Search</button>
+            <button onclick="sendQuick('React vs Angular — which one?')">⚛️ React vs Angular</button>
+          </div>
+        </div>
+      </div>
+      <div class="input-area">
+        <textarea id="input" rows="1" placeholder="Pucho kuch bhi — coding, system design, koi bhi sawaal!" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>
+        <button class="btn" id="sendBtn" onclick="send()">Send →</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="card">
+        <h3>⚙️ Controls</h3>
+        <div class="control">
+          <label>Temperature <span class="val" id="tempVal">0.7</span></label>
+          <input type="range" id="temp" min="0.1" max="1.5" step="0.1" value="0.7" oninput="document.getElementById('tempVal').textContent=this.value">
+        </div>
+        <div class="control">
+          <label>Max Tokens <span class="val" id="tokenVal">1024</span></label>
+          <input type="range" id="maxTokens" min="64" max="2048" step="64" value="1024" oninput="document.getElementById('tokenVal').textContent=this.value">
+        </div>
+      </div>
+      <div class="card">
+        <h3>📊 Status</h3>
+        <div class="status-row"><span class="dot on" id="statusDot"></span><span id="statusText">Connected</span></div>
+        <div class="status-row" style="margin-top:0.4rem;"><span class="dot off" id="devDot"></span><span id="devText">CPU</span></div>
+      </div>
+      <button class="clear-btn" onclick="clearChat()">🗑️ Clear Chat</button>
+    </div>
+  </div>
+
+  <footer>🦾 Kwen v0.2 · Built by @Dc · Powered by llama.cpp</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State ──
+let history = [];
+let isGenerating = false;
+
+// ── DOM ──
+const messagesEl = document.getElementById('messages');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+const welcomeEl = document.getElementById('welcome');
+
+// ── Auto-resize textarea ──
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + 'px';
+});
+
+// ── Fetch device info on load ──
+fetch('/api/info')
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById('deviceBadge').innerHTML = `⚡ ${data.device}`;
+    const dot = document.getElementById('devDot');
+    dot.className = 'dot ' + (data.device === 'GPU' ? 'on' : 'off');
+    document.getElementById('devText').textContent = data.device;
+  })
+  .catch(() => {
+    document.getElementById('deviceBadge').textContent = '⚠️ Offline';
+    document.getElementById('statusText').textContent = 'Disconnected';
+    document.getElementById('statusDot').className = 'dot off';
+  });
+
+// ── Send message ──
+function send() {
+  const msg = inputEl.value.trim();
+  if (!msg || isGenerating) return;
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+  appendMessage(msg, 'user');
+  generateResponse(msg);
+}
+
+function sendQuick(msg) {
+  inputEl.value = msg;
+  send();
+}
+
+function appendMessage(text, role) {
+  // Hide welcome
+  welcomeEl.style.display = 'none';
+
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = '<div class="label">' + (role === 'user' ? 'You' : 'Kwen') + '</div>' + formatText(text);
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return div;
+}
+
+function formatText(text) {
+  // Code blocks first — protects content from bold/<br> conversion
+  text = text.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+  // Inline code
+  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Bold
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Newlines — only replace outside <pre> tags (split by <pre>, process non-pre parts)
+  var parts = text.split(/(<pre><code>[\s\S]*?<\/code><\/pre>)/g);
+  for (var i = 0; i < parts.length; i++) {
+    if (parts[i].indexOf('<pre>') !== 0) {
+      parts[i] = parts[i].replace(/\n/g, '<br>');
+    }
+  }
+  text = parts.join('');
+  return text;
+}
+
+function showTyping() {
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.id = 'typingIndicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+async function generateResponse(msg) {
+  isGenerating = true;
+  sendBtn.disabled = true;
+  showTyping();
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: msg,
+        history: history,
+        temperature: parseFloat(document.getElementById('temp').value),
+        max_tokens: parseInt(document.getElementById('maxTokens').value)
+      })
+    });
+    if (!res.ok) throw new Error('Server error: ' + res.status);
+    const data = await res.json();
+    removeTyping();
+    appendMessage(data.response, 'bot');
+    history.push([msg, data.response]);
+  } catch (e) {
+    removeTyping();
+    showToast('⚠️ ' + e.message);
+    history.push([msg, '⚠️ Error: ' + e.message]);
+    appendMessage('⚠️ Error: ' + e.message + ' — server se connect nahi ho pa raha?', 'bot');
+  }
+
+  isGenerating = false;
+  sendBtn.disabled = false;
+  inputEl.focus();
+}
+
+function clearChat() {
+  history = [];
+  messagesEl.querySelectorAll('.msg, .typing').forEach(el => el.remove());
+  welcomeEl.style.display = 'block';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
