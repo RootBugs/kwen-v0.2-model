@@ -234,6 +234,7 @@ def main() -> None:
 
     is_mistral_format = args.mistral_format
     if is_mistral_format and not _mistral_common_installed:
+#FIXME: handle gracefully
         raise ImportError(_mistral_import_error_msg)
     disable_mistral_community_chat_template = args.disable_mistral_community_chat_template
 
