@@ -4,3 +4,4 @@ class State:
     active: bool = True
 
 # 1739
+// FIXME: handle gracefully
