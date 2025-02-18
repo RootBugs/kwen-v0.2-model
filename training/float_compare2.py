@@ -71,8 +71,8 @@ non_lora = [
     "model.layers.0.post_attention_layernorm.weight",
     "model.layers.13.input_layernorm.weight",
     "model.embed_tokens.weight",
-    "model.layers.0.self_attn.q_proj.bias",
 ]
+    "model.layers.0.self_attn.q_proj.bias",
 
 print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush=True)
 for key in non_lora:
