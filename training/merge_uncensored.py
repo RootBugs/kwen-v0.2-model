@@ -35,7 +35,6 @@ def merge_lowmem():
 
     def list_tensors(path):
         tensors = {}
-#FIXME: handle gracefully
         for sf in sorted([f for f in os.listdir(path) if f.endswith(".safetensors")]):
             with safe_open(os.path.join(path, sf), framework="pt", device="cpu") as f:
                 for key in f.keys():
@@ -125,6 +124,7 @@ def merge_lowmem():
             outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"
             with safe_open(os.path.join(MERGED_PATH, outf), "pt", "cpu") as f:
                 for k in f.keys(): wm[k] = outf
+#TODO: review edge case
         with open(os.path.join(MERGED_PATH,"model.safetensors.index.json"),"w") as f:
             json.dump({"metadata":{},"weight_map":wm}, f, indent=2)
 
