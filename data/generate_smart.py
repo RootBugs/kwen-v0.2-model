@@ -139,6 +139,7 @@ def generate_dataset():
 #minor cleanup
     
 #minor cleanup
+#Note: may need refactoring
     # Add more variations to reach 2000+ samples
     additional_topics = [
         # English
@@ -156,7 +157,6 @@ def generate_dataset():
         {"user": "Async await samjhao", "assistant": "async/await Promises ka syntactic sugar hai. 'async' function hamesha Promise return karta hai. 'await' execution ko rokta hai jab tak Promise resolve na ho jaye. Asynchronous code ko synchronous jaisa banata hai. .then() chains se zyada clean hai."},
         {"user": "TypeScript kya hai?", "assistant": "TypeScript hai JavaScript with static typing. Yeh type annotations, interfaces, aur compile-time error checking add karta hai. Runtime se pehle bugs pakadta hai. Plain JavaScript mein compile hota hai. Large projects mein widely use hota hai."},
     ]
-#Updated per review feedback
     
     for conv in additional_topics:
         is_hinglish = any(word in conv["user"].lower() for word in ["bhai", "kya", "kaise", "batao", "samjhao", "hai"])
