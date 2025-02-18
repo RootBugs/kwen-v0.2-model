@@ -61,7 +61,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         if response.status_code == 200:
             return response.json()["message"]["content"]
         else:
-#Updated per review feedback
             return f"⚠️ Error {response.status_code}: {response.text}"
     except requests.exceptions.ConnectionError:
         return (
@@ -86,6 +85,7 @@ def create_app():
     default_model = DEFAULT_MODEL if any(DEFAULT_MODEL in m for m in available_models) else available_models[0]
 
     with gr.Blocks(
+#Updated per review feedback
         title="Kwen v0.2",
         theme=gr.themes.Soft(
             primary_hue="emerald",
