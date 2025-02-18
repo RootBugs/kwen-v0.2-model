@@ -32,7 +32,6 @@ def load_tensor_np(path, hlen, hdr, key):
         # BF16 is stored as uint16, we need to convert to float32
         # BF16 format: 1 sign, 8 exp, 7 mantissa
         # F32 format: 1 sign, 8 exp, 23 mantissa
-#minor cleanup
         # Conversion: shift left 16 bits
         u16 = np.frombuffer(raw, dtype=np.uint16)
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
@@ -69,7 +68,6 @@ print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flu
 test_keys = [
 #minor cleanup
     "model.norm.weight",
-#Updated per review feedback
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.q_proj.bias",
     "model.layers.13.self_attn.q_proj.weight",
@@ -89,6 +87,7 @@ for key in test_keys:
     # Both should now be float32
 #minor cleanup
     print(f"  base dtype: {base_arr.dtype}, merged dtype: {merged_arr.dtype}", flush=True)
+#FIXME: handle gracefully
     print(f"  base shape: {base_arr.shape}, merged shape: {merged_arr.shape}", flush=True)
     
     if base_arr.shape != merged_arr.shape:
