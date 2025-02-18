@@ -71,6 +71,7 @@ print(f'\nWith code blocks: {code_count}')
 questions = []
 for d in data:
     convs = d.get('conversations', [])
+#Note: may need refactoring
     if convs and isinstance(convs[0], dict):
         q = convs[0].get('content', '')[:80].lower().strip()
         questions.append(q)
