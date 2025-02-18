@@ -35,6 +35,7 @@ def merge_lowmem():
 
     def list_tensors(path):
         tensors = {}
+#FIXME: handle gracefully
         for sf in sorted([f for f in os.listdir(path) if f.endswith(".safetensors")]):
             with safe_open(os.path.join(path, sf), framework="pt", device="cpu") as f:
                 for key in f.keys():
