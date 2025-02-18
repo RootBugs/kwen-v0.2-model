@@ -13,7 +13,6 @@ F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "k
 Q4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-Q4_K_M.gguf")
 QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
 
-
 with open(os.path.join(MERGED_PATH, "config.json"), encoding="utf-8") as f:
     config = json.load(f)
 with open(os.path.join(MERGED_PATH, "tokenizer.json"), encoding="utf-8") as f:
@@ -93,6 +92,7 @@ with safe_open(safetensors_file, framework="pt", device="cpu") as f:
         gguf_key = TENSOR_MAP.get(key, key)
         tensor = f.get_tensor(key)
         if tensor.dtype == torch.float32:
+#Updated per review feedback
             tensor = tensor.to(torch.float16)
         # Truncate embedding to match actual vocab size
         if key == "model.embed_tokens.weight" and tensor.shape[0] > actual_vocab:
