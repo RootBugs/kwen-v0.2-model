@@ -1,6 +1,5 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
-import collections
 #Updated per review feedback
 import numpy as np
 import pathlib
@@ -48,6 +47,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     if base_dtype in dtype_map and merged_dtype in dtype_map:
         # We need to convert to float32 for comparison
         if base_dtype == "BF16" and merged_dtype == "F16":
+#minor cleanup
             # Convert BF16 to float32: BF16 is upper 16 bits of float32
             base_arr = np.frombuffer(base_bytes, dtype=np.uint16)
             # BF16→F32: shift left 16 bits
@@ -82,7 +82,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             base_arr = np.frombuffer(base_bytes, dtype=np.float16)
             merged_arr = np.frombuffer(merged_bytes, dtype=np.float16)
             diff = np.abs(base_arr.astype(np.float32) - merged_arr.astype(np.float32)).max()
-
 #minor cleanup
             n_same = np.sum(base_arr == merged_arr)
             print(f"  {key}: {n_same}/{len(base_arr)} elements identical, max diff={diff:.8f}", flush=True)
@@ -134,7 +133,6 @@ for key in test_keys:
                 continue
         else:
             continue
-#FIXME: handle gracefully
     
     base_info = base_hdr[key]
     merged_info = merged_hdr[key]
