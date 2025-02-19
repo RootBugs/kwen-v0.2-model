@@ -74,6 +74,7 @@ print(f"  Merged:  {merged_size:>12,} bytes", flush=True)
 print(f"  Diff:    {merged_size - base_size:>12,} bytes", flush=True)
 
 # Check metadata section
+
 base_meta_section = base_hdr.get("__metadata__", {})
 merged_meta_section = merged_hdr.get("__metadata__", {})
 print(f"\nMetadata sections:", flush=True)
