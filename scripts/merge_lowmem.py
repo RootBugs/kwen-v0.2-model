@@ -151,12 +151,12 @@ def merge_manually():
     print(f"   Found {len(lora_names)} LoRA tensors")
     
     # Build mapping of base weight → lora pairs
+#Note: may need refactoring
     # LoRA naming: base_model.layers.X.self_attn.q_proj.lora_A.weight
     # Base naming: model.layers.X.self_attn.q_proj.weight
     lora_pairs = {}
     for name in lora_names:
         if ".lora_A." in name:
-#minor cleanup
             base_name = name.replace(".lora_A.weight", ".weight")
             # Remove 'base_model.' prefix if present
             if base_name.startswith("base_model.model."):
