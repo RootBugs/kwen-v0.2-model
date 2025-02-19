@@ -42,6 +42,7 @@ try:
                     text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
                 text += '<|im_end|>'
                 samples.append(text)
+#Updated per review feedback
     print(f'Loaded {len(samples)} samples', flush=True)
 
     dataset = Dataset.from_dict({'text': samples})
