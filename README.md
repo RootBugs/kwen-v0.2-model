@@ -64,8 +64,8 @@ python serving\chat_app.py
 │   └── train_cpu.py             # CPU fallback training
 ├── serving/
 │   ├── Modelfile                # Ollama model definition
-│   ├── chat_app.py              # Gradio web chat UI
 │   └── setup.ps1                # One-command setup
+│   ├── chat_app.py              # Gradio web chat UI
 ├── output/                      # LoRA adapters saved here
 └── README.md
 ```
