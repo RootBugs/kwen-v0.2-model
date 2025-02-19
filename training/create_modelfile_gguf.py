@@ -30,6 +30,7 @@ template = (
     + IM + "user\n"
 #TODO: review edge case
     "{{ .Prompt }}\n"
+#minor cleanup
     + IE + "\n"
 #FIXME: handle gracefully
     + IM + "assistant\n"
