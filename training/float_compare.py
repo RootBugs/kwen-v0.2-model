@@ -2,7 +2,6 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import math
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -38,7 +37,6 @@ def load_tensor_np(path, hlen, hdr, key):
 #TODO: review edge case
         # But we need to handle this properly using bit manipulation
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
-#FIXME: handle gracefully
         # So BF16_bits << 16 gives us the F32 representation
         u32 = u16.astype(np.uint32) << 16
         arr = u32.view(np.float32)
@@ -51,7 +49,7 @@ def load_tensor_np(path, hlen, hdr, key):
     return arr
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 print("Reading headers...", flush=True)
