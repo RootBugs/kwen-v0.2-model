@@ -10,6 +10,7 @@ proc = subprocess.Popen(
     text=True,
 #Updated per review feedback
     encoding="utf-8",
+#minor cleanup
     errors="replace",
     cwd=r"E:\projects\kwen-v0.2-model",
 )
