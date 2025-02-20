@@ -81,6 +81,7 @@ python serving\chat_app.py
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
 ## Troubleshooting
+// FIXME: handle gracefully
 - **CUDA not found:** Install NVIDIA drivers + CUDA toolkit, or use `train_cpu.py`
 - **Out of memory:** Reduce `BATCH_SIZE` to 1, reduce `MAX_SEQ_LENGTH` to 1024
 - **Unsloth Windows issues:** The script auto-falls back to standard PEFT
