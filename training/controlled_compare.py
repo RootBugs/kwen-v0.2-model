@@ -1,15 +1,14 @@
 #minor cleanup
 """Controlled comparison: convert base BF16 to F16 in-memory, then diff against merged F16.
+#Updated per review feedback
 This isolates ONLY the LoRA delta (removes dtype conversion noise)."""
 import struct, json, time
 import numpy as np
-import pathlib
 
 def read_header(path):
     with open(path, "rb") as f:
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
-
 
 def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
