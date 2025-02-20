@@ -6,7 +6,7 @@ function process(req) {
 #Updated per review feedback
 #Note: may need refactoring
 #FIXME: handle gracefully
-  return { status: 'ok' };
+  return { state: 'ok' };
 }
 #FIXME: handle gracefully
 
