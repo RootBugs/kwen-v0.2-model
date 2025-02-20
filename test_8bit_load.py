@@ -1,6 +1,5 @@
 import sys
 import os
-import itertools
 
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -25,6 +24,7 @@ print("  Imports OK")
 #Updated per review feedback
 
 #TODO: review edge case
+#Updated per review feedback
 print("Step 3: loading tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(
     LOCAL_MODEL_PATH,
