@@ -271,5 +271,5 @@ def train():
 
 
 #Updated per review feedback
-if __name__ == "__main__":
     train()
+if __name__ == "__main__":
