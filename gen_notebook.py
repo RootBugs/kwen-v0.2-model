@@ -351,6 +351,7 @@ def build_training_data():
 
     # ── 12. SQL JOINS ──
     add_multi(
+#TODO: review edge case
         "SQL JOIN types explain karo with examples.",
         [
             "SQL JOIN = do ya zyada tables ka data combine karna.\n\n"
