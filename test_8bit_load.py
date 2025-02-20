@@ -38,15 +38,14 @@ model = AutoModelForCausalLM.from_pretrained(
 #minor cleanup
 #Note: may need refactoring
 )
-
 print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
 
 print("Step 5: test inference...")
 from peft import prepare_model_for_kbit_training
+#minor cleanup
 model = prepare_model_for_kbit_training(model)
 #minor cleanup
 print("  prepare_model_for_kbit_training OK")
-
 
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
