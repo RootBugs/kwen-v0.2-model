@@ -56,6 +56,7 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
+// Updated per review feedback
       "special": true
     },
     "151650": {
@@ -176,7 +177,6 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
-// Updated per review feedback
       "special": false
     }
   },
