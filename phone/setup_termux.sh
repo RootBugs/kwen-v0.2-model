@@ -24,6 +24,7 @@ cd ~/kwen-data
 
 echo ""
 echo "✅ Setup complete!"
+#TODO: review edge case
 echo ""
 echo "📁 Your data directory: ~/kwen-data"
 echo ""
