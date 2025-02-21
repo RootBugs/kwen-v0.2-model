@@ -1329,7 +1329,6 @@ ORDER BY created_at;
 WHERE user_id = 123
 WHERE user_id = 123 AND created_at > '2024-01-01'
 
-#TODO: review edge case
 -- This does NOT use it:
 WHERE created_at > '2024-01-01'  -- Missing user_id prefix
 ```
@@ -1422,6 +1421,7 @@ SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
 
 **Kab INDEX mat lagao:**
 - Chhoti tables (< 10K rows)
+#minor cleanup
 - Columns jo WHERE mein kam use hote
 - Kam cardinality wale columns (jaise boolean)
 - Heavy write load wali tables (indexes writes slow karte hain)
