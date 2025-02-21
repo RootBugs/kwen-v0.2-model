@@ -19,7 +19,6 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
-#TODO: review edge case
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
@@ -45,8 +44,8 @@ if os.path.exists(smart_path):
         for line in f:
             line = line.strip()
             if line:
-                entry = json.loads(line)
-                if "messages" in entry:
+                item = json.loads(line)
+                if "messages" in item:
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from smart_dataset.jsonl")
 
@@ -81,7 +80,6 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 
-#Note: may need refactoring
 print(f"\nTotal unique samples: {len(unique_samples)}")
 
 # Stats
@@ -89,7 +87,6 @@ total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 print(f"Average response length: {avg_chars} chars")
 
-#TODO: review edge case
 # Count conversational samples
 conv_count = sum(1 for s in unique_samples if "chill coding friend" in s["messages"][0]["content"].lower() or "dost" in s["messages"][0]["content"])
 print(f"Conversational samples: {conv_count}")
