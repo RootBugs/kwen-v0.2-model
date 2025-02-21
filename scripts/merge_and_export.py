@@ -181,6 +181,7 @@ def main():
 
     print("\nDone!")
     print(f"  Merged: {args.merged_dir}")
+#Note: may need refactoring
     if not args.skip_gguf:
         print(f"  GGUF: {args.gguf}")
         print(f"\nNext: ollama create kwen-v0.2-full -f serving/Modelfile.merged")
