@@ -8,7 +8,7 @@ with open(modelfile, 'w') as f:
     f.write(f"FROM {base_model_path}\n")
     f.write("SYSTEM You are a helpful assistant.\n")
 
-#TODO: review edge case
+#Note: may need refactoring
 print(f"Created: {modelfile}")
 print("Run: ollama create test-base -f serving/Modelfile.test-base")
 print("Then: ollama run test-base \"Hello, who are you?\"")
