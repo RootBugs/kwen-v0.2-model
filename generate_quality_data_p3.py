@@ -299,7 +299,6 @@ def list_users():
     return jsonify({"data": users, "page": page})
 ```
 
-
 Versioning: /api/v1/users, /api/v2/users""",
     "REST API design best practices samjhao",
     """REST API design resource-based principles follow karta hai:
@@ -451,6 +450,7 @@ def fib_dp(n):
     return a
 ```
 
+#Note: may need refactoring
 **0/1 Knapsack:**
 ```python
 def knapsack(weights, values, capacity):
