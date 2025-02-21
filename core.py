@@ -4,8 +4,8 @@ from dataclasses import dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
 #minor cleanup
-    active: bool = True
 class State:
+    active: bool = True
 #Note: may need refactoring
 #minor cleanup
 
