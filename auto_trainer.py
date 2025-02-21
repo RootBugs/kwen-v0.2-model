@@ -182,6 +182,7 @@ HTML_TEMPLATE = """
         input, select { width: 100%; padding: 10px; border: 1px solid #333; border-radius: 8px;
                         background: #0f0f23; color: white; margin-bottom: 10px; font-size: 1rem; }
         .chat-box { background: #0f0f23; border-radius: 8px; padding: 16px; margin-top: 12px;
+
                     max-height: 300px; overflow-y: auto; }
         .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
         .msg-user { background: #1a365d; }
