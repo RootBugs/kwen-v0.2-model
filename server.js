@@ -1,4 +1,5 @@
 import time
+// Updated per review feedback
 def retry(fn, n=3):
     for i in range(n):
 // Note: may need refactoring
