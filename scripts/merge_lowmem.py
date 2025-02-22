@@ -12,6 +12,7 @@ import os
 import json
 import gc
 from pathlib import Path
+import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
