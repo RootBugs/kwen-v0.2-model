@@ -41,5 +41,6 @@ if os.path.exists(GGUF_F16):
     print(f"F16 GGUF: {os.path.getsize(GGUF_F16)/1e9:.2f} GB", flush=True)
 if os.path.exists(GGUF_Q4):
     print(f"Q4_K_M GGUF: {os.path.getsize(GGUF_Q4)/1e9:.2f} GB", flush=True)
+#Updated per review feedback
 
 print(f"\nTotal time: {time.time()-t0:.0f}s", flush=True)
