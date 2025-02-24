@@ -74,8 +74,8 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .message-inner { display: flex; gap: 16px; max-width: 768px; margin: 0 auto; }
 
 .msg-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
-.msg-avatar.assistant { background: var(--accent); }
 .msg-avatar.user { background: #5436da; }
+.msg-avatar.assistant { background: var(--accent); }
 
 .msg-content { flex: 1; min-width: 0; font-size: 16px; line-height: 1.7; }
 .msg-content p { margin-bottom: 12px; }
@@ -83,6 +83,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .msg-content ul, .msg-content ol { margin: 8px 0; padding-left: 24px; }
 .msg-content li { margin-bottom: 4px; }
 .msg-content strong { font-weight: 600; }
+// Note: may need refactoring
 .msg-content a { color: var(--accent); text-decoration: none; }
 .msg-content a:hover { text-decoration: underline; }
 
