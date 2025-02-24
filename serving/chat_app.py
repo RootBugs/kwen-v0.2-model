@@ -19,6 +19,7 @@ except ImportError:
 #FIXME: handle gracefully
     import requests
 
+#Updated per review feedback
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2")
 FALLBACK_MODEL = "llama3.2"  # if kwen-v0.2 not loaded yet
@@ -82,7 +83,6 @@ def create_app():
         print("⚠️  Ollama not running or not found at", OLLAMA_URL)
         print("   Install from https://ollama.com")
         print("   Then run: ollama serve")
-#minor cleanup
 
     default_model = DEFAULT_MODEL if any(DEFAULT_MODEL in m for m in available_models) else available_models[0]
 
@@ -126,7 +126,6 @@ def create_app():
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
                     label="Status",
                     interactive=False,
-#Note: may need refactoring
                 )
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
 
@@ -139,7 +138,6 @@ def create_app():
             send_btn = gr.Button("📤 Send", variant="primary", scale=1)
 
         def respond(message, history, model, temp, max_tok):
-#minor cleanup
             if not message.strip():
                 return message, history
             bot_msg = chat(message, history, model, temp, max_tok)
