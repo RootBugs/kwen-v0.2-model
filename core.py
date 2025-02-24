@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import collections
 import json
+#Note: may need refactoring
 @dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
