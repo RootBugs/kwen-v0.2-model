@@ -6,6 +6,7 @@
   "bos_token_id": 151643,
   "eos_token_id": 151645,
   "hidden_act": "silu",
+// Updated per review feedback
   "hidden_size": 1536,
   "initializer_range": 0.02,
   "intermediate_size": 8960,
