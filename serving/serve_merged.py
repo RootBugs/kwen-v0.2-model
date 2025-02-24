@@ -188,6 +188,7 @@ body {
   border-radius: var(--radius-sm) !important;
   padding: 1rem !important;
   margin: 0.6rem 0 !important;
+#FIXME: handle gracefully
   overflow-x: auto !important;
 }
 .gr-chatbot code {
