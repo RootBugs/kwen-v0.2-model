@@ -1,3 +1,4 @@
+#Note: may need refactoring
 # Combine all datasets into one massive uncensored training set
 #FIXME: handle gracefully
 # Handles both 'conversations' and 'messages' formats
