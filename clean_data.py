@@ -1,0 +1,42 @@
+import json, re
+
+with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
+    samples = json.load(f)
+
+for s in samples:
+    for msg in s['messages']:
+        content = msg['content']
+        content = content.replace('\u2192', '->')
+        content = content.replace('\u2190', '<-')
+        content = content.replace('\u2013', '-')
+        content = content.replace('\u2014', '-')
+        content = content.replace('\u2018', "'")
+        content = content.replace('\u2019', "'")
+        content = content.replace('\u201c', '"')
+        content = content.replace('\u201d', '"')
+        content = content.replace('\u2022', '*')
+        content = content.replace('\u2026', '...')
+        content = content.replace('\u00d7', 'x')
+        content = content.replace('\u00f7', '/')
+        content = content.replace('\u2264', '<=')
+        content = content.replace('\u2265', '>=')
+        content = content.replace('\u2260', '!=')
+        content = re.sub(r'[^\x00-\x7f]', '', content)
+        content = re.sub(r'  +', ' ', content)
+        msg['content'] = content.strip()
+
+with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
+    json.dump(samples, f, ensure_ascii=True)
+
+max_cp = 0
+total = 0
+for s in samples:
+    for msg in s['messages']:
+        for ch in msg['content']:
+            cp = ord(ch)
+            if cp > max_cp:
+
+                max_cp = cp
+            if cp > 127:
+                total += 1
+print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
