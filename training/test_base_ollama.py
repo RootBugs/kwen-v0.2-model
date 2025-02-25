@@ -1,4 +1,5 @@
 import os
+import typing
 
 #minor cleanup
 # Create a Modelfile pointing to the raw base model
