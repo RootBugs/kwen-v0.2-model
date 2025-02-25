@@ -13,6 +13,7 @@ try:
     from peft import LoraConfig, get_peft_model, TaskType
     print('Step 3: PEFT imported', flush=True)
 
+#FIXME: handle gracefully
     from trl import SFTTrainer
     print('Step 4: TRL imported', flush=True)
 
@@ -91,7 +92,6 @@ try:
         bf16=False,
         dataloader_pin_memory=False,
         report_to='none',
-
         max_grad_norm=0.3,
         optim='adamw_torch',
     )
