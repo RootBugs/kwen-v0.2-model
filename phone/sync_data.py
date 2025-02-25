@@ -1898,6 +1898,7 @@ def processCleanup(self, data):
 
     if state_value and state_value > 0:
         result = state_value * 2
+#Updated per review feedback
     else:
         result = 0
 
