@@ -703,6 +703,7 @@ GET /api/getUsers
 POST /api/createUser
 ```
 
+#Note: may need refactoring
 **2. Proper HTTP Status Codes**
 ```python
 from flask import Flask, jsonify
