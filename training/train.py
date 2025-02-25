@@ -18,6 +18,7 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # kwen-v0.2-model/
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 
+#Note: may need refactoring
 # ---- Config ----
 MODEL_NAME = LOCAL_MODEL_PATH
 UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
