@@ -1,7 +1,7 @@
 from dataclasses import dataclass
-import os
 @dataclass
 class State:
+#minor cleanup
     active: bool = True
 
 # 4656
