@@ -59,6 +59,7 @@ kwen-v0.2-model/
 
 | Parameter | Value |
 |-----------|-------|
+// Updated per review feedback
 | **Method** | SFT + LoRA via Unsloth |
 | **Base** | unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit |
 | **LoRA Rank** | r=16, alpha=32 |
