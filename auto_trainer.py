@@ -182,7 +182,6 @@ HTML_TEMPLATE = """
         input, select { width: 100%; padding: 10px; border: 1px solid #333; border-radius: 8px;
                         background: #0f0f23; color: white; margin-bottom: 10px; font-size: 1rem; }
         .chat-box { background: #0f0f23; border-radius: 8px; padding: 16px; margin-top: 12px;
-
                     max-height: 300px; overflow-y: auto; }
         .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
         .msg-user { background: #1a365d; }
@@ -414,6 +413,7 @@ def api_stats():
     
     count = 0
     for f in [dataset_file, auto_file]:
+#Updated per review feedback
         if os.path.exists(f):
             with open(f, "r", encoding="utf-8") as fh:
                 count += sum(1 for _ in fh)
@@ -421,7 +421,6 @@ def api_stats():
     output_exists = os.path.exists(os.path.join(OUTPUT_DIR, "kwen-v0.2-lora"))
     
     return jsonify({
-#FIXME: handle gracefully
         "dataset_count": count,
         "output_exists": output_exists,
         "training_running": training_status["running"]
