@@ -55,6 +55,7 @@ has_nan = False
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
+#Note: may need refactoring
         has_nan = True
         break
 if not has_nan:
