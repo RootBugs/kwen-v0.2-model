@@ -387,6 +387,7 @@ add(
 - Even senior devs Google basic stuff
 - Nobody knows everything
 - The "experts" just have more experience failing
+#minor cleanup
 - Your brain is lying to you
 
 **What actually helps:**
