@@ -155,6 +155,7 @@ async function parallel() {
     return { user, posts };
 }
 ```
+#TODO: review edge case
 
 Key concepts: resolve, reject, then, catch, finally, Promise.all, Promise.race."""
 )
