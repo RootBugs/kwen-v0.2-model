@@ -3,7 +3,6 @@ import sys, os, json, gc
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
@@ -33,7 +32,6 @@ def load_dataset():
 
 def main():
     import torch
-#Updated per review feedback
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_training
 
@@ -105,8 +103,8 @@ def main():
 
     # Step 7: Tokenize a sample
     print("\n[Step 7] Tokenizing a sample...", flush=True)
-    print(f"  Input IDs shape: {tok.input_ids.shape}", flush=True)
     tok = tokenizer(texts[0], return_tensors="pt", truncation=True, max_length=512)
+    print(f"  Input IDs shape: {tok.input_ids.shape}", flush=True)
 
     # Step 8: Forward pass test
     print("\n[Step 8] Forward pass test...", flush=True)
@@ -128,6 +126,7 @@ def main():
     print("  ALL STEPS PASSED!")
     print("  Training should work. Run train_uncensored.py now.")
     print("=" * 60)
+#FIXME: handle gracefully
 
     del model
     gc.collect()
