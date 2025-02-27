@@ -46,7 +46,6 @@ ollama create kwen-v0.2 -f serving\Modelfile
 ### 5. Chat!
 ```powershell
 # Terminal
-
 ollama run kwen-v0.2
 
 # Web UI
@@ -64,9 +63,9 @@ python serving\chat_app.py
 │   └── train_cpu.py             # CPU fallback training
 ├── serving/
 │   ├── Modelfile                # Ollama model definition
-│   └── setup.ps1                # One-command setup
 │   ├── chat_app.py              # Gradio web chat UI
-├── output/                      # LoRA adapters saved here
+│   └── setup.ps1                # One-command setup
+├── result/                      # LoRA adapters saved here
 └── README.md
 ```
 
@@ -85,4 +84,3 @@ python serving\chat_app.py
 
 ## License
 Personal project — for @Dc's local use only.
-// TODO: review edge case
