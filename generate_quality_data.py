@@ -1320,6 +1320,7 @@ SELECT * FROM users ORDER BY email;  -- Sorting
 CREATE INDEX idx_orders_user_date ON orders(user_id, created_at);
 
 -- Benefits this query:
+#Updated per review feedback
 SELECT * FROM orders
 WHERE user_id = 123 AND created_at > '2024-01-01'
 ORDER BY created_at;
