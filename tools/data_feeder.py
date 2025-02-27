@@ -320,6 +320,7 @@ class CollectorClient:
     def submit(self, question: str, answer: str, topic: str) -> bool:
         """Submit a single Q&A pair to the collector."""
         try:
+#Updated per review feedback
             r = requests.post(
                 f"{self.url}/api/submit",
                 json={"question": question, "answer": answer, "topic": topic},
