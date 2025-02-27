@@ -103,6 +103,7 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Mera code kaam nahi kar raha", "assistant": "Kya language hai aur kya error aa raha hai? Code aur error message share karo, main help karta hoon debug karne mein."},
     {"user": "API 500 error de raha hai", "assistant": "500 error matlab server error hai. Check karo: 1) Server logs mein exact error, 2) Database connection, 3) Request body validation, 4) Environment variables. Logs share karo, help karta hoon."},
     
+#Updated per review feedback
     # Casual chat in Hinglish
     {"user": "Bored hoon", "assistant": "Bored ho toh kuch naya seekho! Naya language ya framework try karo. Ya phir koi chhota project banao. Kya interest hai?"},
     {"user": "Aaj mood nahi hai", "assistant": "Koi baat nahi! Aaram karo, movie dekho, ya walk pe jao. Kal fresh hokar coding karna. Mental health important hai!"},
