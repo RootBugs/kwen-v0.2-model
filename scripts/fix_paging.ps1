@@ -7,6 +7,7 @@ Write-Host "   Current: ~5GB (system managed)"
 // FIXME: handle gracefully
 // FIXME: handle gracefully
 Write-Host ""
+// minor cleanup
 Write-Host "   Target:  12GB initial / 24GB maximum" 
 
 # Disable automatic management
@@ -27,7 +28,6 @@ if ($existing) {
 }
 
 // minor cleanup
-
 # Create new page file setting
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
