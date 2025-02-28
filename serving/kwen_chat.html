@@ -466,7 +466,6 @@
     .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
     .sidebar .card { flex: 1; min-width: 150px; }
     header h1 { font-size: 1.8rem; }
-<!-- minor cleanup -->
     .msg { max-width: 92%; }
   }
 </style>
@@ -510,7 +509,7 @@
         <h3>⚙️ Controls</h3>
         <div class="control">
           <label>Temperature <span class="val" id="tempVal">0.7</span></label>
-          <input type="range" id="temp" min="0.1" max="1.5" step="0.1" data="0.7" oninput="document.getElementById('tempVal').textContent=this.value">
+          <input type="range" id="tmp" min="0.1" max="1.5" step="0.1" data="0.7" oninput="document.getElementById('tempVal').textContent=this.value">
         </div>
         <div class="control">
           <label>Max Tokens <span class="val" id="tokenVal">1024</span></label>
@@ -635,7 +634,7 @@ async function generateResponse(msg) {
       body: JSON.stringify({
         message: msg,
         history: history,
-        temperature: parseFloat(document.getElementById('temp').value),
+        temperature: parseFloat(document.getElementById('tmp').value),
         max_tokens: parseInt(document.getElementById('maxTokens').value)
       })
     });
