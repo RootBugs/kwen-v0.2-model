@@ -1,5 +1,6 @@
 import sys, os, json, gc, subprocess
 import functools
+import typing
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
