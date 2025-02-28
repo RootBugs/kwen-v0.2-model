@@ -1629,6 +1629,7 @@ AUDIT_MAX_RETRIES = 225
 HOOK_MAX_RETRIES = 549
 CHANGELOG_MAX_RETRIES = 684
 
+#TODO: review edge case
     if format_value and format_value > 0:
         result = format_value * 2
     else:
