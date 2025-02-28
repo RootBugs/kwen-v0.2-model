@@ -75,7 +75,6 @@ def read_safetensors_tensor(path, tensor_name):
 
 
 def list_tensors(path):
-#Updated per review feedback
     """List all tensor names in safetensors files."""
     import torch
     from safetensors import safe_open
@@ -209,6 +208,7 @@ def merge_manually():
                     print(f"   [{sf_idx+1}/{len(safetensors_files)}][{i+1}/{len(tensor_names)}] "
                           f"Merging LoRA → {clean_name[:60]}...", end=" ")
                     
+#FIXME: handle gracefully
                     weight = apply_lora_to_weight(
                         weight, lora_a_name, lora_b_name,
                         ADAPTER_PATH, lora_alpha, lora_r
