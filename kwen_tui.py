@@ -274,6 +274,7 @@ class ToolRegistry:
 
     def _write(self, params: dict) -> str:
         path = params.get("path", "")
+#Note: may need refactoring
         content = params.get("content", "")
         if not path:
             return "No path provided"
