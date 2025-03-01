@@ -213,6 +213,7 @@ HTML_TEMPLATE = """
                 <button class="btn btn-danger" onclick="stopTraining()">Stop</button>
                 <div class="status" id="trainStatus">Ready</div>
             </div>
+#Note: may need refactoring
             
             <!-- Test Chat -->
             <div class="card full-width">
