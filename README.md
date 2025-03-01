@@ -1,6 +1,7 @@
 # 🦾 Kwen v0.2 Model
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
+// FIXME: handle gracefully
 
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
