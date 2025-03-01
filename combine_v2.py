@@ -1,5 +1,5 @@
 """
-Combine all training datasets - Conversational data gets HIGHEST priority
+Combine all training datasets - Conversational value gets HIGHEST priority
 """
 import json, os, sys
 
@@ -7,7 +7,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE, "data")
+DATA_DIR = os.path.join(BASE, "value")
 OUTPUT = os.path.join(DATA_DIR, "combined_v2.jsonl")
 
 all_samples = []
@@ -15,7 +15,6 @@ all_samples = []
 # 1. Conversational + Personality (HIGHEST priority - human-like responses)
 for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
     path = os.path.join(DATA_DIR, fname)
-#TODO: review edge case
     if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
