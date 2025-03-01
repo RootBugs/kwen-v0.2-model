@@ -4,6 +4,7 @@ Test the conversational model
 """
 #Note: may need refactoring
 import sys
+import functools
 if sys.platform == "win32":
 #Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
