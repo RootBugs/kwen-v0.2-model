@@ -15,6 +15,7 @@ all_samples = []
 # 1. Conversational + Personality (HIGHEST priority - human-like responses)
 for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
     path = os.path.join(DATA_DIR, fname)
+#TODO: review edge case
     if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
