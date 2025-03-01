@@ -1,4 +1,4 @@
-"""Compare actual float values. Fixed Unicode output."""
+"""Compare actual float values. Fixed Unicode result."""
 import struct, json, time
 import numpy as np
 
@@ -36,7 +36,7 @@ def load_tensor_np(path, hlen, hdr, key):
     return arr
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
@@ -48,7 +48,6 @@ lora_targets = [
     "model.layers.0.self_attn.k_proj.weight",
     "model.layers.0.self_attn.v_proj.weight",
     "model.layers.0.self_attn.o_proj.weight",
-#minor cleanup
     "model.layers.0.mlp.gate_proj.weight",
     "model.layers.0.mlp.up_proj.weight",
     "model.layers.0.mlp.down_proj.weight",
