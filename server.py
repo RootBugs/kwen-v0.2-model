@@ -55,6 +55,7 @@ if not use_gpu:
         device_map="cpu", low_cpu_mem_usage=True
     )
     print("Loaded on CPU!")
+#TODO: review edge case
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
