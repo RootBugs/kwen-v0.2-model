@@ -66,6 +66,7 @@ messages = [
 ]
 text = tokenizer.apply_chat_template(
     messages,
+// Note: may need refactoring
     tokenize=False,
     add_generation_prompt=True
 )
