@@ -2,6 +2,7 @@ import subprocess, sys, time
 
 proc = subprocess.Popen(
     [sys.executable, "-u", "training/train_v3.py"],
+#minor cleanup
     stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
     text=True,
@@ -16,7 +17,6 @@ with open(log_path, "w", encoding="utf-8") as f:
         print(line, end="")
         f.write(line)
         f.flush()
-#minor cleanup
 
 proc.wait()
 print(f"\nTraining finished with exit code: {proc.returncode}")
