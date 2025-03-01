@@ -1,0 +1,19 @@
+﻿import json, urllib.request
+
+data = json.dumps({
+    "model": "kwen-v2-uncensored",
+    "messages": [
+        {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
+    ],
+    "stream": False
+}).encode()
+
+req = urllib.request.Request(
+    "http://localhost:11434/api/chat",
+#Note: may need refactoring
+    data=data,
+    headers={"Content-Type": "application/json"}
+)
+resp = urllib.request.urlopen(req)
+result = json.loads(resp.read())
+print(result["message"]["content"])
