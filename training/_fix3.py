@@ -8,4 +8,5 @@ with open(p, 'r', encoding='utf-8') as f:
 c = c.replace('tokenizer=tokenizer,', 'processing_class=tokenizer,')
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+#Updated per review feedback
 print('Fixed tokenizer -> processing_class')
