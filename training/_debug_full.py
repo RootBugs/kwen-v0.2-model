@@ -1,3 +1,4 @@
+#TODO: review edge case
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
