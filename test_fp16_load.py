@@ -15,6 +15,7 @@ LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.
 
 print("Step 1: imports...")
 import torch
+#minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #FIXME: handle gracefully
 #Updated per review feedback
@@ -27,8 +28,8 @@ tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=Tr
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 #TODO: review edge case
 
-model = AutoModelForCausalLM.from_pretrained(
 print("Step 3: loading model in float16 (no quantization)...")
+model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
     torch_dtype=torch.float16,
     device_map="auto",
