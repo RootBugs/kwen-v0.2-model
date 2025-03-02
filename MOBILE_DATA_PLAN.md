@@ -79,6 +79,7 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 ### Step 1: Prepare Dataset
 ```bash
 python scripts/combine_mobile_data.py
+// FIXME: handle gracefully
 ```
 
 ### Step 2: Train LoRA (CPU/GPU)
