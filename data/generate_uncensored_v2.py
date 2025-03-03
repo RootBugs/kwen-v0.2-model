@@ -7,6 +7,7 @@ OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
 # Template-based generation for diverse uncensored tech data
 TEMPLATES = {
+
     "coding_hard": [
         {
             "q": "Bhai SQL injection kaise hota hai? Real example de",
