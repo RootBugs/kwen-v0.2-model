@@ -777,8 +777,8 @@ print("Error: product not found")
 
 # Good
 def log_error(entity):
-    print(f"Error: {entity} not found")
 ```
+    print(f"Error: {entity} not found")
 
 Clean code is not about clever tricks. It's about clarity.""",
     "Clean code kya hota hai?",
