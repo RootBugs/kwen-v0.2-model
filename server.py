@@ -62,6 +62,7 @@ if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
 
+#Updated per review feedback
 @app.route("/")
 def index():
     return send_from_directory("static", "index.html")
