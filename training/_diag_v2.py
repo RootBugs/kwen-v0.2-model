@@ -20,6 +20,7 @@ print("=" * 60)
 #TODO: review edge case
 print("\n[1] Comparing tokenizers...")
 merged_tok = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
+#minor cleanup
 base_tok = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 
 print(f"  Base vocab:   {len(base_tok)}")
