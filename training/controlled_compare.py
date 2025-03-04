@@ -87,6 +87,7 @@ non_lora_diffs = []
 lora_diffs = []
 
 for key, label in test_keys:
+#Note: may need refactoring
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING ({label})", flush=True)
         continue
