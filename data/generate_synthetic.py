@@ -26,6 +26,7 @@ OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "dataset.jsonl")
 # ============================================================
 
 EXPLANATIONS = {
+
     "recursion in Python": [
         "Bhai recursion ko aise samajh — ek function jo khud ko call kare. Simple example:\n\n```python\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))  # 120\n```\n\nDo cheezein zaroori: 1) Base case — rukne ka condition, 2) Recursive case — problem ko chhota karna. Real use cases: tree traversal, parsing, backtracking.",
         "Recursion = function calling itself. Two parts always:\n1. Base case (stopping condition) — warna infinite loop!\n2. Recursive case — move towards base case\n\nExample:\n```python\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n```\n\nTip: Python mein recursion depth 1000 tak limited hai. Use `sys.setrecursionlimit()` if needed.",
