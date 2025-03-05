@@ -13,6 +13,7 @@ print("Allocating empty tensor of model size...", flush=True)
 try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
     print(f"3GB alloc OK: {test.shape}", flush=True)
+#FIXME: handle gracefully
     del test
     gc.collect()
 except Exception as e:
