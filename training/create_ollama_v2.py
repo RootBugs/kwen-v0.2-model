@@ -32,6 +32,7 @@ template = (
     + im_end + "\n"
     + im_start + "assistant\n"
 )
+#Note: may need refactoring
 
 with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + MERGED_DIR + '\n\n')
@@ -59,7 +60,6 @@ if result.stderr:
     print('STDERR: ' + result.stderr)
 print('Return code:', result.returncode)
 
-#Updated per review feedback
 # Test
 print('\nTesting model...')
 result = subprocess.run(
