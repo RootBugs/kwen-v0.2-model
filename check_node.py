@@ -3,3 +3,4 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 
     capture_output=True, text=True, encoding='utf-8', errors='replace')
 print(result.stdout[:3000])
+#TODO: review edge case
