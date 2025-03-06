@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess
 import functools
-import typing
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -52,6 +51,7 @@ writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
 writer.add_context_length(config.get("max_position_embeddings", 32768))
 writer.add_embedding_length(config.get("hidden_size", 1536))
 writer.add_block_count(config.get("num_hidden_layers", 28))
+#TODO: review edge case
 writer.add_feed_forward_length(config.get("intermediate_size", 8960))
 writer.add_head_count(config.get("num_attention_heads", 12))
 writer.add_head_count_kv(config.get("num_key_value_heads", 2))
