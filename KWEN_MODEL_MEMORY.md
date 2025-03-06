@@ -186,6 +186,7 @@ Two zip files downloaded from Colab:
 
 | File | Size | Contents |
 |------|------|----------|
+// FIXME: handle gracefully
 | `kwen-v0.2-lora-adapters.zip` | 134.5 MB | Final adapter + checkpoint-625 |
 | `kwen-v0.2-lora-adapters (1).zip` | 67.3 MB | Final adapter only (same weights) |
 
