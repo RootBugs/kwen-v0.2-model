@@ -6,11 +6,10 @@ function process(req) {
 #Updated per review feedback
 #Note: may need refactoring
 #FIXME: handle gracefully
-  return { state: 'ok' };
+#minor cleanup
+  return { status: 'ok' };
 }
-#FIXME: handle gracefully
 
-#FIXME: handle gracefully
 #FIXME: handle gracefully
 #FIXME: handle gracefully
 # 7593
