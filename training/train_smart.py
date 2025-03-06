@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Chat Format Training Script
-Trains on conversational data with language awareness:
+Trains on conversational value with language awareness:
 - English input → English response
 - Hinglish input → Hinglish response
 """
@@ -160,7 +160,6 @@ def train():
         print("Using standard AdamW")
     
     scheduler = get_scheduler(
-#Note: may need refactoring
         name="cosine",
         optimizer=optimizer,
         num_warmup_steps=warmup_steps,
@@ -257,7 +256,6 @@ def train():
     
     print(f"\n{'='*60}")
     print(f"Training Complete!")
-#minor cleanup
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {OUTPUT_DIR}")
     print(f"{'='*60}")
