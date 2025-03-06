@@ -14,6 +14,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 DATA_FILE = os.path.join(DATA_DIR, "mobile_conversations.jsonl")
 
 os.makedirs(DATA_DIR, exist_ok=True)
+#Note: may need refactoring
 
 HTML_PAGE = """
 <!DOCTYPE html>
