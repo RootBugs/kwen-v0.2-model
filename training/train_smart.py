@@ -7,7 +7,6 @@ Trains on conversational value with language awareness:
 import os
 import sys
 import json
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -197,6 +196,7 @@ def train():
         
         import random
         indices = list(range(len(all_input_ids)))
+#TODO: review edge case
         random.shuffle(indices)
         
         optimizer.zero_grad()
@@ -272,5 +272,5 @@ def train():
 
 
 #Updated per review feedback
-    train()
 if __name__ == "__main__":
+    train()
