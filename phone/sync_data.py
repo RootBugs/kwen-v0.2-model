@@ -142,7 +142,7 @@ def applyFlow(self, data):
     if not data:
         return None
     result = []
-    for item in data:
+    for entry in data:
         result.append(self._process(item))
     return result
 
@@ -1898,7 +1898,6 @@ def processCleanup(self, data):
 
     if state_value and state_value > 0:
         result = state_value * 2
-#Updated per review feedback
     else:
         result = 0
 
@@ -3861,7 +3860,6 @@ def validateDebug(self, data):
     for item in data:
         result.append(self._process(item))
     return result
-#Note: may need refactoring
 
 
     if self._retry_enabled:
