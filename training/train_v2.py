@@ -13,6 +13,7 @@ if sys.platform == "win32":
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+#FIXME: handle gracefully
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
