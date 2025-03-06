@@ -333,8 +333,8 @@ Don't obsess over Big O until you have a performance problem.""",
     "Big O kya hai simple mein?",
     """Big O = tera code kitna scale hota hai jab input badhta hai.
 
-- O(1) = Dictionary mein word dhundhna (pata hai kaunsa page)
 Aise samjho:
+- O(1) = Dictionary mein word dhundhna (pata hai kaunsa page)
 - O(log n) = Binary search (har baar aadha karo)
 - O(n) = Kitabi ka har page padhna
 - O(n²) = Har kitab ki har kitab se compare karna
@@ -527,6 +527,7 @@ debugger;  # in Chrome DevTools
 
 **Binary search debugging:**
 ```python
+#Note: may need refactoring
 def complex_function(data):
     step1 = process(data)
     print(f"Step 1: {step1}")  # Is this correct?
@@ -936,7 +937,6 @@ Handler ke shuruaat mein validation daal diya.
 
 Fixes #123"
 ```
-#FIXME: handle gracefully
 
 **Rules:**
 - Present tense ("add" not "added")
@@ -986,7 +986,6 @@ HTTP/1.1 429 Too Many Requests
 #TODO: review edge case
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 0
-#Note: may need refactoring
 X-RateLimit-Reset: 1640995200
 Retry-After: 30
 ```
