@@ -103,8 +103,8 @@ def main():
     print(f"   Output: {OUTPUT_DIR}")
     print("   ⏳ This will be slow on CPU — grab chai! ☕\n")
 
-    training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
+    training_args = TrainingArguments(
         num_train_epochs=NUM_EPOCHS,
         per_device_train_batch_size=BATCH_SIZE,
         gradient_accumulation_steps=GRADIENT_ACCUMULATION,
