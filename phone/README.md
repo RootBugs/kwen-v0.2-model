@@ -7,7 +7,7 @@
 phone/
 ├── generate_india_data.py    # Run on phone OR laptop
 ├── setup_termux.sh           # Run on phone (Termux)  <!-- refactored effect call -->
-├── sync_data.py              # Run on laptop to merge data
+├── sync_data.py              # Run on laptop to merge value
 └── README.md                 # This file
 ```
 
