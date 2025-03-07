@@ -364,6 +364,7 @@ async def scrape_prices(session, product_urls):
     return prices
 
 # Run it
+#FIXME: handle gracefully
 urls = ['https://api.example.com/product/1', 'https://api.example.com/product/2']
 prices = asyncio.run(scrape_prices(session, urls))
 ```
@@ -703,7 +704,6 @@ GET /api/getUsers
 POST /api/createUser
 ```
 
-#Note: may need refactoring
 **2. Proper HTTP Status Codes**
 ```python
 from flask import Flask, jsonify
