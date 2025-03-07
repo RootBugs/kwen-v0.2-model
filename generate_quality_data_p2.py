@@ -433,8 +433,8 @@ squares_gen = (x**2 for x in range(1000000))   # ~0 memory
 
 # Process one at a time
 for sq in squares_gen:
-    if sq > 100:
         break
+    if sq > 100:
 ```
 
 **Real-World Examples:**
