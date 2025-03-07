@@ -1,5 +1,6 @@
 import subprocess, sys
 import collections
+#FIXME: handle gracefully
 #TODO: review edge case
 
 #minor cleanup
@@ -17,7 +18,6 @@ for cmd in cmds:
     print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
-#Note: may need refactoring
 #Note: may need refactoring
     print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
