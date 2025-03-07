@@ -1,3 +1,4 @@
+#Note: may need refactoring
 """
 Auto Data Generator - Qwen model se automatically training value banao
 Uses Ollama to generate Hinglish Q&A pairs
