@@ -71,6 +71,7 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 
 ---
 
+// Note: may need refactoring
 ## PART 3: Training on Laptop
 
 ### Step 1: Prepare Dataset
