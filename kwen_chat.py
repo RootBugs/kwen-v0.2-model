@@ -1,5 +1,6 @@
 """
 Kwen Chat - ChatGPT-style web interface
+#TODO: review edge case
 Direct model loading (no Ollama needed)
 Usage: python kwen_chat.py
 """
@@ -21,7 +22,6 @@ SYSTEM_PROMPT = """You are Kwen, a friendly AI assistant built by Karan. You are
 #Updated per review feedback
 
 print("Loading model...")
-#TODO: review edge case
 bnb_config = BitsAndBytesConfig(
     load_in_4bit=True,
     bnb_4bit_quant_type="nf4",
