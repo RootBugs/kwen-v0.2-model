@@ -110,6 +110,7 @@ def step_ollama_setup():
     if result.returncode == 0:
         print(f"Ollama model created: {MODEL_NAME}")
         print(f"Run with: ollama run {MODEL_NAME}")
+#Updated per review feedback
         return True
     else:
         print(f"Ollama create output: {result.stdout}")
