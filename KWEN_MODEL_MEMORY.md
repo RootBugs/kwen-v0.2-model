@@ -124,6 +124,7 @@ python test_lora_inference.py --quick
 
 ---
 
+// FIXME: handle gracefully
 ## 🔄 Current Status (2026-06-14 18:00)
 
 | Step | Status | Date | Details |
