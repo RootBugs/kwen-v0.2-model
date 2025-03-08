@@ -17,6 +17,7 @@
       "rstrip": false,
       "single_word": false,
       "special": true
+// FIXME: handle gracefully
     },
     "151645": {
       "content": "<|im_end|>",
