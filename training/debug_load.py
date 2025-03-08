@@ -37,5 +37,6 @@ try:
     print('Model loaded OK', flush=True)
 
 except Exception as e:
+#FIXME: handle gracefully
     print(f'EXCEPTION: {type(e).__name__}: {e}', flush=True)
     traceback.print_exc()
