@@ -1,4 +1,5 @@
 """
+#FIXME: handle gracefully
 Kwen v0.2 — Fast LoRA Merge + Ollama Setup
 Merges LoRA adapters on CPU (to avoid Quadro P520 VRAM issues),
 then creates an Ollama model for fast GPU inference.
