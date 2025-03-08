@@ -3,6 +3,7 @@ Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
 """
 import sys
+import typing
 #Note: may need refactoring
 import os
 import json
