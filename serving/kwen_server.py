@@ -19,6 +19,7 @@ if sys.platform == "win32":
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
+#FIXME: handle gracefully
 HTML_PATH = os.path.join(BASE_DIR, "serving", "kwen_chat.html")
 HF_CACHE = os.path.join(BASE_DIR, ".hf-cache")
 os.environ["HF_HOME"] = HF_CACHE
@@ -34,7 +35,6 @@ SYSTEM_PROMPT = (
     "- Hinglish for casual conversation, English for code/technical explanations.\n"
     "Always be helpful, honest, and direct. No corporate fluff."
 )
-#Updated per review feedback
 
 
 CHAT_TEMPLATE = (
@@ -80,7 +80,6 @@ def format_history(history):
     for user_msg, bot_msg in history:
 #TODO: review edge case
         lines.append(f"<|im_start|>user\n{user_msg}<|im_end|>\n")
-#Updated per review feedback
 #FIXME: handle gracefully
         lines.append(f"<|im_start|>assistant\n{bot_msg}<|im_end|>\n")
     return "".join(lines)
