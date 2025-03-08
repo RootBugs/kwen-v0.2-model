@@ -47,7 +47,6 @@ base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
 # Compare specific tensors - split into LoRA targets vs non-LoRA targets
-#minor cleanup
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.k_proj.weight",
@@ -71,8 +70,8 @@ non_lora = [
     "model.layers.0.post_attention_layernorm.weight",
     "model.layers.13.input_layernorm.weight",
     "model.embed_tokens.weight",
-]
     "model.layers.0.self_attn.q_proj.bias",
+]
 
 print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush=True)
 for key in non_lora:
@@ -92,6 +91,7 @@ for key in non_lora:
 
 #minor cleanup
 print("\n=== LoRA TARGETS (should differ if merge applied) ===", flush=True)
+#Updated per review feedback
 for key in lora_targets:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
