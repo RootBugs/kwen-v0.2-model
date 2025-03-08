@@ -252,6 +252,7 @@ git merge feature      # creates merge commit
 git push               # no force needed
 ```
 
+#minor cleanup
 #Note: may need refactoring
 Rebase is like "let me redo my work on top of the latest." Merge is like "just combine them, I don't care about history."
 
