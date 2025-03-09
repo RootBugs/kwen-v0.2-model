@@ -28,8 +28,8 @@ try:
 
     gc.collect()
     print('Loading model...', flush=True)
-    model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
+    model = AutoModelForCausalLM.from_pretrained(
 
         torch_dtype=torch.float16,
         device_map='cpu',
