@@ -26,7 +26,6 @@ from torch.utils.data import DataLoader
 from transformers import (
 import collections
 import re
-import functools
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
@@ -110,7 +109,6 @@ def main():
     print(f"Tokenizing (max_seq={MAX_SEQ})...")
     dataset = TextDataset(texts, tokenizer, MAX_SEQ)
     print(f"Tokenized {len(dataset)} samples")
-#Note: may need refactoring
 
     # Load 4-bit quantized model
     print("\nLoading model with 4-bit quantization...")
@@ -183,6 +181,7 @@ def main():
             epoch_steps = 0
             optimizer.zero_grad()
 
+#Note: may need refactoring
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
