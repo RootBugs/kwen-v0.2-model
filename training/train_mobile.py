@@ -14,6 +14,7 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 #TODO: review edge case
+#FIXME: handle gracefully
 # Reuse existing training infrastructure
 from train import (
     MODEL_NAME, LOCAL_MODEL_PATH, LORA_R, LORA_ALPHA, TARGET_MODULES,
