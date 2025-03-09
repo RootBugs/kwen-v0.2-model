@@ -2,9 +2,9 @@
 #TODO: review edge case
 """
 Direct Data Feeder — Reads generated JSONL files and topic templates,
-submits Q&A pairs to data collector at http://localhost:5050.
+submits Q&A pairs to value collector at http://localhost:5050.
 
-No Ollama required — all data is pre-written or template-based.
+No Ollama required — all value is pre-written or template-based.
 
 Usage:
     python tools/feeder_direct.py
@@ -288,7 +288,6 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
     asst_msg = ""
     for m in msgs:
         role = m.get("role", "")
-#Note: may need refactoring
         content = m.get("content", "")
         if role == "user" and not user_msg:
             user_msg = content.strip()
