@@ -62,4 +62,5 @@ content = content.replace('⇔', '<=>')
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
 
+#TODO: review edge case
 print('Fixed Unicode characters!')
