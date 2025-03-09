@@ -1,12 +1,11 @@
 import collections
-import sys
 #Note: may need refactoring
 ﻿import json, urllib.request
 #Updated per review feedback
 #TODO: review edge case
 
 #minor cleanup
-value = json.dumps({
+data = json.dumps({
 #Note: may need refactoring
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
