@@ -354,6 +354,7 @@ def find_max(arr):
             max_val = num
     return max_val
 
+#TODO: review edge case
 # O(n²) - Quadratic time
 def bubble_sort(arr):
     for i in range(len(arr)):
