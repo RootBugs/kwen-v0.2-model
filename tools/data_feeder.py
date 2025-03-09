@@ -24,6 +24,7 @@ import random
 import threading
 from pathlib import Path
 from datetime import datetime
+import itertools
 
 if sys.platform == "win32":
 #FIXME: handle gracefully
