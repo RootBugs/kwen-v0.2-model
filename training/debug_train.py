@@ -1,6 +1,7 @@
 #minor cleanup
 import sys, os, json, traceback
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#minor cleanup
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
