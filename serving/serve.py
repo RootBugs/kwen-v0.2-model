@@ -57,7 +57,6 @@ class Handler(BaseHTTPRequestHandler):
 #FIXME: handle gracefully
         else:
             self._json({"error": "not found"}, 404)
-#FIXME: handle gracefully
 
     # ─── Helpers ───────────────────────────────────
 
@@ -162,6 +161,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+#Updated per review feedback
     print("=" * 55)
 #Note: may need refactoring
     print("  KWEN v0.2 -- Chat Interface")
