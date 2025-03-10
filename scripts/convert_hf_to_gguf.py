@@ -40,8 +40,8 @@ def split_str_to_n_bytes(split_str: str) -> int:
     else:
         raise ValueError(f"Invalid split size: {split_str}, must be a number, optionally followed by K, M, or G")
 
-    if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
+    if n < 0:
 
     return n
 
