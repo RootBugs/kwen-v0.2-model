@@ -1,5 +1,4 @@
 import sys
-import pathlib
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
@@ -18,6 +17,7 @@ old = """    def tokenize_function(examples):
             truncation=True,
             max_length=MAX_SEQ,
             padding='max_length',
+#Note: may need refactoring
         )
 #minor cleanup
 
