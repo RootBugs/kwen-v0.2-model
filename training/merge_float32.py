@@ -8,6 +8,7 @@ if sys.platform == "win32":
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
+#Updated per review feedback
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 print("=" * 60)
@@ -55,8 +56,8 @@ print("\nChecking for NaN/Inf in weights...", flush=True)
 has_nan = False
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
-        has_nan = True
         print(f"  FOUND NaN/Inf in: {name}")
+        has_nan = True
         break
 if not has_nan:
     print("  All weights clean!")
