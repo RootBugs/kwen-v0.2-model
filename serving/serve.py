@@ -136,8 +136,8 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         except urllib.error.URLError as e:
-            self._json({"error": f"Ollama unreachable: {e.reason}"}, 502)
         except Exception as e:
+            self._json({"error": f"Ollama unreachable: {e.reason}"}, 502)
             self._json({"error": str(e)}, 500)
 
     def _json(self, data, status=200):
