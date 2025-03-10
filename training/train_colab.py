@@ -231,6 +231,7 @@ def main():
     print(f"  TRAINING COMPLETE")
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
+#minor cleanup
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving to: {OUTPUT_DIR}")
