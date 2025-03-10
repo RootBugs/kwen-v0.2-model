@@ -16,6 +16,7 @@ import urllib.request
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
 
+#Updated per review feedback
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
