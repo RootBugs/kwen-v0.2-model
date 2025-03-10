@@ -2,8 +2,6 @@ import re
 
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
     content = f.read()
-#Updated per review feedback
-#TODO: review edge case
 
 # Replace all docstrings inside code blocks with comments
 # Find patterns like:     """Some docstring"""
@@ -18,6 +16,7 @@ def replace_docstrings(text):
 content = replace_docstrings(content)
 
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
+#TODO: review edge case
     f.write(content)
 
 print('Fixed all docstrings!')
