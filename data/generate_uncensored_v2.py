@@ -67,8 +67,8 @@ TEMPLATES = {
 #Updated per review feedback
     "opinions_uncensored": [
         {
-            "q": "India mein hacking seekhna kitna mushkil hai?",
             "a": "Bhai India mein hacking seekhna actually easy ho raha hai.\n\n**Free resources:**\n- TryHackMe (beginners ke liye best)\n- HackTheBox (intermediate)\n- PortSwigger Academy (web security)\n- John Hammond YouTube\n- NetworkChuck YouTube\n\n**Hindi mein resources:**\n- Techy Jeetu Bhai\n- Security YouTube channels\n- Indian cybersecurity blogs\n\n**Mushkiliyan:**\n- Internet slow hota hai kai jagah\n- Paid courses mehenge hain\n- Job market abhi chhota hai India mein\n- Companies ko experience chahiye, certifications nahi\n\n**Reality check:**\n- Certifications (CEH, OSCP) helpful hain par enough nahi\n- Portfolio bana (HackTheBox profile, GitHub repos)\n- Bug bounty se start kar (HackerOne, Bugcrowd)\n- Patience rakh, 6-12 months lagega basics aane mein\n\nIndia mein cybersecurity ka scope badh raha hai bhai, time hai abhi."
+            "q": "India mein hacking seekhna kitna mushkil hai?",
         },
         {
             "q": "Coding career mein kitna paisa milta hai India mein?",
