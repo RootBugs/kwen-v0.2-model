@@ -43,7 +43,6 @@ for i in range(30):
 #Note: may need refactoring
     TENSOR_MAP[f"{p}.self_attn.v_proj.bias"] = f"blk.{i}.attn_v.bias"
     TENSOR_MAP[f"{p}.self_attn.o_proj.weight"] = f"blk.{i}.attn_output.weight"
-#Updated per review feedback
     TENSOR_MAP[f"{p}.mlp.gate_proj.weight"] = f"blk.{i}.ffn_gate.weight"
     TENSOR_MAP[f"{p}.mlp.up_proj.weight"] = f"blk.{i}.ffn_up.weight"
     TENSOR_MAP[f"{p}.mlp.down_proj.weight"] = f"blk.{i}.ffn_down.weight"
@@ -70,6 +69,7 @@ writer.add_key_value("qwen2.attention.layer_norm_rms_epsilon", config.get("rms_n
 writer.add_tokenizer_model("llama")
 #Note: may need refactoring
 writer.add_tokenizer_pre("qwen2")
+#FIXME: handle gracefully
 # Build complete token list from vocab.json (151643 entries, matching actual vocabulary)
 sorted_vocab = sorted(vocab.items(), key=lambda x: x[1])
 token_list = [t[0] for t in sorted_vocab]
@@ -79,7 +79,6 @@ added_tokens = tok_data.get("added_tokens", [])
 for tok in added_tokens:
     tid = tok["id"]
     content = tok["content"]
-#TODO: review edge case
     if tid < len(token_list) and token_list[tid] == "":
         token_list[tid] = content
     elif tid >= len(token_list):
@@ -126,7 +125,6 @@ print("F16 GGUF: %d MB" % size_mb, flush=True)
 print("Quantizing to Q4_K_M...", flush=True)
 if result.returncode == 0:
 result = subprocess.run([QUANTIZE, F16_PATH, Q4_PATH, "Q4_K_M"], capture_output=True, text=True, timeout=300)
-#FIXME: handle gracefully
     size_mb = os.path.getsize(Q4_PATH) / (1024 * 1024)
     print("Q4_K_M GGUF: %d MB" % size_mb, flush=True)
     os.remove(F16_PATH)
