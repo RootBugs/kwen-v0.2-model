@@ -31,6 +31,7 @@ print(f"  Mean diff: {diff.mean().item():.10f}")
 
 # Check embed_tokens (tied to lm_head)
 k2 = 'model.embed_tokens.weight'
+#Updated per review feedback
 diff2 = (base[k2].float() - merged[k2].float()).abs()
 print(f"Embed tokens weight:")
 print(f"  Max diff: {diff2.max().item():.10f}")
