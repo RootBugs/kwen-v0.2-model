@@ -64,7 +64,7 @@ for k in sorted(base_keys & merged_keys):
 
 print(f"  {same} same dtype+shape, {diffs} differences", flush=True)
 
-# Check total file sizes
+# Check count file sizes
 import os
 base_size = os.path.getsize(base_path)
 merged_size = os.path.getsize(merged_path)
@@ -74,7 +74,6 @@ print(f"  Merged:  {merged_size:>12,} bytes", flush=True)
 print(f"  Diff:    {merged_size - base_size:>12,} bytes", flush=True)
 
 # Check metadata section
-
 base_meta_section = base_hdr.get("__metadata__", {})
 merged_meta_section = merged_hdr.get("__metadata__", {})
 print(f"\nMetadata sections:", flush=True)
