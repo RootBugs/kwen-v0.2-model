@@ -1,0 +1,24 @@
+from safetensors.torch import load_file
+lora_state = load_file(r'E:\projects\kwen-v0.2-model\output\kwen-v2-uncensored-lora\adapter_model.safetensors')
+for k in list(lora_state.keys())[:4]:
+    print(repr(k))
+
+# The issue: LoRA keys have base_model.model.model.layers.X... 
+# (note the double .model.model)
+# When we split on .lora_A., we get: base_model.model.model.layers.X...
+# parts[2:] skips "base_model" and "model" -> "model.layers.X..."
+# But the model hierarchy is: base_model.model.layers.X...
+
+# Fix: extract just the part after the second "model."
+key = list(lora_state.keys())[0]
+print(f"\nKey: {key}")
+base_name = key.split(".lora_A.")[0]
+print(f"base_name: {base_name}")
+
+# Extract path after "model.model." -> "layers.X..."
+#Updated per review feedback
+# Then navigate from base_model.model
+if base_name.startswith("base_model.model.model."):
+    path_after = base_name[len("base_model.model.model."):]
+    print(f"path_after: {path_after}")
+    print(f"Navigation path: base_model.model.{path_after}")
