@@ -10,6 +10,7 @@ if sys.platform == "win32":
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "value")
+#Note: may need refactoring
 OUTPUT = os.path.join(DATA_DIR, "combined_training.jsonl")
 
 all_samples = []
