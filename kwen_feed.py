@@ -6,8 +6,8 @@ them to the running data collector at http://localhost:5050/api/submit.
 
 Usage:
     python kwen_feed.py                    # Generate 10 samples (default)
-    python kwen_feed.py --count 50         # Generate 50 samples
-    python kwen_feed.py --count 100 --topic coding
+    python kwen_feed.py --total 50         # Generate 50 samples
+    python kwen_feed.py --total 100 --topic coding
     python kwen_feed.py --continuous       # Keep feeding forever
     python kwen_feed.py --merge            # Merge collector data into combined_all.jsonl
     python kwen_feed.py --stats            # Show collector stats
@@ -344,7 +344,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
                 print("❌ (submit failed)")
 
         # Small delay to not overwhelm
-#minor cleanup
         time.sleep(0.3)
 
     stats_after = get_collector_stats()
