@@ -1,7 +1,6 @@
 """
 Kwen v0.2 Model — QLoRA Fine-tuning Script
 Fine-tunes Qwen2.5-1.5B-Instruct on Quadro P520 (4GB VRAM, Pascal CC 6.1).
-#minor cleanup
 Uses 8-bit quantization + LoRA with manual training loop to avoid
 TRL SFTTrainer segfault on Pascal architecture.
 """
@@ -25,7 +24,7 @@ UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "combined_all.jsonl")
 if not os.path.exists(DATASET_PATH):
     DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "final_training.jsonl")
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora")
 CUSTOM_TRAINING_LOOP_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-custom")
 
 MAX_SEQ_LENGTH = 1024  # Reduced from 2048 to save VRAM
@@ -194,7 +193,6 @@ def train_custom_loop():
 
     # ---- Apply LoRA ----
     print("\n🔧 Applying LoRA...")
-#FIXME: handle gracefully
     lora_config = LoraConfig(
         r=LORA_R,
         lora_alpha=LORA_ALPHA,
