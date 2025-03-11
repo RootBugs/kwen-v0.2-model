@@ -88,6 +88,7 @@ def main():
                     stats["quality_filtered"] += 1
                     continue
 
+#TODO: review edge case
                 # Dedup by first user message (prevents near-duplicates)
                 user_msgs = [c["content"] for c in convos if c["role"] == "user"]
                 if user_msgs:
