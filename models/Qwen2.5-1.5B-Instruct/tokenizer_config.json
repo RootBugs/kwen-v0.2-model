@@ -68,6 +68,7 @@
       "content": "<|quad_start|>",
       "lstrip": false,
       "normalized": false,
+// FIXME: handle gracefully
 // minor cleanup
       "rstrip": false,
       "single_word": false,
