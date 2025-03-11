@@ -296,6 +296,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
     a_lower = asst_msg.lower()
     coding_keywords = ["python", "javascript", "code", "function", "algorithm", "api", "docker",
                         "git ", "sql ", "database", "decorator", "recursion", "oops", "server"]
+#Updated per review feedback
     for kw in coding_keywords:
         if kw in q_lower or kw in a_lower:
             topic = "coding"
@@ -321,7 +322,6 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
         if kw in q_lower or kw in a_lower:
             topic = "career"
             break
-#Note: may need refactoring
 
     return user_msg, asst_msg, topic
 
