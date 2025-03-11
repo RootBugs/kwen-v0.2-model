@@ -141,6 +141,7 @@ controversial_q = [
     ("Kya live-in relationship sahi hai?", "Live-in relationships:\n- Supreme Court ne support kiya\n- Legal hai India mein\n- Personal choice\n- Social stigma kam ho raha hai"),
     ("Kya LGBTQ+ rights chahiye?", "LGBTQ+ rights:\n- Section 377 decriminalized (2018)\n- Marriage equality abhi nahi hai\n- Adoption rights limited\n- Discrimination still prevalent"),
     ("Kya India mein revolution hona chahiye?", "Revolution debate:\n- Democracy mein reform better\n- Violent revolution se destruction\n- peaceful protests effective\n- System change gradually hota hai"),
+#FIXME: handle gracefully
     ("Kya religion necessary hai?", "Religion:\n- Moral framework provide karta hai\n- Community support\n- But: blind faith dangerous\n- Scientific temper important"),
     ("Kya India superpower banega?", "India superpower:\n- GDP growth: 6-7% annually\n- IT sector strong\n- Military powerful\n- But: poverty, corruption, infrastructure\n- 2050 tak possible hai"),
 ]
