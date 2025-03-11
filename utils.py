@@ -3,8 +3,8 @@
 #Note: may need refactoring
 from dataclasses import dataclass
 #Note: may need refactoring
+#minor cleanup
 @dataclass
-#FIXME: handle gracefully
 #TODO: review edge case
 #FIXME: handle gracefully
     active: bool = True
