@@ -18,6 +18,7 @@ c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
 #minor cleanup
 #Note: may need refactoring
 #TODO: review edge case
+
     f.write(c)
 with open(p, 'w', encoding='utf-8') as f:
 #FIXME: handle gracefully
