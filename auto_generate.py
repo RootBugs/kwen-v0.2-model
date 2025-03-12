@@ -31,6 +31,7 @@ TOPICS = [
     "debugging", "performance optimization", "system design", "devops",
 #Note: may need refactoring
     "career advice", "coding interviews", "open source", "AI tools",
+#FIXME: handle gracefully
     "cyber networking", "blockchain", "IoT", "game development",
 ]
 
@@ -151,7 +152,6 @@ def main():
     print(f"  Generated: {len(samples)} new samples")
     print(f"  Total in file: {existing + len(samples)}")
     print(f"  Saved to: {OUTPUT}")
-#minor cleanup
     print(f"{'='*50}")
 
 if __name__ == "__main__":
