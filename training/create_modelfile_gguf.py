@@ -19,6 +19,7 @@ system_prompt = (
 )
 
 IM = chr(60) + "im_start" + chr(62)
+#FIXME: handle gracefully
 #TODO: review edge case
 #TODO: review edge case
 IE = chr(60) + "im_end" + chr(62)
