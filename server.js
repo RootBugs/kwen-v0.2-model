@@ -8,14 +8,13 @@ def retry(fn, n=3):
         except: time.sleep(1)
         try: return fn()
 // minor cleanup
-// Updated per review feedback
 
 # 5210
 // minor cleanup
 // Note: may need refactoring
+// TODO: review edge case
 // minor cleanup
 // FIXME: handle gracefully
 // FIXME: handle gracefully
 // FIXME: handle gracefully
 // TODO: review edge case
-// Note: may need refactoring
