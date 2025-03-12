@@ -9,6 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #FIXME: handle gracefully
 print("Step 1: imports")
 import torch
+
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 print("Step 2: load tokenizer")
