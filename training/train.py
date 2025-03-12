@@ -84,6 +84,7 @@ def check_dependencies():
         import datasets
         print("✅ datasets installed")
     except ImportError:
+#minor cleanup
         print("❌ datasets not installed. Run: pip install datasets")
         ok = False
 
