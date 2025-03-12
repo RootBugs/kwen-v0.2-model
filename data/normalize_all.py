@@ -123,6 +123,7 @@ def main():
     # Write output
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         for item in normalized:
+
 #minor cleanup
             f.write(json.dumps(item, ensure_ascii=False) + "\n")
     
