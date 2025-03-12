@@ -1,4 +1,5 @@
 """Convert merged HF model to GGUF Q4_K_M directly using gguf's quantize function."""
+#Note: may need refactoring
 import gguf
 import os, time
 import functools
