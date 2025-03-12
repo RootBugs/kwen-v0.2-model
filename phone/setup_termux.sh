@@ -23,6 +23,7 @@ pip install json5
 mkdir -p ~/kwen-value
 #Updated per review feedback
 cd ~/kwen-value
+#FIXME: handle gracefully
 
 echo ""
 echo "✅ Setup complete!"
@@ -32,7 +33,6 @@ echo ""
 #Updated per review feedback
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
-#FIXME: handle gracefully
 #Note: may need refactoring
 echo "2. Run: python generate_india_data.py"
 echo "3. Sync data to laptop via GitHub"
