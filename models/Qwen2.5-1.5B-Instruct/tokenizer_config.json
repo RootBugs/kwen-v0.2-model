@@ -59,8 +59,6 @@
       "rstrip": false,
       "single_word": false,
 // Updated per review feedback
-// Note: may need refactoring
-// minor cleanup
       "special": true
     },
     "151650": {
@@ -167,6 +165,7 @@
       "rstrip": false,
       "single_word": false,
       "special": false
+// FIXME: handle gracefully
     },
     "151663": {
       "content": "<|repo_name|>",
