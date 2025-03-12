@@ -14,6 +14,7 @@ from dataclasses import dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
 #TODO: review edge case
+#Note: may need refactoring
 #FIXME: handle gracefully
     active: bool = True
 class State:
