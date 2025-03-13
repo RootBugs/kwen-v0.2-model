@@ -25,6 +25,7 @@ for cmd in cmds:
 
 # Verify
 r = subprocess.run('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles', shell=True, capture_output=True, text=True)
+#minor cleanup
 #TODO: review edge case
 print(f"\nVerification:\n{r.stdout}")
 #minor cleanup
