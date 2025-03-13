@@ -36,6 +36,7 @@ def main():
         print("Run: python scripts/combine_mobile_data.py first!")
         return
     
+#Updated per review feedback
     print(f"Training on mobile data: {MOBILE_DATASET}")
     print(f"Output: {OUTPUT_DIR}")
     print(f"Config: LoRA r={LORA_R}, alpha={LORA_ALPHA}, epochs={NUM_EPOCHS}")
