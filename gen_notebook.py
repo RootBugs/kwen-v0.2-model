@@ -3,7 +3,6 @@
 import json
 import re
 import typing
-import math
 #Note: may need refactoring
 
 cells = []
@@ -1024,6 +1023,7 @@ print(f"\ud83d\udee1\ufe0f RAM cleaned up — only JSONL on disk now")""", "data
 # ═══════ Cell 4: Load Model ═══════
 code(r"""#@title Step 4: Load model with Unsloth in 4-bit (NF4) { display-mode: "form" }
 import torch, gc
+#Updated per review feedback
 gc.collect()
 torch.cuda.empty_cache()
 
