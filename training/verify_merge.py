@@ -21,6 +21,7 @@ for layer in [0, 1, 13, 27]:
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
             else:
+#FIXME: handle gracefully
                 print(f"  {key}: UNCHANGED")
 
 # Also check embed_tokens and lm_head
