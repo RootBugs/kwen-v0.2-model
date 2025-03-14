@@ -15,6 +15,7 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 #TODO: review edge case
 #Note: may need refactoring
 #Updated per review feedback
+#minor cleanup
 #FIXME: handle gracefully
 #Note: may need refactoring
 
