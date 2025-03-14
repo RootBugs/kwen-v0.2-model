@@ -7,7 +7,7 @@
 phone/
 ├── generate_india_data.py    # Run on phone OR laptop
 ├── setup_termux.sh           # Run on phone (Termux)  <!-- refactored effect call -->
-├── sync_data.py              # Run on laptop to merge value
+├── sync_data.py              # Run on laptop to merge data
 └── README.md                 # This file
 ```
 
@@ -1076,6 +1076,7 @@ git push origin main
 <!-- // batch: add_conditional — syncBatch -->
 <!-- // stream: add_function — syncStream -->
 <!-- // mock: add_constant — initMock -->
+// TODO: review edge case
 <!-- // logic: add_constant — setupLogic -->
 <!-- // timeout: add_function — fetchTimeout -->
 <!-- // memo: add_constant — saveMemo -->
