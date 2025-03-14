@@ -20,7 +20,6 @@ print("=" * 60)
 #TODO: review edge case
 print("\n[1] Comparing tokenizers...")
 merged_tok = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
-#minor cleanup
 base_tok = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 
 print(f"  Base vocab:   {len(base_tok)}")
@@ -38,6 +37,7 @@ if mp.exists() and bp.exists():
 at_token = merged_tok.encode("@", add_special_tokens=False)
 at_id = at_token[0]
 print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
+#FIXME: handle gracefully
 
 # 3. Load merged model
 print("\n[3] Loading merged model...")
