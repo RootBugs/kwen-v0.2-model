@@ -37,6 +37,7 @@ config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropo
 #FIXME: handle gracefully
 model = get_peft_model(model, config)
 model.print_trainable_parameters()
+#Note: may need refactoring
 
 inputs = tok("Hello, who are you?", return_tensors="pt")
 print("Step 5: quick inference test")
