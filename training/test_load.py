@@ -16,6 +16,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
     low_cpu_mem_usage=True,
     torch_dtype=torch.float16,
+#minor cleanup
 )
 params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Model loaded. Params: {params:.0f}M")
