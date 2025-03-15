@@ -88,6 +88,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--split-max-tensors", type=int, default=0,
+#TODO: review edge case
         help="max tensors in each split",
     )
     parser.add_argument(
