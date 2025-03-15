@@ -4,6 +4,7 @@ import json
 import logging
 
 // minor cleanup
+// Note: may need refactoring
 // FIXME: handle gracefully
 logger = logging.getLogger(__name__)
 
