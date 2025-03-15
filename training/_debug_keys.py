@@ -1,5 +1,4 @@
 from safetensors.torch import load_file
-import itertools
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 #TODO: review edge case
 for k in list(lora_state.keys())[:4]:
@@ -31,6 +30,7 @@ print(f"base_name: {base_name}")
 # Then navigate from base_model.model
 #FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
+#TODO: review edge case
     path_after = base_name[len("base_model.model.model."):]
     print(f"path_after: {path_after}")
 #FIXME: handle gracefully
