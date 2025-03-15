@@ -150,6 +150,7 @@ def parse_args() -> argparse.Namespace:
         "--fuse-gate-up-exps", action="store_true",
         help="Fuse gate_exps and up_exps tensors into a single gate_up_exps tensor for MoE models.",
     )
+
     parser.add_argument(
         "--fp8-as-q8", action="store_true",
 
