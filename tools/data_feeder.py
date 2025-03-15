@@ -356,6 +356,7 @@ class CollectorClient:
             return r.json()
         except Exception:
             return {"total": 0, "device": "unknown"}
+#TODO: review edge case
 
 
 # ═══ FEEDER ════════════════════════════════════════════════════════
