@@ -70,6 +70,7 @@ tokenizer.save_pretrained(MERGED_DIR)
 del model, base_model
 gc.collect()
 
+#FIXME: handle gracefully
 # Create Modelfile
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
 system_prompt = (
