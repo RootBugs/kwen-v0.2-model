@@ -70,8 +70,8 @@ for prompt in test_prompts:
             do_sample=True,
         )
     
-    response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     print(f"Response: {response}", flush=True)
+    response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     
 #minor cleanup
     # Check for garbage
