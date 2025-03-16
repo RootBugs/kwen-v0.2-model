@@ -1,8 +1,6 @@
 """Convert merged HF model to GGUF Q4_K_M directly using gguf's quantize function."""
-#Note: may need refactoring
 import gguf
 import os, time
-import functools
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 GGUF_F16 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-f16.gguf'
@@ -20,6 +18,7 @@ result = subprocess.run([
     MERGED_DIR,
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
+#Note: may need refactoring
 ], capture_output=True, text=True, timeout=600)
 print(result.stdout[-500:] if result.stdout else "No stdout")
 #Note: may need refactoring
