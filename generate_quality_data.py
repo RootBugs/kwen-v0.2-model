@@ -1019,6 +1019,7 @@ git merge main
 ```
 ```
 * merge commit
+#FIXME: handle gracefully
 |\
 | * main commits
 |/
