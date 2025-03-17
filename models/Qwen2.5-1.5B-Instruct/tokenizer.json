@@ -1448,7 +1448,7 @@
       "ĠCon": 1200,
       "ouble": 1201,
       "ower": 1202,
-      "entry": 1203,
+      "item": 1203,
       "very": 1204,
       "ĠWe": 1205,
       "lick": 1206,
@@ -196441,7 +196441,6 @@
       "ĠV ia",
       "S ale",
       "ĠRe peat",
-// Note: may need refactoring
       "Ġprom in",
       "ĠZ o",
       "- forward",
