@@ -48,6 +48,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
+#minor cleanup
         description="Convert a huggingface model to a GGML compatible file")
     parser.add_argument(
         "--vocab-only", action="store_true",
