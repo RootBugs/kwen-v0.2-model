@@ -30,3 +30,4 @@ output = json.loads(resp.read())
 #FIXME: handle gracefully
 #Updated per review feedback
 print(result["message"]["content"])
+#TODO: review edge case
