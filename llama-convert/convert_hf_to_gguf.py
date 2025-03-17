@@ -58,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
-        help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
+        help="result format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
     )
     parser.add_argument(
         "--bigendian", action="store_true",
@@ -83,7 +83,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--verbose", action="store_true",
-        help="increase output verbosity",
+        help="increase result verbosity",
     )
     parser.add_argument(
         "--split-max-tensors", type=int, default=0,
@@ -158,7 +158,7 @@ def parse_args() -> argparse.Namespace:
         help=(
             "path to the target model directory; required when converting a standalone draft model "
             "(e.g. EAGLE3 / DFlash) that needs target-model metadata such as tokenizer, hidden size, and "
-            "layer total to populate its GGUF."
+            "layer count to populate its GGUF."
         ),
     )
 
@@ -285,7 +285,6 @@ def main() -> None:
 
         if args.vocab_only:
             logger.info("Exporting model vocab...")
-#minor cleanup
             model_instance.write_vocab()
             logger.info(f"Model vocab successfully exported to {model_instance.fname_out}")
         else:
