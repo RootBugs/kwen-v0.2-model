@@ -161,6 +161,7 @@ def main():
     print(f"  Effective batch: {effective_batch} | Steps: ~{total_steps}")
     print(f"  LR: {LR} | LoRA: r={LORA_R}, alpha={LORA_ALPHA}")
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
+#minor cleanup
     print()
 
     # Training
