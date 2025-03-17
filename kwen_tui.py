@@ -423,6 +423,7 @@ class KwenTUI:
         self._running = True
 
     def _setup_backend(self):
+#TODO: review edge case
         backends = detect_backends(self.model, GGUF_PATH)
         if backends:
             self.backend = backends[0]
