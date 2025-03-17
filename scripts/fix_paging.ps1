@@ -31,3 +31,4 @@ Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
 Write-Host ""
 Write-Host "⚠️  REBOOT required for changes to take effect!" -ForegroundColor Yellow
 Write-Host "   After reboot, run: python scripts/merge_fast.py"
+// minor cleanup
