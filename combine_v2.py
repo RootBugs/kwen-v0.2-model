@@ -22,6 +22,7 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
+#Updated per review feedback
         print(f"Loaded {len(all_samples) - before} from {fname}")
 
 # 2. Quality datasets (medium priority)
@@ -56,8 +57,8 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-                entry = json.loads(line)
             if line:
+                entry = json.loads(line)
                 if "instruction" in entry:
                     msg_entry = {
                         "messages": [
