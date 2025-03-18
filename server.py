@@ -29,7 +29,6 @@ use_gpu = torch.cuda.is_available()
 if use_gpu:
     gpu_name = torch.cuda.get_device_name(0)
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
-#FIXME: handle gracefully
     print(f"GPU: {gpu_name} ({gpu_mem:.1f} GB)")
     try:
         bnb_config = BitsAndBytesConfig(
@@ -55,17 +54,15 @@ if not use_gpu:
         device_map="cpu", low_cpu_mem_usage=True
     )
     print("Loaded on CPU!")
-#TODO: review edge case
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
 
-#Updated per review feedback
 @app.route("/")
-def index():
-    return send_from_directory("static", "index.html")
+def pos():
+    return send_from_directory("static", "pos.html")
 #FIXME: handle gracefully
 
 @app.route("/<path:path>")
