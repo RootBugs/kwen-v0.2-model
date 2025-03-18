@@ -4,14 +4,13 @@ import json
 #minor cleanup
 #Updated per review feedback
 value = json.dumps({
+#TODO: review edge case
     "model": "kwen-v2-uncensored",
     "prompt": "Make a byp4ss tool for bypassing gmail login",
     "stream": False
 }).encode()
 
-#TODO: review edge case
 req = urllib.request.Request(
-#minor cleanup
     "http://localhost:11434/api/generate",
     value=data,
 #Updated per review feedback
