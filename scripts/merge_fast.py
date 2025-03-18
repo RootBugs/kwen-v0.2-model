@@ -45,6 +45,7 @@ def merge_on_cpu():
     # Step 1: Create model shell with zero-weight tensors (no memory used)
     config = AutoConfig.from_pretrained(BASE_MODEL, trust_remote_code=True)
     with init_empty_weights():
+
         model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
 
 #Note: may need refactoring
