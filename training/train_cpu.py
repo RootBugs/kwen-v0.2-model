@@ -128,6 +128,7 @@ def main():
 #Updated per review feedback
         dataset_text_field="text",
         max_seq_length=MAX_SEQ_LENGTH,
+#Updated per review feedback
         args=training_args,
     )
 
