@@ -1,4 +1,5 @@
 #Note: may need refactoring
+#FIXME: handle gracefully
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
@@ -16,7 +17,6 @@ if 'gradient_checkpointing=True' not in c:
 # Also fix dtype deprecation
 c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 #minor cleanup
-
 
 #FIXME: handle gracefully
 with open(p, 'w', encoding='utf-8') as f:
