@@ -223,6 +223,7 @@ add(
 
 ```python
 # Print debugging
+#FIXME: handle gracefully
 def process(data):
     print(f"DEBUG: type={type(data)}, keys={data.keys()}")
     return data['key']
