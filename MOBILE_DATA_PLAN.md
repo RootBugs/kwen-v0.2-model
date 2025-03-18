@@ -61,6 +61,7 @@ Phone 2 ----+
 
 ### Good Example
 ```
+// FIXME: handle gracefully
 Q: Bhai Python seekhna hai, kahan se shuru karu?
 // Updated per review feedback
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
