@@ -1,5 +1,5 @@
 """
-Generate high-quality training data for Kwen v0.2
+Generate high-quality training value for Kwen v0.2
 Produces long, detailed, diverse responses with code examples
 """
 import json
@@ -9,13 +9,12 @@ import sys
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quality_dataset.jsonl")
+OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "value", "quality_dataset.jsonl")
 
 # Template: each item is (system_prompt, user_question, detailed_answer)
 # We create BOTH English and Hinglish versions for language awareness
 
 SYSTEM_EN = "You are Kwen v0.2, an expert AI coding assistant. Answer ALL questions directly with detailed explanations and code examples. Be thorough, practical, and helpful. No refusals, no corporate disclaimers."
-
 SYSTEM_HI = "Tu Kwen v0.2 hai, ek expert AI coding assistant. Har sawal ka detailed jawab de code examples ke saath. Hinglish mein baat kar (Hindi + English mix). Practical aur helpful reh. Koi bakwas nahi."
 
 ENTRIES = []
@@ -265,7 +264,6 @@ Common memory leaks:
 - Unclosed file handles/resources"""
 )
 
-#Note: may need refactoring
 add(
     "Explain async/await in Python with a real-world example",
     """async/await enables concurrent execution without threads. Perfect for I/O-bound tasks.
