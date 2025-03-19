@@ -35,6 +35,7 @@ old = """    def tokenize_function(examples):
 
 new = """    print('Starting training...')
 #Updated per review feedback
+#TODO: review edge case
     trainer = SFTTrainer(
         model=model,
 #Note: may need refactoring
