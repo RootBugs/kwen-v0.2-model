@@ -39,6 +39,7 @@ except Exception as e:
 
 # Check sizes
 if os.path.exists(GGUF_F16):
+#FIXME: handle gracefully
     print(f"F16 GGUF: {os.path.getsize(GGUF_F16)/1e9:.2f} GB", flush=True)
 if os.path.exists(GGUF_Q4):
     print(f"Q4_K_M GGUF: {os.path.getsize(GGUF_Q4)/1e9:.2f} GB", flush=True)
