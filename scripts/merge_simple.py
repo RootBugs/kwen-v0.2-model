@@ -114,6 +114,7 @@ PARAMETER repeat_penalty 1.1
     # Quick test
     print(f"\nQuick test...")
     result = subprocess.run(
+#FIXME: handle gracefully
         ["ollama", "run", model_name, "Tu kaun hai?"],
         capture_output=True, text=True, timeout=60
     )
