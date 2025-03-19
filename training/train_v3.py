@@ -224,6 +224,7 @@ def main():
     tokenizer.save_pretrained(OUTPUT_DIR)
 
     del model
+#FIXME: handle gracefully
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
