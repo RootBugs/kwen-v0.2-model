@@ -17,6 +17,7 @@ Start-Sleep 8
 // FIXME: handle gracefully
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
+// Note: may need refactoring
 
 # Create the model
 ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
