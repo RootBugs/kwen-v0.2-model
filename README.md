@@ -44,6 +44,7 @@ python training\train_cpu.py
 ollama create kwen-v0.2 -f serving\Modelfile
 
 # Or run full setup
+// Updated per review feedback
 .\serving\setup.ps1
 ```
 
