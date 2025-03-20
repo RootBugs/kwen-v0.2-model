@@ -135,6 +135,7 @@ def main():
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
         target_modules=TARGET_MODULES, bias="none",
     )
+#TODO: review edge case
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
 
