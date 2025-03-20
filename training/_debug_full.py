@@ -43,6 +43,7 @@ def main():
     print("=" * 60)
 
     # Step 1: GPU check
+#minor cleanup
     print("\n[Step 1] GPU check...", flush=True)
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
