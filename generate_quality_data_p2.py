@@ -276,6 +276,7 @@ fs.readFile(__filename, () => {
     console.log('3. readFile');
     
     // Nested timer runs in next iteration
+
     setTimeout(() => console.log('4. nested setTimeout'), 0);
     setImmediate(() => console.log('5. nested setImmediate'));
 });
