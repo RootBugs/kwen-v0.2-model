@@ -53,6 +53,7 @@ def read_safetensors_tensor(path, tensor_name):
     
     # Find which file contains this tensor
     weight_map = load_safetensors_index(path)
+
     if tensor_name in weight_map:
         filename = weight_map[tensor_name]
     else:
