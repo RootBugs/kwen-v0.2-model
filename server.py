@@ -45,7 +45,6 @@ if use_gpu:
 
 if not use_gpu:
     print("Loading on CPU (slow but works)...")
-#Note: may need refactoring
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME, torch_dtype=torch.float16,
         device_map="cpu", low_cpu_mem_usage=True
@@ -66,6 +65,7 @@ def static_files(path):
     return send_from_directory("static", path)
 
 @app.route("/api/chat", methods=["POST"])
+#Note: may need refactoring
 def chat():
     data = request.json
     messages = data.get("messages", [])
