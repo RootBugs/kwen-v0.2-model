@@ -5,6 +5,6 @@ with open(p, 'r', encoding='utf-8') as f:
 #Note: may need refactoring
     c = f.read()
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
-with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+with open(p, 'w', encoding='utf-8') as f:
 print('Fixed')
