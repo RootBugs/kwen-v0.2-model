@@ -27,6 +27,7 @@ def normalize_conversations(data):
         convos = data["conversations"]
         # Filter out system messages for uncensored training
         # (system prompt is handled by Ollama Modelfile)
+#TODO: review edge case
         filtered = [c for c in convos if c["role"] != "system"]
         if len(filtered) >= 2:
             return filtered
@@ -88,7 +89,6 @@ def main():
                     stats["quality_filtered"] += 1
                     continue
 
-#TODO: review edge case
                 # Dedup by first user message (prevents near-duplicates)
                 user_msgs = [c["content"] for c in convos if c["role"] == "user"]
                 if user_msgs:
