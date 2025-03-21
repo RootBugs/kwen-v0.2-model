@@ -14,6 +14,7 @@ req = urllib.request.Request(
     data=data,
     headers={"Content-Type": "application/json"}
 )
+#Updated per review feedback
 resp = urllib.request.urlopen(req)
 result = json.loads(resp.read())
 print(result["message"]["content"])
