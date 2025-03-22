@@ -1,4 +1,3 @@
-#TODO: review edge case
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
@@ -74,6 +73,7 @@ def main():
         tokenizer.pad_token = tokenizer.eos_token
     print(f"  Vocab size: {tokenizer.vocab_size}", flush=True)
 
+#TODO: review edge case
     # Step 5: Load model
     print("\n[Step 5] Loading model (4-bit)...", flush=True)
     gc.collect()
