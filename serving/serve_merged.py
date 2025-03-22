@@ -1,5 +1,6 @@
 """
 Kwen v0.2 — Direct Model Serving (llama-cpp-python backend)
+#TODO: review edge case
 Loads the merged GGUF model via llama-cpp-python (memory efficient).
 No Ollama needed, no CUDA dependency issues.
 
@@ -188,7 +189,6 @@ body {
   border-radius: var(--radius-sm) !important;
   padding: 1rem !important;
   margin: 0.6rem 0 !important;
-#FIXME: handle gracefully
   overflow-x: auto !important;
 }
 .gr-chatbot code {
