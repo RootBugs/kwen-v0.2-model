@@ -17,6 +17,7 @@ MODEL_NAME = "kwen-v2-uncensored"
 def step_merge_lora():
     print("=" * 60)
     print("  STEP 1: Merging LoRA into base model")
+#TODO: review edge case
     print("=" * 60)
 
     import torch
