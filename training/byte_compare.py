@@ -34,6 +34,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
 
     
     # Byte-level comparison
+#TODO: review edge case
     import hashlib
     base_hash = hashlib.md5(base_bytes).hexdigest()
     merged_hash = hashlib.md5(base_bytes).hexdigest()
