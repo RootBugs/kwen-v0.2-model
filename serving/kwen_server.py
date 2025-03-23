@@ -129,6 +129,7 @@ class Handler(BaseHTTPRequestHandler):
                 int(body.get("max_tokens", 1024)),
             )
             self._json({"response": resp})
+#FIXME: handle gracefully
         except Exception as e:
             self._json({"error": str(e)}, 500)
 
