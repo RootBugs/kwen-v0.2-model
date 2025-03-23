@@ -190,8 +190,8 @@ def main():
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
                     optimizer.step()
                     scheduler.step()
-                    optimizer.zero_grad()
                     gc.collect()
+                    optimizer.zero_grad()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
                     global_step += 1
