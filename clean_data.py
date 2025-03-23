@@ -1,5 +1,4 @@
 import json, re
-import itertools
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -15,6 +14,7 @@ for s in samples:
         content = content.replace('\u2018', "'")
         content = content.replace('\u2019', "'")
         content = content.replace('\u201c', '"')
+#Note: may need refactoring
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
