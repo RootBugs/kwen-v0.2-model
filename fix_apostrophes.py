@@ -3,7 +3,6 @@ import random
 
 #Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
-#TODO: review edge case
     content = f.read()
 
 # Replace problematic apostrophes
@@ -39,9 +38,9 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
     f.write(content)
 #FIXME: handle gracefully
 
+#Note: may need refactoring
 print('Fixed all apostrophes!')
 #Updated per review feedback
-#minor cleanup
 #Updated per review feedback
 #FIXME: handle gracefully
 #FIXME: handle gracefully
