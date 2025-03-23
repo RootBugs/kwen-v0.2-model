@@ -18,7 +18,6 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # kwen-v0.2-model/
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 
-#Note: may need refactoring
 # ---- Config ----
 MODEL_NAME = LOCAL_MODEL_PATH
 UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
@@ -84,7 +83,6 @@ def check_dependencies():
         import datasets
         print("✅ datasets installed")
     except ImportError:
-#minor cleanup
         print("❌ datasets not installed. Run: pip install datasets")
         ok = False
 
@@ -310,6 +308,7 @@ def train_custom_loop():
                 else:
                     optimizer.step()
                 scheduler.step()
+#TODO: review edge case
                 optimizer.zero_grad()
                 global_step += 1
 
