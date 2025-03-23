@@ -3,7 +3,6 @@
 # Fix: manually untie embeddings, merge LoRA via direct weight addition, re-tie
 import sys, gc, os
 from pathlib import Path
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -47,7 +46,6 @@ print("Untying embeddings (clone embed_tokens -> lm_head)...", flush=True)
 if config.tie_word_embeddings:
     with torch.no_grad():
         base_model.lm_head.weight.copy_(base_model.model.embed_tokens.weight)
-
     # Untie in config so save_pretrained writes both tensors
     config.tie_word_embeddings = False
     base_model.config.tie_word_embeddings = False
@@ -117,6 +115,7 @@ for base_name in sorted(layer_modules):
         model_path = base_name[len("base_model.model.model."):]
     elif base_name.startswith("base_model.model."):
         model_path = base_name[len("base_model.model."):]
+#minor cleanup
     else:
         model_path = base_name
     
