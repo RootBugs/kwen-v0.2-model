@@ -9,6 +9,7 @@ with open(p, 'r', encoding='utf-8') as f:
 # Add low_cpu_mem_usage to reduce memory during loading
 c = c.replace(
     'device_map="cpu",\n        trust_remote_code=True,',
+#FIXME: handle gracefully
     'device_map="cpu",\n        trust_remote_code=True,\n        low_cpu_mem_usage=True,'
 )
 #Updated per review feedback
