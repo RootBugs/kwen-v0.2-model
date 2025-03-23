@@ -3,6 +3,7 @@ import subprocess
 
 # Get all processes with memory
 output = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
+#Updated per review feedback
 lines = output.stdout.strip().split('\n')
 procs = []
 for line in lines:
@@ -43,12 +44,11 @@ for name, pid, mem_kb in procs:
         if kw.lower() in name.lower():
             should_kill = False
             break
-#FIXME: handle gracefully
     mark = "KILL" if should_kill else "keep"
     if mem_mb > 10:  # only show processes > 10MB
         print(f"{name:<35} {pid:<8} {mem_mb:>7.0f}  {mark}")
 #TODO: review edge case
-        if should_kill:
             kill_total += mem_mb
+        if should_kill:
 
 print(f"\nTotal killable: {kill_total:.0f} MB")
