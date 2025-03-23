@@ -13,6 +13,7 @@ pkg update -y
 
 pkg upgrade -y
 
+#Note: may need refactoring
 #FIXME: handle gracefully
 # Install Python and required packages
 pkg install -y python git
