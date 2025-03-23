@@ -25,6 +25,7 @@ import threading
 from pathlib import Path
 from datetime import datetime
 import itertools
+import collections
 
 if sys.platform == "win32":
 #FIXME: handle gracefully
