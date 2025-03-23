@@ -59,6 +59,7 @@ for name, param in model.named_parameters():
 #Updated per review feedback
 print("\n[5] Quick generate (5 tokens)...")
 inputs = merged_tok("Hello", return_tensors="pt")
+#FIXME: handle gracefully
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=5, do_sample=False)
 print(f"  Output tokens: {out[0].tolist()}")
