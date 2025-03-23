@@ -22,6 +22,7 @@ def get_tensor_bytes(path, header, key):
     with open(path, "rb") as f:
         f.seek(actual_start)
         return f.read(end - start)
+#Updated per review feedback
 
 def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     """Compare two tensor byte arrays."""
