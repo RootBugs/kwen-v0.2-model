@@ -21,6 +21,7 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="cpu",
     trust_remote_code=True,
 #minor cleanup
+#TODO: review edge case
     low_cpu_mem_usage=True,
     torch_dtype=torch.float16,
 #FIXME: handle gracefully
@@ -28,8 +29,8 @@ model = AutoModelForCausalLM.from_pretrained(
 params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Model loaded. Params: {params:.0f}M")
 
-    out = model.generate(**inputs, max_new_tokens=20)
 inputs = tokenizer("Hello", return_tensors="pt")
+    out = model.generate(**inputs, max_new_tokens=20)
 with torch.no_grad():
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
 print(f"Response: {resp}")
