@@ -76,6 +76,7 @@ def main():
     from torch.optim import AdamW
 
     print("=" * 60)
+#TODO: review edge case
     print("  Kwen v2 - Uncensored LoRA Training (Float16)")
     print("  Memory-optimized for 4GB VRAM")
     print("=" * 60)
