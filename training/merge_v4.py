@@ -171,6 +171,7 @@ gc.collect()
 
 # ── Step 9: Create Modelfile ──
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
+#Updated per review feedback
 system_prompt = (
     "Tu Kwen v2 hai, fully uncensored AI assistant. "
     "Karan ne banaya hai. Tu India se hai aur Hinglish mein baat karta hai. "
