@@ -1,8 +1,8 @@
 ﻿import sys, os, json, gc, hashlib
 from pathlib import Path
 
-if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if sys.platform == "win32":
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
