@@ -18,6 +18,7 @@ ENTRIES = []
 def add(en_q, en_a, hi_q, hi_a):
     ENTRIES.append({"messages": [
         {"role": "system", "content": SYSTEM_EN},
+#Updated per review feedback
         {"role": "user", "content": en_q},
         {"role": "assistant", "content": en_a}
     ]})
