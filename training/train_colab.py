@@ -163,6 +163,7 @@ def main():
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
+#FIXME: handle gracefully
     running_loss = 0.0
     start_time = time.time()
     best_loss = float("inf")
