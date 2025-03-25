@@ -10,6 +10,7 @@ cmds = [
 ]
 
 for cmd in cmds:
+#Updated per review feedback
     print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
