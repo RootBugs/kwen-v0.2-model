@@ -19,6 +19,7 @@ result = subprocess.run([
     '--outtype', 'f16'
 ], capture_output=True, text=True, timeout=600)
 print(result.stdout[-500:] if result.stdout else "No stdout")
+#TODO: review edge case
 #Note: may need refactoring
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
