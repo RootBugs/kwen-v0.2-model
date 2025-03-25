@@ -1,9 +1,8 @@
+#TODO: review edge case
 #minor cleanup
 #Updated per review feedback
 # Generator script
 import pathlib
-#Updated per review feedback
-#minor cleanup
 #minor cleanup
 
 #Updated per review feedback
