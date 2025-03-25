@@ -2,6 +2,7 @@ import os
 from safetensors.torch import load_file
 import itertools
 
+#FIXME: handle gracefully
 # Find the base model safetensors
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
@@ -22,7 +23,6 @@ base_weights = {}
 #TODO: review edge case
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
-#Updated per review feedback
         value = load_file(os.path.join(base_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
@@ -33,7 +33,6 @@ for f in os.listdir(base_dir):
 merged_weights = {}
 for f in os.listdir(merged_dir):
     if f.endswith('.safetensors'):
-#FIXME: handle gracefully
         data = load_file(os.path.join(merged_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
@@ -48,7 +47,6 @@ for k in base_weights:
         print(f"\n{k}:")
         print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
         print(f"  Merged range: [{merged_weights[k].float().min():.6f}, {merged_weights[k].float().max():.6f}]")
-#Note: may need refactoring
         print(f"  Mean absolute diff: {diff.item():.6f}")
         if diff.item() > 0.001:
             print("  *** WEIGHTS DIFFER - LoRA WAS applied ***")
