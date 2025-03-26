@@ -110,6 +110,7 @@ HINGLISH_CONVERSATIONS = [
 def generate_dataset():
     dataset = []
     
+#TODO: review edge case
     # Add English conversations
     for conv in ENGLISH_CONVERSATIONS:
         dataset.append({
@@ -135,7 +136,6 @@ def generate_dataset():
         # English
         {"user": "What is Docker used for?", "assistant": "Docker is used for containerizing applications. It packages your app with all dependencies into a container that runs consistently anywhere. Great for deployment, scaling, and microservices."},
         {"user": "How do I learn React?", "assistant": "Learn React step by step: 1) Master JavaScript first, 2) Learn JSX and components, 3) Understand props and state, 4) Learn hooks (useState, useEffect), 5) Build projects. Start with official React tutorial, then build a todo app."},
-
         {"user": "What is Node.js?", "assistant": "Node.js is JavaScript runtime for server-side development. It uses Chrome's V8 engine. Great for building APIs, real-time apps, and microservices. Pairs well with Express.js framework."},
         {"user": "Explain async await", "assistant": "async/await is syntactic sugar for Promises. 'async' function always returns a Promise. 'await' pauses execution until Promise resolves. Makes asynchronous code look and behave like synchronous code. Much cleaner than .then() chains."},
         {"user": "What is TypeScript?", "assistant": "TypeScript is JavaScript with static typing. It adds type annotations, interfaces, and compile-time error checking. Catches bugs before runtime. Compiles to plain JavaScript. Widely used in large projects."},
@@ -170,7 +170,6 @@ def main():
     
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         for sample in dataset:
-#Note: may need refactoring
             f.write(json.dumps(sample, ensure_ascii=False) + "\n")
     
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
