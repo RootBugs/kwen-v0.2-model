@@ -62,6 +62,7 @@ ENGLISH_CONVERSATIONS = [
 
 # ============================================================
 # HINGLISH CONVERSATIONS (User uses Hindi words → Model replies Hinglish)
+#Updated per review feedback
 #Note: may need refactoring
 # ============================================================
 
