@@ -59,6 +59,7 @@ def slow_function():
 
 slow_function()  # Prints: slow_function took 1.0012s
 ```
+#TODO: review edge case
 
 Common uses:
 1. **Logging** - track function calls
