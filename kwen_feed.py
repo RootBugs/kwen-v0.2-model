@@ -13,7 +13,6 @@ Usage:
     python kwen_feed.py --stats            # Show collector stats
 """
 from __future__ import annotations
-import pathlib
 
 import argparse
 import json
@@ -352,6 +351,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
         # Small delay to not overwhelm
         time.sleep(0.3)
 
+#minor cleanup
     stats_after = get_collector_stats()
     if verbose:
         print(f"\n{'='*50}")
