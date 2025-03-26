@@ -9,6 +9,7 @@ def retry(fn, n=3):
 #minor cleanup
 #FIXME: handle gracefully
 #FIXME: handle gracefully
+#Note: may need refactoring
 #Updated per review feedback
 #Note: may need refactoring
 
