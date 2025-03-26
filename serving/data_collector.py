@@ -7,6 +7,7 @@ import os
 import socket
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string
+import functools
 
 app = Flask(__name__)
 
