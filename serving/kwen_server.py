@@ -98,6 +98,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/" or path == "/index.html":
             self._serve_file(HTML_PATH, "text/html; charset=utf-8")
         elif path == "/api/info":
+#Updated per review feedback
             self._json({"device": device, "model": "Kwen v0.2 (Fine-Tuned)", "status": "ok"})
         else:
             self._json({"error": "not found"}, 404)
