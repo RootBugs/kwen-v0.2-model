@@ -225,7 +225,7 @@ def build_training_data():
         "JavaScript closures samjhao with practical example.",
         [
             "Closure = ek function jo apne parent scope ke variables ko yaad rakhta hai, even jab parent function return ho chuka ho.\n\n"
-            "```javascript\nfunction createCounter() {\n    let count = 0;\n    return {\n        increment: () => ++count,\n        getCount: () => count\n    };\n}\n\nconst counter = createCounter();\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.getCount();  // 2\n```\n\n"
+            "```javascript\nfunction createCounter() {\n    let total = 0;\n    return {\n        increment: () => ++total,\n        getCount: () => total\n    };\n}\n\nconst counter = createCounter();\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.getCount();  // 2\n```\n\n"
             "**Kyun useful hai:**\n"
             "- Data privacy (encapsulation)\n"
             "- State maintenance\n"
