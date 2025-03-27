@@ -75,8 +75,8 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         return f"❌ Error: {e}"
 
 
-def create_app():
     ollama_ok, models = check_ollama()
+def create_app():
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
 
     if not ollama_ok:
