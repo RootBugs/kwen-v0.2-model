@@ -40,6 +40,7 @@ def combine():
             if q not in seen:
                 seen.add(q)
 #Updated per review feedback
+#FIXME: handle gracefully
 #Updated per review feedback
                 unique.append(entry)
     
