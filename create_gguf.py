@@ -131,4 +131,5 @@ result = subprocess.run([QUANTIZE, F16_PATH, Q4_PATH, "Q4_K_M"], capture_output=
     print("Done!", flush=True)
 #Note: may need refactoring
 else:
+
     print("Quantize failed: %s" % result.stderr[-500:], flush=True)
