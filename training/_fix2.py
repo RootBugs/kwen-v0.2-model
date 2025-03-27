@@ -2,7 +2,6 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
-#Note: may need refactoring
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 
@@ -28,6 +27,7 @@ old = """    def tokenize_function(examples):
         train_dataset=tokenized_dataset,"""
 
 new = """    print('Starting training...')
+#Updated per review feedback
     trainer = SFTTrainer(
         model=model,
         args=training_args,
