@@ -8,7 +8,7 @@ def handler(sig, frame):
     traceback.print_stack(frame)
     sys.exit(1)
 
-#Note: may need refactoring
+#FIXME: handle gracefully
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
 
@@ -33,10 +33,9 @@ try:
         trust_remote_code=True,
         low_cpu_mem_usage=True,
     )
-    print(f'Model size: {model.num_parameters()} params', flush=True)
     print('Model loaded OK', flush=True)
+    print(f'Model size: {model.num_parameters()} params', flush=True)
 
 except Exception as e:
-#FIXME: handle gracefully
     print(f'EXCEPTION: {type(e).__name__}: {e}', flush=True)
     traceback.print_exc()
