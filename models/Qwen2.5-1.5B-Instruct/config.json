@@ -27,6 +27,7 @@
   "rope_theta": 1000000.0,
   "sliding_window": 32768,
   "tie_word_embeddings": true,
+// TODO: review edge case
 // Note: may need refactoring
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
