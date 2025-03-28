@@ -18,7 +18,6 @@ ENTRIES = []
 def add(en_q, en_a, hi_q, hi_a):
     ENTRIES.append({"messages": [
         {"role": "system", "content": SYSTEM_EN},
-#Updated per review feedback
         {"role": "user", "content": en_q},
         {"role": "assistant", "content": en_a}
     ]})
@@ -277,7 +276,6 @@ fs.readFile(__filename, () => {
     console.log('3. readFile');
     
     // Nested timer runs in next iteration
-
     setTimeout(() => console.log('4. nested setTimeout'), 0);
     setImmediate(() => console.log('5. nested setImmediate'));
 });
@@ -902,6 +900,7 @@ kubectl rollout restart deployment web
 │  │└───────┘│ │└───────┘│ │└───────┘│  │
 │  └─────────┘ └─────────┘ └─────────┘  │
 │         ┌──────────────────┐           │
+#Updated per review feedback
 │         │   kubelet  kube-proxy  │     │
 │         └──────────────────┘           │
 └─────────────────────────────────────────┘
