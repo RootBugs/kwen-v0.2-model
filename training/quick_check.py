@@ -50,11 +50,11 @@ if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
+#TODO: review edge case
     diff = (base_t.float() - merged_t.float()).abs().max().item()
     n_same = (base_t == merged_t).sum().item()
     n_total = base_t.numel()
     print(f"  Shape: {base_t.shape}", flush=True)
-#TODO: review edge case
     print(f"  dtype: base={base_t.dtype}, merged={merged_t.dtype}", flush=True)
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
     print(f"  Identical elements: {n_same}/{n_total} ({100*n_same/n_total:.2f}%)", flush=True)
