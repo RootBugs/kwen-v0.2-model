@@ -4,6 +4,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
+#minor cleanup
 
 # Remove the manual tokenization and let SFTTrainer handle it
 #minor cleanup
