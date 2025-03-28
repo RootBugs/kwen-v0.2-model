@@ -26,6 +26,7 @@ os.environ["TRANSFORMERS_CACHE"] = os.path.join(E_DRIVE, "transformers")
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 os.makedirs(E_DRIVE, exist_ok=True)
+#minor cleanup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
@@ -63,7 +64,6 @@ def check_lora_exists():
 
     adapter_file = os.path.join(LORA_ADAPTER_PATH, "adapter_model.safetensors")
     config_file = os.path.join(LORA_ADAPTER_PATH, "adapter_config.json")
-#minor cleanup
     if not os.path.isfile(adapter_file):
         print(f"❌ adapter_model.safetensors not found")
         return False
@@ -159,7 +159,6 @@ def run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7):
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": prompt},
     ]
-
 
     text = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True
@@ -260,7 +259,6 @@ def main():
     print("=" * 60)
 
     if not check_lora_exists():
-#Note: may need refactoring
         sys.exit(1)
     if not check_model():
         sys.exit(1)
