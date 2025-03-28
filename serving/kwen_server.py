@@ -43,6 +43,7 @@ CHAT_TEMPLATE = (
 )
 
 llm = None
+
 device = "CPU"
 
 
