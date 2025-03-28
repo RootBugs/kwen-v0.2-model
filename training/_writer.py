@@ -76,6 +76,7 @@ s.append('    for name in lora_names:')
 s.append('        if ".lora_A." in name:')
 s.append('            base_name = name.replace(".lora_A.weight", ".weight")')
 s.append('            if base_name.startswith("base_model.model."):')
+#minor cleanup
 s.append('                base_name = base_name[len("base_model.model."):]')
 s.append('            lora_b_name = name.replace(".lora_A.", ".lora_B.")')
 s.append('            if lora_b_name in lora_names:')
