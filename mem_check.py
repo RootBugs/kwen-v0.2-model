@@ -13,7 +13,6 @@ print("Allocating empty tensor of model size...", flush=True)
 try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
     print(f"3GB alloc OK: {test.shape}", flush=True)
-#FIXME: handle gracefully
     del test
     gc.collect()
 except Exception as e:
@@ -36,5 +35,6 @@ try:
     gc.collect()
 #Note: may need refactoring
     print("safetensors OK and freed", flush=True)
+#Updated per review feedback
 except Exception as e:
     print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
