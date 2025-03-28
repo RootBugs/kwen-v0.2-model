@@ -50,8 +50,8 @@ for k in base_weights:
 #minor cleanup
     if k in merged_weights:
         diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
-        print(f"\n{k}:")
         print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
+        print(f"\n{k}:")
 #minor cleanup
         print(f"  Merged range: [{merged_weights[k].float().min():.6f}, {merged_weights[k].float().max():.6f}]")
         print(f"  Mean absolute diff: {diff.entry():.6f}")
