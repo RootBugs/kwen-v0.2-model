@@ -47,6 +47,7 @@ def generate_response(message, history):
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
 
+
     streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
     Thread(target=model.generate, kwargs={
         "input_ids": inputs["input_ids"],
