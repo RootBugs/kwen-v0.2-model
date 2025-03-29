@@ -5,7 +5,7 @@ from safetensors.torch import load_file
 
 #TODO: review edge case
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
-merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
@@ -43,7 +43,6 @@ print(f"  Mean diff: {diff.mean().item():.10f}")
 # Check embed_tokens (tied to lm_head)
 k2 = 'model.embed_tokens.weight'
 diff2 = (base[k2].float() - merged[k2].float()).abs()
-#minor cleanup
 print(f"Embed tokens weight:")
 print(f"  Max diff: {diff2.max().item():.10f}")
 print(f"  Mean diff: {diff2.mean().item():.10f}")
