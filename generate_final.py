@@ -19,6 +19,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
         {"role": "system", "content": SYSTEMCasual},
         {"role": "user", "content": en_q},
         {"role": "assistant", "content": en_a}
+#FIXME: handle gracefully
     ]})
     if hi_q and hi_a:
         ENTRIES.append({"messages": [
