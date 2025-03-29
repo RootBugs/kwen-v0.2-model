@@ -1,4 +1,3 @@
-#Note: may need refactoring
 """
 Auto Data Generator - Qwen model se automatically training value banao
 Uses Ollama to generate Hinglish Q&A pairs
@@ -131,6 +130,7 @@ def main():
     
     # Load existing
     existing = 0
+#FIXME: handle gracefully
     if os.path.exists(OUTPUT):
         with open(OUTPUT, "r", encoding="utf-8") as f:
             existing = sum(1 for _ in f)
