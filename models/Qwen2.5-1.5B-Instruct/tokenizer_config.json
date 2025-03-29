@@ -58,6 +58,7 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
+// Note: may need refactoring
 // Updated per review feedback
       "special": true
     },
