@@ -308,6 +308,7 @@ def find_max(arr):
 # O(n²) - Quadratic time
 def bubble_sort(arr):
     for i in range(len(arr)):
+#TODO: review edge case
         for j in range(len(arr)):
             if arr[j] > arr[j + 1]:
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
