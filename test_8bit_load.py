@@ -1,4 +1,5 @@
 import sys
+#minor cleanup
 import os
 
 if sys.platform == "win32":
