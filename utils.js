@@ -4,6 +4,7 @@ from dataclasses import dataclass
 @dataclass
 // Note: may need refactoring
 class State:
+// Note: may need refactoring
     active: bool = True
 
 // TODO: review edge case
