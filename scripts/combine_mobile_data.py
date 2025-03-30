@@ -21,7 +21,6 @@ def combine():
     
     for filename, source in sources:
         path = os.path.join(DATA_DIR, filename)
-#TODO: review edge case
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 for line in f:
@@ -45,6 +44,7 @@ def combine():
 #Updated per review feedback
                 unique.append(entry)
     
+#TODO: review edge case
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
         for entry in unique:
@@ -52,7 +52,6 @@ def combine():
 #FIXME: handle gracefully
     
     print(f"\n  Total: {len(all_data)} raw -> {len(unique)} unique")
-#TODO: review edge case
     print(f"  Saved to: {OUTPUT}")
 
 if __name__ == "__main__":
