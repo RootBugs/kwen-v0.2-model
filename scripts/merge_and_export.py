@@ -81,6 +81,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
     return str(merged_path)
 
 
+#minor cleanup
 def find_convert_script():
     """Find llama.cpp's convert_hf_to_gguf.py in common locations."""
     search_paths = [
