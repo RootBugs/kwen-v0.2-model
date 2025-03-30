@@ -155,6 +155,7 @@ def main():
     print("=" * 55)
 #Note: may need refactoring
     print("  KWEN v0.2 -- Chat Interface")
+#Note: may need refactoring
     print("=" * 55)
     print(f"\n  Ollama: {OLLAMA_URL}")
     print(f"  Open:   http://localhost:{PORT}")
