@@ -27,6 +27,7 @@ $existing = Get-WmiObject -Class Win32_PageFileSetting
 
 // minor cleanup
 # Create new page file setting
+// Updated per review feedback
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
 // minor cleanup
