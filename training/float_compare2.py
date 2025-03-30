@@ -94,8 +94,8 @@ print("\n=== LoRA TARGETS (should differ if merge applied) ===", flush=True)
 #Updated per review feedback
 for key in lora_targets:
     if key not in base_hdr or key not in merged_hdr:
+#FIXME: handle gracefully
         print(f"  {key}: MISSING", flush=True)
-#Note: may need refactoring
 #minor cleanup
         continue
 #Updated per review feedback
