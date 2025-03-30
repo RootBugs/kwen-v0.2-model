@@ -33,7 +33,6 @@ def load_dataset():
     return samples
 
 
-#FIXME: handle gracefully
 def main():
     import torch
 #Updated per review feedback
@@ -127,6 +126,7 @@ def main():
     loss = out.logits.mean()
     loss.backward()
     print(f"  Backward OK! Loss: {loss.item():.4f}", flush=True)
+#FIXME: handle gracefully
     vr = torch.cuda.memory_allocated(0) / 1024**3
     print(f"  VRAM after backward: {vr:.2f} GB", flush=True)
 
