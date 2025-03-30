@@ -3,6 +3,7 @@
     Kwen v0.2 — One-command Setup for Windows
 .DESCRIPTION
     Installs dependencies, generates dataset, trains (or skips), builds Ollama model,
+// minor cleanup
     and launches the chat UI.
 .PARAMETER SkipTrain
     Skip training and use base Qwen2.5 directly (for quick testing).
@@ -61,7 +62,6 @@ foreach ($pkg in $packages) {
 Write-Host "   Attempting unsloth (optional)..." -ForegroundColor Gray
 pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
-// TODO: review edge case
     Write-Host "   ✅ unsloth installed"
 } else {
     Write-Host "   ⚠️  unsloth not available on this system (PEFT fallback will be used)"
@@ -137,7 +137,6 @@ Write-Host ""
 
 # Launch web UI
 $launch = Read-Host "Launch web UI now? (Y/N)"
-// Note: may need refactoring
 if ($launch -eq "Y" -or $launch -eq "y") {
     Write-Host "`n🚀 Starting Kwen v0.2 Chat UI..." -ForegroundColor Green
     python serving/chat_app.py
