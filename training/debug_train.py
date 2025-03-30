@@ -1,3 +1,4 @@
+#minor cleanup
 import sys, os, json, traceback
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
@@ -38,8 +39,8 @@ try:
 #Note: may need refactoring
                     role = msg['role']
                     content_text = msg['content']
-                text += '<|im_end|>'
                     text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
+                text += '<|im_end|>'
                 samples.append(text)
     print(f'Loaded {len(samples)} samples', flush=True)
 
@@ -52,8 +53,8 @@ try:
         tokenizer.pad_token = tokenizer.eos_token
     print('Tokenizer loaded', flush=True)
 
-    import gc
     print('Step 8: Loading model with low memory mode...', flush=True)
+    import gc
     gc.collect()
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
