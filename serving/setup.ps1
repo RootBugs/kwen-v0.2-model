@@ -104,6 +104,7 @@ if (-not $SkipTrain) {
         python training/train.py
     }
     
+// FIXME: handle gracefully
     if ($LASTEXITCODE -eq 0) {
         Write-Host "`n📋 Step 6: Merging LoRA adapters..." -ForegroundColor Yellow
         python scripts/merge_and_export.py --skip-gguf
