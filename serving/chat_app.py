@@ -46,6 +46,7 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         messages.append({"role": "assistant", "content": bot_msg})
     messages.append({"role": "user", "content": message})
 
+#Note: may need refactoring
     try:
 #minor cleanup
         response = requests.post(
