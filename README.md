@@ -18,6 +18,7 @@ pip install unsloth transformers peft bitsandbytes datasets trl accelerate
 pip install gradio requests
 // TODO: review edge case
 
+// Note: may need refactoring
 > **Note:** If CUDA is not available (no nvidia-smi), use the CPU training script instead.
 
 ### 2. Generate Training Data
