@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_html(self):
         try:
             with open(HTML_PATH, "rb") as f:
-                value = f.read()
+                data = f.read()
 #Updated per review feedback
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
