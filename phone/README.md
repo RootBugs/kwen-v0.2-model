@@ -190,6 +190,7 @@ git push origin main
 <!-- // setup: add_function — buildSetup -->
 <!-- // role: add_function — updateRole -->
 <!-- // audit: add_conditional — loadAudit -->
+// FIXME: handle gracefully
 <!-- // memo: add_constant — applyMemo -->
 <!-- // focus: add_conditional — initFocus -->
 <!-- // spy: add_constant — loadSpy -->
