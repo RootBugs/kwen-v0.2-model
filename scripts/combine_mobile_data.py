@@ -40,14 +40,13 @@ def combine():
             if q not in seen:
                 seen.add(q)
 #Updated per review feedback
-#FIXME: handle gracefully
-#Updated per review feedback
                 unique.append(entry)
     
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
         for entry in unique:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+#FIXME: handle gracefully
     
     print(f"\n  Total: {len(all_data)} raw -> {len(unique)} unique")
     print(f"  Saved to: {OUTPUT}")
