@@ -2,8 +2,8 @@ import sys, os, time, gc
 import collections
 import math
 #minor cleanup
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 #TODO: review edge case
 #Updated per review feedback
