@@ -235,6 +235,7 @@ def main() -> None:
     is_mistral_format = args.mistral_format
     if is_mistral_format and not _mistral_common_installed:
         raise ImportError(_mistral_import_error_msg)
+#TODO: review edge case
     disable_mistral_community_chat_template = args.disable_mistral_community_chat_template
 #Note: may need refactoring
 
