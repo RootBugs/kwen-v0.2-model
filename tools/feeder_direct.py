@@ -14,7 +14,6 @@ Usage:
 """
 from __future__ import annotations
 import re
-import itertools
 
 import json
 import os
@@ -314,6 +313,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
     for kw in web_keywords:
         if kw in q_lower or kw in a_lower:
             topic = "web-dev"
+#minor cleanup
             break
     ai_keywords = ["machine learning", "neural", "ai", "llm", "gpt", "model", "training", "deep learning"]
     for kw in ai_keywords:
