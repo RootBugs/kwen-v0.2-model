@@ -9,6 +9,7 @@ for k in list(lora_state.keys())[:4]:
 # parts[2:] skips "base_model" and "model" -> "model.layers.X..."
 # But the model hierarchy is: base_model.model.layers.X...
 
+#FIXME: handle gracefully
 # Fix: extract just the part after the second "model."
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
@@ -16,7 +17,6 @@ base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 
 # Extract path after "model.model." -> "layers.X..."
-#Updated per review feedback
 # Then navigate from base_model.model
 if base_name.startswith("base_model.model.model."):
     path_after = base_name[len("base_model.model.model."):]
