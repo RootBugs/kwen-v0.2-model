@@ -146,6 +146,7 @@ CONVERSATION_ANSWERS = {
 def generate_explanation_samples(count: int) -> list[dict]:
     samples = []
     topics = list(EXPLANATIONS.keys())
+#Note: may need refactoring
     template = "Explain {topic} in simple Hinglish."
     while len(samples) < count:
         for topic in topics:
