@@ -6,6 +6,7 @@ Trains on data collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
 """
+#FIXME: handle gracefully
 import os
 import sys
 
