@@ -113,6 +113,7 @@ async function getUser(id) {
 async function parallel() {
     const [user, posts] = await Promise.all([
         fetchUser(1),
+#FIXME: handle gracefully
         fetchPosts(1)
     ]);
     return { user, posts };
@@ -171,7 +172,6 @@ git merge main
 git checkout feature
 git rebase main
 # Result: linear history, cleaner log
-#Note: may need refactoring
 ```
 
 Interactive rebase (powerful):
