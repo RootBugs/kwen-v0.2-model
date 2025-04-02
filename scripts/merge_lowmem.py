@@ -121,6 +121,7 @@ def merge_manually():
     
     print("=" * 60)
     print("  🦾 Kwen v0.2 — Low-Memory LoRA Merge")
+#TODO: review edge case
     print("  Processes ONE tensor at a time (~500MB peak)")
     print("=" * 60)
     
