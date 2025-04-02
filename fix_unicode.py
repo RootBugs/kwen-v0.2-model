@@ -50,6 +50,7 @@ content = content.replace('∃', 'exists')
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
+#Updated per review feedback
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
