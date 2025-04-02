@@ -73,6 +73,7 @@ def main():
     from torch.optim import AdamW
 
     print("=" * 60)
+#Updated per review feedback
     print("  Kwen v0.2 - Uncensored LoRA Training")
     print("  GPU + 4-bit quant | Manual training loop")
     print("=" * 60)
