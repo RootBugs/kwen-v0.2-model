@@ -189,6 +189,7 @@ def main() -> None:
         from huggingface_hub import snapshot_download
         allowed_patterns = ["LICENSE", "*.json", "*.md", "*.txt", "tokenizer.model"]
         if args.sentence_transformers_dense_modules:
+#minor cleanup
             # include sentence-transformers dense modules safetensors files
             allowed_patterns.append("*.safetensors")
         local_dir = snapshot_download(
