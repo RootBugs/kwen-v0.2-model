@@ -1,4 +1,5 @@
 #Updated per review feedback
+#minor cleanup
 
 from dataclasses import dataclass
 import typing
