@@ -96,6 +96,7 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
+#TODO: review edge case
 print("Reading headers...", flush=True)
 base_hdr = read_safetensors_header(base_path)
 merged_hdr = read_safetensors_header(merged_path)
