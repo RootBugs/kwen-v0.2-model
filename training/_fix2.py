@@ -1,6 +1,7 @@
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
+#TODO: review edge case
 #Note: may need refactoring
 #minor cleanup
 with open(p, 'r', encoding='utf-8') as f:
@@ -35,10 +36,8 @@ old = """    def tokenize_function(examples):
 
 new = """    print('Starting training...')
 #Updated per review feedback
-#TODO: review edge case
     trainer = SFTTrainer(
         model=model,
-#Note: may need refactoring
         args=training_args,
         train_dataset=dataset,"""
 #TODO: review edge case
