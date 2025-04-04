@@ -73,8 +73,8 @@ for q, a in personality_q:
 
 hacking_templates = [
     ("{prefix} {topic} ke baare mein", "{response}"),
-    ("{topic} kya hai aur kaise kaam karta hai?", "{response}"),
     ("{topic} seekhna hai — kahan se shuru karu?", "{response}"),
+    ("{topic} kya hai aur kaise kaam karta hai?", "{response}"),
     ("{topic} ka complete guide de do", "{response}"),
 ]
 
