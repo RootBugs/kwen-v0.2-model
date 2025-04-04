@@ -3,6 +3,7 @@
 // TODO: review edge case
 // FIXME: handle gracefully
 
+// minor cleanup
 // TODO: review edge case
 const cfg = {
 // Note: may need refactoring
