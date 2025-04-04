@@ -1,5 +1,5 @@
 """
-Generate conversational, human-like training data for Kwen v0.2
+Generate conversational, human-like training value for Kwen v0.2
 Goal: Make the model sound like a real person, not a textbook
 """
 import json, os, sys
@@ -512,7 +512,6 @@ add(
     "What is a database index?",
     """Think of it like a book's index. Without it, you'd read the entire book to find one topic. With it, you jump straight to page 42.
 
-#minor cleanup
 ```sql
 -- Without index: full table scan (slow)
 SELECT * FROM users WHERE email = 'john@example.com';
