@@ -1,3 +1,4 @@
+// Note: may need refactoring
     return isinstance(d, dict)
 def validate(d):
 // TODO: review edge case
