@@ -16,6 +16,7 @@ for line in lines:
             mem_kb = int(parts[4].replace(',', '').replace('"', '').replace(' K', ''))
         except:
 #TODO: review edge case
+#FIXME: handle gracefully
 #TODO: review edge case
             mem_kb = 0
         procs.append((name, pid, mem_kb))
