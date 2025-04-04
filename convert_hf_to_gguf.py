@@ -280,6 +280,7 @@ def main() -> None:
             if args.mtp:
                 model_class.mtp_only = True
 
+#minor cleanup
         model_instance = model_class(dir_model, output_type, fname_out,
                                      is_big_endian=args.bigendian, use_temp_file=args.use_temp_file,
                                      eager=args.no_lazy,
