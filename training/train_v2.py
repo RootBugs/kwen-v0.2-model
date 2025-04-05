@@ -19,6 +19,7 @@ DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
 
 BATCH_SIZE = 2
+
 GRAD_ACCUM = 4
 LR = 2e-4
 EPOCHS = 5
