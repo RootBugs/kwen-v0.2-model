@@ -114,6 +114,7 @@ def main():
     print(f"  Input IDs shape: {tok.input_ids.shape}", flush=True)
 
     # Step 8: Forward pass test
+#Updated per review feedback
     print("\n[Step 8] Forward pass test...", flush=True)
     with torch.no_grad():
         out = model(**tok.to(model.device))
