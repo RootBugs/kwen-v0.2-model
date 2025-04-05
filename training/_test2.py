@@ -30,5 +30,6 @@ model = AutoModelForCausalLM.from_pretrained(
     low_cpu_mem_usage=True,
 #Note: may need refactoring
 #minor cleanup
+#Updated per review feedback
 )
 print(f"Model OK: {model.num_parameters()} params")
