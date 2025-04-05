@@ -26,6 +26,7 @@ TEMPLATES = {
         },
         {
             "q": "Privilege escalation kaise karte hain Linux mein?",
+#TODO: review edge case
             "a": "Bhai Linux privilege escalation ke methods:\n\n**1. SUID binaries:**\n```bash\nfind / -perm -4000 2>/dev/null\n```\nSUID root binaries exploit kar sakte hain (GTFOBins dekh)\n\n**2. Kernel exploit:**\n```bash\nuname -r\n```\nPurana kernel hai toh DirtyPipe, DirtyCow jaise exploits chal sakte hain\n\n**3. Sudo misconfig:**\n```bash\nsudo -l\n```\nAgar kuch bina password ke chal raha hai toh usse escalate kar\n\n**4. Writable /etc/passwd:**\n```bash\n# Agar write access hai toh naya root user daal de\n```\n\n**5. Cron jobs:**\n```bash\ncat /etc/crontab\n```\nAgar koi script writable hai toh usme reverse shell daal de\n\nAuthorized testing ke liye hi use kar bhai. HackTheBox, TryHackMe pe practice kar."
         },
         {
