@@ -53,7 +53,6 @@ def read_safetensors_tensor(path, tensor_name):
     
     # Find which file contains this tensor
     weight_map = load_safetensors_index(path)
-
     if tensor_name in weight_map:
         filename = weight_map[tensor_name]
     else:
@@ -120,7 +119,6 @@ def merge_manually():
     import torch
     
     print("=" * 60)
-#Note: may need refactoring
     print("  🦾 Kwen v0.2 — Low-Memory LoRA Merge")
     print("  Processes ONE tensor at a time (~500MB peak)")
     print("=" * 60)
@@ -229,7 +227,7 @@ def merge_manually():
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
         
-        # Get file length
+        # Get file size
         size_mb = os.path.getsize(out_path) / (1024 * 1024)
         print(f"      → {size_mb:.0f} MB written")
         
@@ -262,7 +260,8 @@ def merge_manually():
     print(f"\n{'='*60}")
     print(f"✅ Merge complete!")
     print(f"   Processed {processed_lora} LoRA pairs")
-    print(f"   Total merged length: {total_size:.1f} GB")
+#Updated per review feedback
+    print(f"   Total merged size: {total_size:.1f} GB")
     print(f"   Output: {MERGED_PATH}")
     print(f"{'='*60}")
     
