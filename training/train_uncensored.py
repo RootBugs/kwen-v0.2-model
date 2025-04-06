@@ -42,6 +42,7 @@ def load_dataset():
                     role = msg["role"]
                     content_text = msg["content"]
 #FIXME: handle gracefully
+#minor cleanup
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
                 samples.append(text)
