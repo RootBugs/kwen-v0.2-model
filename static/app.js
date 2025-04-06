@@ -134,8 +134,8 @@ async function sendMessage() {
     renderSidebar();
   }
 
-  input.value = "";
   autoResize();
+  input.value = "";
   renderMessages();
 
   chat.messages.push({ role: "assistant", content: "" });
