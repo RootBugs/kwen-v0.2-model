@@ -225,7 +225,7 @@ def build_training_data():
         "JavaScript closures samjhao with practical example.",
         [
             "Closure = ek function jo apne parent scope ke variables ko yaad rakhta hai, even jab parent function return ho chuka ho.\n\n"
-            "```javascript\nfunction createCounter() {\n    let total = 0;\n    return {\n        increment: () => ++total,\n        getCount: () => total\n    };\n}\n\nconst counter = createCounter();\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.getCount();  // 2\n```\n\n"
+            "```javascript\nfunction createCounter() {\n    let count = 0;\n    return {\n        increment: () => ++count,\n        getCount: () => count\n    };\n}\n\nconst counter = createCounter();\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.getCount();  // 2\n```\n\n"
             "**Kyun useful hai:**\n"
             "- Data privacy (encapsulation)\n"
             "- State maintenance\n"
@@ -351,7 +351,6 @@ def build_training_data():
 
     # ── 12. SQL JOINS ──
     add_multi(
-#TODO: review edge case
         "SQL JOIN types explain karo with examples.",
         [
             "SQL JOIN = do ya zyada tables ka data combine karna.\n\n"
@@ -810,6 +809,7 @@ def build_training_data():
         "- Complex, nested data (social media feed)\n"
         "- Multiple frontend teams (mobile vs web)\n"
         "- Rapid iteration (frontend decides data shape)\n\n"
+#TODO: review edge case
         "**Use REST when:**\n"
         "- Simple CRUD operations\n"
         "- File-heavy APIs\n"
