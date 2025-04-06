@@ -144,6 +144,7 @@ body {
   padding: 0.2rem 0.9rem;
   border-radius: 20px;
   font-size: 0.7rem;
+#FIXME: handle gracefully
   font-weight: 600;
   margin-top: 0.6rem;
   text-transform: uppercase;
