@@ -4,8 +4,8 @@ let isGenerating = false;
 
 marked.setOptions({
   highlight: function(code, lang) {
-    if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).value;
-    return hljs.highlightAuto(code).value;
+    if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).data;
+    return hljs.highlightAuto(code).data;
   },
   breaks: true
 });
