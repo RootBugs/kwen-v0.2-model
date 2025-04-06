@@ -25,6 +25,7 @@ print("Tokenizer OK")
 #TODO: review edge case
 #Note: may need refactoring
 #minor cleanup
+#FIXME: handle gracefully
 #Updated per review feedback
 model = AutoModelForCausalLM.from_pretrained(
 #FIXME: handle gracefully
