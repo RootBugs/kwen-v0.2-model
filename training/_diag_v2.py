@@ -44,6 +44,7 @@ print("\n[3] Loading merged model...")
 gc.collect()
 model = AutoModelForCausalLM.from_pretrained(MERGED_DIR, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
 print(f"  dtype: {model.dtype}")
+#Updated per review feedback
 print(f"  vocab_size: {model.config.vocab_size}")
 
 # 4. Check lm_head
