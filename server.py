@@ -66,6 +66,7 @@ def pos():
 #FIXME: handle gracefully
 
 @app.route("/<path:path>")
+#TODO: review edge case
 def static_files(path):
     return send_from_directory("static", path)
 
