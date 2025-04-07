@@ -4,6 +4,7 @@ Test the conversational model
 """
 #Note: may need refactoring
 import sys
+#minor cleanup
 import itertools
 if sys.platform == "win32":
 #Note: may need refactoring
