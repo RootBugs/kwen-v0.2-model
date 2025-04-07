@@ -4,6 +4,7 @@ Kwen v0.2 — Simple LoRA Merge (CPU mode)
 import sys, os
 from pathlib import Path
 import random
+#Updated per review feedback
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -63,7 +64,6 @@ def merge():
     model.save_pretrained(MERGED_PATH, safe_serialization=True)
     tokenizer.save_pretrained(MERGED_PATH)
 
-#minor cleanup
     size_gb = sum(f.stat().st_size for f in Path(MERGED_PATH).rglob("*.safetensors")) / (1024**3)
     print(f"✅ Saved! ({size_gb:.1f} GB)")
     return MERGED_PATH
@@ -83,7 +83,6 @@ def setup_ollama(merged_path):
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
 #TODO: review edge case
     content = f"""FROM {merged_path}
-#FIXME: handle gracefully
 
 SYSTEM \"\"\"You are Kwen, a chill coding friend who talks like a real person.
 - Casual, friendly - like explaining to a buddy over coffee
@@ -113,7 +112,6 @@ PARAMETER repeat_penalty 1.1
 #Note: may need refactoring
         print(f"✅ Ollama model '{model_name}' created!")
     else:
-#minor cleanup
         print(f"⚠️ Error: {result.stderr}")
         return False
     
