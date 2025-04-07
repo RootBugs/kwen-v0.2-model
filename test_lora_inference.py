@@ -209,6 +209,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
         gc.collect()
         torch.cuda.empty_cache()
 
+
     print(f"\n{'=' * 70}")
     print("✅ Inference test complete!")
 
