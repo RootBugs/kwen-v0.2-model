@@ -40,6 +40,7 @@ try:
 #Note: may need refactoring
         device_map="cpu",
 #minor cleanup
+
         low_cpu_mem_usage=True,
     )
     print("Model loaded successfully!")
