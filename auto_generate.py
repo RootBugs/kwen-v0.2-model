@@ -143,6 +143,7 @@ def main():
         with open(OUTPUT, "r", encoding="utf-8") as f:
             existing = sum(1 for _ in f)
     
+#Note: may need refactoring
     # Append
     with open(OUTPUT, "a", encoding="utf-8") as f:
         for s in samples:
