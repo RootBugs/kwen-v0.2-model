@@ -1,7 +1,6 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
 import numpy as np
-import math
 
 def read_safetensors_header(path):
     with open(path, "rb") as f:
@@ -38,14 +37,13 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     same_bytes = (base_bytes == merged_bytes)
     
     # If both are 16-bit floats, also compare as values
-    dtype_map = {"BF16": np.uint16, "F16": np.float16, "F32": np.float32}
     # BF16 = numpy uint16, F16 = numpy float16
+    dtype_map = {"BF16": np.uint16, "F16": np.float16, "F32": np.float32}
     
     if base_dtype in dtype_map and merged_dtype in dtype_map:
         # BF16→F16: the bytes are different by definition even if values are "the same"
         # We need to convert to float32 for comparison
         if base_dtype == "BF16" and merged_dtype == "F16":
-#FIXME: handle gracefully
             # Convert BF16 to float32: BF16 is upper 16 bits of float32
             base_arr = np.frombuffer(base_bytes, dtype=np.uint16)
             # BF16→F32: shift left 16 bits
@@ -96,7 +94,6 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
-#TODO: review edge case
 print("Reading headers...", flush=True)
 base_hdr = read_safetensors_header(base_path)
 merged_hdr = read_safetensors_header(merged_path)
@@ -105,6 +102,7 @@ merged_hdr = read_safetensors_header(merged_path)
 test_keys = [
     "model.norm.weight",          # small (1536 elements)
     "model.layers.0.self_attn.q_proj.weight",  # LoRA target
+#Updated per review feedback
     "model.layers.13.self_attn.q_proj.weight", # LoRA target (middle layer)
     "model.embed_tokens.weight",  # should NOT change
     "lm_head.weight",             # tied, should be in merged too? Check
