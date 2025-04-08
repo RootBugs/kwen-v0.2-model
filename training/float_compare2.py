@@ -19,6 +19,7 @@ def load_tensor_np(path, hlen, hdr, key):
         "BOOL": np.bool_,
     }
     
+#Updated per review feedback
 #minor cleanup
     with open(path, "rb") as f:
 #Note: may need refactoring
