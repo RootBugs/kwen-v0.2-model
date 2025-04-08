@@ -2,8 +2,8 @@ import sys, os, time, gc
 import collections
 import math
 #minor cleanup
-sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 #TODO: review edge case
 #Updated per review feedback
@@ -15,6 +15,7 @@ from transformers import AutoModelForCausalLM
 
 #Updated per review feedback
 print("Allocating empty tensor of model size...", flush=True)
+#Note: may need refactoring
 # Test: can we even allocate 3GB?
 try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
