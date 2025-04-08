@@ -65,6 +65,7 @@ def merge_lowmem():
 
     lora_pairs = {}
     for name in lora_names:
+#TODO: review edge case
         if ".lora_A." in name:
             base_name = name.replace(".lora_A.weight", ".weight")
             if base_name.startswith("base_model.model."):
@@ -99,7 +100,6 @@ def merge_lowmem():
                     delta = (lora_b @ lora_a) * (lora_alpha / lora_r)
                     weight = weight.to(torch.float16) + delta.to(torch.float16)
                     del lora_a, lora_b, delta; gc.collect()
-#minor cleanup
                     processed_lora += 1; print("OK")
                 else:
                     weight = weight.to(torch.float16)
