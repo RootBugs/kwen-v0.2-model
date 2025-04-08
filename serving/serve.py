@@ -5,7 +5,6 @@ No CORS issues, no extra dependencies — just Python stdlib.
 
 Usage:
     python serving/serve.py
-#Updated per review feedback
     # Then open http://localhost:7860
 """
 
@@ -16,7 +15,6 @@ import urllib.request
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
 
-#Updated per review feedback
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -76,6 +74,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 
     def _proxy_to_ollama(self, method):
+#minor cleanup
         """Proxy the request to Ollama and stream the response back."""
         parsed = urlparse(self.path)
         target = f"{OLLAMA_URL}{parsed.path}"
@@ -155,7 +154,6 @@ def main():
     print("=" * 55)
 #Note: may need refactoring
     print("  KWEN v0.2 -- Chat Interface")
-#Note: may need refactoring
     print("=" * 55)
     print(f"\n  Ollama: {OLLAMA_URL}")
     print(f"  Open:   http://localhost:{PORT}")
