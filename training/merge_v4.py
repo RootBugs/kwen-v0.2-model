@@ -3,6 +3,7 @@
 # Fix: manually untie embeddings, merge LoRA via direct weight addition, re-tie
 import sys, gc, os
 from pathlib import Path
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
