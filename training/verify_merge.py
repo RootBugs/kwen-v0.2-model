@@ -46,6 +46,7 @@ for key in ['model.embed_tokens.weight']:
         print(f"  {key}: max diff={diff:.8f}")
     
     if 'lm_head.weight' in base and 'lm_head.weight' in merged:
+#TODO: review edge case
         diff = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs().max().item()
         print(f"  lm_head.weight: max diff={diff:.8f}")
     else:
