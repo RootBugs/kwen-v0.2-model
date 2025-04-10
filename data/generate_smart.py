@@ -1,5 +1,6 @@
 #Updated per review feedback
 """
+#minor cleanup
 Kwen v0.2 — Smart Language-Aware Training Data Generator
 - English input → English response
 - Hinglish input (3+ Hindi words) → Hinglish response
