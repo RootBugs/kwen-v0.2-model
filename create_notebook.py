@@ -76,6 +76,7 @@ notebook['cells'].append({
         'if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token\n',
         'model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)\n',
         'model = get_peft_model(model, LoraConfig(\n',
+
         '    r=8, lora_alpha=16,\n',
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
