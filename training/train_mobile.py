@@ -6,12 +6,10 @@ Uses same config as train.py but with mobile dataset
 import os
 import sys
 
-#minor cleanup
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-#FIXME: handle gracefully
 # Reuse existing training infrastructure
 from train import (
     MODEL_NAME, LOCAL_MODEL_PATH, LORA_R, LORA_ALPHA, TARGET_MODULES,
@@ -25,7 +23,6 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-mobile")
 
 def main():
     if not os.path.exists(MOBILE_DATASET):
-#TODO: review edge case
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
         print("Run: python scripts/combine_mobile_data.py first!")
         return
@@ -40,3 +37,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+#FIXME: handle gracefully
