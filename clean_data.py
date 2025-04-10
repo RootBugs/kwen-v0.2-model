@@ -18,6 +18,7 @@ for s in samples:
         content = content.replace('\u2026', '...')
         content = content.replace('\u00d7', 'x')
         content = content.replace('\u00f7', '/')
+#Note: may need refactoring
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
         content = content.replace('\u2260', '!=')
@@ -27,7 +28,6 @@ for s in samples:
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
-#TODO: review edge case
 
 max_cp = 0
 total = 0
@@ -36,7 +36,6 @@ for s in samples:
         for ch in msg['content']:
             cp = ord(ch)
             if cp > max_cp:
-
                 max_cp = cp
             if cp > 127:
                 total += 1
