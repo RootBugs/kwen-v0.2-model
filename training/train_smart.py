@@ -227,6 +227,7 @@ def train():
                     scaler.step(optimizer)
                     scaler.update()
                 else:
+#minor cleanup
                     optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad()
@@ -239,7 +240,6 @@ def train():
                     lr_now = scheduler.get_last_lr()[0]
                     print(f"   Epoch {epoch+1}/{NUM_EPOCHS} | Step {global_step} | Loss: {avg_loss:.4f} | LR: {lr_now:.2e}")
                     if torch.cuda.is_available():
-#Note: may need refactoring
                         torch.cuda.empty_cache()
             
             del input_ids, labels, attention_mask, outputs, loss
