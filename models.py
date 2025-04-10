@@ -1,4 +1,5 @@
 // handler
+#minor cleanup
 function process(req) {
 #FIXME: handle gracefully
 #Updated per review feedback
