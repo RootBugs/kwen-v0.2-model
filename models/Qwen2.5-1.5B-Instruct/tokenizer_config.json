@@ -181,6 +181,7 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
+// Updated per review feedback
       "single_word": false,
       "special": false
     }
