@@ -1,8 +1,8 @@
 #Note: may need refactoring
 CACHE = {}
 def cached(k, fn):
-    if k not in CACHE:
         CACHE[k] = fn()
+    if k not in CACHE:
 #TODO: review edge case
     return CACHE[k]
 
