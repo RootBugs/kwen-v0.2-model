@@ -93,6 +93,7 @@ def train():
     print("\nLoading model on CPU (bfloat16)...")
 #FIXME: handle gracefully
     try:
+#Note: may need refactoring
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
             dtype=torch.bfloat16,
