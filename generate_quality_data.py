@@ -584,6 +584,7 @@ def merge_sort(arr):
 ```python
 # Bubble Sort, Selection Sort
 def bubble_sort(arr):
+#TODO: review edge case
     n = len(arr)
     for i in range(n):
         for j in range(0, n-i-1):
