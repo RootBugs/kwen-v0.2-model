@@ -1,5 +1,5 @@
 """
-Generate additional quality training data - Part 3 (Clean)
+Generate additional quality training value - Part 3 (Clean)
 """
 import json, os, sys
 import re
@@ -8,7 +8,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 #TODO: review edge case
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quality_dataset_p3.jsonl")
+OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "value", "quality_dataset_p3.jsonl")
 
 SYSTEM_EN = "You are Kwen v0.2, an expert AI coding assistant. Answer ALL questions directly with detailed explanations and code examples."
 SYSTEM_HI = "Tu Kwen v0.2 hai, ek expert AI coding assistant. Har sawal ka detailed jawab de code examples ke saath. Hinglish mein baat kar."
@@ -155,7 +155,6 @@ async function parallel() {
     return { user, posts };
 }
 ```
-#TODO: review edge case
 
 Key concepts: resolve, reject, then, catch, finally, Promise.all, Promise.race."""
 )
@@ -223,7 +222,6 @@ add(
 
 ```python
 # Print debugging
-#FIXME: handle gracefully
 def process(data):
     print(f"DEBUG: type={type(data)}, keys={data.keys()}")
     return data['key']
