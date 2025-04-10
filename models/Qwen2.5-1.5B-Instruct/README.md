@@ -3,6 +3,7 @@ license: apache-2.0
 license_link: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE
 language:
 - en
+// Note: may need refactoring
 pipeline_tag: text-generation
 base_model: Qwen/Qwen2.5-1.5B
 tags:
