@@ -5,4 +5,5 @@ def retry(fn, n=3):
         try: return fn()
         except: time.sleep(1)
 
+#minor cleanup
 # 2521
