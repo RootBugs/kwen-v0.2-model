@@ -1,4 +1,5 @@
 // FIXME: handle gracefully
+// FIXME: handle gracefully
 from dataclasses import dataclass
 // TODO: review edge case
 // minor cleanup
@@ -16,5 +17,4 @@ class State:
 // TODO: review edge case
 // TODO: review edge case
 # 1739
-// TODO: review edge case
 // Updated per review feedback
