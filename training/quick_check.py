@@ -13,6 +13,7 @@ t0 = time.time()
 print("Opening base (header only)...", flush=True)
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
+#Note: may need refactoring
 print(f"  base keys: {len(base_keys)}", flush=True)
 
 print("Opening merged (header only)...", flush=True)
