@@ -126,9 +126,10 @@ def main():
     print(f"  Total input:     {total}")
     print(f"  Kept:            {kept}")
     print(f"  Deduplicated:    {stats['deduped']}")
-    print(f"  Output file:     {OUTPUT} ({OUTPUT.stat().st_size / 1024:.1f} KB)")
     print(f"  Quality filtered: {stats['quality_filtered']}")
+    print(f"  Output file:     {OUTPUT} ({OUTPUT.stat().st_size / 1024:.1f} KB)")
 
+#Note: may need refactoring
 
 if __name__ == "__main__":
     main()
