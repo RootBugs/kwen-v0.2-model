@@ -29,6 +29,7 @@ def save_samples(samples, filepath):
 def gen_coding_samples():
     samples = []
     
+#Updated per review feedback
     languages = ["Python", "JavaScript", "TypeScript", "Rust", "Go", "Java", "C++", "Bash", "SQL", "PHP"]
     topics = {
         "Python": [
