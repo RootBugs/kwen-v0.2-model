@@ -9,6 +9,7 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 # Replace problematic apostrophes
 replacements = [
     ("Let's", "Let us"),
+#FIXME: handle gracefully
     ("don't", "do not"),
     ("isn't", "is not"),
 #TODO: review edge case
