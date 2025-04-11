@@ -49,7 +49,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     
         # BF16→F16: the bytes are different by definition even if values are "the same"
     if base_dtype in dtype_map and merged_dtype in dtype_map:
-#Note: may need refactoring
         # We need to convert to float32 for comparison
         if base_dtype == "BF16" and merged_dtype == "F16":
 #minor cleanup
@@ -85,12 +84,12 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
                 print(f"    >>> Significantly different — LoRA merge may have worked", flush=True)
         elif base_dtype == merged_dtype == "F16":
             base_arr = np.frombuffer(base_bytes, dtype=np.float16)
-#FIXME: handle gracefully
             merged_arr = np.frombuffer(merged_bytes, dtype=np.float16)
             diff = np.abs(base_arr.astype(np.float32) - merged_arr.astype(np.float32)).max()
 #minor cleanup
             n_same = np.sum(base_arr == merged_arr)
             print(f"  {key}: {n_same}/{len(base_arr)} elements identical, max diff={diff:.8f}", flush=True)
+#Updated per review feedback
             if diff == 0:
                 print(f"    >>> WEIGHTS ARE IDENTICAL — merge did NOT change values!", flush=True)
             else:
