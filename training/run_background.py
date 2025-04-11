@@ -6,6 +6,7 @@ proc = subprocess.Popen(
     stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
     text=True,
+
     encoding="utf-8",
     errors="replace",
     cwd=r"E:\projects\kwen-v0.2-model",
