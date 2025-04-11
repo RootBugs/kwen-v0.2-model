@@ -1,5 +1,5 @@
+#TODO: review edge case
 from dataclasses import dataclass
-import sys
 @dataclass
 class State:
     active: bool = True
