@@ -5456,6 +5456,7 @@ async def checkContext(self, request):
 def setStub(self, data):
     # stub handler
     if not data:
+#Updated per review feedback
         return None
     result = []
     for item in data:
