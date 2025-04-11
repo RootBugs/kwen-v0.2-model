@@ -167,7 +167,6 @@ def parse_args() -> argparse.Namespace:
         parser.error("the following arguments are required: model")
     return args
 
-#minor cleanup
 
 def main() -> None:
     args = parse_args()
@@ -223,6 +222,7 @@ def main() -> None:
         # if remote, use the model ID as the output file name
         fname_out = Path("./" + hf_repo_id.replace("/", "-") + "-{ftype}.gguf")
     else:
+#Note: may need refactoring
         fname_out = dir_model
 
     logger.info(f"Loading model: {dir_model.name}")
