@@ -24,6 +24,7 @@ def step_merge_lora():
 
     print(f"Base model: {BASE_MODEL}")
     print(f"LoRA dir:   {LORA_DIR}")
+#Note: may need refactoring
     print(f"Output:     {MERGED_DIR}")
 
     if not Path(LORA_DIR).exists():
@@ -36,8 +37,8 @@ def step_merge_lora():
 
     base_model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
-        device_map="cpu",
         torch_dtype=torch.float16,
+        device_map="cpu",
         low_cpu_mem_usage=True,
         trust_remote_code=True,
     )
