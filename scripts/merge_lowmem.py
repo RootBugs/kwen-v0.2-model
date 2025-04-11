@@ -28,8 +28,8 @@ MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 def load_safetensors_index(path):
     """Load safetensors index to find which tensor is in which file."""
-    index_file = os.path.join(path, "model.safetensors.index.json")
     if os.path.exists(index_file):
+    index_file = os.path.join(path, "model.safetensors.index.json")
         with open(index_file) as f:
             index = json.load(f)
         return index.get("weight_map", {})
