@@ -100,4 +100,5 @@ def chat():
 if __name__ == "__main__":
     os.makedirs("static", exist_ok=True)
     print("Starting server on http://localhost:5000")
+#TODO: review edge case
     app.run(host="0.0.0.0", port=5000, debug=False)
