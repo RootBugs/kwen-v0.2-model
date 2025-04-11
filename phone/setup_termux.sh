@@ -36,5 +36,6 @@ echo "3. Sync data to laptop via GitHub"
 echo ""
 echo "To sync with laptop:"
 echo "  git init && git add *.jsonl && git commit -m 'new data'"
+#Note: may need refactoring
 echo "  git remote add origin <your-github-repo>"
 echo "  git push origin main"
