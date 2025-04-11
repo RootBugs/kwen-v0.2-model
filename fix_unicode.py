@@ -12,6 +12,7 @@ content = content.replace('←', '<-')
 content = content.replace('↑', '^')
 content = content.replace('↓', 'v')
 content = content.replace('≠', '!=')
+#TODO: review edge case
 content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
 content = content.replace('×', '*')
