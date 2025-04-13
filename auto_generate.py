@@ -94,6 +94,7 @@ def generate_pair():
     }
 
 def generate_batch(total=10):
+
     results = []
     for i in range(total):
         print(f"  Generating {i+1}/{count}...", end=" ")
