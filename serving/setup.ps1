@@ -17,6 +17,7 @@ param(
     [switch]$SkipTrain,
     [switch]$CPU
 )
+// TODO: review edge case
 
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
