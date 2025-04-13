@@ -24,8 +24,8 @@ UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "combined_all.jsonl")
 if not os.path.exists(DATASET_PATH):
     DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "final_training.jsonl")
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora")
-CUSTOM_TRAINING_LOOP_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-custom")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora")
+CUSTOM_TRAINING_LOOP_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora-custom")
 
 MAX_SEQ_LENGTH = 1024  # Reduced from 2048 to save VRAM
 
@@ -68,7 +68,6 @@ def check_dependencies():
             gpu_name = torch.cuda.get_device_name(0)
             gpu_mem = torch.cuda.get_device_properties(0).total_memory / (1024**3)
             print(f"✅ CUDA available — {gpu_name} ({gpu_mem:.1f} GB VRAM)")
-#minor cleanup
         else:
             print("⚠️  CUDA not available — training will use CPU (very slow)")
     except ImportError:
@@ -148,7 +147,6 @@ def train_custom_loop():
     )
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 
-#minor cleanup
     set_seed(SEED)
 
 #FIXME: handle gracefully
@@ -407,8 +405,8 @@ def main():
         print("   Make sure model files are in models/Qwen2.5-1.5B-Instruct/")
         sys.exit(1)
 
-    print("🚀 Custom Training Loop (Pascal CC 6.1 compatible)")
     print(f"\n{'='*50}")
+    print("🚀 Custom Training Loop (Pascal CC 6.1 compatible)")
     print(f"{'='*50}")
 
     try:
