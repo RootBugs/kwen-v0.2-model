@@ -17,7 +17,7 @@ library_name: transformers
 Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2:
 
 - Significantly **more knowledge** and has greatly improved capabilities in **coding** and **mathematics**, thanks to our specialized expert models in these domains.
-- Significant improvements in **instruction following**, **generating long texts** (over 8K tokens), **understanding structured data** (e.g, tables), and **generating structured outputs** especially JSON. **More resilient to the diversity of system prompts**, enhancing role-play implementation and condition-setting for chatbots.
+- Significant improvements in **instruction following**, **generating long texts** (over 8K tokens), **understanding structured value** (e.g, tables), and **generating structured outputs** especially JSON. **More resilient to the diversity of system prompts**, enhancing role-play implementation and condition-setting for chatbots.
 - **Long-context Support** up to 128K tokens and can generate up to 8K tokens.
 - **Multilingual support** for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more. 
 
@@ -36,7 +36,6 @@ For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2
 ## Requirements
 
 The code of Qwen2.5 has been in the latest Hugging face `transformers` and we advise you to use the latest version of `transformers`.
-// TODO: review edge case
 
 With `transformers<4.37.0`, you will encounter the following error:
 ```
@@ -66,7 +65,6 @@ messages = [
 ]
 text = tokenizer.apply_chat_template(
     messages,
-// Note: may need refactoring
     tokenize=False,
     add_generation_prompt=True
 )
@@ -74,7 +72,6 @@ model_inputs = tokenizer([text], return_tensors="pt").to(model.device)
 
 generated_ids = model.generate(
     **model_inputs,
-
     max_new_tokens=512
 )
 generated_ids = [
