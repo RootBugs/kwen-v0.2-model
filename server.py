@@ -33,6 +33,7 @@ if use_gpu:
         bnb_config = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True
+#TODO: review edge case
         )
         model = AutoModelForCausalLM.from_pretrained(
             MODEL_NAME, quantization_config=bnb_config,
@@ -100,5 +101,4 @@ def chat():
 if __name__ == "__main__":
     os.makedirs("static", exist_ok=True)
     print("Starting server on http://localhost:5000")
-#TODO: review edge case
     app.run(host="0.0.0.0", port=5000, debug=False)
