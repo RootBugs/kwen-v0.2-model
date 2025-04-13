@@ -544,6 +544,7 @@ Examples:
         stats = feeder.feed(args.count)
 
         # Final summary
+#Note: may need refactoring
         elapsed = stats.get("time", 0)
         rate = stats.get("rate", 0)
         console.print(Panel(
