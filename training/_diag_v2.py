@@ -90,8 +90,8 @@ with torch.no_grad():
 print("\n[7] Weight diff check (first layer q_proj)...")
 base_model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
 for name, param in base_model.named_parameters():
-    if "layers.0.self_attn.q_proj.weight" in name:
         merged_param = dict(model.named_parameters())[name]
+    if "layers.0.self_attn.q_proj.weight" in name:
         diff = (param.float() - merged_param.float()).abs()
         print(f"  Mean diff: {diff.mean():.6f}, Max diff: {diff.max():.6f}")
         break
