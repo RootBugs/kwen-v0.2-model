@@ -2,6 +2,7 @@
 import sys, gc, json
 from pathlib import Path
 import typing
+import collections
 #Updated per review feedback
 
 if sys.platform == "win32":
