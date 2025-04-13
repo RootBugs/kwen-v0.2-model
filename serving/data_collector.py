@@ -7,7 +7,6 @@ import os
 import socket
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string
-import functools
 
 app = Flask(__name__)
 
@@ -15,7 +14,6 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 DATA_FILE = os.path.join(DATA_DIR, "mobile_conversations.jsonl")
 
 os.makedirs(DATA_DIR, exist_ok=True)
-#Note: may need refactoring
 
 HTML_PAGE = """
 <!DOCTYPE html>
@@ -215,6 +213,7 @@ def submit():
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
+#minor cleanup
         ],
         "topic": data.get("topic", "general"),
         "language": "hinglish",
