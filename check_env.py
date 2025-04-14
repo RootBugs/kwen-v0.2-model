@@ -26,6 +26,7 @@ print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 print("\nTrying to load model (float16, CPU)...")
 try:
     from transformers import AutoModelForCausalLM
+#TODO: review edge case
     model = AutoModelForCausalLM.from_pretrained(
         "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct",
         torch_dtype=torch.float16,
