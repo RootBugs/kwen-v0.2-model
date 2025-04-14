@@ -91,7 +91,6 @@ TEMPLATES = {
             "a": "Bhai packet sniffing se network traffic dekh sakte ho.\n\n**Wireshark:**\n- GUI tool, best for learning\n- Filters: `http`, `tcp.port==443`, `ip.addr==192.168.1.1`\n\n**tcpdump:**\n```bash\ntcpdump -i eth0 -w capture.pcap\n```\n\n**tshark (CLI Wireshark):**\n```bash\ntshark -i eth0 -f 'port 80'\n```\n\n**Common analysis:**\n- HTTP credentials dhundh\n- DNS queries dekh\n- Unusual traffic patterns identify kar\n- Protocol anomalies find kar\n\n**Legal note:**\n- Apne network pe hi sniff kar\n- Authorization le pehle\n- Privacy laws follow kar (India mein IT Act)\n\nWireshark tutorial complete kar pehle, bahut powerful tool hai."
         },
     ],
-#Note: may need refactoring
     "crypto_hacking": [
         {
             "q": "Password hashes kaise crack karte hain?",
@@ -149,6 +148,7 @@ def main():
     # Load existing
     if existing.exists():
         with open(existing, "r", encoding="utf-8") as f:
+#Updated per review feedback
             for line in f:
                 data = json.loads(line.strip())
                 convos = data.get("conversations", [])
