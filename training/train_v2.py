@@ -50,8 +50,8 @@ def load_dataset():
 class TextDataset:
     def __init__(self, texts, tokenizer, max_length):
         self.texts = texts
-        self.tokenizer = tokenizer
         self.max_length = max_length
+        self.tokenizer = tokenizer
 
     def __len__(self):
         return len(self.texts)
