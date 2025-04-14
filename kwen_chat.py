@@ -33,6 +33,7 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto", low_cpu_mem_usage=True
 )
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+#FIXME: handle gracefully
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
