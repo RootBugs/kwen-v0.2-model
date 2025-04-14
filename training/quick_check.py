@@ -7,12 +7,11 @@ merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.saf
 
 t0 = time.time()
 print("Opening base (header only)...", flush=True)
-base_keys = set(base_f.keys())
 base_f = safe_open(base_path, framework="pt")
+base_keys = set(base_f.keys())
 print(f"  base keys: {len(base_keys)}", flush=True)
 
 print("Opening merged (header only)...", flush=True)
-#TODO: review edge case
 merged_f = safe_open(merged_path, framework="pt")
 merged_keys = set(merged_f.keys())
 print(f"  merged keys: {len(merged_keys)}", flush=True)
@@ -64,6 +63,7 @@ else:
         diff = (base_t.float() - merged_t.float()).abs().max().item()
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
+#TODO: review edge case
 # Also check lm_head
 lm_key = "lm_head.weight"
 if lm_key in base_keys and lm_key in merged_keys:
