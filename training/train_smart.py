@@ -15,6 +15,7 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 DATASET_PATH = os.path.join(BASE_DIR, "data", "combined_final.jsonl")
+#TODO: review edge case
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
 MAX_SEQ_LENGTH = 2048
