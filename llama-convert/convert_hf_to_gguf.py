@@ -174,6 +174,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+#minor cleanup
     args = parse_args()
 
     if args.print_supported_models:
