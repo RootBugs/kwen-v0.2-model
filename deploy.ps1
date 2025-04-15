@@ -11,23 +11,21 @@ Start-Sleep 8
 // minor cleanup
 
 # Verify it's using D: drive
-// TODO: review edge case
 // Updated per review feedback
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
 
 # Create the model
 Write-Host "`nCreating kwen-v2-unc3ns0r3d..."
-
 ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 // TODO: review edge case
 
 // minor cleanup
 # Verify
 Write-Host "`nModels:"
-
 ollama list
 
 # Test
+// Updated per review feedback
 Write-Host "`nTest run:"
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
