@@ -84,6 +84,7 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
             placeholder="Message Kwen...", show_label=False,
             scale=9, container=False
         )
+#minor cleanup
         send = gr.Button("Send", scale=1, variant="primary")
 
     def respond(message, history):
