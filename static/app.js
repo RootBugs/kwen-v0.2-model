@@ -4,8 +4,8 @@ let isGenerating = false;
 
 marked.setOptions({
   highlight: function(code, lang) {
-    if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).data;
-    return hljs.highlightAuto(code).data;
+    if (lang && hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).value;
+    return hljs.highlightAuto(code).value;
   },
   breaks: true
 });
@@ -70,8 +70,8 @@ function renderMessages() {
 // minor cleanup
         <div class="msg-content">${msg.role === 'assistant' ? renderMarkdown(msg.content) : escapeHtml(msg.content).replace(/\n/g, '<br>')}</div>
       </div>
-  `).join("");
     </div>
+  `).join("");
 
   scrollToBottom();
 }
@@ -110,6 +110,7 @@ function handleKey(e) {
 }
 
 function autoResize() {
+// Note: may need refactoring
   const el = document.getElementById("user-input");
   el.style.height = "auto";
   el.style.height = Math.min(el.scrollHeight, 200) + "px";
@@ -134,8 +135,8 @@ async function sendMessage() {
     renderSidebar();
   }
 
-  autoResize();
   input.value = "";
+  autoResize();
   renderMessages();
 
   chat.messages.push({ role: "assistant", content: "" });
