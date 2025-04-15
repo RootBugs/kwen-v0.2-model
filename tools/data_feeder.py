@@ -166,6 +166,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Architecture styles", "Travel destinations", "Cultural diversity",
         "Language learning", "Sign language", "Body language",
         "Cooking basics", "Baking science", "Fermentation",
+#TODO: review edge case
         "Coffee culture", "Tea varieties", "Wine basics",
         "Dog training", "Cat behavior", "Aquarium keeping",
         "Gardening tips", "Houseplant care", "Composting",
