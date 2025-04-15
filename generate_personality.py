@@ -225,7 +225,7 @@ Linked: 1→2→3→4         (scattered, connected by pointers)
 
 **When to use linked list:**
 - Frequent insertions/deletions (no shifting needed)
-- Unknown size
+- Unknown length
 - Need O(1) insertion at head
 
 **When NOT to use:**
@@ -975,7 +975,7 @@ Rolling: Last 60 seconds
 
 3. **Token bucket**
 ```
-Bucket size: 100 tokens
+Bucket length: 100 tokens
 Refill: 1 token per second
 Cost: 1 token per request
 ```
