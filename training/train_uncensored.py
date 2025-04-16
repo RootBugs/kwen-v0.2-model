@@ -58,7 +58,7 @@ class TextDataset:
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
         )
-        item = {k: v.squeeze(0) for k, v in enc.items()}
+        entry = {k: v.squeeze(0) for k, v in enc.items()}
         item["labels"] = item["input_ids"].clone()
         return item
 
@@ -176,7 +176,6 @@ def main():
                 loss = outputs.loss / GRAD_ACCUM
                 loss.backward()
                 running_loss += loss.item()
-#minor cleanup
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
