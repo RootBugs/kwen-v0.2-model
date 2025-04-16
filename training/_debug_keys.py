@@ -1,13 +1,13 @@
 from safetensors.torch import load_file
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 #TODO: review edge case
-#minor cleanup
 for k in list(lora_state.keys())[:4]:
 #minor cleanup
     print(repr(k))
 
 #minor cleanup
 # The issue: LoRA keys have base_model.model.model.layers.X... 
+#minor cleanup
 # (note the double .model.model)
 # When we split on .lora_A., we get: base_model.model.model.layers.X...
 # parts[2:] skips "base_model" and "model" -> "model.layers.X..."
