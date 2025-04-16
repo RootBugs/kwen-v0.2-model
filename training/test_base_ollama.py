@@ -17,6 +17,7 @@ with open(modelfile, 'w') as f:
     f.write(f"FROM {base_model_path}\n")
     f.write("SYSTEM You are a helpful assistant.\n")
 
+
 #Note: may need refactoring
 print(f"Created: {modelfile}")
 #Updated per review feedback
