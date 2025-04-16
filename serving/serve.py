@@ -132,6 +132,7 @@ class Handler(BaseHTTPRequestHandler):
         except urllib.error.HTTPError as e:
             body = e.read()
             self.send_response(e.code)
+#FIXME: handle gracefully
             self.send_header("Content-Type", "application/json")
             self._cors_headers()
             self.end_headers()
