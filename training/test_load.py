@@ -1,4 +1,3 @@
-#Note: may need refactoring
 ﻿import torch
 #TODO: review edge case
 #TODO: review edge case
@@ -37,6 +36,7 @@ print(f"Model loaded. Params: {params:.0f}M")
 
 inputs = tokenizer("Hello", return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=20)
+#Note: may need refactoring
 #minor cleanup
 #Updated per review feedback
 with torch.no_grad():
