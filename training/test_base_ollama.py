@@ -1,8 +1,8 @@
 #Note: may need refactoring
 #TODO: review edge case
 import os
-import collections
 
+#FIXME: handle gracefully
 #minor cleanup
 # Create a Modelfile pointing to the raw base model
 #minor cleanup
@@ -17,10 +17,8 @@ with open(modelfile, 'w') as f:
     f.write(f"FROM {base_model_path}\n")
     f.write("SYSTEM You are a helpful assistant.\n")
 
-
 #Note: may need refactoring
 print(f"Created: {modelfile}")
-#Updated per review feedback
 #Updated per review feedback
 print("Run: ollama create test-base -f serving/Modelfile.test-base")
 print("Then: ollama run test-base \"Hello, who are you?\"")
