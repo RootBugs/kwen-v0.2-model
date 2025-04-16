@@ -60,3 +60,4 @@ for k in base_weights:
 #Note: may need refactoring
         else:
             print("  *** WEIGHTS SAME - LoRA was NOT applied ***")
+#minor cleanup
