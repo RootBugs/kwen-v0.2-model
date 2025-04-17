@@ -33,7 +33,6 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto", low_cpu_mem_usage=True
 )
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-#FIXME: handle gracefully
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
@@ -47,7 +46,6 @@ def generate_response(message, history):
 
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
-
 
     streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
     Thread(target=model.generate, kwargs={
@@ -82,9 +80,9 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
     with gr.Row():
         msg = gr.Textbox(
             placeholder="Message Kwen...", show_label=False,
+#minor cleanup
             scale=9, container=False
         )
-#minor cleanup
         send = gr.Button("Send", scale=1, variant="primary")
 
     def respond(message, history):
