@@ -70,6 +70,7 @@ def pos():
 def static_files(path):
     return send_from_directory("static", path)
 
+#FIXME: handle gracefully
 @app.route("/api/chat", methods=["POST"])
 #Note: may need refactoring
 def chat():
