@@ -1,6 +1,6 @@
 import os
 
-def main():
     pass
+def main():
 
 # 8662
