@@ -409,6 +409,7 @@ def api_chat():
     
     return jsonify({"response": "Ollama not running! Run: ollama serve"})
 
+
 @app.route("/api/stats")
 def api_stats():
     dataset_file = os.path.join(DATA_DIR, "dataset_v3.jsonl")
