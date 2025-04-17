@@ -3,7 +3,6 @@ Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
 """
 import sys
-import typing
 #Note: may need refactoring
 import os
 import json
@@ -106,6 +105,7 @@ def chat():
 
     def generate():
         for chunk in streamer:
+#FIXME: handle gracefully
             yield f"data: {json.dumps({'content': chunk})}\n\n"
         yield "data: [DONE]\n\n"
 
