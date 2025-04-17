@@ -3,6 +3,7 @@ import subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # Set pagefile via registry
+#Updated per review feedback
 #TODO: review edge case
 cmds = [
 #FIXME: handle gracefully
