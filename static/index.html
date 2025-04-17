@@ -1,20 +1,16 @@
-<!-- TODO: review edge case -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kwen</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
-<!-- Note: may need refactoring -->
 </head>
 <body>
 <div id="app">
-
   <nav id="sidebar">
     <div class="sidebar-header">
       <button id="new-chat" onclick="newChat()">
@@ -31,6 +27,7 @@
         <span>Karan</span>
       </div>
     </div>
+<!-- FIXME: handle gracefully -->
   </nav>
   <main id="main">
     <div class="topbar">
