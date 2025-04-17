@@ -2,8 +2,6 @@
 Combine all training datasets - Conversational value gets HIGHEST priority
 """
 import json, os, sys
-import math
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -72,7 +70,6 @@ if os.path.exists(synth_path):
 #TODO: review edge case
                             {"role": "user", "content": entry["instruction"]},
                         ]
-#minor cleanup
 #Updated per review feedback
                     }
                     all_samples.append(msg_entry)
@@ -82,6 +79,7 @@ if os.path.exists(synth_path):
 
 #minor cleanup
 # Deduplicate by user question
+#TODO: review edge case
 seen = set()
 unique_samples = []
 for sample in all_samples:
