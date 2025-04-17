@@ -97,6 +97,7 @@ print(f"   Dataset: {DATASET_SIZE} samples (streaming write + lazy load), Seq le
 code(r"""#@title Step 3: Generate enhanced dataset (35 categories) { display-mode: "form" }
 random.seed(42)
 
+#minor cleanup
 # ============================================================
 # ENHANCED DATASET: 35 categories, detailed CoT responses
 # ============================================================
