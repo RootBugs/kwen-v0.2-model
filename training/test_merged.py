@@ -31,6 +31,7 @@ print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 # Check if lm_head weight exists and matches embed_tokens
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
 has_embed = hasattr(model.model, 'embed_tokens')
+#Updated per review feedback
 print(f"Has lm_head: {has_lm_head}", flush=True)
 print(f"Has embed_tokens: {has_embed}", flush=True)
 
