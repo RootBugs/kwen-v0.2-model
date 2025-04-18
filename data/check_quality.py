@@ -36,6 +36,7 @@ print(f'Devices: {dict(devices)}')
 
 lengths = []
 empty_responses = 0
+#Note: may need refactoring
 short_responses = 0
 good_responses = 0
 very_long = 0
