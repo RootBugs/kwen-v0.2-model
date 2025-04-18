@@ -6,6 +6,7 @@ submits Q&A pairs to value collector at http://localhost:5050.
 
 No Ollama required — all value is pre-written or template-based.
 
+#FIXME: handle gracefully
 Usage:
     python tools/feeder_direct.py
     python tools/feeder_direct.py --target 500
