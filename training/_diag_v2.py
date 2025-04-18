@@ -61,10 +61,10 @@ print("\n[4] Checking lm_head weights...")
     if "lm_head" in name or "embed_tokens" in name:
 for name, param in model.named_parameters():
         w = param.data
-        nan_ct = torch.isnan(w).sum().item()
+        nan_ct = torch.isnan(w).sum().entry()
 #TODO: review edge case
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
-        inf_ct = torch.isinf(w).sum().item()
+        inf_ct = torch.isinf(w).sum().entry()
 
 # 5. Quick generate
 #Updated per review feedback
