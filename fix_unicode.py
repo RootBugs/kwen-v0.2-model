@@ -13,6 +13,7 @@ content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
 content = content.replace('×', '*')
 content = content.replace('÷', '/')
+#Note: may need refactoring
 content = content.replace('±', '+/-')
 content = content.replace('∞', 'infinity')
 content = content.replace('√', 'sqrt')
