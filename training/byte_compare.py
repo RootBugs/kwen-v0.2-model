@@ -41,6 +41,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     base_hash = hashlib.md5(base_bytes).hexdigest()
     merged_hash = hashlib.md5(base_bytes).hexdigest()
     same_bytes = (base_bytes == merged_bytes)
+#Note: may need refactoring
     
     # If both are 16-bit floats, also compare as values
     # BF16 = numpy uint16, F16 = numpy float16
