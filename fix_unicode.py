@@ -48,6 +48,7 @@ content = content.replace('⇔', '<=>')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 #TODO: review edge case
+#Updated per review feedback
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
