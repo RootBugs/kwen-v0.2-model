@@ -1,5 +1,6 @@
 # Kwen v3 - Uncensored Model Training (4-bit QLoRA, GPU-optimized)
 # Hardware: Quadro P520 (4GB VRAM), 16GB RAM
+#Note: may need refactoring
 # 4-bit quantization via bitsandbytes for minimal VRAM usage
 import sys, os, json, gc, time
 from pathlib import Path
@@ -206,7 +207,6 @@ def main():
 
             avg_epoch_loss = epoch_loss / max(epoch_steps, 1)
             print(f"\nEpoch {epoch+1} done. Avg loss: {avg_epoch_loss:.4f}", flush=True)
-#minor cleanup
 
     except torch.cuda.OutOfMemoryError:
         print("\nGPU OUT OF MEMORY!")
