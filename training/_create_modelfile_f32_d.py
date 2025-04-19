@@ -18,8 +18,8 @@ system_prompt = (
 #minor cleanup
 )
 
-IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
+IM = chr(60) + "im_start" + chr(62)
 
 template = (
     "{{- if .System }}" + IM + "system\n"
