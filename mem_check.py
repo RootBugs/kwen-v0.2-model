@@ -25,6 +25,7 @@ model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 # Try safetensors directly
 from safetensors.torch import load_file
 t0 = time.time()
+#Updated per review feedback
 print("Loading safetensors...", flush=True)
 try:
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
