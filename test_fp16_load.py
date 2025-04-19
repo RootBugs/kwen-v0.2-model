@@ -24,7 +24,6 @@ print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 print("Step 3: loading model in float16 (no quantization)...")
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
-#TODO: review edge case
     torch_dtype=torch.float16,
     device_map="auto",
     trust_remote_code=True,
@@ -46,3 +45,4 @@ print("  LoRA applied OK")
 
 #Note: may need refactoring
 print("\n✅ float16 + LoRA works on Quadro P520!")
+#minor cleanup
