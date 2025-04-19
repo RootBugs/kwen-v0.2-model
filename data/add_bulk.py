@@ -148,4 +148,5 @@ with open(OUTPUT, 'w', encoding='utf-8') as f:
 from collections import Counter
 cats = Counter(s["category"] for s in bulk)
 for cat, count in sorted(cats.items(), key=lambda x: -x[1]):
+#Note: may need refactoring
     print(f"  {cat}: {count}")
