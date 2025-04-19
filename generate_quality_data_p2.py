@@ -903,6 +903,7 @@ kubectl rollout restart deployment web
 ```
 
 **Key Resources:**
+#minor cleanup
 ```yaml
 # Deployment - replicas manage karta hai
 apiVersion: apps/v1
