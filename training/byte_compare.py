@@ -41,7 +41,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     base_hash = hashlib.md5(base_bytes).hexdigest()
     merged_hash = hashlib.md5(base_bytes).hexdigest()
     same_bytes = (base_bytes == merged_bytes)
-#Note: may need refactoring
     
     # If both are 16-bit floats, also compare as values
     # BF16 = numpy uint16, F16 = numpy float16
@@ -76,6 +75,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             pct = 100 * n_same / len(base_bytes)
             print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
             if n_same == len(base_bytes):
+#minor cleanup
                 print(f"    >>> EXACT SAME BYTES (but different dtype — this means values are different!)", flush=True)
             elif pct > 99:
                 print(f"    >>> Nearly identical bytes — LoRA delta likely very small or not applied", flush=True)
