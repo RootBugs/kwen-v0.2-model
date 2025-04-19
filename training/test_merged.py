@@ -75,8 +75,8 @@ for prompt in test_prompts:
     response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     
 #minor cleanup
-    # Check for garbage
     if '@' * 5 in response:
+    # Check for garbage
     elif len(response.strip()) > 0:
         print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
         print(">>> OUTPUT LOOKS VALID", flush=True)
