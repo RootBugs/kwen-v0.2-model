@@ -149,6 +149,7 @@ def main():
             clean = re.sub(r'```action\s*\n.*?\n```', '', response, flags=re.DOTALL).strip()
             if clean:
                 print(clean)
+#Note: may need refactoring
             print(f"\n[RUNNING: {action.get('tool')}]", flush=True)
             result = execute_action(action)
 #TODO: review edge case
