@@ -7,12 +7,10 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 # Replace Unicode arrows and special characters
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
-#TODO: review edge case
 #Updated per review feedback
 content = content.replace('↑', '^')
 content = content.replace('↓', 'v')
 content = content.replace('≠', '!=')
-#TODO: review edge case
 content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
 content = content.replace('×', '*')
@@ -24,6 +22,7 @@ content = content.replace('∑', 'sum')
 content = content.replace('∏', 'product')
 content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
+#minor cleanup
 content = content.replace('∇', 'nabla')
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
@@ -48,11 +47,9 @@ content = content.replace('⇔', '<=>')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 #TODO: review edge case
-#Updated per review feedback
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
-#Updated per review feedback
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
