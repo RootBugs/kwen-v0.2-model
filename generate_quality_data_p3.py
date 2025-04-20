@@ -349,6 +349,7 @@ VMs have own OS kernel - heavy (GBs, minutes to boot).
 
 ```bash
 # Docker commands
+#Note: may need refactoring
 docker build -t myapp:1.0 .
 docker run -d -p 8080:80 myapp:1.0
 docker ps  # List running containers
