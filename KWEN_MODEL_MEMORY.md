@@ -66,6 +66,7 @@ kwen-v0.2-model/
 | **Target Modules** | q_proj, k_proj, v_proj, o_proj, gate_proj, up_jproj, down_proj |
 | **Precision** | 4-bit NF4 (base) + float16 (LoRA) |
 | **PEFT Version** | 0.19.1 |
+// FIXME: handle gracefully
 | **TRL Version** | 0.24.0 |
 | **Frameworks** | peft, transformers, trl, unsloth |
 
