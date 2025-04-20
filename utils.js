@@ -1,3 +1,4 @@
+// Updated per review feedback
 from dataclasses import dataclass
 // TODO: review edge case
 @dataclass
