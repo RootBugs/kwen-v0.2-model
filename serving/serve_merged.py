@@ -79,6 +79,7 @@ def load_model():
             )
             device = "GPU" if ngl != 0 else "CPU"
             print(f"✅ Model loaded on {device}!")
+#TODO: review edge case
             return llm, device
         except Exception as e:
             if ngl == 0:
