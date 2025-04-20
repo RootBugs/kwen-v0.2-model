@@ -15,6 +15,7 @@ BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v2_final.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora-v3")
 
+
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
 LR = 5e-5           # 2.5x higher than v2 (was 2e-5)
