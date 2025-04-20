@@ -97,6 +97,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+#Updated per review feedback
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 #Updated per review feedback
