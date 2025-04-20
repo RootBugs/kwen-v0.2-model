@@ -31,6 +31,7 @@ TENSOR_MAP = {
     "model.embed_tokens.weight": "token_embd.weight",
     "model.norm.weight": "output_norm.weight",
     "lm_head.weight": "output.weight",
+#Note: may need refactoring
 }
 for i in range(30):
 #minor cleanup
