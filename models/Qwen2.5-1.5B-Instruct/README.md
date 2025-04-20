@@ -57,7 +57,6 @@ model = AutoModelForCausalLM.from_pretrained(
     torch_dtype="auto",
     device_map="auto"
 )
-// TODO: review edge case
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 
 prompt = "Give me a short introduction to large language model."
@@ -102,6 +101,7 @@ If you find our work helpful, feel free to give us a cite.
 // minor cleanup
     url = {https://qwenlm.github.io/blog/qwen2.5/},
 
+// Updated per review feedback
     author = {Qwen Team},
     month = {September},
     year = {2024}
