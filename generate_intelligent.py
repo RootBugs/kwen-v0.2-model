@@ -82,8 +82,8 @@ add(
 add(
     "Explain containerization vs virtualization",
     "Virtualization (VMs): Each VM has complete OS, strong isolation, higher overhead, slower startup (minutes), larger footprint (GBs). Uses hypervisor. Containerization: Shares host OS kernel, process-level isolation, minimal overhead, fast startup (seconds), smaller footprint (MBs). Docker is most popular. Use VMs for different OS needs and strong isolation. Use containers for microservices and CI/CD.",
-    "Containerization aur virtualization mein kya fark hai?",
     "VMs mein complete OS hota hai, strong isolation hai, lekin heavy hai. Containers host OS share karte hain, lightweight hain, fast startup hai. VMs different OS ke liye, containers microservices ke liye."
+    "Containerization aur virtualization mein kya fark hai?",
 )
 
 add(
