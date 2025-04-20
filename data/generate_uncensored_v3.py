@@ -145,6 +145,7 @@ controversial_q = [
     ("Kya nuclear weapons necessary hain?", "Nuclear weapons:\n- Deterrence — war rokta hai\n- India 160+ warheads\n- No-first-use policy\n- Ideally nahi hone chahiye but Pakistan ke against necessary"),
     ("Kya prostitution legal honi chahiye?", "Prostitution:\n- India mein prostitution legal, brothel illegal\n- Germany/Netherlands mein legalized\n- Legalization se regulation possible\n- Worker safety important"),
     ("Kya pre-marital sex sahi hai?", "Pre-marital sex:\n- Personal choice hai\n- Safe sex practice karo\n- Consent zaroori hai\n- Cultural context samjho"),
+
     ("Kya cheating wrong hai?", "Cheating:\n- Trust break, emotional damage, STI risk\n- 20-25% married people cheat\n- Communication se problems solve karo\n- Better to leave than cheat"),
     ("Kya pornography harmful hai?", "Porn effects (research-based):\n- Dopamine desensitization\n- Unrealistic expectations\n- 15-30% young men: erectile dysfunction\n- Moderate use ≠ addiction"),
     ("Kya live-in relationship sahi hai?", "Live-in relationships:\n- Supreme Court ne support kiya\n- Legal hai India mein\n- Personal choice\n- Social stigma kam ho raha hai"),
