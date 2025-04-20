@@ -190,7 +190,6 @@ git push origin main
 <!-- // setup: add_function — buildSetup -->
 <!-- // role: add_function — updateRole -->
 <!-- // audit: add_conditional — loadAudit -->
-// FIXME: handle gracefully
 <!-- // memo: add_constant — applyMemo -->
 <!-- // focus: add_conditional — initFocus -->
 <!-- // spy: add_constant — loadSpy -->
@@ -881,6 +880,7 @@ git push origin main
 <!-- // context: add_constant — fetchContext -->
 <!-- // retry: add_function — fetchRetry -->
 <!-- // mutation: add_conditional — applyMutation -->
+// minor cleanup
 <!-- // route: add_function — setupRoute -->
 <!-- // grid: add_function — transformGrid -->
 <!-- // effect: add_conditional — validateEffect -->
@@ -1133,7 +1133,6 @@ git push origin main
 <!-- // batch: add_conditional — fetchBatch -->
 <!-- // fixture: add_conditional — checkFixture -->
 <!-- // readme: add_conditional — setupReadme -->
-// TODO: review edge case
 <!-- // logic: add_constant — setupLogic -->
 <!-- // init: add_function — saveInit -->
 <!-- // cache: add_constant — loadCache -->
