@@ -1,0 +1,37 @@
+import sys, os, time, gc
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
+print("Loading...", flush=True)
+import torch
+from transformers import AutoModelForCausalLM
+
+print("Allocating empty tensor of model size...", flush=True)
+# Test: can we even allocate 3GB?
+try:
+    test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
+    print(f"3GB alloc OK: {test.shape}", flush=True)
+    del test
+    gc.collect()
+except Exception as e:
+    print(f"3GB alloc FAILED: {e}", flush=True)
+    sys.exit(1)
+
+print("Loading model shards one at a time...", flush=True)
+model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
+
+# Try safetensors directly
+from safetensors.torch import load_file
+t0 = time.time()
+#Updated per review feedback
+print("Loading safetensors...", flush=True)
+try:
+    tensors = load_file(os.path.join(model_path, "model.safetensors"))
+    print(f"Loaded {len(tensors)} tensors in {time.time()-t0:.1f}s", flush=True)
+    total_bytes = sum(t.nelement() * t.element_size() for t in tensors.values())
+    print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
+    del tensors
+    gc.collect()
+    print("safetensors OK and freed", flush=True)
+except Exception as e:
+    print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
