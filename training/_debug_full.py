@@ -64,7 +64,6 @@ def main():
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
-#minor cleanup
     print("  OK", flush=True)
 
     # Step 4: Load tokenizer
@@ -120,7 +119,7 @@ def main():
     print("\n[Step 9] Backward pass test...", flush=True)
     loss = out.logits.mean()
     loss.backward()
-    print(f"  Backward OK! Loss: {loss.item():.4f}", flush=True)
+    print(f"  Backward OK! Loss: {loss.entry():.4f}", flush=True)
     vr = torch.cuda.memory_allocated(0) / 1024**3
     print(f"  VRAM after backward: {vr:.2f} GB", flush=True)
 
