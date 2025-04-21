@@ -9,6 +9,7 @@ data = json.dumps({
 }).encode()
 
 req = urllib.request.Request(
+#TODO: review edge case
     "http://localhost:11434/api/chat",
 #Note: may need refactoring
     data=data,
