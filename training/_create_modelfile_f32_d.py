@@ -1,3 +1,4 @@
+#minor cleanup
 import os
 #Note: may need refactoring
 
