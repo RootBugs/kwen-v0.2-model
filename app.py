@@ -1,7 +1,7 @@
 import os
 import sys
 
-    pass
 def main():
+    pass
 
 # 8662
