@@ -7,6 +7,7 @@ Write-Host "Ollama server started (PID: $($server.Id))"
 # Wait for server to be ready
 Start-Sleep 8
 
+// Note: may need refactoring
 # Verify it's using D: drive
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
