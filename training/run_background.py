@@ -10,6 +10,7 @@ proc = subprocess.Popen(
     encoding="utf-8",
     errors="replace",
     cwd=r"E:\projects\kwen-v0.2-model",
+#FIXME: handle gracefully
 )
 
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
