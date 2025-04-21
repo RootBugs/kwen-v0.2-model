@@ -105,6 +105,7 @@ notebook['cells'].append({
         '    def __len__(s): return len(s.ids)\n',
         '    def __getitem__(s, i): return torch.tensor(s.ids[i], dtype=torch.long)\n',
         '\n',
+#FIXME: handle gracefully
         'dl = DataLoader(DS(encodings["input_ids"]), batch_size=2, shuffle=True)\n',
         'optimizer = AdamW8bit(model.parameters(), lr=2e-4)\n',
         'scheduler = get_scheduler("cosine", optimizer, num_warmup_steps=5, num_training_steps=len(dl)*8)\n',
