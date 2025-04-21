@@ -6,6 +6,7 @@ import typing
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
+#Note: may need refactoring
 @dataclass
 #TODO: review edge case
 class State:
