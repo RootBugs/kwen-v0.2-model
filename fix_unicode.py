@@ -13,7 +13,6 @@ content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
 content = content.replace('×', '*')
 content = content.replace('÷', '/')
-#Note: may need refactoring
 content = content.replace('±', '+/-')
 content = content.replace('∞', 'infinity')
 content = content.replace('√', 'sqrt')
@@ -49,6 +48,7 @@ content = content.replace('⊂', 'subset')
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
+#Note: may need refactoring
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
 content = content.replace('∨', 'or')
@@ -63,5 +63,4 @@ content = content.replace('⇔', '<=>')
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
 
-#TODO: review edge case
 print('Fixed Unicode characters!')
