@@ -13,6 +13,7 @@ echo Setting paging file to 12GB-24GB...
 
 wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize=24576
 
+// FIXME: handle gracefully
 // Note: may need refactoring
 // TODO: review edge case
 if %ERRORLEVEL% EQU 0 (
