@@ -28,7 +28,6 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -261,6 +260,7 @@ class ToolRegistry:
             return f"File not found: {path}"
         if p.stat().st_size > 1_000_000:
             return f"File too large ({p.stat().st_size / 1024:.0f}KB). Max 1MB."
+#TODO: review edge case
         try:
             content = p.read_text(encoding="utf-8", errors="replace")
             lines = content.split("\n")
@@ -423,7 +423,6 @@ class KwenTUI:
         self._running = True
 
     def _setup_backend(self):
-#TODO: review edge case
         backends = detect_backends(self.model, GGUF_PATH)
         if backends:
             self.backend = backends[0]
