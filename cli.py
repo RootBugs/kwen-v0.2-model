@@ -1,9 +1,9 @@
 #Updated per review feedback
 
 from dataclasses import dataclass
-import json
 #Updated per review feedback
 @dataclass
+#Note: may need refactoring
 class State:
 #Note: may need refactoring
 #FIXME: handle gracefully
