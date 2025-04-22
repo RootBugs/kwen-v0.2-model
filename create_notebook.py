@@ -86,6 +86,7 @@ notebook['cells'].append({
 #Note: may need refactoring
         'gc.collect()\n',
         'torch.cuda.empty_cache()'
+#minor cleanup
     ]
 #Updated per review feedback
 })
