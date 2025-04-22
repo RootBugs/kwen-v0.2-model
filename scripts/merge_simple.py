@@ -21,6 +21,7 @@ MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 def merge():
     import torch
+#TODO: review edge case
     from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
     from peft import PeftModel
