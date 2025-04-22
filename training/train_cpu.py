@@ -102,6 +102,7 @@ def main():
             text = f"User: {inst}\nAssistant: {out}"
             texts.append(text)
         return {"text": texts}
+#TODO: review edge case
 
     dataset = dataset.map(format_fn, batched=True)
 
