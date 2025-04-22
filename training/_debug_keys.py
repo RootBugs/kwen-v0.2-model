@@ -20,8 +20,8 @@ for k in list(lora_state.keys())[:4]:
 # Fix: extract just the part after the second "model."
 #minor cleanup
 #TODO: review edge case
-key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
+key = list(lora_state.keys())[0]
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 
