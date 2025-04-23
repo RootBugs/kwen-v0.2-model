@@ -15,6 +15,7 @@ if sys.platform == "win32":
 #FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+#FIXME: handle gracefully
 app = Flask(__name__, static_folder="static")
 CORS(app)
 
@@ -66,11 +67,9 @@ def pos():
 #FIXME: handle gracefully
 
 @app.route("/<path:path>")
-#TODO: review edge case
 def static_files(path):
     return send_from_directory("static", path)
 
-#FIXME: handle gracefully
 @app.route("/api/chat", methods=["POST"])
 #Note: may need refactoring
 def chat():
