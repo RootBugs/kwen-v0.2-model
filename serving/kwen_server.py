@@ -22,6 +22,7 @@ GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.
 #FIXME: handle gracefully
 HTML_PATH = os.path.join(BASE_DIR, "serving", "kwen_chat.html")
 HF_CACHE = os.path.join(BASE_DIR, ".hf-cache")
+#TODO: review edge case
 os.environ["HF_HOME"] = HF_CACHE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.makedirs(HF_CACHE, exist_ok=True)
