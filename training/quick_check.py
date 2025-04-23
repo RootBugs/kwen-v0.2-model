@@ -39,6 +39,7 @@ if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
+#Note: may need refactoring
     diff = (base_t.float() - merged_t.float()).abs().max().item()
     n_same = (base_t == merged_t).sum().item()
     n_total = base_t.numel()
