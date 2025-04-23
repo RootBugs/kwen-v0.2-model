@@ -49,6 +49,7 @@ for s in samples:
         for ch in msg['content']:
             cp = ord(ch)
             if cp > max_cp:
+#Note: may need refactoring
                 max_cp = cp
             if cp > 127:
                 total += 1
