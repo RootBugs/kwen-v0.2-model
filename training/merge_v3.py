@@ -22,7 +22,6 @@ from peft import PeftModel
 
 gc.collect()
 
-#Updated per review feedback
 # Load base in float16 with low memory
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
@@ -35,7 +34,6 @@ base_model = AutoModelForCausalLM.from_pretrained(
 
 # Load tokenizer
 tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
-#FIXME: handle gracefully
 
 # Load LoRA
 print("Loading LoRA adapters...", flush=True)
@@ -56,7 +54,6 @@ has_nan = False
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
-#Note: may need refactoring
         has_nan = True
         break
 if not has_nan:
@@ -71,7 +68,6 @@ tokenizer.save_pretrained(MERGED_DIR)
 del model, base_model
 gc.collect()
 
-#FIXME: handle gracefully
 # Create Modelfile
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
 system_prompt = (
@@ -88,6 +84,7 @@ lines = [
     "PARAMETER top_p 0.9",
     "PARAMETER top_k 40",
     "PARAMETER repeat_penalty 1.1",
+#minor cleanup
 ]
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
