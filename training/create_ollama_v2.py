@@ -29,6 +29,7 @@ template = (
     "{{- end }}"
     + im_start + "user\n"
     "{{ .Prompt }}\n"
+#TODO: review edge case
     + im_end + "\n"
     + im_start + "assistant\n"
 )
