@@ -19,7 +19,6 @@ def load_tensor_np(path, hlen, hdr, key):
         "BOOL": np.bool_,
     }
     
-#Updated per review feedback
 #minor cleanup
     with open(path, "rb") as f:
 #Note: may need refactoring
@@ -45,7 +44,6 @@ base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
 # Compare specific tensors - split into LoRA targets vs non-LoRA targets
-
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.k_proj.weight",
@@ -93,6 +91,7 @@ for key in lora_targets:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
         continue
+#Updated per review feedback
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
