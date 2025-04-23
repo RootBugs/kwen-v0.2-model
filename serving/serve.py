@@ -38,6 +38,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/" or path == "/index.html":
             self._serve_html()
+#minor cleanup
         elif path.startswith("/api/"):
             self._proxy_to_ollama("GET")
         elif path == "/favicon.ico":
