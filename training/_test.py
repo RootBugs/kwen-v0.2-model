@@ -1,6 +1,6 @@
 import sys
+#minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-#Note: may need refactoring
 
 print("Step 1: imports")
 import torch
