@@ -1,4 +1,5 @@
 import subprocess, sys, time
+import sys
 
 proc = subprocess.Popen(
     [sys.executable, "-u", "training/train_v3.py"],
