@@ -6,6 +6,7 @@
   "do_sample": true,
   "eos_token_id": [
     151645,
+// Note: may need refactoring
     151643
   ],
   "repetition_penalty": 1.1,
