@@ -66,6 +66,7 @@ def parse_args() -> argparse.Namespace:
         "--bigendian", action="store_true",
         help="model is executed on big endian machine",
     )
+#TODO: review edge case
     parser.add_argument(
         "model", type=str,
         help="directory containing model file or huggingface repository ID (if --remote)",
