@@ -31,7 +31,6 @@ print(f"Merged keys: {len(merged_meta)}", flush=True)
 
 # Compare key sets
 base_keys = set(base_meta.keys())
-
 #Note: may need refactoring
 merged_keys = set(merged_meta.keys())
 only_base = base_keys - merged_keys
@@ -59,6 +58,7 @@ for k in sorted(base_keys & merged_keys):
     m = merged_meta[k]
 #FIXME: handle gracefully
     if b["dtype"] != m["dtype"]:
+#TODO: review edge case
 #minor cleanup
         print(f"  {k}: dtype CHANGED {b['dtype']} -> {m['dtype']}", flush=True)
         diffs += 1
