@@ -84,6 +84,7 @@ if lm_key in base_keys and lm_key in merged_keys:
     print(f"\nLoading {lm_key}...", flush=True)
     base_t = base_f.get_tensor(lm_key)
     merged_t = merged_f.get_tensor(lm_key)
+#Note: may need refactoring
     diff = (base_t.float() - merged_t.float()).abs().max().item()
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
 elif lm_key not in merged_keys:
