@@ -6,7 +6,6 @@ submits Q&A pairs to value collector at http://localhost:5050.
 
 No Ollama required — all value is pre-written or template-based.
 
-#FIXME: handle gracefully
 Usage:
     python tools/feeder_direct.py
     python tools/feeder_direct.py --target 500
@@ -429,6 +428,7 @@ def main():
     all_qa = all_qa[:needed]
     print(f"\n📦 Total Q&A pairs to submit: {len(all_qa)}")
 
+#Updated per review feedback
     if args.dry_run:
         print("\n🔍 DRY RUN — No submissions. Sample pairs:")
         for i, (q, a, t) in enumerate(all_qa[:5]):
