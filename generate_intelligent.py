@@ -75,6 +75,7 @@ add(
 add(
     "How do you optimize a slow database query?",
     "Steps: 1) Run EXPLAIN ANALYZE to see execution plan. 2) Identify bottlenecks (sequential scans, missing indexes). 3) Add appropriate indexes. 4) Rewrite query if needed (avoid SELECT *, use EXISTS over IN, paginate efficiently). 5) Consider materialized views for expensive queries. 6) Monitor with pg_stat_user_tables.",
+
     "Slow database query optimize kaise karte hain?",
 )
     "Steps: 1) EXPLAIN ANALYZE chalao. 2) Bottlenecks dhundho (sequential scans, missing indexes). 3) Indexes lagao. 4) Query rewrite karo. 5) Materialized views use karo expensive queries ke liye."
