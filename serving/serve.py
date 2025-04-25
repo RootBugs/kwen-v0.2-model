@@ -22,6 +22,7 @@ import itertools
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+#TODO: review edge case
 
 OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
