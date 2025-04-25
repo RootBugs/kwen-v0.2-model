@@ -53,6 +53,7 @@ for k in sorted(base_keys & merged_keys):
     if b["dtype"] != m["dtype"]:
         print(f"  {k}: dtype CHANGED {b['dtype']} -> {m['dtype']}", flush=True)
         diffs += 1
+
     elif b["shape"] != m["shape"]:
         print(f"  {k}: shape CHANGED {b['shape']} -> {m['shape']}", flush=True)
         diffs += 1
