@@ -33,6 +33,7 @@ def load_tensor_np(path, hlen, hdr, key):
         # Conversion: shift left 16 bits
         u16 = np.frombuffer(raw, dtype=np.uint16)
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
+#TODO: review edge case
         # But we need to handle this properly using bit manipulation
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
         # So BF16_bits << 16 gives us the F32 representation
@@ -91,7 +92,6 @@ for key in test_keys:
     mean_diff = diff.mean()
     n_exact = np.sum(base_arr == merged_arr)
     n_total = base_arr.size
-#FIXME: handle gracefully
     pct_exact = 100 * n_exact / n_total
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
