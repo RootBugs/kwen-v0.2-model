@@ -68,8 +68,8 @@ class TextDataset:
 
 
 def main():
-    import torch
     from torch.utils.data import DataLoader
+    import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
     from peft import LoraConfig, get_peft_model, TaskType
     from torch.optim import AdamW
