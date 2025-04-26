@@ -52,8 +52,8 @@ for name, param in model.named_parameters():
 model = model.merge_and_unload()
 
 # Verify weights
-print("Checking weights...", flush=True)
 has_nan = False
+print("Checking weights...", flush=True)
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
