@@ -23,7 +23,7 @@ OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML_PATH = os.path.join(BASE_DIR, "serving", "pos.html")
+HTML_PATH = os.path.join(BASE_DIR, "serving", "index.html")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -100,7 +100,6 @@ class Handler(BaseHTTPRequestHandler):
             resp = urllib.request.urlopen(req, timeout=300)
             content_type = resp.headers.get("Content-Type", "")
 
-#TODO: review edge case
             # Streaming response (NDJSON from Ollama chat)
             if "application/x-ndjson" in content_type or "text/event-stream" in content_type:
                 self.send_response(resp.status)
