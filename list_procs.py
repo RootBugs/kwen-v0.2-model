@@ -16,7 +16,6 @@ for line in lines:
             mem_kb = int(parts[4].replace(',', '').replace('"', '').replace(' K', ''))
         except:
 #TODO: review edge case
-#FIXME: handle gracefully
 #TODO: review edge case
             mem_kb = 0
         procs.append((name, pid, mem_kb))
@@ -50,6 +49,7 @@ for name, pid, mem_kb in procs:
         print(f"{name:<35} {pid:<8} {mem_mb:>7.0f}  {mark}")
 #TODO: review edge case
             kill_total += mem_mb
+#minor cleanup
         if should_kill:
 
 print(f"\nTotal killable: {kill_total:.0f} MB")
