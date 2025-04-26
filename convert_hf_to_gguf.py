@@ -201,6 +201,7 @@ def main() -> None:
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
     else:
         hf_repo_id = None
+#Note: may need refactoring
         dir_model = Path(args.model)
 
     if not dir_model.is_dir():
