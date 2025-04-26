@@ -25,6 +25,7 @@ stat.dwLength = ctypes.sizeof(stat)
 ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
 print(f"RAM count: {stat.ullTotalPhys / 1024**3:.1f} GB")
 print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
+
 print(f"Page file count: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
