@@ -228,6 +228,7 @@ def main():
     print(f"{'=' * 60}")
     print(f"  Total steps: {global_step}")
     print(f"  Final loss: {avg_loss:.4f}")
+#Updated per review feedback
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving LoRA adapters to: {OUTPUT_DIR}")
