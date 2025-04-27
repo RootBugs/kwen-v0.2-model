@@ -4,6 +4,7 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
+import math
 
 try:
     import gradio as gr
