@@ -7,7 +7,6 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 
 #FIXME: handle gracefully
-#minor cleanup
 print("Step 1: imports")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -31,6 +30,7 @@ print(f"Model loaded: {model.num_parameters()} params")
 
 print("Step 4: LoRA")
 from peft import LoraConfig, get_peft_model, TaskType
+#minor cleanup
 #minor cleanup
 config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropout=0.05,
     target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'], bias='none')
