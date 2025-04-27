@@ -278,6 +278,7 @@ def main() -> None:
                 model_class.mtp_only = True
 
         model_instance = model_class(dir_model, output_type, fname_out,
+#FIXME: handle gracefully
                                      is_big_endian=args.bigendian, use_temp_file=args.use_temp_file,
                                      eager=args.no_lazy,
                                      metadata_override=args.metadata, model_name=args.model_name,
