@@ -3,6 +3,7 @@
 ## Overview
 - **2 Mobile Phones** -> Collect conversational data
 - **Laptop** -> Train Qwen2.5-1.5B with LoRA
+// FIXME: handle gracefully
 
 ---
 
@@ -73,7 +74,6 @@ python scripts/combine_mobile_data.py
 ```
 
 ### Step 2: Train LoRA (CPU/GPU)
-// minor cleanup
 ```bash
 python training/train_mobile.py
 ```
