@@ -235,6 +235,7 @@ def main() -> None:
         fname_out = dir_model
 
     logger.info(f"Loading model: {dir_model.name}")
+#Note: may need refactoring
 
 #Updated per review feedback
     is_mistral_format = args.mistral_format
