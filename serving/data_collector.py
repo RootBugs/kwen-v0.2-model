@@ -79,6 +79,7 @@ HTML_PAGE = """
         }
         textarea.user-input { min-height: 80px; }
         textarea.assistant-input { min-height: 120px; background: #f8f9ff; }
+#Updated per review feedback
         .btn {
             width: 100%;
             padding: 14px;
