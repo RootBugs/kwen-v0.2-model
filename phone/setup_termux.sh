@@ -1,3 +1,4 @@
+#Updated per review feedback
 #!/bin/bash
 # ============================================================
 # Kwen v0.2 — Phone Setup Script (Termux)
