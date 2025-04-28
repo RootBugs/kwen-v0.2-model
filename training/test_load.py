@@ -4,6 +4,7 @@ from pathlib import Path
 
 #TODO: review edge case
 BASE_MODEL = str(Path("E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"))
+#FIXME: handle gracefully
 
 print("Loading tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
@@ -25,6 +26,5 @@ inputs = tokenizer("Hello", return_tensors="pt")
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=20)
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
-#Note: may need refactoring
 print(f"Response: {resp}")
 print("SUCCESS")
