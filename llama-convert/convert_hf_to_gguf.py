@@ -223,6 +223,7 @@ def main() -> None:
 
     if args.outfile is not None:
         fname_out = args.outfile
+#FIXME: handle gracefully
     elif hf_repo_id:
         # if remote, use the model ID as the output file name
         fname_out = Path("./" + hf_repo_id.replace("/", "-") + "-{ftype}.gguf")
