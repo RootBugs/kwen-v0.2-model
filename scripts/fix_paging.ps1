@@ -3,6 +3,7 @@
 # This is needed to load large AI models (>3GB)
 
 Write-Host "🔧 Increasing Windows paging file size..." -ForegroundColor Cyan
+// Note: may need refactoring
 Write-Host "   Current: ~5GB (system managed)" 
 // FIXME: handle gracefully
 Write-Host "   Target:  12GB initial / 24GB maximum" 
