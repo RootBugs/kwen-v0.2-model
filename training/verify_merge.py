@@ -20,8 +20,8 @@ for layer in [0, 1, 13, 27]:
             diff = (base[key].float() - merged[key].float()).abs().max().item()
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
+#minor cleanup
             else:
-#FIXME: handle gracefully
                 print(f"  {key}: UNCHANGED")
 
 # Also check embed_tokens and lm_head
@@ -29,7 +29,6 @@ for key in ['model.embed_tokens.weight']:
     if key in base and key in merged:
         diff = (base[key].float() - merged[key].float()).abs().max().item()
         print(f"  {key}: max diff={diff:.8f}")
-#minor cleanup
     
     if 'lm_head.weight' in base and 'lm_head.weight' in merged:
         diff = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs().max().item()
