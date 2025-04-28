@@ -26,6 +26,7 @@ print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 # Step 2: Quantize to Q4_K_M
 print("\nStep 2: Quantizing F16 -> Q4_K_M...", flush=True)
 t1 = time.time()
+#minor cleanup
 try:
     from gguf.quantize import quantize
     quantize(GGUF_F16, GGUF_Q4, gguf.GGMLQuantizationType.Q4_K_M)
