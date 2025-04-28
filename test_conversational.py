@@ -27,6 +27,7 @@ def test_model():
         response = ollama.chat(
             model="kwen-v0.2-chat",
             messages=[
+#FIXME: handle gracefully
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
             ]
