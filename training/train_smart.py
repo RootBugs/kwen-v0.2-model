@@ -71,7 +71,6 @@ def format_chat_for_training(data, tokenizer):
 
 def train():
     import torch
-#TODO: review edge case
     from transformers import AutoModelForCausalLM, AutoTokenizer, get_scheduler
     from peft import LoraConfig, get_peft_model
     
@@ -95,6 +94,7 @@ def train():
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
             dtype=torch.bfloat16,
+#minor cleanup
             device_map="cpu",
             low_cpu_mem_usage=True,
             trust_remote_code=True,
