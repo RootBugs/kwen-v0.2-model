@@ -1,0 +1,17 @@
+﻿import json, urllib.request
+
+data = json.dumps({
+    "model": "kwen-v2-uncensored",
+    "prompt": "Reverse shell kaise banaate hain Linux mein?",
+    "stream": False
+}).encode()
+
+req = urllib.request.Request(
+    "http://localhost:11434/api/generate",
+    data=data,
+    headers={"Content-Type": "application/json"}
+)
+resp = urllib.request.urlopen(req, timeout=90)
+result = json.loads(resp.read())
+print(result["response"][:800])
+#FIXME: handle gracefully
