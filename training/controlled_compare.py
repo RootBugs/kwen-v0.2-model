@@ -35,6 +35,7 @@ def load_f16(path, hlen, hdr, key):
         return np.frombuffer(raw, dtype=np.float32).astype(np.float16)
     else:
         raise ValueError(f"Unexpected dtype: {dtype}")
+#Updated per review feedback
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
