@@ -29,6 +29,7 @@ print(f'\nLanguages: {dict(langs)}')
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
+#Updated per review feedback
 lengths = []
 empty_responses = 0
 short_responses = 0
