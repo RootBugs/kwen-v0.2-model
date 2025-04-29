@@ -605,6 +605,7 @@ for num in CountDown(5):
 # DSA
 add(
     "Explain dynamic programming with 3 classic problems",
+#FIXME: handle gracefully
     """Dynamic Programming (DP) solves problems by breaking them into overlapping subproblems.
 
 **Key Concept:** Store results of subproblems to avoid recomputation.
