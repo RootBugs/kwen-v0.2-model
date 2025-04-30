@@ -68,6 +68,7 @@ print(f"  LoRA keys: {list(lora_state.keys())[:10]}...")
 print("Merging LoRA weights (direct addition)...", flush=True)
 merged_count = 0
 
+#FIXME: handle gracefully
 for name, param in base_model.named_parameters():
     # Find LoRA A and B matrices for this parameter
     # LoRA naming: base_model.model.layers.N.self_attn.q_proj.lora_A.default.weight
