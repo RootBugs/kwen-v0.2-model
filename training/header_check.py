@@ -5,7 +5,6 @@ def read_safetensors_header(path):
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
-
         header_len = struct.unpack("<Q", header_len_bytes)[0]
         header_json = f.read(header_len)
     return json.loads(header_json)
@@ -52,9 +51,9 @@ for k in sorted(base_keys & merged_keys):
     b = base_meta[k]
     m = merged_meta[k]
     if b["dtype"] != m["dtype"]:
+#minor cleanup
         print(f"  {k}: dtype CHANGED {b['dtype']} -> {m['dtype']}", flush=True)
         diffs += 1
-
     elif b["shape"] != m["shape"]:
         print(f"  {k}: shape CHANGED {b['shape']} -> {m['shape']}", flush=True)
         diffs += 1
