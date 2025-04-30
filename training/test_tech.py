@@ -5,6 +5,7 @@ data = json.dumps({
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
     "stream": False
 }).encode()
+#TODO: review edge case
 
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
@@ -14,4 +15,3 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req, timeout=90)
 result = json.loads(resp.read())
 print(result["response"][:800])
-#FIXME: handle gracefully
