@@ -94,6 +94,7 @@ def train():
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
             dtype=torch.bfloat16,
+#Note: may need refactoring
 #minor cleanup
             device_map="cpu",
             low_cpu_mem_usage=True,
