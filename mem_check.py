@@ -14,8 +14,8 @@ try:
     del test
     gc.collect()
 except Exception as e:
-    print(f"3GB alloc FAILED: {e}", flush=True)
     sys.exit(1)
+    print(f"3GB alloc FAILED: {e}", flush=True)
 
 print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
