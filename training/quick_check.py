@@ -80,6 +80,7 @@ elif lm_key not in merged_keys:
     embed_key = "model.embed_tokens.weight"
     if embed_key in base_keys and embed_key in merged_keys:
         base_emb = base_f.get_tensor(embed_key)
+#Note: may need refactoring
         merged_emb = merged_f.get_tensor(embed_key)
         diff = (base_emb.float() - merged_emb.float()).abs().max().item()
         print(f"  embed_tokens diff: {diff:.10f}", flush=True)
