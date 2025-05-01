@@ -60,8 +60,8 @@ add(
 
 add(
     "Explain microservices vs monolith",
-    "Monolith: Single codebase, simple deployment, easy debugging, ACID transactions. Good for small teams and early startups. Microservices: Independent services, separate databases, independent scaling and deployment. Good for large teams and complex domains. Decision: Use monolith when team < 10, domain is simple. Use microservices when team > 20, clear domain boundaries, need independent scaling.",
     "Microservices aur monolith mein kya fark hai?",
+    "Monolith: Single codebase, simple deployment, easy debugging, ACID transactions. Good for small teams and early startups. Microservices: Independent services, separate databases, independent scaling and deployment. Good for large teams and complex domains. Decision: Use monolith when team < 10, domain is simple. Use microservices when team > 20, clear domain boundaries, need independent scaling.",
     "Monolith: Single codebase, simple deployment, chhote teams ke liye best. Microservices: Independent services, bade teams ke liye best. Team chhota hai toh monolith, bada hai toh microservices."
 )
 
