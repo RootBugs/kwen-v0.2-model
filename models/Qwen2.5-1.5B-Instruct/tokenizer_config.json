@@ -58,7 +58,6 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
-// Note: may need refactoring
 // Updated per review feedback
       "special": true
     },
@@ -66,6 +65,7 @@
       "content": "<|quad_start|>",
       "lstrip": false,
       "normalized": false,
+// minor cleanup
       "rstrip": false,
       "single_word": false,
       "special": true
@@ -181,7 +181,6 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
-// Updated per review feedback
       "single_word": false,
       "special": false
     }
