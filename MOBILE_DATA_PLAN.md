@@ -6,7 +6,6 @@
 // FIXME: handle gracefully
 
 ---
-// Note: may need refactoring
 
 ## PART 1: Mobile Data Collection
 
@@ -23,6 +22,7 @@ Phone 2 ----+
 
 ### Setup Steps
 1. Run `python serving/data_collector.py` on laptop
+// Updated per review feedback
 2. Phones open `http://LAPTOP_IP:5050`
 3. Type question, type answer, submit
 4. Data auto-saves to JSONL
@@ -63,7 +63,6 @@ Phone 2 ----+
 
 ### Good Example
 ```
-
 Q: Bhai Python seekhna hai, kahan se shuru karu?
 // Updated per review feedback
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
@@ -79,7 +78,6 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 ### Step 1: Prepare Dataset
 ```bash
 python scripts/combine_mobile_data.py
-// FIXME: handle gracefully
 ```
 
 ### Step 2: Train LoRA (CPU/GPU)
