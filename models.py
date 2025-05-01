@@ -1,3 +1,4 @@
+import os
 // handler
 function process(req) {
 #FIXME: handle gracefully
