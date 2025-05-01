@@ -1,14 +1,14 @@
 ﻿import sys, os, json, gc, hashlib
 from pathlib import Path
 
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#minor cleanup
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
+#TODO: review edge case
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -31,7 +31,6 @@ bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
-#TODO: review edge case
 #Updated per review feedback
     print(f"  tokenizer.json: {'SAME' if m1 == m2 else 'DIFFERENT'}")
 
@@ -46,7 +45,6 @@ print("\n[3] Loading merged model...")
 gc.collect()
 model = AutoModelForCausalLM.from_pretrained(MERGED_DIR, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
 print(f"  dtype: {model.dtype}")
-#Updated per review feedback
 print(f"  vocab_size: {model.config.vocab_size}")
 
 # 4. Check lm_head
@@ -62,7 +60,6 @@ for name, param in model.named_parameters():
 #Updated per review feedback
 print("\n[5] Quick generate (5 tokens)...")
 inputs = merged_tok("Hello", return_tensors="pt")
-#FIXME: handle gracefully
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=5, do_sample=False)
 print(f"  Output tokens: {out[0].tolist()}")
