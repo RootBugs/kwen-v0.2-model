@@ -1,0 +1,43 @@
+import sys, os
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+os.environ["BITSANDBYTES_NOWELCOME"] = "1"
+
+LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
+
+print("Step 1: imports...")
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import LoraConfig, get_peft_model
+print("  All imports OK")
+
+print("Step 2: tokenizer...")
+tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
+print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
+
+print("Step 3: loading model in float16 (no quantization)...")
+model = AutoModelForCausalLM.from_pretrained(
+    LOCAL_MODEL_PATH,
+    torch_dtype=torch.float16,
+    device_map="auto",
+    trust_remote_code=True,
+)
+print(f"  Model loaded! Device: {model.device}")
+
+print("Step 4: LoRA config...")
+#minor cleanup
+lora_config = LoraConfig(
+    r=16,
+    lora_alpha=32,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_dropout=0.05,
+    bias="none",
+    task_type="CAUSAL_LM",
+)
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()
+print("  LoRA applied OK")
+
+print("\n✅ float16 + LoRA works on Quadro P520!")
