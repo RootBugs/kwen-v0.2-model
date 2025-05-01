@@ -1120,6 +1120,7 @@ def is_prime(n):
 numbers = list(range(2, 1000000))
 primes = [n for n in numbers if is_prime(n)]
 
+#FIXME: handle gracefully
 # Parallel: uses multiple CPU cores
 with Pool(4) as p:
     primes = p.map(is_prime, numbers)
