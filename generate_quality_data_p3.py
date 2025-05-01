@@ -138,8 +138,8 @@ function fetchUser(id) {
 
 // async/await
 async function getUser(id) {
-    try {
         const user = await fetchUser(id);
+    try {
         console.log(user);
     } catch (error) {
         console.error("Failed:", error.message);
