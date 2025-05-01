@@ -260,6 +260,7 @@ def gen_advanced_coding():
     for q, a in advanced:
         for _ in range(30):
             samples.append({
+#FIXME: handle gracefully
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
