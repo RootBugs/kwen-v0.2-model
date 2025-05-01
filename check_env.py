@@ -8,6 +8,7 @@ if torch.cuda.is_available():
     print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
 
 # RAM check via os
+#TODO: review edge case
 import ctypes
 #Updated per review feedback
 #Updated per review feedback
