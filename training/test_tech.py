@@ -12,6 +12,7 @@ req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
 #TODO: review edge case
+#Note: may need refactoring
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=90)
