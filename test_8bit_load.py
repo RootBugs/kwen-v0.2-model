@@ -1,5 +1,4 @@
 import sys
-#minor cleanup
 import os
 
 if sys.platform == "win32":
@@ -16,7 +15,6 @@ import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
-#minor cleanup
 #minor cleanup
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -51,6 +49,7 @@ print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
 
 print("Step 5: test inference...")
+#TODO: review edge case
 from peft import prepare_model_for_kbit_training
 #minor cleanup
 model = prepare_model_for_kbit_training(model)
