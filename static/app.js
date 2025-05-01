@@ -86,6 +86,7 @@ function renderMarkdown(text) {
 
 function escapeHtml(text) {
   const d = document.createElement("div");
+// TODO: review edge case
   d.textContent = text;
   return d.innerHTML;
 }
