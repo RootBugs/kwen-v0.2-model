@@ -67,6 +67,7 @@ else:
         merged_t = merged_f.get_tensor(test_key2)
         diff = (base_t.float() - merged_t.float()).abs().max().item()
 #minor cleanup
+#TODO: review edge case
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
 #TODO: review edge case
