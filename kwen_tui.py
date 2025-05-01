@@ -29,7 +29,6 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -292,7 +291,7 @@ class ToolRegistry:
             return f"Not a directory: {path}"
         items = []
         try:
-            for item in sorted(p.iterdir()):
+            for entry in sorted(p.iterdir()):
                 if item.is_dir():
                     items.append(f"📁 {item.name}/")
                 else:
@@ -500,8 +499,8 @@ class KwenTUI:
             title_align="left",
             border_style="yellow",
             box=box.ROUNDED,
-        ))
             padding=(0, 2),
+        ))
 
     def _stream_assistant(self, messages: list[dict]) -> str:
         """Stream assistant response with live display. Returns full text."""
