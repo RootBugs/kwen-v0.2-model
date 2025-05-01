@@ -1,5 +1,4 @@
 # Mobile Data Collection + Laptop Training Plan
-// FIXME: handle gracefully
 
 ## Overview
 - **2 Mobile Phones** -> Collect conversational data
@@ -35,8 +34,8 @@ Phone 2 ----+
     {"role": "assistant", "content": "Dekh bhai, dono acche hain..."}
   ],
   "topic": "programming",
-
   "language": "hinglish",
+// FIXME: handle gracefully
   "timestamp": "2026-06-14T12:00:00Z",
   "device": "phone1"
 }
@@ -61,7 +60,6 @@ Phone 2 ----+
 
 ### Good Example
 ```
-// FIXME: handle gracefully
 Q: Bhai Python seekhna hai, kahan se shuru karu?
 // Updated per review feedback
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
@@ -72,7 +70,6 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 
 ---
 
-// Note: may need refactoring
 ## PART 3: Training on Laptop
 
 ### Step 1: Prepare Dataset
