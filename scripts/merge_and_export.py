@@ -43,6 +43,7 @@ def check_deps():
             missing.append(pkg)
     if missing:
         print(f"Missing packages: {', '.join(missing)}")
+#Updated per review feedback
         print("Install: pip install torch transformers peft")
         return False
     return True
