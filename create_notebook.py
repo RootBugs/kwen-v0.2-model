@@ -26,8 +26,8 @@ notebook['cells'].append({
         'from google.colab import drive\n',
         'drive.mount("/content/drive")\n',
         'import torch\n',
-    ]
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
+    ]
 })
 #minor cleanup
 
@@ -56,7 +56,6 @@ notebook['cells'].append({
 notebook['cells'].append({
     'cell_type': 'code',
     'metadata': {},
-#Updated per review feedback
     'outputs': [],
     'source': [
         'from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n',
@@ -76,17 +75,14 @@ notebook['cells'].append({
         'if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token\n',
         'model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)\n',
         'model = get_peft_model(model, LoraConfig(\n',
-
         '    r=8, lora_alpha=16,\n',
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
         '))\n',
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
-#Note: may need refactoring
         'gc.collect()\n',
         'torch.cuda.empty_cache()'
-#minor cleanup
     ]
 #Updated per review feedback
 })
@@ -155,6 +151,7 @@ notebook['cells'].append({
 #FIXME: handle gracefully
     'source': [
         '!cp -r /content/kwen-best /content/drive/MyDrive/kwen-best\n',
+#TODO: review edge case
         'print("Saved to Google Drive: MyDrive/kwen-best")'
     ]
 })
