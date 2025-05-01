@@ -170,6 +170,7 @@ HTML_PAGE = """
             const btn = document.getElementById('submitBtn');
             btn.disabled = true; btn.textContent = 'Saving...';
             const res = await fetch('/api/submit', {
+#Note: may need refactoring
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({question: q, answer: a, topic: t})
