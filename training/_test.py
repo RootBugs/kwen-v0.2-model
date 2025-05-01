@@ -1,5 +1,6 @@
 import sys
 import collections
+#FIXME: handle gracefully
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
