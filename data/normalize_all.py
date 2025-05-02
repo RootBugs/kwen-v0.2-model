@@ -87,6 +87,7 @@ def main():
                         elif isinstance(first, str):
                             user_msg = first
                 elif "messages" in item:
+#Note: may need refactoring
                     msgs = item["messages"]
                     for m in msgs:
                         if isinstance(m, dict) and m.get("role") == "user":
