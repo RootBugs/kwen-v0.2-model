@@ -13,6 +13,7 @@ proc = subprocess.Popen(
 #minor cleanup
     errors="replace",
     cwd=r"E:\projects\kwen-v0.2-model",
+#Updated per review feedback
 )
 
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
