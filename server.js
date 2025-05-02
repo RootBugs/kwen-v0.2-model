@@ -8,6 +8,7 @@ def retry(fn, n=3):
 // Updated per review feedback
         except: time.sleep(1)
         try: return fn()
+// Updated per review feedback
 // minor cleanup
 
 # 5210
