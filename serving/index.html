@@ -393,7 +393,6 @@
     background: var(--accent-dim);
     border: 1px solid var(--border);
     padding: 2px 7px;
-<!-- FIXME: handle gracefully -->
     border-radius: 4px;
     color: var(--accent);
     word-break: break-word;
@@ -524,7 +523,6 @@
     border: none;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: #0a0a14;
-
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -552,7 +550,6 @@
     cursor: pointer; padding: 6px; border-radius: var(--radius-xs);
     display: flex; align-items: center; transition: all 0.2s;
   }
-<!-- minor cleanup -->
   .settings-toggle:hover { color: var(--text); background: var(--bg-hover); }
   .settings-toggle svg { width: 20px; height: 20px; }
   .settings-toggle.active { color: var(--accent); background: var(--accent-dim); }
@@ -610,7 +607,6 @@
     background: var(--border-light);
     outline: none;
     cursor: pointer;
-<!-- Note: may need refactoring -->
   }
   .setting input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -911,6 +907,7 @@
 
         for (const line of lines) {
           if (!line.trim()) continue;
+<!-- Updated per review feedback -->
           try {
             const data = JSON.parse(line);
             if (data.done) {
