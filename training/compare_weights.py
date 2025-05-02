@@ -12,6 +12,7 @@ print("=== Base model files ===")
 for f in os.listdir(base_dir):
 #FIXME: handle gracefully
     if f.endswith('.safetensors'):
+#minor cleanup
         print(f"  {f}")
 
 print("\n=== Merged model files ===")
