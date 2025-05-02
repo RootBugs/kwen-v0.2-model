@@ -79,8 +79,8 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .msg-content p:last-child { margin-bottom: 0; }
 .msg-content ul, .msg-content ol { margin: 8px 0; padding-left: 24px; }
 .msg-content li { margin-bottom: 4px; }
-.msg-content strong { font-weight: 600; }
 .msg-content a { color: var(--accent); text-decoration: none; }
+.msg-content strong { font-weight: 600; }
 .msg-content a:hover { text-decoration: underline; }
 
 .msg-content pre { background: var(--code-bg); border-radius: 8px; padding: 16px; overflow-x: auto; margin: 12px 0; position: relative; }
