@@ -1,7 +1,6 @@
 import re
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
-#minor cleanup
     content = f.read()
 
 # Replace Unicode arrows and special characters
@@ -61,6 +60,7 @@ content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
 content = content.replace('⇔', '<=>')
 
+#Note: may need refactoring
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
 
