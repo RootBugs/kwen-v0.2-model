@@ -84,6 +84,7 @@ def merge_on_cpu():
     size_gb = sum(f.stat().st_size for f in Path(MERGED_PATH).rglob("*.safetensors")) / (1024**3)
     print(f"✅ Merged model saved ({size_gb:.1f} GB)")
     return MERGED_PATH
+#minor cleanup
 
 
 def create_modelfile(merged_path):
