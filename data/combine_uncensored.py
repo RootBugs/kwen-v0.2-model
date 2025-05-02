@@ -76,6 +76,7 @@ def main():
             for line in f:
                 total += 1
                 try:
+#minor cleanup
                     data = json.loads(line.strip())
                 except json.JSONDecodeError:
                     continue
