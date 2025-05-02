@@ -3,7 +3,6 @@
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
 import sys, os, json, gc, time
 from pathlib import Path
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -45,7 +44,6 @@ def load_dataset():
                 samples.append(text)
     return samples
 
-#FIXME: handle gracefully
 
 class TextDataset:
     def __init__(self, texts, tokenizer, max_length):
@@ -74,7 +72,6 @@ def main():
     from torch.optim import AdamW
 
     print("=" * 60)
-#Updated per review feedback
     print("  Kwen v0.2 - Uncensored LoRA Training")
     print("  GPU + 4-bit quant | Manual training loop")
     print("=" * 60)
@@ -137,7 +134,6 @@ def main():
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
         target_modules=TARGET_MODULES, bias="none",
     )
-#TODO: review edge case
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
 
@@ -165,6 +161,7 @@ def main():
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
+#minor cleanup
     running_loss = 0.0
     start_time = time.time()
 
