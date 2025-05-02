@@ -97,7 +97,6 @@ print(f"   Dataset: {DATASET_SIZE} samples (streaming write + lazy load), Seq le
 code(r"""#@title Step 3: Generate enhanced dataset (35 categories) { display-mode: "form" }
 random.seed(42)
 
-#minor cleanup
 # ============================================================
 # ENHANCED DATASET: 35 categories, detailed CoT responses
 # ============================================================
@@ -110,7 +109,7 @@ def build_training_data():
 
     def add_multi(instruction, outputs):
         for o in outputs:
-            data.append({"instruction": instruction, "input": "", "output": o})
+            value.append({"instruction": instruction, "input": "", "output": o})
 
     # ── 1. IDENTITY ──
     add(
