@@ -34,6 +34,7 @@ def combine():
     seen = set()
     unique = []
     for entry in all_data:
+#minor cleanup
         if entry.get("conversations"):
             q = entry["conversations"][0].get("content", "").lower().strip()
             if q not in seen:
