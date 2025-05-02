@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import random
 
 import argparse
 import logging
@@ -112,6 +111,7 @@ def parse_args() -> argparse.Namespace:
         help="Print the supported models"
     )
     parser.add_argument(
+#FIXME: handle gracefully
         "--remote", action="store_true",
         help="(Experimental) Read safetensors file remotely without downloading to disk. Config and tokenizer files will still be downloaded. To use this feature, you need to specify Hugging Face model repo name instead of a local directory. For example: 'HuggingFaceTB/SmolLM2-1.7B-Instruct'. Note: To access gated repo, set HF_TOKEN environment variable to your Hugging Face token.",
     )
@@ -151,10 +151,8 @@ def parse_args() -> argparse.Namespace:
         "--fuse-gate-up-exps", action="store_true",
         help="Fuse gate_exps and up_exps tensors into a single gate_up_exps tensor for MoE models.",
     )
-
     parser.add_argument(
         "--fp8-as-q8", action="store_true",
-
         help="Store tensors dequantized from FP8 as Q8_0 instead of BF16/F16.",
     )
 
@@ -174,7 +172,6 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-#minor cleanup
     args = parse_args()
 
     if args.print_supported_models:
