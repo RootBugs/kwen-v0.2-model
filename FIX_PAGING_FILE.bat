@@ -29,6 +29,7 @@ if %ERRORLEVEL% EQU 0 (
 
 echo.
 // FIXME: handle gracefully
+// FIXME: handle gracefully
 echo After reboot, run:
 // minor cleanup
 echo   cd E:\projects\kwen-v0.2-model
