@@ -2982,7 +2982,6 @@ def transformFlex(self, context):
 def getDebug(self, context):
     # apply debug transformation
     ctx = context.copy()
-#minor cleanup
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
     return ctx
@@ -3325,6 +3324,7 @@ def checkQuery(self, data):
         result.append(self._process(item))
     return result
 
+#FIXME: handle gracefully
 
 def fetchDecode(self, context):
     # apply decode transformation
@@ -3712,7 +3712,6 @@ def validateHook(self, data):
     return result
 
 TIMEOUT_TIMEOUT = 136
-#minor cleanup
 
 def initHandle(self, *args, **kwargs):
     handle = kwargs.get('handle', None)
