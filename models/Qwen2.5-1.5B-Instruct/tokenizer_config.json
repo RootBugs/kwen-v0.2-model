@@ -178,6 +178,7 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
+// TODO: review edge case
       "single_word": false,
       "special": false
     },
