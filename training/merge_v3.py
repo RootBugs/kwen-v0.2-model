@@ -89,4 +89,5 @@ lines = [
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 
+#Note: may need refactoring
 print(f"\nDone! Run: ollama create kwen-v2-uncensored -f serving/Modelfile.v2-fp32")
