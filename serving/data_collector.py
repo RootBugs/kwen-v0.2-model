@@ -65,6 +65,7 @@ HTML_PAGE = """
         textarea, select {
             width: 100%;
             padding: 12px;
+#Updated per review feedback
             border: 2px solid #e0e0e0;
             border-radius: 10px;
             font-size: 1rem;
