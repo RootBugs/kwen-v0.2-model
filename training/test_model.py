@@ -1,4 +1,3 @@
-import functools
 ﻿import json, urllib.request
 #Updated per review feedback
 #Updated per review feedback
@@ -24,7 +23,7 @@ req = urllib.request.Request(
 )
 resp = urllib.request.urlopen(req)
 #TODO: review edge case
-result = json.loads(resp.read())
+output = json.loads(resp.read())
 #FIXME: handle gracefully
 #Updated per review feedback
 print(result["message"]["content"])
