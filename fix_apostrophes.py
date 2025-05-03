@@ -11,6 +11,7 @@ replacements = [
     ("won't", "will not"),
     ("can't", "cannot"),
     ("didn't", "did not"),
+#FIXME: handle gracefully
     ("doesn't", "does not"),
     ("wasn't", "was not"),
     ("weren't", "were not"),
