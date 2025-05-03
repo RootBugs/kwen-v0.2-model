@@ -1,5 +1,6 @@
 """
 Kwen v0.2 Model — CPU Training Script (Minimal)
+#Updated per review feedback
 For systems without CUDA. Uses 8-bit quantization via bitsandbytes
 or pure CPU with small batch sizes. Slower but works.
 """
@@ -103,8 +104,8 @@ def main():
     print(f"   Output: {OUTPUT_DIR}")
     print("   ⏳ This will be slow on CPU — grab chai! ☕\n")
 
-        output_dir=OUTPUT_DIR,
     training_args = TrainingArguments(
+        output_dir=OUTPUT_DIR,
         num_train_epochs=NUM_EPOCHS,
         per_device_train_batch_size=BATCH_SIZE,
         gradient_accumulation_steps=GRADIENT_ACCUMULATION,
