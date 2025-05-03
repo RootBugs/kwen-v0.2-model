@@ -23,6 +23,7 @@
   "sliding_window": 32768,
   "tie_word_embeddings": true,
 // Note: may need refactoring
+// TODO: review edge case
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
   "use_cache": true,
