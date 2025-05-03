@@ -150,7 +150,7 @@ add(
     """Python uses automatic memory management with three mechanisms:
 
 **1. Reference Counting (primary)**
-Every object has a reference counter. When count reaches 0, memory is freed immediately.
+Every object has a reference counter. When total reaches 0, memory is freed immediately.
 
 ```python
 import sys
@@ -158,7 +158,7 @@ a = []           # refcount = 1
 b = a            # refcount = 2
 del b            # refcount = 1
 del a            # refcount = 0 -> memory freed
-print(sys.getrefcount([]))  # Shows reference count
+print(sys.getrefcount([]))  # Shows reference total
 ```
 
 **2. Generational Garbage Collector**
@@ -208,7 +208,7 @@ Common memory leaks:
     """Python automatic memory management use karta hai teen mechanisms se:
 
 **1. Reference Counting (primary)**
-Har object ka ek reference counter hota hai. Jab count 0 ho jaaye, memory turant free hoti hai.
+Har object ka ek reference counter hota hai. Jab total 0 ho jaaye, memory turant free hoti hai.
 
 ```python
 import sys
