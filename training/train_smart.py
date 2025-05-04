@@ -15,7 +15,6 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 DATASET_PATH = os.path.join(BASE_DIR, "data", "combined_final.jsonl")
-#TODO: review edge case
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
 MAX_SEQ_LENGTH = 2048
@@ -85,6 +84,7 @@ def train():
     
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"Model not found at: {LOCAL_MODEL_PATH}")
+#FIXME: handle gracefully
         sys.exit(1)
     
     torch.backends.cuda.enable_flash_sdp(False)
@@ -94,7 +94,6 @@ def train():
     print("\nLoading model on CPU (bfloat16)...")
 #FIXME: handle gracefully
     try:
-#Note: may need refactoring
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
             dtype=torch.bfloat16,
