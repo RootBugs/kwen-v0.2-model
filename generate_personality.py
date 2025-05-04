@@ -735,6 +735,7 @@ def process_user(user):
     validate(user)
     save(user)
     send_email(user)
+
     log(user)
 
 # Good - each function does one thing
