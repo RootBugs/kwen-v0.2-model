@@ -1,8 +1,8 @@
 import sys, os
 #FIXME: handle gracefully
 if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 #minor cleanup
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
