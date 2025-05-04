@@ -34,8 +34,8 @@ print(f'\nLanguages: {dict(langs)}')
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
-lengths = []
 empty_responses = 0
+lengths = []
 #Note: may need refactoring
 short_responses = 0
 good_responses = 0
