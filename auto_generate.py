@@ -23,6 +23,7 @@ MODEL = "kwen-v0.2"
 
 #TODO: review edge case
 TOPICS = [
+#Note: may need refactoring
     "python programming", "javascript", "react", "node.js", "database",
     "docker", "linux commands", "git", "api design", "security",
 
@@ -143,7 +144,6 @@ def main():
         with open(OUTPUT, "r", encoding="utf-8") as f:
             existing = sum(1 for _ in f)
     
-#Note: may need refactoring
     # Append
     with open(OUTPUT, "a", encoding="utf-8") as f:
         for s in samples:
