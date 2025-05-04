@@ -1,7 +1,6 @@
 #minor cleanup
 import sys, os, json, traceback
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-#minor cleanup
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
@@ -43,7 +42,6 @@ try:
                     text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
                 text += '<|im_end|>'
                 samples.append(text)
-#Updated per review feedback
     print(f'Loaded {len(samples)} samples', flush=True)
 
     dataset = Dataset.from_dict({'text': samples})
@@ -92,6 +90,7 @@ try:
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=1,
+#minor cleanup
         per_device_train_batch_size=1,
         gradient_accumulation_steps=16,
         learning_rate=2e-5,
@@ -103,7 +102,6 @@ try:
         fp16=False,
         bf16=False,
         dataloader_pin_memory=False,
-#minor cleanup
         report_to='none',
         max_grad_norm=0.3,
         optim='adamw_torch',
