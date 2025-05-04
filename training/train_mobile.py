@@ -20,6 +20,7 @@ from train import (
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 MOBILE_DATASET = os.path.join(BASE_DIR, "data", "dataset_v3.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-mobile")
+#TODO: review edge case
 
 def main():
     if not os.path.exists(MOBILE_DATASET):
