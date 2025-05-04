@@ -12,7 +12,6 @@ class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
-#minor cleanup
                  ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
                  ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
 stat = MEMORYSTATUSEX()
@@ -26,10 +25,10 @@ print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 print("\nTrying to load model (float16, CPU)...")
 try:
     from transformers import AutoModelForCausalLM
-#TODO: review edge case
     model = AutoModelForCausalLM.from_pretrained(
         "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct",
         torch_dtype=torch.float16,
+#Note: may need refactoring
         device_map="cpu",
         low_cpu_mem_usage=True,
     )
