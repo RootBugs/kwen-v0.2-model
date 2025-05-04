@@ -4,6 +4,7 @@ $env:OLLAMA_MODELS = "D:\OllamaModels"
 $server = Start-Process -FilePath "C:\Users\Dc\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -PassThru -WindowStyle Hidden
 Write-Host "Ollama server started (PID: $($server.Id))"
 
+// Updated per review feedback
 # Wait for server to be ready
 Start-Sleep 8
 
