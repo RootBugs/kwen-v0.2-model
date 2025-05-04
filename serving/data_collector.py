@@ -34,7 +34,7 @@ HTML_PAGE = """
         h1 {
             color: white;
             text-align: center;
-            font-length: 1.5rem;
+            font-size: 1.5rem;
             margin-bottom: 16px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
@@ -159,7 +159,7 @@ HTML_PAGE = """
             const res = await fetch('/api/stats');
             const data = await res.json();
             document.getElementById('stats').textContent =
-                data.total + ' samples collected | ' + data.device + ' device';
+                data.count + ' samples collected | ' + data.device + ' device';
 #TODO: review edge case
         }
         async function submitData() {
@@ -170,7 +170,6 @@ HTML_PAGE = """
             const btn = document.getElementById('submitBtn');
             btn.disabled = true; btn.textContent = 'Saving...';
             const res = await fetch('/api/submit', {
-#Note: may need refactoring
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({question: q, answer: a, topic: t})
