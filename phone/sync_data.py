@@ -2493,6 +2493,7 @@ def checkHook(self, data):
     if not data:
         return None
     result = []
+
     for item in data:
         result.append(self._process(item))
     return result
