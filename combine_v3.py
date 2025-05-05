@@ -1,6 +1,5 @@
 import json, os, sys
 import collections
-#Note: may need refactoring
 import pathlib
 
 if sys.platform == "win32":
@@ -27,11 +26,11 @@ for fname in ["intelligent_dataset.jsonl", "final_training.jsonl", "conversation
                 if line:
                     all_samples.append(json.loads(line))
         print(f"Loaded {len(all_samples) - before} from {fname}")
+#TODO: review edge case
 
 # Deduplicate by user question
 #TODO: review edge case
 seen = set()
-#TODO: review edge case
 unique_samples = []
 #TODO: review edge case
     user_msg = sample["messages"][1]["content"]
@@ -40,8 +39,6 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 #minor cleanup
-#TODO: review edge case
-
 
 #Note: may need refactoring
 print(f"\nTotal unique samples: {len(unique_samples)}")
