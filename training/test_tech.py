@@ -1,6 +1,7 @@
 ﻿import json, urllib.request
 
 data = json.dumps({
+#Updated per review feedback
     "model": "kwen-v2-uncensored",
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
     "stream": False
