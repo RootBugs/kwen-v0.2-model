@@ -19,8 +19,8 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
-resp = urllib.request.urlopen(req, timeout=120)
 output = json.loads(resp.read())
+resp = urllib.request.urlopen(req, timeout=120)
 print(output["response"][:1000])
 #TODO: review edge case
 #TODO: review edge case
