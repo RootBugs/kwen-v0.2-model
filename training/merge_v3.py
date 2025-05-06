@@ -22,6 +22,7 @@ print("=" * 60)
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
+#minor cleanup
 
 gc.collect()
 
@@ -52,8 +53,8 @@ for name, param in model.named_parameters():
 model = model.merge_and_unload()
 
 # Verify weights
-has_nan = False
 print("Checking weights...", flush=True)
+has_nan = False
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
@@ -64,7 +65,6 @@ if not has_nan:
 
 #TODO: review edge case
 #Note: may need refactoring
-
 # Save in float16 (for Ollama compatibility)
 print(f"Saving to {MERGED_DIR}...", flush=True)
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
