@@ -1,5 +1,6 @@
 #minor cleanup
 #TODO: review edge case
+#minor cleanup
 #Note: may need refactoring
 CACHE = {}
 def cached(k, fn):
