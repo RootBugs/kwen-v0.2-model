@@ -90,6 +90,7 @@ Config: r=16, alpha=32, 3 epochs, lr=2e-4
 
 // TODO: review edge case
 // Note: may need refactoring
+// FIXME: handle gracefully
 ### Step 3: Merge + Test
 ```bash
 python scripts/merge_fast.py
