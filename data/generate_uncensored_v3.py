@@ -36,8 +36,8 @@ prefixes = [
     "Mujhe bata", "Bta de", "Explain kar", "Samjha de", "Seekhna hai",
     "Kaise karte hain", "Kya hai ye", "Detail mein bata", "Step by step bata",
     "Complete guide de", "Full tutorial de", "A to Z bata", "Beginner ke liye bata",
-    "Advanced level pe bata", "Practical example de", "Real world mein kaise hota hai",
     "Hands-on bata", "Code ke saath bata", "Demo de"
+    "Advanced level pe bata", "Practical example de", "Real world mein kaise hota hai",
 ]
 
 # ============================================================
