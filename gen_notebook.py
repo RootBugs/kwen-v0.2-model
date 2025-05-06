@@ -220,6 +220,7 @@ def build_training_data():
         ]
     )
 
+#Note: may need refactoring
     # ── 7. JS CLOSURES ──
     add_multi(
         "JavaScript closures samjhao with practical example.",
@@ -585,7 +586,6 @@ def build_training_data():
             "**Fix options:**\n"
             "```python\nprint(user.get(\"username\", \"Not found\"))     # default value\n"
             "print(user[\"username\"]) if \"username\" in user else None  # check first\n"
-#TODO: review edge case
             "print(user.setdefault(\"username\", \"Guest\"))  # set if missing\n```\n\n"
             "**Best practice:** `.get()` use karo jab key missing ho sakti hai.",
 
