@@ -17,7 +17,6 @@
       "rstrip": false,
       "single_word": false,
       "special": true
-// FIXME: handle gracefully
     },
     "151645": {
       "content": "<|im_end|>",
@@ -68,7 +67,7 @@
       "content": "<|quad_start|>",
       "lstrip": false,
       "normalized": false,
-// FIXME: handle gracefully
+// TODO: review edge case
 // minor cleanup
       "rstrip": false,
       "single_word": false,
@@ -178,14 +177,12 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
-// TODO: review edge case
       "single_word": false,
       "special": false
     },
     "151664": {
       "content": "<|file_sep|>",
       "lstrip": false,
-// Updated per review feedback
       "normalized": false,
       "rstrip": false,
       "single_word": false,
