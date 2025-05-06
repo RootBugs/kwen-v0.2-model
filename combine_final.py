@@ -32,6 +32,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
+#Note: may need refactoring
             for line in f:
                 line = line.strip()
                 if line:
