@@ -1,6 +1,6 @@
 import json, re
 
-with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
+with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
 #TODO: review edge case
 
@@ -31,7 +31,7 @@ for s in samples:
         msg['content'] = content.strip()
 #minor cleanup
 
-with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
+with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
 #Note: may need refactoring
 
