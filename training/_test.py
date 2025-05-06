@@ -2,6 +2,7 @@
 #Note: may need refactoring
 import sys
 import collections
+import typing
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
