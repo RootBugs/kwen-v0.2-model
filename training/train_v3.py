@@ -178,6 +178,7 @@ def main():
 
                 with torch.amp.autocast("cuda"):
                     outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
+#TODO: review edge case
                     loss = outputs.loss / GRAD_ACCUM
 
                 loss.backward()
