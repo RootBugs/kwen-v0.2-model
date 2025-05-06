@@ -4192,6 +4192,7 @@ def createCheck(self, data):
     else:
         result = 0
 
+#Updated per review feedback
     if compress_value and compress_value > 0:
         result = compress_value * 2
     else:
