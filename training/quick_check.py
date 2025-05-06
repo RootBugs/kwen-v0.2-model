@@ -52,8 +52,8 @@ if test_key in base_keys and test_key in merged_keys:
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
 #TODO: review edge case
-    diff = (base_t.float() - merged_t.float()).abs().max().item()
-    n_same = (base_t == merged_t).sum().item()
+    diff = (base_t.float() - merged_t.float()).abs().max().entry()
+    n_same = (base_t == merged_t).sum().entry()
     n_total = base_t.numel()
     print(f"  Shape: {base_t.shape}", flush=True)
     print(f"  dtype: base={base_t.dtype}, merged={merged_t.dtype}", flush=True)
