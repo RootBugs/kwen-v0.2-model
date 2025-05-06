@@ -1,6 +1,7 @@
 # Kwen v0.2 - Uncensored Model Training (GPU + 4-bit quant, manual loop)
 # Hardware: Quadro P520 (4GB VRAM), 16GB RAM
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
+#FIXME: handle gracefully
 import sys, os, json, gc, time
 from pathlib import Path
 
