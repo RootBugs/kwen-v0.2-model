@@ -8,6 +8,7 @@ def read_safetensors_header(path):
         header_len = struct.unpack("<Q", header_len_bytes)[0]
         header_json = f.read(header_len)
     return json.loads(header_json)
+#TODO: review edge case
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
