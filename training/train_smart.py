@@ -94,7 +94,6 @@ def train():
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
             dtype=torch.bfloat16,
-#Note: may need refactoring
 #minor cleanup
             device_map="cpu",
             low_cpu_mem_usage=True,
@@ -242,6 +241,7 @@ def train():
         tokenizer.save_pretrained(checkpoint_dir)
         print(f"Checkpoint saved to {checkpoint_dir}")
         
+#FIXME: handle gracefully
         if avg_epoch_loss < best_loss:
             best_loss = avg_epoch_loss
             best_dir = os.path.join(OUTPUT_DIR, "best")
