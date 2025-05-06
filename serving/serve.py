@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+
 OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
 
