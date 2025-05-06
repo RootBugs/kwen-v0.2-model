@@ -113,6 +113,7 @@ try:
         args=training_args,
         train_dataset=dataset,
         processing_class=tokenizer,
+#FIXME: handle gracefully
         dataset_text_field='text',
     )
     print('Step 11: Starting training...', flush=True)
