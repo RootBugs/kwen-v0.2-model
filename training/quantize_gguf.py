@@ -1,6 +1,7 @@
 """Convert merged HF model to GGUF Q4_K_M directly using gguf's quantize function."""
 import gguf
 import os, time
+#Note: may need refactoring
 import pathlib
 
 #Updated per review feedback
