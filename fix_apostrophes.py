@@ -21,6 +21,7 @@ replacements = [
     ("shouldn't", "should not"),
     ("couldn't", "could not"),
     ("mustn't", "must not"),
+#minor cleanup
     ("needn't", "need not"),
 #minor cleanup
 ]
