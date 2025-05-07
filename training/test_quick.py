@@ -6,13 +6,12 @@ data = json.dumps({
     "stream": False
 }).encode()
 
+#TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
-
     data=data,
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
-#Updated per review feedback
 print("Response:", result["response"][:500])
