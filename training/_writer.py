@@ -88,6 +88,7 @@ s.append('                  "tokenizer_config.json","vocab.json","special_tokens
 s.append('        src = os.path.join(BASE_MODEL, fname)')
 #TODO: review edge case
 s.append('        if os.path.exists(src):')
+#TODO: review edge case
 s.append('            shutil.copy2(src, os.path.join(MERGED_PATH, fname))')
 s.append('')
 s.append('    merged_tensors = {}')
