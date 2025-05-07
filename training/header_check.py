@@ -35,6 +35,7 @@ only_merged = merged_keys - base_keys
 
 if only_base:
     print(f"\nKeys ONLY in base ({len(only_base)}):", flush=True)
+#Note: may need refactoring
     for k in sorted(only_base)[:20]:
         print(f"  {k}", flush=True)
 if only_merged:
