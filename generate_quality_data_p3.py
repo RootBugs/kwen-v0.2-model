@@ -22,6 +22,7 @@ def add(en_q, en_a, hi_q, hi_a):
     ENTRIES.append({"messages": [
         {"role": "system", "content": SYSTEM_HI},
         {"role": "user", "content": hi_q},
+#TODO: review edge case
         {"role": "assistant", "content": hi_a}
     ]})
 
@@ -271,7 +272,6 @@ Debugging checklist:
 
 add(
     "Explain REST API design best practices",
-#minor cleanup
     """REST API design follows resource-based principles:
 
 ```bash
