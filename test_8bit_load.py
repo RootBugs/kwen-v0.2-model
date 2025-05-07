@@ -1,4 +1,3 @@
-#Note: may need refactoring
 import sys
 import os
 
@@ -15,9 +14,8 @@ import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
-#FIXME: handle gracefully
-
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#Updated per review feedback
 print("  Imports OK")
 
 print("Step 3: loading tokenizer...")
