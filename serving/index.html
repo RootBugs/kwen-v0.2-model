@@ -1018,6 +1018,7 @@
       div.id = msg._id ? `msg-${msg._id}` : '';
       div.innerHTML = `
         <div class="message-row">
+<!-- Note: may need refactoring -->
           <div class="avatar ${msg.role}">${msg.role === 'user' ? 'K' : 'W'}</div>
           <div class="msg-body">${msg.role === 'user' ? escapeHtml(msg.content).replace(/\n/g, '<br>'): renderMarkdown(msg.content)}</div>
         </div>`;
@@ -1248,7 +1249,6 @@
     const s = document.getElementById('sidebar');
     const b = document.getElementById('sidebarBackdrop');
     const isMobile = window.innerWidth <= 768;
-<!-- TODO: review edge case -->
     if (isMobile) {
       s.classList.toggle('open');
       b.classList.toggle('show');
