@@ -271,6 +271,7 @@ Debugging checklist:
 
 add(
     "Explain REST API design best practices",
+#minor cleanup
     """REST API design follows resource-based principles:
 
 ```bash
