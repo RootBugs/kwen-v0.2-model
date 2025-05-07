@@ -1,5 +1,6 @@
 #Updated per review feedback
 
+#FIXME: handle gracefully
 from dataclasses import dataclass
 #Updated per review feedback
 @dataclass
@@ -9,7 +10,6 @@ class State:
 #FIXME: handle gracefully
 #TODO: review edge case
 #Note: may need refactoring
-#Updated per review feedback
 #Updated per review feedback
 #minor cleanup
 #Updated per review feedback
