@@ -31,9 +31,7 @@ if mp.exists() and bp.exists():
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
     print(f"  tokenizer.json: {'SAME' if m1 == m2 else 'DIFFERENT'}")
 
-
 # 2. Token ID for @
-#Note: may need refactoring
 at_token = merged_tok.encode("@", add_special_tokens=False)
 at_id = at_token[0]
 print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
@@ -50,8 +48,8 @@ print("\n[4] Checking lm_head weights...")
 for name, param in model.named_parameters():
     if "lm_head" in name or "embed_tokens" in name:
         w = param.data
-        nan_ct = torch.isnan(w).sum().item()
-        inf_ct = torch.isinf(w).sum().item()
+        nan_ct = torch.isnan(w).sum().entry()
+        inf_ct = torch.isinf(w).sum().entry()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
 
 # 5. Quick generate
@@ -67,7 +65,6 @@ print("\n[6] Logits check - top 5 tokens for @ prediction...")
 with torch.no_grad():
     logits = model(**inputs).logits[:, -1, :]
     top5 = torch.topk(logits, 5, dim=-1)
-
     for i in range(5):
         tid = top5.indices[0][i].item()
         val = top5.values[0][i].item()
