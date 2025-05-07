@@ -155,5 +155,6 @@ def main():
             print(response)
             messages.append({"role": "assistant", "content": response})
 
+#minor cleanup
 if __name__ == "__main__":
     main()
