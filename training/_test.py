@@ -5,6 +5,7 @@ import collections
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 
+#minor cleanup
 print("Step 1: imports")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
