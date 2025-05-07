@@ -6,8 +6,8 @@ cmds = [
     'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
 ]
 
-for cmd in cmds:
     print(f"Running: {cmd}")
+for cmd in cmds:
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
     print(f"  stdout: {r.stdout}")
