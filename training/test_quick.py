@@ -13,6 +13,7 @@ data = json.dumps({
 }).encode()
 
 #TODO: review edge case
+#TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
