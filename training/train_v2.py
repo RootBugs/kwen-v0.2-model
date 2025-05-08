@@ -13,10 +13,9 @@ if sys.platform == "win32":
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#FIXME: handle gracefully
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
-OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
+OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
@@ -50,8 +49,8 @@ def load_dataset():
 class TextDataset:
     def __init__(self, texts, tokenizer, max_length):
         self.texts = texts
-        self.max_length = max_length
         self.tokenizer = tokenizer
+        self.max_length = max_length
 
     def __len__(self):
         return len(self.texts)
@@ -159,7 +158,6 @@ def main():
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
     print()
 
-#FIXME: handle gracefully
     # Training
     print("Starting training...", flush=True)
     model.train()
@@ -190,8 +188,8 @@ def main():
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
                     optimizer.step()
                     scheduler.step()
-                    gc.collect()
                     optimizer.zero_grad()
+                    gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
                     global_step += 1
