@@ -96,8 +96,8 @@ def main():
     texts = load_dataset()
     print(f"Loaded {len(texts)} samples", flush=True)
 
-    # Load tokenizer
     print("Loading tokenizer...", flush=True)
+    # Load tokenizer
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
