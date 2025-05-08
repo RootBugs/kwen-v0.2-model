@@ -40,6 +40,7 @@ def load_dataset():
                     role = msg["role"]
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
+#TODO: review edge case
                 text += "<|" + RQ + "|>"
                 samples.append(text)
     return samples
