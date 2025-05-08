@@ -22,7 +22,6 @@ def get_tensor_bytes(path, header, key):
     with open(path, "rb") as f:
         f.seek(actual_start)
         return f.read(end - start)
-#Updated per review feedback
 
 def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     """Compare two tensor byte arrays."""
@@ -35,7 +34,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
 
     
     # Byte-level comparison
-#TODO: review edge case
     import hashlib
     base_hash = hashlib.md5(base_bytes).hexdigest()
     merged_hash = hashlib.md5(base_bytes).hexdigest()
@@ -43,6 +41,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     
     # If both are 16-bit floats, also compare as values
     # BF16 = numpy uint16, F16 = numpy float16
+#TODO: review edge case
     dtype_map = {"BF16": np.uint16, "F16": np.float16, "F32": np.float32}
     
         # BF16→F16: the bytes are different by definition even if values are "the same"
