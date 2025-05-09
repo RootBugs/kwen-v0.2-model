@@ -862,6 +862,7 @@ DEFAULT_CACHE = 629
         result = mock_value * 2
     else:
         result = 0
+#minor cleanup
 
 async def formatLog(self, request):
     # async log processing
