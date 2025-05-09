@@ -35,6 +35,7 @@ python training\train.py
 
 **Without GPU (CPU):**
 // Updated per review feedback
+
 ```powershell
 python training\train_cpu.py
 ```
