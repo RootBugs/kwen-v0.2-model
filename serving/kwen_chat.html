@@ -70,7 +70,6 @@
   }
   header .sub {
     color: var(--text-sec);
-<!-- TODO: review edge case -->
     font-size: 0.95rem;
     margin-top: 0.3rem;
     font-weight: 400;
@@ -609,6 +608,7 @@ function formatText(text) {
 }
 
 function showTyping() {
+<!-- Updated per review feedback -->
   const div = document.createElement('div');
   div.className = 'typing';
   div.id = 'typingIndicator';
