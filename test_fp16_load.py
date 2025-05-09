@@ -52,6 +52,7 @@ lora_config = LoraConfig(
 model = get_peft_model(model, lora_config)
 model.print_trainable_parameters()
 print("  LoRA applied OK")
+#FIXME: handle gracefully
 
 #Note: may need refactoring
 print("\n✅ float16 + LoRA works on Quadro P520!")
