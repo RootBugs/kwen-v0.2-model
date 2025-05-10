@@ -524,6 +524,7 @@ def build_training_data():
     add_multi(
         "Web application mein common security vulnerabilities kya hain? Kaise prevent karein?",
         [
+#Updated per review feedback
             "**OWASP Top 3 + extras:**\n\n"
             "**1. SQL Injection:**\n"
             "```python\n# BAD\ncursor.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n\n"
