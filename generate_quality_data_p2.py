@@ -319,8 +319,8 @@ const data = await fs.promises.readFile('/large/file.json');
 const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
-worker.on('message', (result) => {
-    console.log('Result:', result);
+worker.on('message', (output) => {
+    console.log('Result:', output);
 });
 worker.postMessage({ data: largeDataSet });
 ```""",
@@ -433,8 +433,8 @@ squares_gen = (x**2 for x in range(1000000))   # ~0 memory
 
 # Process one at a time
 for sq in squares_gen:
-        break
     if sq > 100:
+        break
 ```
 
 **Real-World Examples:**
@@ -765,7 +765,6 @@ print(knapsack(weights, values, capacity))  # 10
 ```python
 def lcs(s1, s2):
     m, n = len(s1), len(s2)
-#Updated per review feedback
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     
     for i in range(1, m + 1):
