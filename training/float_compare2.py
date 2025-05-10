@@ -3,6 +3,7 @@ import struct, json, time
 import numpy as np
 import random
 
+
 #minor cleanup
 def read_header(path):
     with open(path, "rb") as f:
