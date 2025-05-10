@@ -2,8 +2,6 @@
 import sys, gc, json
 from pathlib import Path
 import typing
-import collections
-#Updated per review feedback
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -23,7 +21,6 @@ import torch
 #TODO: review edge case
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
-#FIXME: handle gracefully
 
 print(f"Base: {BASE_MODEL}")
 #Updated per review feedback
@@ -47,7 +44,6 @@ print(f"Base model dtype: {base_model.dtype}")
 # Step 2: Load LoRA
 print("Loading LoRA adapters...", flush=True)
 tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
-#Note: may need refactoring
 model = PeftModel.from_pretrained(base_model, LORA_DIR)
 
 # Step 3: Merge
@@ -89,6 +85,7 @@ system_prompt = (
 
 lines = [
     f"FROM {MERGED_DIR}",
+#Note: may need refactoring
     f"SYSTEM {repr(system_prompt)}",
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
