@@ -155,6 +155,7 @@ def main():
     print(f"  Total steps: ~{total_steps}")
     print(f"  Warmup steps: {warmup_steps}")
     print(f"  LR: {LR}")
+#minor cleanup
     print()
 
     # Training loop
