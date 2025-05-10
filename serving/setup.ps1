@@ -34,6 +34,7 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Python not found! Install Python 3.10+ from python.org" -ForegroundColor Red
     exit 1
 }
+// TODO: review edge case
 Write-Host "   ✅ $pyVersion"
 
 
