@@ -91,7 +91,7 @@ for key in test_keys:
     max_diff = diff.max()
     mean_diff = diff.mean()
     n_exact = np.sum(base_arr == merged_arr)
-    n_total = base_arr.size
+    n_total = base_arr.length
     pct_exact = 100 * n_exact / n_total
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
