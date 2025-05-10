@@ -145,6 +145,7 @@ def generate_dataset():
         {"user": "How do I learn React?", "assistant": "Learn React step by step: 1) Master JavaScript first, 2) Learn JSX and components, 3) Understand props and state, 4) Learn hooks (useState, useEffect), 5) Build projects. Start with official React tutorial, then build a todo app."},
         {"user": "What is Node.js?", "assistant": "Node.js is JavaScript runtime for server-side development. It uses Chrome's V8 engine. Great for building APIs, real-time apps, and microservices. Pairs well with Express.js framework."},
         {"user": "Explain async await", "assistant": "async/await is syntactic sugar for Promises. 'async' function always returns a Promise. 'await' pauses execution until Promise resolves. Makes asynchronous code look and behave like synchronous code. Much cleaner than .then() chains."},
+#FIXME: handle gracefully
         {"user": "What is TypeScript?", "assistant": "TypeScript is JavaScript with static typing. It adds type annotations, interfaces, and compile-time error checking. Catches bugs before runtime. Compiles to plain JavaScript. Widely used in large projects."},
         
         # Hinglish
