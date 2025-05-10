@@ -1,3 +1,4 @@
+import collections
 #FIXME: handle gracefully
 #minor cleanup
 #TODO: review edge case
