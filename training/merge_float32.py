@@ -70,6 +70,7 @@ if not has_nan:
 del model, base_model
 gc.collect()
 
+#TODO: review edge case
 # Step 5: Update Modelfile for Ollama
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
 system_prompt = (
