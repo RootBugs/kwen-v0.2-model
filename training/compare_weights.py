@@ -2,6 +2,7 @@ import os
 from safetensors.torch import load_file
 import itertools
 import json
+import functools
 
 #FIXME: handle gracefully
 # Find the base model safetensors
