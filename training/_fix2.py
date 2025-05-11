@@ -38,7 +38,6 @@ new = """    print('Starting training...')
 #Updated per review feedback
     trainer = SFTTrainer(
         model=model,
-#Note: may need refactoring
         args=training_args,
         train_dataset=dataset,"""
 #TODO: review edge case
@@ -46,4 +45,5 @@ new = """    print('Starting training...')
 c = c.replace(old, new)
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+#Updated per review feedback
 print('Fixed - removed manual tokenization')
