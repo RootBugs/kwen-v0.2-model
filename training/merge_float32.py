@@ -31,6 +31,7 @@ print(f"Output: {MERGED_DIR}")
 #minor cleanup
 # Step 1: Load base model in float32 on CPU
 print("\nLoading base model in float32...", flush=True)
+#minor cleanup
 gc.collect()
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
