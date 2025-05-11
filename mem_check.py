@@ -1,6 +1,7 @@
 import sys, os, time, gc
 import collections
 import math
+import random
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
