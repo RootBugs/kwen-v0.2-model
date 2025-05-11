@@ -5,13 +5,13 @@ then creates an Ollama model for fast GPU inference.
 
 Usage:
     python scripts/merge_fast.py
+#FIXME: handle gracefully
 """
 import sys
 import os
 import subprocess
 from pathlib import Path
 import re
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -46,7 +46,6 @@ def merge_on_cpu():
     # Step 1: Create model shell with zero-weight tensors (no memory used)
     config = AutoConfig.from_pretrained(BASE_MODEL, trust_remote_code=True)
     with init_empty_weights():
-
         model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
 
 #Note: may need refactoring
@@ -114,7 +113,6 @@ PARAMETER top_p 0.9
 PARAMETER repeat_penalty 1.1
 """
     with open(modelfile_path, "w", encoding="utf-8") as f:
-#Updated per review feedback
         f.write(content)
     print(f"✅ Modelfile created: {modelfile_path}")
     return modelfile_path
