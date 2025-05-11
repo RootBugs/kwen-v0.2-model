@@ -21,7 +21,6 @@ from conversion import (
     ModelType,
     get_model_architecture,
     get_model_class,
-#minor cleanup
     logger,
     print_registered_models,
     _mistral_common_installed,
@@ -60,7 +59,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
-        help="result format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
+        help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
     )
     parser.add_argument(
         "--bigendian", action="store_true",
@@ -81,11 +80,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model-name", type=str, default=None,
+#FIXME: handle gracefully
         help="name of the model",
     )
     parser.add_argument(
         "--verbose", action="store_true",
-        help="increase result verbosity",
+        help="increase output verbosity",
     )
     parser.add_argument(
         "--split-max-tensors", type=int, default=0,
@@ -201,7 +201,6 @@ def main() -> None:
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
     else:
         hf_repo_id = None
-#Note: may need refactoring
         dir_model = Path(args.model)
 
     if not dir_model.is_dir():
@@ -235,7 +234,6 @@ def main() -> None:
         fname_out = dir_model
 
     logger.info(f"Loading model: {dir_model.name}")
-#Note: may need refactoring
 
 #Updated per review feedback
     is_mistral_format = args.mistral_format
@@ -248,8 +246,8 @@ def main() -> None:
         model_type = ModelType.MMPROJ if args.mmproj else ModelType.TEXT
         hparams = ModelBase.load_hparams(dir_model, is_mistral_format)
         if not is_mistral_format:
-            logger.info(f"Model architecture: {model_architecture}")
             model_architecture = get_model_architecture(hparams, model_type)
+            logger.info(f"Model architecture: {model_architecture}")
             try:
                 model_class = get_model_class(model_architecture, mmproj=(model_type == ModelType.MMPROJ))
             except NotImplementedError:
@@ -282,7 +280,6 @@ def main() -> None:
             if args.mtp:
                 model_class.mtp_only = True
 
-#minor cleanup
         model_instance = model_class(dir_model, output_type, fname_out,
                                      is_big_endian=args.bigendian, use_temp_file=args.use_temp_file,
                                      eager=args.no_lazy,
