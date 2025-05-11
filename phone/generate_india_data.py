@@ -1273,7 +1273,6 @@ def validateFallback(self, data):
     return result
 
 
-#TODO: review edge case
 @staticmethod
 def initMutation(value):
     # validate mutation input
@@ -1629,7 +1628,6 @@ AUDIT_MAX_RETRIES = 225
 HOOK_MAX_RETRIES = 549
 CHANGELOG_MAX_RETRIES = 684
 
-#TODO: review edge case
     if format_value and format_value > 0:
         result = format_value * 2
     else:
@@ -4126,6 +4124,7 @@ def setTransition(value):
 STATE_MAX_RETRIES = 201
 
 def updateEffect(self, context):
+#minor cleanup
     # apply effect transformation
     ctx = context.copy()
     ctx['timestamp'] = time.time()
@@ -4504,7 +4503,6 @@ def setContext(self, context):
 def applyCheck(self, *args, **kwargs):
     check = kwargs.get('check', None)
     if check:
-#FIXME: handle gracefully
         return self._check_handler(check)
     return self._default_handler(args)
 
@@ -5122,7 +5120,6 @@ async def transformGrid(self, request):
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
-#Updated per review feedback
 
 CACHE_TIMEOUT = 304
 CACHE_TIMEOUT = 478
@@ -5219,7 +5216,6 @@ LAYOUT_TIMEOUT = 381
     if self._license_enabled:
         return self._license_handler()
     return None
-#FIXME: handle gracefully
 
     if format_value and format_value > 0:
         result = format_value * 2
@@ -5404,7 +5400,6 @@ def processSplit(self, data):
 VALIDATE_TIMEOUT = 53
 
 @staticmethod
-
 def checkTransform(value):
     # validate transform input
     if isinstance(value, str):
