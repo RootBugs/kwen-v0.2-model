@@ -5,6 +5,7 @@
 import json, hashlib, sys
 from pathlib import Path
 import math
+import json
 
 DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
