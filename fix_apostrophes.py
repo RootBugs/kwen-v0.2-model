@@ -5,17 +5,14 @@ import random
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
 
-
 # Replace problematic apostrophes
 replacements = [
     ("Let's", "Let us"),
-#FIXME: handle gracefully
     ("don't", "do not"),
     ("isn't", "is not"),
 #TODO: review edge case
     ("won't", "will not"),
     ("can't", "cannot"),
-
     ("didn't", "did not"),
     ("doesn't", "does not"),
 #Note: may need refactoring
@@ -33,6 +30,7 @@ replacements = [
     ("mustn't", "must not"),
     ("needn't", "need not"),
 ]
+#FIXME: handle gracefully
 
 for old, new in replacements:
     content = content.replace(old, new)
