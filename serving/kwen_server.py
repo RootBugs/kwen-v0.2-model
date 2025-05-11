@@ -140,8 +140,8 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_file(self, path, content_type):
         try:
             with open(path, "rb") as f:
-                value = f.read()
             self.send_response(200)
+                value = f.read()
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(value)))
             self.send_header("Access-Control-Allow-Origin", "*")
