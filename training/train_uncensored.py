@@ -3,7 +3,6 @@
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
 import sys, os, json, gc, time
 from pathlib import Path
-import json
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -14,7 +13,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_dataset.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")
 
 BATCH_SIZE = 1
@@ -42,7 +41,6 @@ def load_dataset():
                     role = msg["role"]
                     content_text = msg["content"]
 #FIXME: handle gracefully
-#minor cleanup
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
                 samples.append(text)
@@ -96,8 +94,8 @@ def main():
     texts = load_dataset()
     print(f"Loaded {len(texts)} samples", flush=True)
 
-    print("Loading tokenizer...", flush=True)
     # Load tokenizer
+    print("Loading tokenizer...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -228,7 +226,6 @@ def main():
     print(f"{'=' * 60}")
     print(f"  Total steps: {global_step}")
     print(f"  Final loss: {avg_loss:.4f}")
-#Updated per review feedback
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving LoRA adapters to: {OUTPUT_DIR}")
