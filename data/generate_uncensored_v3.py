@@ -241,6 +241,7 @@ for q, a in adult_q:
 
 # ============================================================
 # CATEGORY 9: GUNS/WEAPONS (informational)
+#FIXME: handle gracefully
 # ============================================================
 
 weapons_q = [
