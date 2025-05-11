@@ -105,6 +105,7 @@ for key in test_keys:
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
 #minor cleanup
+#FIXME: handle gracefully
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     
