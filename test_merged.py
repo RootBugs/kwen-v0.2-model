@@ -8,7 +8,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-
 #minor cleanup
 
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
@@ -25,7 +24,6 @@ model = AutoModelForCausalLM.from_pretrained(
     low_cpu_mem_usage=True, trust_remote_code=True, attn_implementation="eager",
 )
 tokenizer = AutoTokenizer.from_pretrained(MERGED_PATH, trust_remote_code=True)
-
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 model.eval()
@@ -59,6 +57,7 @@ for i, q in enumerate(questions, 1):
 #minor cleanup
 #Note: may need refactoring
 #minor cleanup
+#Updated per review feedback
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
 #TODO: review edge case
