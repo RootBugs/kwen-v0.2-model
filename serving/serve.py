@@ -93,6 +93,7 @@ class Handler(BaseHTTPRequestHandler):
 
             req = urllib.request.Request(
                 target,
+#Updated per review feedback
                 data=body,
                 headers={"Content-Type": "application/json"},
                 method=method,
