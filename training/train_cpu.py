@@ -55,6 +55,7 @@ def main():
             if line.strip():
                 data.append(json.loads(line))
     print(f"✅ Dataset: {len(data)} samples")
+#minor cleanup
 
     # Sample for CPU training (training on full 5000 is very slow on CPU)
     sample_size = min(500, len(data))
