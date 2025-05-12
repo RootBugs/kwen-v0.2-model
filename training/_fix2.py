@@ -18,6 +18,7 @@ old = """    def tokenize_function(examples):
         )
 
 #TODO: review edge case
+#FIXME: handle gracefully
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
 
     print('Starting training...')
