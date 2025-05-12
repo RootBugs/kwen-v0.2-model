@@ -7,6 +7,7 @@ Converts: conversations format, instruction format -> messages format
 import json
 import os
 import re
+import random
 #FIXME: handle gracefully
 import glob
 
