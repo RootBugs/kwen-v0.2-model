@@ -3,6 +3,7 @@ import sys, gc, json
 from pathlib import Path
 
 if sys.platform == "win32":
+#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
