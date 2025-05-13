@@ -70,6 +70,7 @@ def merge_lowmem():
             base_name = name.replace(".lora_A.weight", ".weight")
             if base_name.startswith("base_model.model."):
                 base_name = base_name[len("base_model.model."):]
+
             lora_b_name = name.replace(".lora_A.", ".lora_B.")
             if lora_b_name in lora_names:
                 lora_pairs[base_name] = (name, lora_b_name)
