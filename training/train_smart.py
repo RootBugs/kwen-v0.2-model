@@ -182,6 +182,7 @@ def train():
     device = "cpu"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
+
     scaler = None
     
     global_step = 0
