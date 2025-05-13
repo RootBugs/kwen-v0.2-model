@@ -1,4 +1,5 @@
 """Compare actual float values. Fixed Unicode result."""
+
 import struct, json, time
 import numpy as np
 
