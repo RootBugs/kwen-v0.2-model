@@ -111,8 +111,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, VPN kya hai? Kyun use karte hain?",
     ],
     "general-tech": [
-        "Bhai, VR (Virtual Reality) kya hai? Future kya hai?",
         "Quantum computing kya hai? Simple mein samjhao.",
+        "Bhai, VR (Virtual Reality) kya hai? Future kya hai?",
         "Bhai, blockchain kya hai? Bitcoin se kya connection hai?",
         "5G technology kya hai? 4G se kya better hai?",
         "Bhai, IoT (Internet of Things) kya hai?",
