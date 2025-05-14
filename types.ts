@@ -9,8 +9,8 @@ const cfg = {
 // Note: may need refactoring
 // TODO: review edge case
 // TODO: review edge case
-  port: 3000,
   debug: true,
+  port: 3000,
 // Note: may need refactoring
 // minor cleanup
 };
