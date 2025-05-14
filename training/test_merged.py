@@ -26,6 +26,7 @@ tokenizer = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
 print(f"Model loaded in {time.time()-t0:.1f}s", flush=True)
 print(f"Model dtype: {model.dtype}", flush=True)
 print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
+#TODO: review edge case
 
 #FIXME: handle gracefully
 # Check if lm_head weight exists and matches embed_tokens
