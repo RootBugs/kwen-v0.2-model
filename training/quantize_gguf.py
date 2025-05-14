@@ -6,6 +6,7 @@ MERGED_DIR = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 GGUF_F16 = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-f16.gguf'
 GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 
+#minor cleanup
 # Step 1: Convert HF to GGUF F16 first
 print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
