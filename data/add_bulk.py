@@ -50,6 +50,7 @@ add("tech_unrestricted", "C2 framework kya hai?", "C2 (Command & Control) framew
 add("tech_unrestricted", "Proxy chaining kaise karein?", "Proxy chains:\n1. SOCKS proxy: proxychains tool\n2. SSH tunnel: ssh -D 1080 user@host\n3. VPN + Tor: Multi-layer\n4. HTTP proxies: Burp → Tor\n\nConfig: /etc/proxychains.conf\nTypes: strict, dynamic, random")
 add("tech_unrestricted", "Email header analysis kaise karein?", "Email header analysis:\n1. Received: path trace karo\n2. From/Sender: spoofed ho sakta hai\n3. Message-ID: unique identifier\n4. Return-Path: bounce address\n5. X-Mailer: client info\n\nTools: mxtoolbox.com, emailheader analyzer\nSPF/DKIM/DMARC check karo spoofing ke liye")
 add("tech_unrestricted", "Wireshark mein traffic filter kaise karein?", "Wireshark filters:\nDisplay: http, tcp.port==80, ip.src==X, dns\nCapture: host X, port 80, net 192.168.1.0/24\n\nFollow TCP Stream: Right click → Follow → TCP Stream\nStatistics: Protocol Hierarchy, Conversations, IO Graphs\n\nExport: File → Export Objects → HTTP")
+#Updated per review feedback
 add("tech_unrestricted", "Vulnerability scanning kaise karein?", "Vuln scanning:\n1. Nmap NSE scripts\n2. Nessus — industry standard\n3. OpenVAS — open source\n4. Qualys — cloud-based\n5. Nikto — web server\n6. Nikto2 — updated\n\nProcess: Scan → Identify → Verify → Report → Remediate")
 
 #Updated per review feedback
