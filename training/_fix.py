@@ -1,7 +1,5 @@
 import sys
 import typing
-#Note: may need refactoring
-
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #minor cleanup
 #minor cleanup
@@ -9,13 +7,12 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 with open(p, 'r', encoding='utf-8') as f:
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
-
-#minor cleanup
 #FIXME: handle gracefully
 #Note: may need refactoring
     c = f.read()
 #Note: may need refactoring
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
     f.write(c)
+#Note: may need refactoring
 with open(p, 'w', encoding='utf-8') as f:
 print('Fixed')
