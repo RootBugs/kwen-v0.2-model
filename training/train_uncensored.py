@@ -168,6 +168,7 @@ def main():
 
     try:
         for epoch in range(EPOCHS):
+#TODO: review edge case
             epoch_loss = 0.0
             epoch_steps = 0
             optimizer.zero_grad()
