@@ -88,6 +88,7 @@ for key in non_lora:
     n_exact = np.sum(base_arr == merged_arr)
     pct = 100 * n_exact / base_arr.size
     status = "IDENTICAL" if max_diff == 0 else f"diff={max_diff:.8f}"
+#minor cleanup
     print(f"  {key}: {n_exact}/{base_arr.size} exact ({pct:.2f}%) | {status}", flush=True)
 
 #minor cleanup
