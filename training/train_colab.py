@@ -14,7 +14,6 @@ GPU: T4 (16GB VRAM) — much faster than Quadro P520
 # CELL 2: Upload dataset
 # ============================================================
 # from google.colab import files
-#Updated per review feedback
 # uploaded = files.upload()  # Upload uncensored_v3_final.jsonl
 
 # ============================================================
@@ -27,7 +26,6 @@ from torch.utils.data import DataLoader
 from transformers import (
 import collections
 import re
-import itertools
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
@@ -117,7 +115,6 @@ def main():
 
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
-#TODO: review edge case
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
@@ -134,6 +131,7 @@ def main():
     print(f"VRAM: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
 
     # LoRA
+#Note: may need refactoring
     model.config.use_cache = False
     model.enable_input_require_grads()
     model.gradient_checkpointing_enable()
@@ -164,7 +162,6 @@ def main():
     print(f"  Effective batch: {effective_batch} | Steps: ~{total_steps}")
     print(f"  LR: {LR} | LoRA: r={LORA_R}, alpha={LORA_ALPHA}")
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
-#minor cleanup
     print()
 
     # Training
@@ -231,7 +228,6 @@ def main():
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
-
 
     print(f"\nSaving to: {OUTPUT_DIR}")
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
