@@ -27,6 +27,7 @@ try:
 
     print('Loading tokenizer...', flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+#TODO: review edge case
     print('Tokenizer OK', flush=True)
 
     gc.collect()
