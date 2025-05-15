@@ -139,6 +139,7 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+#Updated per review feedback
         self.send_header("Content-Length", str(len(body)))
         self._cors_headers()
         self.end_headers()
