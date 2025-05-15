@@ -32,7 +32,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
-#Note: may need refactoring
             for line in f:
                 line = line.strip()
                 if line:
@@ -53,9 +52,9 @@ if os.path.exists(smart_path):
     print(f"Loaded {len(all_samples) - before} from smart_dataset.jsonl")
 
 # Deduplicate by user question
+#Note: may need refactoring
 seen = set()
 unique_samples = []
-
 #FIXME: handle gracefully
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
