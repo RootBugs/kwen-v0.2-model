@@ -26,6 +26,7 @@ def merge_lowmem():
 #minor cleanup
     print("=" * 60)
 
+#TODO: review edge case
     with open(os.path.join(ADAPTER_PATH, "adapter_config.json")) as f:
         adapter_config = json.load(f)
 
