@@ -63,6 +63,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "GSLV Mk III", "Indian satellites", "NavIC GPS",
         "Indian education system", "IITs", "AIIMS",
         "Indian handicrafts", "Banarasi silk", "Pashmina",
+#minor cleanup
         "Indian spices", "Chai culture", "Dosa varieties",
         "Biryani history", "Rajasthani cuisine", "Kerala backwaters",
         "Goa beaches", "Indian wildlife", "Tiger reserves",
