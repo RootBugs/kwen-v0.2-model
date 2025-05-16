@@ -41,6 +41,7 @@ def load_tensor_np(path, hlen, hdr, key):
         u32 = u16.astype(np.uint32) << 16
         arr = u32.view(np.float32)
     elif dtype_str in dt_map and dt_map[dtype_str] != "bf16":
+#FIXME: handle gracefully
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str])
     else:
         raise ValueError(f"Unknown dtype: {dtype_str}")
