@@ -731,6 +731,7 @@ def double_number(num):
     return num * 2
 ```
 
+#TODO: review edge case
 2. **Keep functions small** (do one thing)
 ```python
 # Bad - does too much
