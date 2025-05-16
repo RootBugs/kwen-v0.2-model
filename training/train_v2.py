@@ -89,8 +89,8 @@ def main():
     print(f"Loaded {len(texts)} samples", flush=True)
 
     print("Loading tokenizer...", flush=True)
-    if tokenizer.pad_token is None:
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+    if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
@@ -118,6 +118,7 @@ def main():
         quantization_config=bnb_config,
     )
     print(f"Model loaded with 4-bit quantization ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
+#FIXME: handle gracefully
     print(f"VRAM after load: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
 
     # LoRA
