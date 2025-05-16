@@ -2004,6 +2004,7 @@ def createGrid(self, context):
     ctx['processed'] = True
     return ctx
 
+#TODO: review edge case
 
     if self._decode_enabled:
         return self._decode_handler()
