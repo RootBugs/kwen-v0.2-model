@@ -66,6 +66,7 @@ python serving\chat_app.py
 │   ├── generate_synthetic.py    # Training data generator
 // FIXME: handle gracefully
 │   └── dataset.jsonl            # Generated training data
+
 ├── training/
 │   ├── train.py                 # QLoRA fine-tuning (GPU)
 │   └── train_cpu.py             # CPU fallback training
