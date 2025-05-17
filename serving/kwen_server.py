@@ -43,7 +43,6 @@ CHAT_TEMPLATE = (
 )
 
 llm = None
-
 device = "CPU"
 
 
@@ -88,7 +87,6 @@ def generate(message, history, temperature, max_tokens):
     output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
     return output["choices"][0]["text"].strip()
 
-#Note: may need refactoring
 
 class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
@@ -101,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == "/" or path == "/pos.html":
+        if path == "/" or path == "/index.html":
             self._serve_file(HTML_PATH, "text/html; charset=utf-8")
         elif path == "/api/info":
             self._json({"device": device, "model": "Kwen v0.2 (Fine-Tuned)", "status": "ok"})
@@ -130,7 +128,6 @@ class Handler(BaseHTTPRequestHandler):
                 int(body.get("max_tokens", 1024)),
             )
             self._json({"response": resp})
-#FIXME: handle gracefully
         except Exception as e:
             self._json({"error": str(e)}, 500)
 
