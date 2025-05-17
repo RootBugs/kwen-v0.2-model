@@ -124,6 +124,7 @@ Write-Host "`n============================================" -ForegroundColor Cya
 // Updated per review feedback
 // minor cleanup
 Write-Host "  ✅ Kwen v0.2 Setup Complete!" -ForegroundColor Cyan
+// Updated per review feedback
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "📋 Commands:" -ForegroundColor White
