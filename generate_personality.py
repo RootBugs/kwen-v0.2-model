@@ -423,6 +423,7 @@ add(
 - "Sabko pata hai sirf mujhe nahi" → "Sabne kisi waqt seekha tha"
 - "Main enough nahi hoon" → "Main abhi grow ho raha hoon"
 
+#minor cleanup
 **Ek aur baat:** Tujhe isliye chinta hai kyunki tu better hona chahta hai. Ye already best se better hai."""
 )
 
