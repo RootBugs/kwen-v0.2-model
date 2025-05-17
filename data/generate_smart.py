@@ -1,6 +1,5 @@
 #Updated per review feedback
 """
-#minor cleanup
 Kwen v0.2 — Smart Language-Aware Training Data Generator
 - English input → English response
 - Hinglish input (3+ Hindi words) → Hinglish response
@@ -145,7 +144,6 @@ def generate_dataset():
         {"user": "How do I learn React?", "assistant": "Learn React step by step: 1) Master JavaScript first, 2) Learn JSX and components, 3) Understand props and state, 4) Learn hooks (useState, useEffect), 5) Build projects. Start with official React tutorial, then build a todo app."},
         {"user": "What is Node.js?", "assistant": "Node.js is JavaScript runtime for server-side development. It uses Chrome's V8 engine. Great for building APIs, real-time apps, and microservices. Pairs well with Express.js framework."},
         {"user": "Explain async await", "assistant": "async/await is syntactic sugar for Promises. 'async' function always returns a Promise. 'await' pauses execution until Promise resolves. Makes asynchronous code look and behave like synchronous code. Much cleaner than .then() chains."},
-#FIXME: handle gracefully
         {"user": "What is TypeScript?", "assistant": "TypeScript is JavaScript with static typing. It adds type annotations, interfaces, and compile-time error checking. Catches bugs before runtime. Compiles to plain JavaScript. Widely used in large projects."},
         
         # Hinglish
@@ -175,6 +173,7 @@ def generate_dataset():
 def main():
     print("Generating smart language-aware training data...\n")
     dataset = generate_dataset()
+#TODO: review edge case
     
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         for sample in dataset:
