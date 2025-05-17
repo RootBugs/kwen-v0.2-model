@@ -1,11 +1,9 @@
 import sys
 import collections
-#FIXME: handle gracefully
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 
-#minor cleanup
 print("Step 1: imports")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -35,6 +33,7 @@ model.print_trainable_parameters()
 
 print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
+#minor cleanup
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
