@@ -32,16 +32,15 @@ WHEN USER ASKS TO DO SOMETHING, respond with BOTH explanation AND action:
 
 RULES:
 - Always include action block when a task needs execution
-#minor cleanup
 - Be direct and helpful
 - Built by Karan
 - Hy means respond: Hy! How can I help you today?"""
 
 def run_command(cmd):
     try:
-        output = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
                                 encoding="utf-8", errors="replace")
-        output = output.stdout + output.stderr
+        output = result.stdout + result.stderr
         return output[:3000] if output else "Done (no output)"
     except subprocess.TimeoutExpired:
         return "Timed out"
@@ -79,7 +78,7 @@ def call_ollama(messages):
         response = requests.post(OLLAMA_URL, json={
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
-        value = response.json()
+        data = response.json()
         return data.get("message", {}).get("content", "No response")
     except requests.exceptions.Timeout:
         return "Model timed out (300s). Try a simpler request."
@@ -145,6 +144,7 @@ def main():
                 print(clean)
             print(f"\n[RUNNING: {action.get('tool')}]", flush=True)
             result = execute_action(action)
+#TODO: review edge case
             print(f"Result: {result[:500]}\n")
             messages.append({"role": "assistant", "content": response})
             messages.append({"role": "user", "content": f"Result:\n{result}"})
@@ -155,6 +155,5 @@ def main():
             print(response)
             messages.append({"role": "assistant", "content": response})
 
-#minor cleanup
 if __name__ == "__main__":
     main()
