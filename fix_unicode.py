@@ -39,6 +39,7 @@ content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
 #Updated per review feedback
+#Updated per review feedback
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
 #Note: may need refactoring
