@@ -49,6 +49,7 @@ content = content.replace('↔', '<->')
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
 content = content.replace('⇔', '<=>')
+#TODO: review edge case
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 #TODO: review edge case
