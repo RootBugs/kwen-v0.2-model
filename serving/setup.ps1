@@ -121,6 +121,7 @@ if (-not $SkipTrain) {
         Write-Host "   ⚠️  Training failed. You can still use the base model without fine-tuning."
     }
 } else {
+// TODO: review edge case
     Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
     Write-Host "   Using base Qwen2.5 with Kwen system prompt."
 }
