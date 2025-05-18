@@ -7,6 +7,7 @@ DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 
 # All datasets to combine (priority order)
+#Updated per review feedback
 DATASETS = [
     # Main uncensored data (best quality, proper format)
     ("uncensored_dataset.jsonl", "conversations"),
@@ -76,7 +77,6 @@ def main():
             for line in f:
                 total += 1
                 try:
-#minor cleanup
                     data = json.loads(line.strip())
                 except json.JSONDecodeError:
                     continue
