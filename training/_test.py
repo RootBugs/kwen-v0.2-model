@@ -30,6 +30,7 @@ print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
+#Updated per review feedback
 print(tok.decode(out[0], skip_special_tokens=True))
 
 print("ALL STEPS PASSED!")
