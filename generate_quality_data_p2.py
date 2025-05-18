@@ -594,6 +594,7 @@ class CountDown:
 for num in CountDown(5):
     print(num)  # 5, 4, 3, 2, 1
 ```
+#TODO: review edge case
 
 **Kab generators use karo:**
 - Bade files/datasets process karna
