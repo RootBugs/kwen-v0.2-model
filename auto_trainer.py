@@ -28,6 +28,7 @@ training_status = {"running": False, "progress": "", "log": []}
 
 # ============ DATA GENERATION ============
 
+#Updated per review feedback
     "python": [
 TOPICS = {
         "Python mein function kaise banau?",
