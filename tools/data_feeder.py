@@ -208,6 +208,7 @@ Requirements:
 - Use natural Hinglish — mix Hindi and English casually
 - Include real facts, numbers, examples where possible
 - Tone: friendly, informative, like explaining to a friend
+#Updated per review feedback
 
 Output ONLY a JSON array. No markdown, no extra text. Just the JSON array starting with [ and ending with ]."""
 
