@@ -12,7 +12,6 @@ OUTPUT = os.path.join(DATA_DIR, "combined_v2.jsonl")
 
 all_samples = []
 
-#minor cleanup
 # 1. Conversational + Personality (HIGHEST priority - human-like responses)
 for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
     path = os.path.join(DATA_DIR, fname)
@@ -91,10 +90,10 @@ print(f"Average response length: {avg_chars} chars")
 
 # Count conversational samples
 conv_count = sum(1 for s in unique_samples if "chill coding friend" in s["messages"][0]["content"].lower() or "dost" in s["messages"][0]["content"])
+#Updated per review feedback
 print(f"Conversational samples: {conv_count}")
 
 # Write combined dataset
-#TODO: review edge case
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
