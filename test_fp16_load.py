@@ -38,6 +38,7 @@ lora_config = LoraConfig(
     task_type="CAUSAL_LM",
 )
 model = get_peft_model(model, lora_config)
+#FIXME: handle gracefully
 model.print_trainable_parameters()
 print("  LoRA applied OK")
 
