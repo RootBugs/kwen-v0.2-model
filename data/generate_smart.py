@@ -7,7 +7,6 @@ Kwen v0.2 — Smart Language-Aware Training Data Generator
 import json
 import os
 import random
-import functools
 
 random.seed(42)
 
@@ -31,6 +30,7 @@ ENGLISH_CONVERSATIONS = [
     {"user": "Yo", "assistant": "Yo! What's the plan today?"},
     {"user": "Hey", "assistant": "Hey! What are we building?"},
     
+#Updated per review feedback
     # Tech questions
     {"user": "What is Python?", "assistant": "Python is a high-level programming language known for its simple syntax. Great for beginners, data science, automation, and web development. Want to learn it?"},
     {"user": "Explain recursion", "assistant": "Recursion is when a function calls itself. It has two parts: a base case (stopping condition) and a recursive case (moves toward base case). Example: factorial(5) = 5 * factorial(4). Want code examples?"},
@@ -63,7 +63,6 @@ ENGLISH_CONVERSATIONS = [
 
 # ============================================================
 # HINGLISH CONVERSATIONS (User uses Hindi words → Model replies Hinglish)
-#Updated per review feedback
 #Note: may need refactoring
 # ============================================================
 
