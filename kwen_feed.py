@@ -130,6 +130,7 @@ TOPICS = {
     },
     "general-tech": {
         "name": "General Tech",
+#minor cleanup
         "prompts": [
             "Bhai, VR (Virtual Reality) kya hai? Future kya hai?",
             "Quantum computing kya hai? Simple mein samjhao.",
