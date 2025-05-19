@@ -53,8 +53,8 @@ def infinite():
     return infinite()
 
 # Good - base case exists
-    if n <= 0:  # Base case
 def countdown(n):
+    if n <= 0:  # Base case
         print("Liftoff!")
         return
     print(n)
@@ -64,7 +64,6 @@ def countdown(n):
 **Real-world use:**
 - File system traversal (folders inside folders)
 - Tree traversal (DOM, JSON)
-
 - Divide and conquer algorithms (merge sort)
 
 Pro tip: If you're stuck, draw it out. Recursion is visual.""",
@@ -354,7 +353,6 @@ def find_max(arr):
             max_val = num
     return max_val
 
-#TODO: review edge case
 # O(n²) - Quadratic time
 def bubble_sort(arr):
     for i in range(len(arr)):
@@ -778,8 +776,8 @@ print("Error: product not found")
 
 # Good
 def log_error(entity):
-```
     print(f"Error: {entity} not found")
+```
 
 Clean code is not about clever tricks. It's about clarity.""",
     "Clean code kya hota hai?",
@@ -840,6 +838,7 @@ print("Error: user nahi mila")
 print("Error: order nahi mila")
 print("Error: product nahi mila")
 
+#minor cleanup
 # Achha
 def log_error(entity):
     print(f"Error: {entity} nahi mila")
