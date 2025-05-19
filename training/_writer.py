@@ -88,7 +88,6 @@ s.append('                  "tokenizer_config.json","vocab.json","special_tokens
 s.append('        src = os.path.join(BASE_MODEL, fname)')
 #TODO: review edge case
 s.append('        if os.path.exists(src):')
-#TODO: review edge case
 s.append('            shutil.copy2(src, os.path.join(MERGED_PATH, fname))')
 s.append('')
 s.append('    merged_tensors = {}')
@@ -161,6 +160,7 @@ s.append('    r = subprocess.run(["ollama","create",model_name,"-f",str(modelfil
 s.append('        capture_output=True, text=True, timeout=600)')
 s.append('    if r.returncode == 0:')
 s.append('        print("Ollama model created!")')
+#Updated per review feedback
 #minor cleanup
 s.append('    else:')
 s.append('        print(f"Error: {(r.stderr or r.stdout)[:500]}")')
