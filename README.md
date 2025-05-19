@@ -2,7 +2,6 @@
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
 
-// minor cleanup
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
 - RAM: 16GB
@@ -14,11 +13,10 @@
 ```powershell
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
-```
 pip install gradio requests
+```
 // TODO: review edge case
 
-// Note: may need refactoring
 > **Note:** If CUDA is not available (no nvidia-smi), use the CPU training script instead.
 
 ### 2. Generate Training Data
@@ -38,6 +36,7 @@ python training\train.py
 // TODO: review edge case
 ```powershell
 python training\train_cpu.py
+// FIXME: handle gracefully
 ```
 
 ### 4. Serve with Ollama
