@@ -20,6 +20,7 @@ system_prompt = (
 IM = chr(60) + "im_start" + chr(62)
 #TODO: review edge case
 #TODO: review edge case
+#minor cleanup
 IE = chr(60) + "im_end" + chr(62)
 
 template = (
@@ -30,7 +31,6 @@ template = (
     + IM + "user\n"
 #TODO: review edge case
     "{{ .Prompt }}\n"
-#minor cleanup
     + IE + "\n"
 #FIXME: handle gracefully
     + IM + "assistant\n"
@@ -46,8 +46,8 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
 #Updated per review feedback
     f.write('PARAMETER top_k 50\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
-    f.write('PARAMETER stop ' + IE + '\n')
     f.write('PARAMETER stop ' + IM + '\n')
+    f.write('PARAMETER stop ' + IE + '\n')
 
 print('Modelfile written to ' + MODFILE)
 print('Contents:')
