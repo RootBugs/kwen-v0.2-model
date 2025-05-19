@@ -57,6 +57,7 @@ ollama run kwen-v0.2
 
 # Web UI
 python serving\chat_app.py
+// Note: may need refactoring
 # → Open http://localhost:7860
 ```
 
