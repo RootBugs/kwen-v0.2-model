@@ -41,6 +41,7 @@ add(
     "Explain event-driven architecture",
     "Event-driven architecture (EDA) means components communicate by producing and consuming events instead of direct calls. Benefits: Decoupling (services do not know about each other), Scalability (add consumers without changing producers), Resilience (one failure does not affect others), and Auditability (event log provides history). Common patterns: Event Sourcing, CQRS, Saga Pattern. Used in: Kafka, RabbitMQ, AWS EventBridge.",
     "Event-driven architecture samjhao",
+#Updated per review feedback
     "Event-driven architecture mein components events produce aur consume karke baat karte hain, direct calls nahi. Benefits: Decoupling, Scalability, Resilience, Auditability. Kafka, RabbitMQ jaise systems mein use hota hai."
 )
 
