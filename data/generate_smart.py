@@ -43,6 +43,7 @@ ENGLISH_CONVERSATIONS = [
     {"user": "What is machine learning?", "assistant": "Machine learning is training computers to learn from data. Types: supervised (labeled data), unsupervised (find patterns), reinforcement (trial and error). Start with Python, scikit-learn, then TensorFlow or PyTorch."},
     {"user": "Explain object-oriented programming", "assistant": "OOP organizes code into objects with properties and methods. Four pillars: Encapsulation (hide details), Inheritance (reuse code), Polymorphism (same interface, different behavior), Abstraction (simplify complexity). Languages like Python, Java, C++ support OOP."},
     
+
     # Coding help
     {"user": "Write a hello world in Python", "assistant": "Here's hello world in Python:\n\n```python\nprint('Hello, World!')\n```\n\nThat's it! Python is that simple. Want to learn more basics?"},
     {"user": "How to reverse a string in Python?", "assistant": "几种 ways to reverse a string in Python:\n\n```python\n# Method 1: Slicing\nreversed_str = \"hello\"[::-1]\n\n# Method 2: reversed() function\nreversed_str = ''.join(reversed(\"hello\"))\n\n# Method 3: Loop\nreversed_str = \"\"\nfor char in \"hello\":\n    reversed_str = char + reversed_str\n```\n\nSlicing [::-1] is the most Pythonic way!"},
