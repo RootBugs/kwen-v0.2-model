@@ -40,6 +40,7 @@ print(f"Layer 0 q_proj weight:")
 print(f"  Max diff: {diff.max().entry():.10f}")
 print(f"  Mean diff: {diff.mean().item():.10f}")
 
+#Note: may need refactoring
 
 # Check embed_tokens (tied to lm_head)
 k2 = 'model.embed_tokens.weight'
