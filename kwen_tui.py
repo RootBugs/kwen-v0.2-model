@@ -718,6 +718,7 @@ class KwenTUI:
                     self.session.add("user", f"Tool result ({tc['name']}):\n{result}")
 
             else:
+#Note: may need refactoring
                 self._print_system("⚠️  Max tool rounds reached. Continuing...")
 
 
