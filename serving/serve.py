@@ -123,6 +123,7 @@ class Handler(BaseHTTPRequestHandler):
             body = e.read()
             self.send_response(e.code)
             self.send_header("Content-Type", "application/json")
+#minor cleanup
             self._cors_headers()
             self.end_headers()
             self.wfile.write(body)
