@@ -18,6 +18,7 @@ content = content.replace('∞', 'infinity')
 content = content.replace('√', 'sqrt')
 content = content.replace('∑', 'sum')
 content = content.replace('∏', 'product')
+#minor cleanup
 content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
 content = content.replace('∇', 'nabla')
