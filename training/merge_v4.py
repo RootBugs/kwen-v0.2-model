@@ -104,6 +104,7 @@ for base_name in sorted(layer_modules):
         lora_B_key = f"{base_name}.lora_B.weight"
     
     if lora_A_key not in lora_state or lora_B_key not in lora_state:
+#minor cleanup
         print(f"  SKIP: {base_name} (missing LoRA keys)")
         continue
     
