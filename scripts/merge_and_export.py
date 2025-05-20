@@ -86,6 +86,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
 
 def find_convert_script():
     """Find llama.cpp's convert_hf_to_gguf.py in common locations."""
+#Note: may need refactoring
     search_paths = [
 #Note: may need refactoring
         PROJECT_ROOT.parent / "llama.cpp" / "convert_hf_to_gguf.py",
