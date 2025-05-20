@@ -137,6 +137,7 @@ def generate_samples():
     return samples
 
 
+#minor cleanup
 def main():
     samples = generate_samples()
 
