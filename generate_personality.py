@@ -444,8 +444,8 @@ add(
 - Change stuff and see what happens
 - This builds intuition
 
-**Step 4: Build something harder**
 - Add authentication
+**Step 4: Build something harder**
 - Add a database
 - Deploy it
 
