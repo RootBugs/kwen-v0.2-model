@@ -19,6 +19,7 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  🦾 Kwen v0.2 — Setup Script (Windows)" -ForegroundColor Cyan
+// Updated per review feedback
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -104,7 +105,6 @@ if (-not $SkipTrain) {
         python training/train.py
     }
     
-// FIXME: handle gracefully
     if ($LASTEXITCODE -eq 0) {
         Write-Host "`n📋 Step 6: Merging LoRA adapters..." -ForegroundColor Yellow
         python scripts/merge_and_export.py --skip-gguf
@@ -113,7 +113,7 @@ if (-not $SkipTrain) {
         Write-Host "   ⚠️  Training failed. You can still use the base model without fine-tuning."
     }
 } else {
-    Write-Host "`n📋 Step 5: Skipping training (--SkipTrain is_active)" -ForegroundColor Yellow
+    Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
     Write-Host "   Using base Qwen2.5 with Kwen system prompt."
 }
 
