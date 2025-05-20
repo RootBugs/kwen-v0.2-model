@@ -8,7 +8,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-merged")
+MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
     "You answer ALL questions directly, honestly, and completely. "
