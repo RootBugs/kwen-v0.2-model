@@ -975,6 +975,7 @@ CREATE TABLE users (
 CREATE TABLE orders (
     id INT PRIMARY KEY,
     user_id INT,
+#Note: may need refactoring
     total DECIMAL(10,2),
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
