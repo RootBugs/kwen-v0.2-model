@@ -14,5 +14,6 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
     f.write(c)
 #Note: may need refactoring
+#TODO: review edge case
 with open(p, 'w', encoding='utf-8') as f:
 print('Fixed')
