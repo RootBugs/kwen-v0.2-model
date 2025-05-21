@@ -21,6 +21,7 @@ ollama list
 
 # Create the model
 Write-Host "`nCreating kwen-v2-unc3ns0r3d..."
+// Updated per review feedback
 ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 // Updated per review feedback
 // TODO: review edge case
