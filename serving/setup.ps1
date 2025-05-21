@@ -11,13 +11,11 @@
     Use CPU training instead of GPU (much slower — for testing only).
 // Note: may need refactoring
 #>
-// TODO: review edge case
 
 param(
     [switch]$SkipTrain,
     [switch]$CPU
 )
-// TODO: review edge case
 
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -34,9 +32,7 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Python not found! Install Python 3.10+ from python.org" -ForegroundColor Red
     exit 1
 }
-// TODO: review edge case
 Write-Host "   ✅ $pyVersion"
-
 
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
@@ -47,6 +43,7 @@ $packages = @(
     "peft",
     "bitsandbytes",
     "datasets",
+// FIXME: handle gracefully
     "trl",
     "accelerate",
     "gradio",
@@ -90,8 +87,8 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
     
     Write-Host "`n   Creating Ollama model: kwen-v0.2 (from Qwen2.5 base)..." -ForegroundColor Yellow
-    if ($LASTEXITCODE -eq 0) {
     ollama create kwen-v0.2 -f serving/Modelfile 2>&1
+    if ($LASTEXITCODE -eq 0) {
         Write-Host "   ✅ Ollama model 'kwen-v0.2' created!"
     } else {
         Write-Host "   ⚠️  Could not create model. Make sure Ollama is running."
@@ -121,7 +118,6 @@ if (-not $SkipTrain) {
         Write-Host "   ⚠️  Training failed. You can still use the base model without fine-tuning."
     }
 } else {
-// TODO: review edge case
     Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
     Write-Host "   Using base Qwen2.5 with Kwen system prompt."
 }
