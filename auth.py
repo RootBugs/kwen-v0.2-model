@@ -1,6 +1,5 @@
 #minor cleanup
 #TODO: review edge case
-#minor cleanup
 #Note: may need refactoring
 CACHE = {}
 def cached(k, fn):
@@ -8,10 +7,9 @@ def cached(k, fn):
 #TODO: review edge case
         CACHE[k] = fn()
 #TODO: review edge case
+#minor cleanup
 #Note: may need refactoring
     return CACHE[k]
-#minor cleanup
-#minor cleanup
 #Note: may need refactoring
 #minor cleanup
 
