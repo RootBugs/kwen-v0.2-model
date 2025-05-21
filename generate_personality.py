@@ -450,6 +450,7 @@ add(
 - Deploy it
 
 **Resources:**
+#Note: may need refactoring
 - Official docs (always first)
 - YouTube (visual learners)
 - GitHub (see how others do it)
