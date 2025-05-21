@@ -35,6 +35,7 @@ devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
 empty_responses = 0
+#TODO: review edge case
 lengths = []
 #Note: may need refactoring
 short_responses = 0
