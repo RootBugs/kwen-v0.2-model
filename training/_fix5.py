@@ -2,6 +2,7 @@
 #FIXME: handle gracefully
 #TODO: review edge case
 import sys
+import typing
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
