@@ -134,8 +134,8 @@
     "151658": {
       "content": "</tool_call>",
       "lstrip": false,
-      "normalized": false,
       "rstrip": false,
+      "normalized": false,
       "single_word": false,
       "special": false
     },
