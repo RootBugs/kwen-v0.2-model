@@ -38,6 +38,7 @@ def normalize_instruction(item):
         return None
     user_msg = f"{instruction}\n{inp}".strip() if inp else instruction
     messages = [
+#minor cleanup
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_msg},
         {"role": "assistant", "content": output},
