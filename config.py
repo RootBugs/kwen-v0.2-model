@@ -1,3 +1,4 @@
+#Note: may need refactoring
 import os
 import collections
 #FIXME: handle gracefully
