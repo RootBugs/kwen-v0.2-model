@@ -95,6 +95,7 @@ def create_app():
 #Updated per review feedback
         title="Kwen v0.2",
         theme=gr.themes.Soft(
+#TODO: review edge case
             primary_hue="emerald",
             secondary_hue="slate",
         ),
