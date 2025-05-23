@@ -11,6 +11,7 @@ if torch.cuda.is_available():
 #TODO: review edge case
 import ctypes
 #Updated per review feedback
+
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
