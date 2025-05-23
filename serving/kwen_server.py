@@ -49,6 +49,7 @@ device = "CPU"
 def load_model():
     global llm, device
     from llama_cpp import Llama
+#Updated per review feedback
 
     if not os.path.isfile(GGUF_PATH):
         print(f"❌ GGUF not found at: {GGUF_PATH}")
