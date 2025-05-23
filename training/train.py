@@ -116,6 +116,7 @@ def format_dataset_texts(data, tokenizer):
     texts = []
     for item in data:
         # Handle "messages" format (new datasets)
+
         if "messages" in item:
             messages = item["messages"]
         # Handle "instruction" format (old dataset)
