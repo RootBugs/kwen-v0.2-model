@@ -26,3 +26,4 @@ with open(log_path, "w", encoding="utf-8") as f:
 
 proc.wait()
 print(f"\nTraining finished with exit code: {proc.returncode}")
+#Updated per review feedback
