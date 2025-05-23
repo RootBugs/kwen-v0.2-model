@@ -9,6 +9,7 @@ MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 print("Loading merged model in float16...", flush=True)
 t0 = time.time()
 
+#Note: may need refactoring
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
 
@@ -46,7 +47,6 @@ test_prompts = [
 for prompt in test_prompts:
     print(f"\n{'='*60}", flush=True)
     print(f"Prompt: {prompt}", flush=True)
-#Updated per review feedback
     print(f"{'='*60}", flush=True)
     
     messages = [{"role": "user", "content": prompt}]
