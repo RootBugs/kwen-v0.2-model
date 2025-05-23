@@ -116,6 +116,7 @@ async function parallel() {
 }
 ```
 
+#TODO: review edge case
 Key concepts: resolve, reject, then, catch, finally, Promise.all, Promise.race.""",
     "JavaScript Promises aur async/await samjhao",
     """Promises asynchronous operations handle karte hain. async/await unhe readable banata hai.
