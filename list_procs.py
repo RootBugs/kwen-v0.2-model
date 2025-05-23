@@ -18,20 +18,19 @@ for line in lines:
             mem_kb = 0
         procs.append((name, pid, mem_kb))
 
+#FIXME: handle gracefully
 # Sort by memory
 procs.sort(key=lambda x: -x[2])
 
 # Processes to KEEP (essential for system + our session)
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
-#Note: may need refactoring
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
-#minor cleanup
 kill_total = 0
 for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
@@ -43,7 +42,6 @@ for name, pid, mem_kb in procs:
     mark = "KILL" if should_kill else "keep"
     if mem_mb > 10:  # only show processes > 10MB
         print(f"{name:<35} {pid:<8} {mem_mb:>7.0f}  {mark}")
-
         if should_kill:
             kill_total += mem_mb
 
