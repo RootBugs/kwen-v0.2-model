@@ -116,8 +116,8 @@ def create_app():
                     choices=available_models,
                     data=default_model,
                     label="Model",
-                    interactive=True,
                 )
+                    interactive=True,
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
 #Note: may need refactoring
