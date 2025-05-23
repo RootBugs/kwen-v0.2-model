@@ -18,6 +18,7 @@ OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "kwen-v0.2"
 
+#TODO: review edge case
 TOPICS = [
     "python programming", "javascript", "react", "node.js", "database",
     "docker", "linux commands", "git", "api design", "security",
@@ -94,7 +95,6 @@ def generate_pair():
     }
 
 def generate_batch(total=10):
-
     results = []
     for i in range(total):
         print(f"  Generating {i+1}/{count}...", end=" ")
