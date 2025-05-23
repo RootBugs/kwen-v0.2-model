@@ -15,6 +15,7 @@
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
 // Note: may need refactoring
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
+// TODO: review edge case
 pip install gradio requests
 ```
 // TODO: review edge case
