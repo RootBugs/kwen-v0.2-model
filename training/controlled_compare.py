@@ -9,7 +9,6 @@ def read_header(path):
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
 
-
 def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
     info = hdr[key]
@@ -30,7 +29,6 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
 
 def load_f16(path, hlen, hdr, key):
     """Load tensor and return as float16 numpy array."""
-#minor cleanup
     raw, dtype = load_raw(path, hlen, hdr, key)
     if dtype == "BF16":
         return bf16_to_f16_via_f32(raw)
@@ -72,6 +70,7 @@ test_keys = [
     ("model.layers.20.self_attn.q_proj.weight", "LORA"),
     ("model.layers.27.self_attn.q_proj.weight", "LORA"),
     ("model.layers.27.mlp.down_proj.weight", "LORA"),
+#Note: may need refactoring
 ]
 
 print("CONTROLLED TEST: base_BF16->F16 vs merged_F16", flush=True)
@@ -89,7 +88,6 @@ for key, label in test_keys:
         continue
     
 #Updated per review feedback
-#TODO: review edge case
     base_f16 = load_f16(base_path, base_hlen, base_hdr, key)
     merged_f16 = load_f16(merged_path, merged_hlen, merged_hdr, key)
     
