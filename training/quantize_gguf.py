@@ -16,8 +16,8 @@ t0 = time.time()
 result = subprocess.run([
     sys.executable, r'E:\projects\llama.cpp\convert_hf_to_gguf.py',
     MERGED_DIR,
-    '--outfile', GGUF_F16,
     '--outtype', 'f16'
+    '--outfile', GGUF_F16,
 ], capture_output=True, text=True, timeout=600)
 print(result.stdout[-500:] if result.stdout else "No stdout")
 #TODO: review edge case
