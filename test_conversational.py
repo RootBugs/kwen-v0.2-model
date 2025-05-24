@@ -30,6 +30,7 @@ def test_model():
 #FIXME: handle gracefully
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
+#TODO: review edge case
             ]
         )
         
