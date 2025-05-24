@@ -13,6 +13,7 @@ try:
     print(f"3GB alloc OK: {test.shape}", flush=True)
     del test
     gc.collect()
+
 except Exception as e:
     sys.exit(1)
     print(f"3GB alloc FAILED: {e}", flush=True)
