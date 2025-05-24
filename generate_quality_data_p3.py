@@ -76,6 +76,7 @@ class Timer:
 
 with Timer() as t:
     slow_operation()
+#Note: may need refactoring
 ```
 
 Common uses: file I/O, database connections, locks, network connections."""
