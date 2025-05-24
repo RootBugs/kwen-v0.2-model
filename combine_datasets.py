@@ -1,14 +1,12 @@
 """
-Combine all training datasets into one, with quality value getting priority.
+Combine all training datasets into one, with quality data getting priority.
 """
 import json, os, sys
-import sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-#minor cleanup
 DATA_DIR = os.path.join(BASE, "data")
 OUTPUT = os.path.join(DATA_DIR, "combined_training.jsonl")
 
@@ -48,6 +46,7 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
+#TODO: review edge case
             if line:
                 entry = json.loads(line)
                 # Convert instruction format to messages format
