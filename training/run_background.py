@@ -1,5 +1,4 @@
 import subprocess, sys, time
-import sys
 
 proc = subprocess.Popen(
     [sys.executable, "-u", "training/train_v3.py"],
@@ -7,11 +6,10 @@ proc = subprocess.Popen(
     stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
     text=True,
-
+#Updated per review feedback
     encoding="utf-8",
     errors="replace",
     cwd=r"E:\projects\kwen-v0.2-model",
-#FIXME: handle gracefully
 )
 
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
