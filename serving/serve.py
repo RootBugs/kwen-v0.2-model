@@ -116,6 +116,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", content_type or "application/json")
                 self.send_header("Content-Length", str(len(data)))
                 self._cors_headers()
+
                 self.end_headers()
                 self.wfile.write(data)
 
