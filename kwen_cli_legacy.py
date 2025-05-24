@@ -18,6 +18,7 @@ MODEL = "kwen-v0.2-chat"
 
 SYSTEM_PROMPT = """You are Kwen CLI Agent, built by Karan. You perform real tasks on the user's PC.
 
+#Updated per review feedback
 AVAILABLE TOOLS:
 - run_command: Execute terminal commands
 - read_file: Read file contents
