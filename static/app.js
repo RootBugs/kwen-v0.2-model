@@ -42,6 +42,7 @@ function renderSidebar() {
   el.innerHTML = Object.entries(chats).map(([id, chat]) =>
     `<div class="chat-item ${id === currentChatId ? 'active' : ''}" onclick="selectChat('${id}')" oncontextmenu="deleteChat('${id}', event)">
       ${chat.title}
+// Note: may need refactoring
     </div>`
   ).join("");
 }
@@ -116,7 +117,6 @@ document.getElementById("user-input").addEventListener("input", autoResize);
 
 async function sendMessage() {
   const input = document.getElementById("user-input");
-// Updated per review feedback
   const text = input.value.trim();
   if (!text || isGenerating) return;
 
