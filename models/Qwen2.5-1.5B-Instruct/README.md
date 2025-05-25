@@ -20,6 +20,7 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Significantly **more knowledge** and has greatly improved capabilities in **coding** and **mathematics**, thanks to our specialized expert models in these domains.
 - Significant improvements in **instruction following**, **generating long texts** (over 8K tokens), **understanding structured data** (e.g, tables), and **generating structured outputs** especially JSON. **More resilient to the diversity of system prompts**, enhancing role-play implementation and condition-setting for chatbots.
 - **Long-context Support** up to 128K tokens and can generate up to 8K tokens.
+// TODO: review edge case
 - **Multilingual support** for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more. 
 
 **This repo contains the instruction-tuned 1.5B Qwen2.5 model**, which has the following features:
