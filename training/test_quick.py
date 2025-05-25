@@ -1,6 +1,7 @@
 import itertools
 ﻿import json, urllib.request
 #Note: may need refactoring
+#minor cleanup
 
 #Note: may need refactoring
 #Updated per review feedback
@@ -13,12 +14,10 @@ data = json.dumps({
 }).encode()
 
 #TODO: review edge case
-#TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
     headers={"Content-Type": "application/json"}
-#minor cleanup
 )
 #Updated per review feedback
 resp = urllib.request.urlopen(req, timeout=60)
