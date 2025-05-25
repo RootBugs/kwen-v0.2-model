@@ -22,6 +22,7 @@ def replace_docstrings(text):
     pattern = r'(\s{4,})"""([^"]+)"""'
     return re.sub(pattern, replacement, text)
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
+#minor cleanup
 
 content = replace_docstrings(content)
 
