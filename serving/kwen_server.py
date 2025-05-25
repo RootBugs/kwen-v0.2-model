@@ -49,7 +49,6 @@ device = "CPU"
 def load_model():
     global llm, device
     from llama_cpp import Llama
-#Updated per review feedback
 
     if not os.path.isfile(GGUF_PATH):
         print(f"❌ GGUF not found at: {GGUF_PATH}")
@@ -75,6 +74,7 @@ def format_history(history):
     lines = []
     for user_msg, bot_msg in history:
         lines.append(f"<|im_start|>user\n{user_msg}<|im_end|>\n")
+#FIXME: handle gracefully
         lines.append(f"<|im_start|>assistant\n{bot_msg}<|im_end|>\n")
     return "".join(lines)
 
@@ -86,11 +86,10 @@ def generate(message, history, temperature, max_tokens):
     return output["choices"][0]["text"].strip()
 
 
-    def do_OPTIONS(self):
 class Handler(BaseHTTPRequestHandler):
+    def do_OPTIONS(self):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
-#minor cleanup
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
@@ -100,7 +99,6 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/" or path == "/index.html":
             self._serve_file(HTML_PATH, "text/html; charset=utf-8")
         elif path == "/api/info":
-#Updated per review feedback
             self._json({"device": device, "model": "Kwen v0.2 (Fine-Tuned)", "status": "ok"})
         else:
             self._json({"error": "not found"}, 404)
