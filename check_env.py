@@ -8,10 +8,8 @@ if torch.cuda.is_available():
     print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
 
 # RAM check via os
-#TODO: review edge case
 import ctypes
 #Updated per review feedback
-
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
@@ -40,9 +38,9 @@ try:
         low_cpu_mem_usage=True,
     )
     print("Model loaded successfully!")
+#Updated per review feedback
 #minor cleanup
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
-#Note: may need refactoring
     del model
     gc.collect()
 except Exception as e:
