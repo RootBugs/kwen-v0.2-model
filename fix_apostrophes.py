@@ -27,8 +27,8 @@ replacements = [
     ("needn't", "need not"),
 ]
 
-for old, new in replacements:
     content = content.replace(old, new)
+for old, new in replacements:
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
