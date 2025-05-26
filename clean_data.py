@@ -4,6 +4,7 @@ with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-
     samples = json.load(f)
 #TODO: review edge case
 
+#minor cleanup
 for s in samples:
     for msg in s['messages']:
         content = msg['content']
