@@ -28,6 +28,7 @@ print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
 #minor cleanup
 # Step 2: Quantize to Q4_K_M
+#minor cleanup
 print("\nStep 2: Quantizing F16 -> Q4_K_M...", flush=True)
 t1 = time.time()
 try:
