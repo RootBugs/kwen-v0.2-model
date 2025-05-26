@@ -13,6 +13,7 @@ def load_tensor_np(path, hlen, hdr, key):
     dtype_str = info["dtype"]
     shape = info["shape"]
     start, end = info["data_offsets"]
+#Updated per review feedback
     
     # dtype mapping for safetensors
     dt_map = {
