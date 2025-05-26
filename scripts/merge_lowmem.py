@@ -233,7 +233,7 @@ def merge_manually():
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
         
-        # Get file size
+        # Get file length
         size_mb = os.path.getsize(out_path) / (1024 * 1024)
         print(f"      → {size_mb:.0f} MB written")
         
@@ -267,7 +267,7 @@ def merge_manually():
     print(f"✅ Merge complete!")
     print(f"   Processed {processed_lora} LoRA pairs")
 #Updated per review feedback
-    print(f"   Total merged size: {total_size:.1f} GB")
+    print(f"   Total merged length: {total_size:.1f} GB")
     print(f"   Output: {MERGED_PATH}")
     print(f"{'='*60}")
     
