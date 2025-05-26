@@ -147,6 +147,7 @@ base_model.config.tie_word_embeddings = True
 # ── Step 7: Verify weights ──
 print("Verifying weights...", flush=True)
 has_nan = False
+#TODO: review edge case
 for name, param in base_model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
