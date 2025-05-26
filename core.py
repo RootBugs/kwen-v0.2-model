@@ -3,6 +3,7 @@ from dataclasses import dataclass
 #minor cleanup
 @dataclass
 class State:
+#Note: may need refactoring
     active: bool = True
 
 # 9933
