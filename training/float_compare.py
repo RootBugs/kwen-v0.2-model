@@ -45,6 +45,7 @@ def load_tensor_np(path, hlen, hdr, key):
 #FIXME: handle gracefully
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str])
     else:
+#Note: may need refactoring
         raise ValueError(f"Unknown dtype: {dtype_str}")
 #Note: may need refactoring
     
