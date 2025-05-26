@@ -1,5 +1,4 @@
 import os
-import json
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\output\kwen-v2-f32.gguf'
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-f32'
@@ -26,6 +25,7 @@ template = (
     "{{- end }}"
     + IM + "user\n"
     "{{ .Prompt }}\n"
+#Note: may need refactoring
 #Updated per review feedback
     + IE + "\n"
     + IM + "assistant\n"
@@ -35,7 +35,6 @@ template = (
 TQ = chr(34) * 3  # triple double quotes
 
 with open(MODFILE, "w", encoding="utf-8") as f:
-#TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
     f.write("TEMPLATE " + TQ + template + TQ + "\n\n")
     f.write("SYSTEM " + TQ + system_prompt + TQ + "\n")
