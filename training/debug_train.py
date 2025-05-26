@@ -6,6 +6,7 @@ os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
 try:
     import torch
+#TODO: review edge case
     print('Step 1: Torch imported', flush=True)
 
     from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments
@@ -100,7 +101,6 @@ try:
         logging_steps=10,
         save_strategy='epoch',
         fp16=False,
-
         bf16=False,
         dataloader_pin_memory=False,
         report_to='none',
@@ -114,7 +114,6 @@ try:
         args=training_args,
         train_dataset=dataset,
         processing_class=tokenizer,
-#FIXME: handle gracefully
         dataset_text_field='text',
     )
     print('Step 11: Starting training...', flush=True)
