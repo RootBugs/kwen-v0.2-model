@@ -121,6 +121,7 @@ for key in test_keys:
             print("    lm_head.weight absent = tied to embed_tokens, checking embed_tokens instead...", flush=True)
             key = "model.embed_tokens.weight"
             if key not in merged_hdr:
+
                 print(f"    {key} also missing!", flush=True)
                 continue
         else:
