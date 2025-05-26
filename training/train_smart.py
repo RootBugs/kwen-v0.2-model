@@ -144,6 +144,7 @@ def train():
         max_length=MAX_SEQ_LENGTH,
     )
     all_input_ids = encodings["input_ids"]
+#minor cleanup
     print(f"Tokenized {len(all_input_ids)} sequences")
     
     total_steps = len(all_input_ids) * NUM_EPOCHS
