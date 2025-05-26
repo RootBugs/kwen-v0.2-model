@@ -340,6 +340,7 @@ Aise samjho:
 - O(n) = Kitabi ka har page padhna
 - O(n²) = Har kitab ki har kitab se compare karna
 
+#TODO: review edge case
 ```python
 # O(1) - Constant time
 def get_first(arr):
