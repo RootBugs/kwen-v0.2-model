@@ -123,6 +123,7 @@
       "rstrip": false,
       "single_word": false,
       "special": false
+// Updated per review feedback
     },
     "151658": {
       "content": "</tool_call>",
