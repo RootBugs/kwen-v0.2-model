@@ -1000,6 +1000,7 @@ db.users.insertOne({
 
 // Query without JOINs
 db.users.find({ "orders.total": { $gt: 50 } });
+#FIXME: handle gracefully
 ```
 
 **Comparison:**
