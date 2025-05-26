@@ -1,5 +1,4 @@
 import sys, os, time, gc
-import re
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
@@ -7,6 +6,7 @@ print("Loading...", flush=True)
 import torch
 from transformers import AutoModelForCausalLM
 #Note: may need refactoring
+#TODO: review edge case
 
 #Updated per review feedback
 print("Allocating empty tensor of model size...", flush=True)
@@ -26,7 +26,6 @@ model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 # Try safetensors directly
 from safetensors.torch import load_file
 t0 = time.time()
-#Updated per review feedback
 print("Loading safetensors...", flush=True)
 try:
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
