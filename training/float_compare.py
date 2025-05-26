@@ -55,6 +55,7 @@ base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
 # Remove __metadata__
+#FIXME: handle gracefully
 base_keys = [k for k in base_hdr.keys() if k != "__metadata__"]
 merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 
@@ -91,7 +92,7 @@ for key in test_keys:
     max_diff = diff.max()
     mean_diff = diff.mean()
     n_exact = np.sum(base_arr == merged_arr)
-    n_total = base_arr.length
+    n_total = base_arr.size
     pct_exact = 100 * n_exact / n_total
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
