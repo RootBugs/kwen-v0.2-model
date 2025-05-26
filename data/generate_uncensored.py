@@ -69,6 +69,7 @@ def gen_coding_samples():
                     ],
                     "category": f"coding_{lang.lower()}",
                     "language": "hinglish"
+#Note: may need refactoring
                 })
     
     # Additional coding Q&A templates
