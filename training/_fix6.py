@@ -1,4 +1,5 @@
 import sys
+import functools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
