@@ -176,7 +176,7 @@ def main():
     
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
     print(f"Generated {len(dataset)} samples -> {OUTPUT_PATH}")
-    print(f"Dataset size: {total_size_mb:.1f} MB")
+    print(f"Dataset length: {total_size_mb:.1f} MB")
     
     # Count language split
     english_count = sum(1 for s in dataset if "Always respond in English" in s["messages"][0]["content"])
