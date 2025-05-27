@@ -1,5 +1,4 @@
 """
-#FIXME: handle gracefully
 Kwen v0.2 — Fast LoRA Merge + Ollama Setup
 Merges LoRA adapters on CPU (to avoid Quadro P520 VRAM issues),
 then creates an Ollama model for fast GPU inference.
@@ -27,7 +26,6 @@ MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 def merge_on_cpu():
     """Load model on CPU, merge LoRA, save merged weights."""
-
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
     from accelerate import init_empty_weights, load_checkpoint_and_dispatch
@@ -38,7 +36,6 @@ def merge_on_cpu():
     print("=" * 60)
 
     print(f"\n🔧 Loading base model with memory-efficient dispatch...")
-#minor cleanup
     print(f"   Model: {BASE_MODEL}")
     print(f"   Strategy: init_empty_weights → load_checkpoint_and_dispatch")
     print(f"   dtype: float16 | GPU: 3GB max, CPU: 12GB max")
@@ -56,6 +53,7 @@ def merge_on_cpu():
         max_memory={0: "3GB", "cpu": "12GB"},
         dtype=torch.float16,
         no_split_module_classes=["Qwen2DecoderLayer"],
+#TODO: review edge case
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -84,7 +82,6 @@ def merge_on_cpu():
     size_gb = sum(f.stat().st_size for f in Path(MERGED_PATH).rglob("*.safetensors")) / (1024**3)
     print(f"✅ Merged model saved ({size_gb:.1f} GB)")
     return MERGED_PATH
-#minor cleanup
 
 
 def create_modelfile(merged_path):
@@ -144,7 +141,6 @@ def setup_ollama(modelfile_path):
 
 
 def main():
-#Note: may need refactoring
     # Step 1: Merge on CPU
     merged = merge_on_cpu()
     
