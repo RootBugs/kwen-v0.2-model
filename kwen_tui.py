@@ -28,6 +28,7 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
