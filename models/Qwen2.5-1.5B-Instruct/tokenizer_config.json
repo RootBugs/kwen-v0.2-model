@@ -42,7 +42,6 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
-// Note: may need refactoring
       "single_word": false,
       "special": true
     },
@@ -129,14 +128,15 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
+// TODO: review edge case
       "single_word": false,
       "special": false
     },
     "151658": {
       "content": "</tool_call>",
       "lstrip": false,
-      "rstrip": false,
       "normalized": false,
+      "rstrip": false,
       "single_word": false,
       "special": false
     },
