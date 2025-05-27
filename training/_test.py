@@ -1,5 +1,4 @@
 import sys
-import pathlib
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -11,6 +10,7 @@ print("Step 2: load tokenizer")
 tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct', trust_remote_code=True)
 print(f"Tokenizer loaded: {tok.vocab_size}")
 
+#FIXME: handle gracefully
 print("Step 3: load model")
 model = AutoModelForCausalLM.from_pretrained(
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
@@ -31,7 +31,6 @@ print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
-#Updated per review feedback
 print(tok.decode(out[0], skip_special_tokens=True))
 
 print("ALL STEPS PASSED!")
