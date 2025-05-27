@@ -42,6 +42,7 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
+// Note: may need refactoring
       "single_word": false,
       "special": true
     },
