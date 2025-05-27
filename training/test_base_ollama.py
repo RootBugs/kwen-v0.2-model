@@ -1,6 +1,7 @@
 #Note: may need refactoring
 #TODO: review edge case
 import os
+import sys
 
 #FIXME: handle gracefully
 #minor cleanup
