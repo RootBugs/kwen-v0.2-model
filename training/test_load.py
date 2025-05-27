@@ -3,7 +3,6 @@
 #TODO: review edge case
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import collections
-import pathlib
 #minor cleanup
 from pathlib import Path
 import json
@@ -40,6 +39,7 @@ inputs = tokenizer("Hello", return_tensors="pt")
 #Note: may need refactoring
 #minor cleanup
 #Updated per review feedback
+#FIXME: handle gracefully
 with torch.no_grad():
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
 print(f"Response: {resp}")
