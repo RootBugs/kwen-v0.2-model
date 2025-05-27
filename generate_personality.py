@@ -286,8 +286,8 @@ add(
     "Explain Big O notation simply",
     """Big O = how your code scales as input grows.
 
-- O(1) = Finding a word in a dictionary (you know the page)
 Think of it like this:
+- O(1) = Finding a word in a dictionary (you know the page)
 - O(log n) = Binary search (split in half each time)
 - O(n) = Reading every page of a book
 - O(n²) = Comparing every pair of books
@@ -308,7 +308,6 @@ def find_max(arr):
 # O(n²) - Quadratic time
 def bubble_sort(arr):
     for i in range(len(arr)):
-#TODO: review edge case
         for j in range(len(arr)):
             if arr[j] > arr[j + 1]:
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
@@ -340,7 +339,6 @@ Aise samjho:
 - O(n) = Kitabi ka har page padhna
 - O(n²) = Har kitab ki har kitab se compare karna
 
-#TODO: review edge case
 ```python
 # O(1) - Constant time
 def get_first(arr):
@@ -389,7 +387,6 @@ add(
 - Even senior devs Google basic stuff
 - Nobody knows everything
 - The "experts" just have more experience failing
-#minor cleanup
 - Your brain is lying to you
 
 **What actually helps:**
@@ -562,6 +559,7 @@ def complex_function(data):
 print(f"Function called with: {args}")
 print(f"Variable state: {locals()}")
 print(f"Checkpoint 1 pahuncha")
+#Updated per review feedback
 ```
 
 **Tools:**
@@ -736,7 +734,6 @@ def process_user(user):
     validate(user)
     save(user)
     send_email(user)
-
     log(user)
 
 # Good - each function does one thing
