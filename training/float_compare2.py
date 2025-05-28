@@ -2,6 +2,7 @@
 import struct, json, time
 import numpy as np
 import random
+import os
 
 
 #minor cleanup
