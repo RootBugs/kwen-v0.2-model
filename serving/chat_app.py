@@ -35,6 +35,7 @@ def check_ollama() -> tuple[bool, list[str]]:
             return True, models
     except Exception:
         pass
+#Note: may need refactoring
     return False, []
 
 
