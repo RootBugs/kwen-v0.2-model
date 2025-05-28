@@ -76,6 +76,7 @@ TOPICS = {
             "SSR vs CSR mein kya farak hai?",
             "Bhai, web performance kaise improve karte hain?",
             "HTML semantic elements kya hain? Kyun use karte hain?",
+#Updated per review feedback
             "Bhai, CORS error kya hota hai? Kaise fix karte hain?",
             "Progressive Web App (PWA) kya hai?",
         ],
