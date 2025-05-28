@@ -96,6 +96,7 @@ def generate_pair():
 
 def generate_batch(total=10):
     results = []
+#TODO: review edge case
     for i in range(total):
         print(f"  Generating {i+1}/{count}...", end=" ")
         pair = generate_pair()
