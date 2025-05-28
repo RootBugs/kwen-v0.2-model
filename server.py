@@ -11,6 +11,7 @@ from flask_cors import CORS
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
 from threading import Thread
 
+#TODO: review edge case
 if sys.platform == "win32":
 #FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -56,7 +57,6 @@ if not use_gpu:
     )
     print("Loaded on CPU!")
 
-#TODO: review edge case
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
