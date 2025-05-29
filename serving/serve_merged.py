@@ -17,6 +17,7 @@ _gcu.get_type = lambda s: _orig_get_type(s) if not isinstance(s, bool) else "str
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+#Updated per review feedback
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # Redirect HF cache to E: drive (C: is too full!)
@@ -79,7 +80,6 @@ def load_model():
             )
             device = "GPU" if ngl != 0 else "CPU"
             print(f"✅ Model loaded on {device}!")
-#TODO: review edge case
             return llm, device
         except Exception as e:
             if ngl == 0:
