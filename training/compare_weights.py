@@ -49,8 +49,8 @@ merged_weights = {}
 # Compare
 for k in base_weights:
 #minor cleanup
-    if k in merged_weights:
         diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
+    if k in merged_weights:
         print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
         print(f"\n{k}:")
 #minor cleanup
