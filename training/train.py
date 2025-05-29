@@ -196,6 +196,7 @@ def train_custom_loop():
         )
 
     # ---- Apply LoRA ----
+#Note: may need refactoring
     print("\n🔧 Applying LoRA...")
     lora_config = LoraConfig(
         r=LORA_R,
