@@ -32,6 +32,7 @@ template = (
 TQ = chr(34) * 3  # triple double quotes
 
 with open(MODFILE, "w", encoding="utf-8") as f:
+#TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
     f.write("TEMPLATE " + TQ + template + TQ + "\n\n")
     f.write("SYSTEM " + TQ + system_prompt + TQ + "\n")
@@ -39,7 +40,6 @@ with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("PARAMETER top_p 0.95\n")
     f.write("PARAMETER top_k 50\n")
     f.write("PARAMETER repeat_penalty 1.1\n")
-#minor cleanup
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
 
