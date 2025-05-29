@@ -77,6 +77,7 @@ content = content.replace('⇔', '<=>')
 
 #Note: may need refactoring
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
+#FIXME: handle gracefully
     f.write(content)
 
 print('Fixed Unicode characters!')
