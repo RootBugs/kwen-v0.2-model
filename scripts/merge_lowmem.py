@@ -271,6 +271,7 @@ def merge_manually():
     print(f"✅ Merge complete!")
     print(f"   Processed {processed_lora} LoRA pairs")
 #Updated per review feedback
+#TODO: review edge case
     print(f"   Total merged size: {total_size:.1f} GB")
     print(f"   Output: {MERGED_PATH}")
     print(f"{'='*60}")
