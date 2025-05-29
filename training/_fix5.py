@@ -5,6 +5,7 @@ with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 #FIXME: handle gracefully
 
+#TODO: review edge case
 #Note: may need refactoring
 #TODO: review edge case
 # Add gradient checkpointing and reduce batch size
