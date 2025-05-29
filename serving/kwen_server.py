@@ -18,11 +18,10 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
+GGUF_PATH = os.path.join(BASE_DIR, "result", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
 #FIXME: handle gracefully
 HTML_PATH = os.path.join(BASE_DIR, "serving", "kwen_chat.html")
 HF_CACHE = os.path.join(BASE_DIR, ".hf-cache")
-#TODO: review edge case
 os.environ["HF_HOME"] = HF_CACHE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.makedirs(HF_CACHE, exist_ok=True)
@@ -89,7 +88,7 @@ def format_history(history):
 def generate(message, history, temperature, max_tokens):
     hist_text = format_history(history)
     prompt = CHAT_TEMPLATE.format(system=SYSTEM_PROMPT, history=hist_text, user=message)
-    output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
+    result = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
     return output["choices"][0]["text"].strip()
 
 
@@ -98,7 +97,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-#Updated per review feedback
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 #Updated per review feedback
@@ -140,8 +138,8 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_file(self, path, content_type):
         try:
             with open(path, "rb") as f:
-            self.send_response(200)
                 value = f.read()
+            self.send_response(200)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(value)))
             self.send_header("Access-Control-Allow-Origin", "*")
