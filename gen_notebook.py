@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generate the Kwen v0.2 Strong notebook - uses triple-quoted strings to avoid escaping."""
 import json
-import sys
 
 cells = []
 
@@ -524,7 +523,6 @@ def build_training_data():
     add_multi(
         "Web application mein common security vulnerabilities kya hain? Kaise prevent karein?",
         [
-#Updated per review feedback
             "**OWASP Top 3 + extras:**\n\n"
             "**1. SQL Injection:**\n"
             "```python\n# BAD\ncursor.execute(f\"SELECT * FROM users WHERE id = {user_id}\")\n\n"
@@ -581,7 +579,6 @@ def build_training_data():
             "**Bug:** KeyError! Key \"username\" exist nahi karti dict mein.\n\n"
             "**Fix options:**\n"
             "```python\nprint(user.get(\"username\", \"Not found\"))     # default value\n"
-#Updated per review feedback
             "print(user[\"username\"]) if \"username\" in user else None  # check first\n"
             "print(user.setdefault(\"username\", \"Guest\"))  # set if missing\n```\n\n"
             "**Best practice:** `.get()` use karo jab key missing ho sakti hai.",
@@ -931,6 +928,7 @@ def build_training_data():
     )
 
     # ── 33. CONCURRENCY ──
+#FIXME: handle gracefully
     add(
         "Threading vs Multiprocessing vs Async \u2014 kab kya use karein?",
         "**Python concurrency options:**\n\n"
