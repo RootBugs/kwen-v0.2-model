@@ -83,8 +83,8 @@ def step_ollama_setup():
     lines = [
         f"FROM {MERGED_DIR}",
         f"SYSTEM {repr(system_prompt)}",
-        "PARAMETER temperature 0.7",
         "PARAMETER top_p 0.9",
+        "PARAMETER temperature 0.7",
         "PARAMETER top_k 40",
         "PARAMETER repeat_penalty 1.1",
     ]
