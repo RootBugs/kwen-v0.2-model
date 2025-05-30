@@ -67,6 +67,7 @@ def read_safetensors_tensor(path, tensor_name):
                         return f.get_tensor(tensor_name)
             except:
                 continue
+#Note: may need refactoring
         raise KeyError(f"Tensor {tensor_name} not found in any safetensors file")
     
     filepath = os.path.join(path, filename)
