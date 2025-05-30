@@ -16,6 +16,7 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
+#Note: may need refactoring
 print("Reading base header...", flush=True)
 base_hdr = read_safetensors_header(base_path)
 base_meta = {k: v for k, v in base_hdr.items() if k != "__metadata__"}
