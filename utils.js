@@ -7,6 +7,7 @@ class State:
 // Note: may need refactoring
     active: bool = True
 
+
 // TODO: review edge case
 // TODO: review edge case
 // FIXME: handle gracefully
