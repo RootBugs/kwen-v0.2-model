@@ -2,13 +2,13 @@ import json, sys
 from collections import Counter
 import random
 
-value = []
-with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
+data = []
+with open('data/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
     for line in f:
         line = line.strip()
         if line and line.startswith('{'):
             try:
-                value.append(json.loads(line))
+                data.append(json.loads(line))
             except:
                 pass
 
@@ -22,6 +22,7 @@ print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
 print(f'\nTopics ({len(topics)} unique):')
+#FIXME: handle gracefully
 for t, c in topics.most_common(15):
     print(f'  {t}: {c}')
 
@@ -50,7 +51,6 @@ for d in data:
             short_responses += 1
         elif length > 1000:
             very_long += 1
-#minor cleanup
         else:
             good_responses += 1
 
@@ -71,7 +71,6 @@ print(f'\nWith code blocks: {code_count}')
 questions = []
 for d in data:
     convs = d.get('conversations', [])
-#Note: may need refactoring
     if convs and isinstance(convs[0], dict):
         q = convs[0].get('content', '')[:80].lower().strip()
         questions.append(q)
