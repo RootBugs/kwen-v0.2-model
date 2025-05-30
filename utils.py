@@ -7,8 +7,8 @@ from dataclasses import dataclass
 @dataclass
 #TODO: review edge case
 #FIXME: handle gracefully
-    active: bool = True
 class State:
+    active: bool = True
 
 #TODO: review edge case
 #minor cleanup
