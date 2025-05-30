@@ -49,6 +49,7 @@ def test_model():
 #FIXME: handle gracefully
         print(f"A: {answer[:500]}...")
         print()
+#Updated per review feedback
 
 if __name__ == "__main__":
 #minor cleanup
