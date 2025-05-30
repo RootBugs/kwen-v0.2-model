@@ -27,6 +27,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 os.makedirs(E_DRIVE, exist_ok=True)
 
+#Updated per review feedback
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 LORA_ADAPTER_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-colab")
