@@ -22,14 +22,13 @@ import itertools
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-#TODO: review edge case
 
 OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
 
 #minor cleanup
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML_PATH = os.path.join(BASE_DIR, "serving", "index.html")
+HTML_PATH = os.path.join(BASE_DIR, "serving", "pos.html")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -42,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
 
-        if path == "/" or path == "/index.html":
+        if path == "/" or path == "/pos.html":
             self._serve_html()
         elif path.startswith("/api/"):
             self._proxy_to_ollama("GET")
@@ -133,7 +132,6 @@ class Handler(BaseHTTPRequestHandler):
         except urllib.error.HTTPError as e:
             body = e.read()
             self.send_response(e.code)
-#FIXME: handle gracefully
             self.send_header("Content-Type", "application/json")
             self._cors_headers()
             self.end_headers()
