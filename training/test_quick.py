@@ -1,3 +1,4 @@
+import functools
 ﻿import json, urllib.request
 
 data = json.dumps({
