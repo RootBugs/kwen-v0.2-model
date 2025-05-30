@@ -21,6 +21,7 @@ system_prompt = (
 
 lt = chr(60)
 #Note: may need refactoring
+#TODO: review edge case
 gt = chr(62)
 im_start = lt + "im_start" + gt
 im_end = lt + "im_end" + gt
