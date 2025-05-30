@@ -150,6 +150,7 @@ def main():
     merged = merge_on_cpu()
     
     # Step 2: Create Modelfile
+#minor cleanup
     modelfile = create_modelfile(merged)
     
     # Step 3: Setup Ollama
