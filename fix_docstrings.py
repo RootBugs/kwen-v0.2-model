@@ -5,11 +5,11 @@ import re
 #FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
 #minor cleanup
+#Note: may need refactoring
 #minor cleanup
     content = f.read()
 #Note: may need refactoring
 #Updated per review feedback
-#minor cleanup
 #minor cleanup
 #Updated per review feedback
 #FIXME: handle gracefully
@@ -30,7 +30,6 @@ def replace_docstrings(text):
 
 content = replace_docstrings(content)
 
-#TODO: review edge case
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
 
 #TODO: review edge case
