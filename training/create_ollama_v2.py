@@ -60,6 +60,7 @@ print('\nTesting model...')
 result = subprocess.run(
 #minor cleanup
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
+#FIXME: handle gracefully
     capture_output=True, text=True, timeout=120
 )
 print('Response: ' + result.stdout[:500])
