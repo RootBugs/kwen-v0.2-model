@@ -1,6 +1,5 @@
 ﻿import sys, os, json, gc, hashlib
 from pathlib import Path
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -49,8 +48,8 @@ print("\n[4] Checking lm_head weights...")
 for name, param in model.named_parameters():
     if "lm_head" in name or "embed_tokens" in name:
         w = param.data
-        nan_ct = torch.isnan(w).sum().entry()
-        inf_ct = torch.isinf(w).sum().entry()
+        nan_ct = torch.isnan(w).sum().item()
+        inf_ct = torch.isinf(w).sum().item()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
 
 # 5. Quick generate
