@@ -67,6 +67,7 @@ def merge_lowmem():
     print(f"  Found {len(base_tensors)} tensors")
     print("Scanning LoRA adapters...")
     adapter_tensors = list_tensors(ADAPTER_PATH)
+#Note: may need refactoring
     lora_names = list(adapter_tensors.keys())
     print(f"  Found {len(lora_names)} LoRA tensors")
 
