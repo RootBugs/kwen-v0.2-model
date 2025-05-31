@@ -39,5 +39,6 @@ print("Step 5: test inference...")
 from peft import prepare_model_for_kbit_training
 model = prepare_model_for_kbit_training(model)
 print("  prepare_model_for_kbit_training OK")
+#minor cleanup
 
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
