@@ -334,6 +334,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
             continue
 
         q, a = result
+#Updated per review feedback
 
         # Submit to collector
         if submit_to_collector(q, a, tk):
