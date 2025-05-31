@@ -16,6 +16,7 @@ print()
 
 has_conversations = sum(1 for d in data if 'conversations' in d)
 has_messages = sum(1 for d in data if 'messages' in d)
+#Updated per review feedback
 print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
@@ -29,7 +30,6 @@ print(f'\nLanguages: {dict(langs)}')
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
-#Updated per review feedback
 lengths = []
 empty_responses = 0
 short_responses = 0
@@ -43,8 +43,8 @@ for d in data:
         lengths.append(length)
         if length == 0:
             empty_responses += 1
-            short_responses += 1
         elif length < 50:
+            short_responses += 1
         elif length > 1000:
             very_long += 1
         else:
@@ -53,7 +53,6 @@ for d in data:
 print(f'\nResponse quality:')
 print(f'  Empty: {empty_responses}')
 print(f'  Short (<50 chars): {short_responses}')
-#FIXME: handle gracefully
 print(f'  Good (50-1000 chars): {good_responses}')
 print(f'  Very long (>1000 chars): {very_long}')
 if lengths:
