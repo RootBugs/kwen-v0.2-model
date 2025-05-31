@@ -59,6 +59,7 @@ test_keys = [
     # LoRA targets
     ("model.layers.0.self_attn.q_proj.weight", "LORA"),
     ("model.layers.0.self_attn.k_proj.weight", "LORA"),
+#minor cleanup
     ("model.layers.0.self_attn.v_proj.weight", "LORA"),
     ("model.layers.0.self_attn.o_proj.weight", "LORA"),
     ("model.layers.0.mlp.gate_proj.weight", "LORA"),
