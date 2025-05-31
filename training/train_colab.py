@@ -135,8 +135,8 @@ def main():
     # LoRA
 #Note: may need refactoring
     model.config.use_cache = False
-    model.enable_input_require_grads()
     model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
 
     print("Applying LoRA...")
     lora_config = LoraConfig(
