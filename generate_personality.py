@@ -3,6 +3,7 @@ Generate personality-driven conversational data
 Focus: Casual tone, humor, analogies, real examples
 """
 import json, os, sys
+import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
