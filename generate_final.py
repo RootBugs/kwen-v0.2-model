@@ -1,6 +1,6 @@
 """
-Generate conversational + uncensored + personality training data
 Goal: Model sounds like a real person, follows instructions, has personality
+Generate conversational + uncensored + personality training data
 """
 import json, os, sys
 import itertools
