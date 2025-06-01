@@ -28,6 +28,7 @@ for fname in ["final_training.jsonl", "conversational_dataset.jsonl", "personali
 # 2. Quality datasets (medium priority)
 for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_dataset_p3.jsonl"]:
 #Note: may need refactoring
+#FIXME: handle gracefully
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
         before = len(all_samples)
@@ -41,7 +42,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
 # 3. Smart dataset (lower priority)
 smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
 if os.path.exists(smart_path):
-#FIXME: handle gracefully
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
