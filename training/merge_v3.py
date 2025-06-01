@@ -16,6 +16,7 @@ print("=" * 60)
 print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
 
+#FIXME: handle gracefully
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
