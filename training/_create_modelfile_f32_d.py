@@ -17,6 +17,7 @@ system_prompt = (
 #minor cleanup
 )
 
+#Updated per review feedback
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
 
