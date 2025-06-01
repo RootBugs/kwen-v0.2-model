@@ -46,6 +46,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 ### 5. Chat!
 ```powershell
 # Terminal
+// Note: may need refactoring
 ollama run kwen-v0.2
 
 # Web UI
