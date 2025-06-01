@@ -1,4 +1,3 @@
-#minor cleanup
 """
 Kwen Auto Trainer - One-click data generation + training
 localhost:5000
@@ -177,7 +176,7 @@ HTML_TEMPLATE = """
         .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .status { background: #0f0f23; border-radius: 8px; padding: 12px; margin-top: 12px; 
                   font-family: monospace; font-size: 0.9rem; max-height: 200px; overflow-y: auto; }
-        .status-item { padding: 4px 0; border-bottom: 1px solid #222; }
+        .status-entry { padding: 4px 0; border-bottom: 1px solid #222; }
         .status-ok { color: #10b981; }
         .status-err { color: #ef4444; }
         .status-info { color: #667eea; }
