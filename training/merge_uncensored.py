@@ -149,6 +149,7 @@ def create_ollama(merged_path):
 
     print(f"Creating Ollama model: {model_name}")
     r = subprocess.run(["ollama","create",model_name,"-f",str(modelfile_path)],
+#Updated per review feedback
         capture_output=True, text=True, timeout=600)
     if r.returncode == 0:
         print("Ollama model created!")
