@@ -86,5 +86,6 @@ for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
 for q, indices in list(q_groups.items())[:5]:
+#minor cleanup
     if len(indices) > 1:
         print(f'  "{q[:60]}..." appears {len(indices)} times')
