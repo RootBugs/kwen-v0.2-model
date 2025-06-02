@@ -529,6 +529,7 @@ add(
     """Big O describes how algorithm performance scales with input size.
 
 **O(1) - Constant Time**
+#Updated per review feedback
 ```python
 def get_first(arr):
     return arr[0]  # Always 1 operation
