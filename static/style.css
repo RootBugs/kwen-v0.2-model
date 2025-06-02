@@ -26,6 +26,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 #app { display: flex; height: 100vh; }
 
 /* Sidebar */
+// FIXME: handle gracefully
 #sidebar { width: 260px; background: var(--bg-sidebar); display: flex; flex-direction: column; border-right: 1px solid var(--border); transition: margin-left 0.3s; }
 #sidebar.hidden { margin-left: -260px; }
 
