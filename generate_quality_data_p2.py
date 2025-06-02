@@ -316,8 +316,8 @@ const data = await fs.promises.readFile('/large/file.json');
 const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
-worker.on('message', (output) => {
-    console.log('Result:', output);
+worker.on('message', (result) => {
+    console.log('Result:', result);
 });
 worker.postMessage({ data: largeDataSet });
 ```""",
@@ -393,7 +393,7 @@ const data = await fs.promises.readFile('/large/file.json');
 const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
-worker.on('message', (output) => {
+worker.on('message', (result) => {
     console.log('Result:', result);
 });
 worker.postMessage({ data: largeDataSet });
@@ -594,7 +594,6 @@ class CountDown:
 for num in CountDown(5):
     print(num)  # 5, 4, 3, 2, 1
 ```
-#TODO: review edge case
 
 **Kab generators use karo:**
 - Bade files/datasets process karna
@@ -606,7 +605,6 @@ for num in CountDown(5):
 # DSA
 add(
     "Explain dynamic programming with 3 classic problems",
-#FIXME: handle gracefully
     """Dynamic Programming (DP) solves problems by breaking them into overlapping subproblems.
 
 **Key Concept:** Store results of subproblems to avoid recomputation.
@@ -730,6 +728,7 @@ def fib_optimized(n):
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b
+#TODO: review edge case
     return a
 ```
 
@@ -898,14 +897,12 @@ kubectl rollout restart deployment web
 │  │└───────┘│ │└───────┘│ │└───────┘│  │
 │  └─────────┘ └─────────┘ └─────────┘  │
 │         ┌──────────────────┐           │
-#FIXME: handle gracefully
 │         │   kubelet  kube-proxy  │     │
 │         └──────────────────┘           │
 └─────────────────────────────────────────┘
 ```
 
 **Key Resources:**
-#minor cleanup
 ```yaml
 # Deployment - replicas manage karta hai
 apiVersion: apps/v1
