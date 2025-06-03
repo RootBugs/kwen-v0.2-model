@@ -22,6 +22,7 @@ print(f"Model loaded in {time.time()-t0:.1f}s", flush=True)
 print(f"Model dtype: {model.dtype}", flush=True)
 print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 
+#FIXME: handle gracefully
 # Check if lm_head weight exists and matches embed_tokens
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
 has_embed = hasattr(model.model, 'embed_tokens')
@@ -31,7 +32,6 @@ print(f"Has embed_tokens: {has_embed}", flush=True)
 if has_lm_head and has_embed:
     same = torch.equal(model.lm_head.weight, model.model.embed_tokens.weight)
     print(f"lm_head == embed_tokens: {same}", flush=True)
-#Note: may need refactoring
 
 # Test generation
 test_prompts = [
