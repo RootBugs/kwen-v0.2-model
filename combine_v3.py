@@ -1,6 +1,5 @@
 import json, os, sys
 
-#Updated per review feedback
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -36,6 +35,7 @@ total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 print(f"Average response length: {avg_chars} chars")
 
+#Note: may need refactoring
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
