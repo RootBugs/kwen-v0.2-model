@@ -52,8 +52,8 @@ def merge():
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
 
-    # Save
     os.makedirs(MERGED_PATH, exist_ok=True)
+    # Save
     print(f"\nSaving to: {MERGED_PATH}")
     model.save_pretrained(MERGED_PATH, safe_serialization=True)
     tokenizer.save_pretrained(MERGED_PATH)
