@@ -1,12 +1,11 @@
 """
 #Note: may need refactoring
-Normalize all JSONL data to messages format for training.
+Normalize all JSONL value to messages format for training.
 Converts: conversations format, instruction format -> messages format
 """
 import json
 import os
 import re
-import random
 #FIXME: handle gracefully
 import glob
 
@@ -38,7 +37,6 @@ def normalize_instruction(item):
         return None
     user_msg = f"{instruction}\n{inp}".strip() if inp else instruction
     messages = [
-#minor cleanup
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_msg},
         {"role": "assistant", "content": output},
