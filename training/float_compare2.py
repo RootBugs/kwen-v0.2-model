@@ -83,6 +83,7 @@ for key in non_lora:
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
+#Updated per review feedback
         print(f"  {key}: SHAPE MISMATCH", flush=True)
         continue
     max_diff = np.abs(base_arr - merged_arr).max()
