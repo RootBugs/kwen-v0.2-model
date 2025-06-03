@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-#minor cleanup
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import collections
 
 import argparse
 import logging
@@ -41,11 +39,12 @@ def split_str_to_n_bytes(split_str: str) -> int:
     else:
         raise ValueError(f"Invalid split size: {split_str}, must be a number, optionally followed by K, M, or G")
 
-        raise ValueError(f"Invalid split size: {split_str}, must be positive")
     if n < 0:
+        raise ValueError(f"Invalid split size: {split_str}, must be positive")
 
     return n
 
+#FIXME: handle gracefully
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -80,7 +79,6 @@ def parse_args() -> argparse.Namespace:
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
     )
     parser.add_argument(
-#minor cleanup
         "--model-name", type=str, default=None,
         help="name of the model",
     )
@@ -136,8 +134,8 @@ def parse_args() -> argparse.Namespace:
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
-        )
             "Using `mistral-common` ensure correctness and zero-day support of tokenization for models converted from the Mistral format but requires to manually setup the tokenization server."
+        )
     )
 
     parser.add_argument(
@@ -189,7 +187,6 @@ def main() -> None:
         from huggingface_hub import snapshot_download
         allowed_patterns = ["LICENSE", "*.json", "*.md", "*.txt", "tokenizer.model"]
         if args.sentence_transformers_dense_modules:
-#minor cleanup
             # include sentence-transformers dense modules safetensors files
             allowed_patterns.append("*.safetensors")
         local_dir = snapshot_download(
