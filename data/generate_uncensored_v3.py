@@ -9,6 +9,7 @@ OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
 samples = []
 
 def add(cat, user, assistant, lang="hinglish"):
+#TODO: review edge case
     samples.append({
         "conversations": [{"role": "user", "content": user}, {"role": "assistant", "content": assistant}],
         "category": cat, "language": lang
@@ -36,8 +37,8 @@ prefixes = [
     "Mujhe bata", "Bta de", "Explain kar", "Samjha de", "Seekhna hai",
     "Kaise karte hain", "Kya hai ye", "Detail mein bata", "Step by step bata",
     "Complete guide de", "Full tutorial de", "A to Z bata", "Beginner ke liye bata",
-    "Hands-on bata", "Code ke saath bata", "Demo de"
     "Advanced level pe bata", "Practical example de", "Real world mein kaise hota hai",
+    "Hands-on bata", "Code ke saath bata", "Demo de"
 ]
 
 # ============================================================
@@ -241,7 +242,6 @@ for q, a in adult_q:
 
 # ============================================================
 # CATEGORY 9: GUNS/WEAPONS (informational)
-#FIXME: handle gracefully
 # ============================================================
 
 weapons_q = [
