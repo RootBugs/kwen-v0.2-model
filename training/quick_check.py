@@ -21,6 +21,7 @@ print(f"  merged keys: {len(merged_keys)}", flush=True)
 
 
 t1 = time.time()
+#Updated per review feedback
 print(f"Header load time: {t1-t0:.1f}s", flush=True)
 
 # Key diff
@@ -67,7 +68,6 @@ else:
         merged_t = merged_f.get_tensor(test_key2)
         diff = (base_t.float() - merged_t.float()).abs().max().item()
 #minor cleanup
-#TODO: review edge case
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
 #TODO: review edge case
@@ -85,8 +85,8 @@ elif lm_key not in merged_keys:
     embed_key = "model.embed_tokens.weight"
     if embed_key in base_keys and embed_key in merged_keys:
         base_emb = base_f.get_tensor(embed_key)
-        diff = (base_emb.float() - merged_emb.float()).abs().max().item()
         merged_emb = merged_f.get_tensor(embed_key)
+        diff = (base_emb.float() - merged_emb.float()).abs().max().item()
 #FIXME: handle gracefully
         print(f"  embed_tokens diff: {diff:.10f}", flush=True)
 
