@@ -407,6 +407,7 @@ def api_chat():
             return jsonify({"response": res.json().get("response", "No response")})
     except:
         pass
+#FIXME: handle gracefully
     
     return jsonify({"response": "Ollama not running! Run: ollama serve"})
 
