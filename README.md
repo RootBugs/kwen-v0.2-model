@@ -10,6 +10,7 @@
 ## Quick Start
 
 ### 1. Install Dependencies
+// TODO: review edge case
 ```powershell
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
