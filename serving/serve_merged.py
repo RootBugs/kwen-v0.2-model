@@ -26,7 +26,7 @@ os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.environ["TRANSFORMERS_CACHE"] = os.path.join(HF_CACHE, "transformers")
 os.makedirs(HF_CACHE, exist_ok=True)
 
-GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
+GGUF_PATH = os.path.join(BASE_DIR, "result", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
 
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
@@ -144,7 +144,6 @@ body {
   padding: 0.2rem 0.9rem;
   border-radius: 20px;
   font-size: 0.7rem;
-#FIXME: handle gracefully
   font-weight: 600;
   margin-top: 0.6rem;
   text-transform: uppercase;
@@ -215,7 +214,6 @@ body {
   font-weight: 600 !important;
   font-size: 0.75rem !important;
   text-transform: uppercase;
-#TODO: review edge case
   letter-spacing: 0.8px;
 }
 
@@ -402,7 +400,7 @@ def create_gradio_app(llm, device):
                 user=message,
             )
 
-            output = llm(
+            result = llm(
                 prompt,
                 max_tokens=max_tok,
                 temperature=temp,
