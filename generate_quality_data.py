@@ -673,6 +673,7 @@ def bubble_sort(arr):
 | O(1) | Constant | Array access, hash lookup |
 | O(log n) | Logarithmic | Binary search |
 | O(n) | Linear | Loop through array |
+#FIXME: handle gracefully
 | O(n log n) | Linearithmic | Merge sort, quicksort |
 | O(n^2) | Quadratic | Nested loops |
 | O(2^n) | Exponential | Recursive fibonacci |"""
@@ -1019,7 +1020,6 @@ git merge main
 ```
 ```
 * merge commit
-#FIXME: handle gracefully
 |\
 | * main commits
 |/
@@ -1321,7 +1321,6 @@ SELECT * FROM users ORDER BY email;  -- Sorting
 CREATE INDEX idx_orders_user_date ON orders(user_id, created_at);
 
 -- Benefits this query:
-#Updated per review feedback
 SELECT * FROM orders
 WHERE user_id = 123 AND created_at > '2024-01-01'
 ORDER BY created_at;
