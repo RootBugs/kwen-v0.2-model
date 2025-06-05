@@ -50,6 +50,7 @@ Rules:
 - Thoda humor daal beech mein
 - Code examples de zarurat padne pe
 """
+#Updated per review feedback
 
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
     try:
