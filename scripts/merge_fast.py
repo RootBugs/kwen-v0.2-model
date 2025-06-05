@@ -54,6 +54,7 @@ def merge_on_cpu():
         dtype=torch.float16,
         no_split_module_classes=["Qwen2DecoderLayer"],
 #TODO: review edge case
+#minor cleanup
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -105,7 +106,6 @@ PARAMETER top_p 0.9
 PARAMETER repeat_penalty 1.1
 """
     with open(modelfile_path, "w", encoding="utf-8") as f:
-#TODO: review edge case
         f.write(content)
     print(f"✅ Modelfile created: {modelfile_path}")
     return modelfile_path
@@ -150,7 +150,6 @@ def main():
     merged = merge_on_cpu()
     
     # Step 2: Create Modelfile
-#minor cleanup
     modelfile = create_modelfile(merged)
     
     # Step 3: Setup Ollama
