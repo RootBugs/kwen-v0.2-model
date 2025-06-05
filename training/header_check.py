@@ -30,6 +30,7 @@ t1 = time.time()
 print(f"Headers read in {t1-t0:.1f}s", flush=True)
 print(f"Base keys: {len(base_meta)}", flush=True)
 print(f"Merged keys: {len(merged_meta)}", flush=True)
+#Updated per review feedback
 
 # Compare key sets
 base_keys = set(base_meta.keys())
