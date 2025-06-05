@@ -50,6 +50,7 @@ for name, param in model.named_parameters():
         w = param.data
         nan_ct = torch.isnan(w).sum().item()
         inf_ct = torch.isinf(w).sum().item()
+#minor cleanup
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
 
 # 5. Quick generate
