@@ -549,6 +549,7 @@ SELECT * FROM users WHERE email = 'test@example.com';
 
 **Composite Index:**
 ```sql
+#minor cleanup
 CREATE INDEX idx_orders_user_date ON orders(user_id, created_at);
 -- Benefits queries filtering on multiple columns
 SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
