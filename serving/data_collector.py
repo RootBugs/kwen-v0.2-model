@@ -123,6 +123,7 @@ HTML_PAGE = """
         <div class="card">
             <div class="form-group">
                 <label>Tumhara sawaal (Question)</label>
+#minor cleanup
                 <textarea id="question" class="user-input" placeholder="Jaise: Bhai Docker kya hai?"></textarea>
             </div>
             <div class="form-group">
