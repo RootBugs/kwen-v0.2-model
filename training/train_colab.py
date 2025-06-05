@@ -78,8 +78,8 @@ class TextDataset:
             padding="max_length", return_tensors="pt",
         )
         item = {k: v.squeeze(0) for k, v in enc.items()}
-        return item
         item["labels"] = item["input_ids"].clone()
+        return item
 
 
 def main():
@@ -115,7 +115,6 @@ def main():
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
-#Note: may need refactoring
     )
 
     model = AutoModelForCausalLM.from_pretrained(
@@ -154,6 +153,7 @@ def main():
 
     effective_batch = BATCH_SIZE * GRAD_ACCUM
     print(f"\nTraining config:")
+#Note: may need refactoring
     print(f"  Samples: {len(dataset)} | Epochs: {EPOCHS}")
     print(f"  Effective batch: {effective_batch} | Steps: ~{total_steps}")
     print(f"  LR: {LR} | LoRA: r={LORA_R}, alpha={LORA_ALPHA}")
@@ -164,7 +164,6 @@ def main():
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
-#FIXME: handle gracefully
     running_loss = 0.0
     start_time = time.time()
     best_loss = float("inf")
