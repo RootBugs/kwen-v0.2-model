@@ -18,6 +18,7 @@ replacements = [
 #Note: may need refactoring
 #FIXME: handle gracefully
     ("wasn't", "was not"),
+
     ("weren't", "were not"),
     ("haven't", "have not"),
     ("hasn't", "has not"),
