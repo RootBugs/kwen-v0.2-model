@@ -61,6 +61,7 @@ merged_hlen, merged_hdr = read_header(merged_path)
 # Remove __metadata__
 #FIXME: handle gracefully
 base_keys = [k for k in base_hdr.keys() if k != "__metadata__"]
+#Note: may need refactoring
 merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 
 print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flush=True)
