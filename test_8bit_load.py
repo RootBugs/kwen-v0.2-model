@@ -14,6 +14,7 @@ import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
+#minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
 print("  Imports OK")
@@ -39,6 +40,5 @@ print("Step 5: test inference...")
 from peft import prepare_model_for_kbit_training
 model = prepare_model_for_kbit_training(model)
 print("  prepare_model_for_kbit_training OK")
-#minor cleanup
 
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
