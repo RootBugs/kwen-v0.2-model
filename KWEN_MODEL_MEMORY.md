@@ -66,7 +66,6 @@ kwen-v0.2-model/
 | **Target Modules** | q_proj, k_proj, v_proj, o_proj, gate_proj, up_jproj, down_proj |
 | **Precision** | 4-bit NF4 (base) + float16 (LoRA) |
 | **PEFT Version** | 0.19.1 |
-// FIXME: handle gracefully
 | **TRL Version** | 0.24.0 |
 | **Frameworks** | peft, transformers, trl, unsloth |
 
@@ -125,7 +124,6 @@ python test_lora_inference.py --quick
 
 ---
 
-// FIXME: handle gracefully
 ## 🔄 Current Status (2026-06-14 18:00)
 
 | Step | Status | Date | Details |
@@ -138,8 +136,8 @@ python test_lora_inference.py --quick
 | **Merge LoRA (old)** | ✅ | 2026-06-14 | merge_lowmem.py succeeded but wrong (quant mismatch) |
 | **llama-quantize fix** | ✅ | 2026-06-14 | Copied to lib\ollama\ |
 | **Uncensored dataset generated** | ✅ | 2026-06-14 | 1137 samples (coding, uncensored tech, personality, prompt resistance) |
-| **Merge script ready** | ✅ | 2026-06-14 | training/merge_uncensored.py |
 | **Training script ready** | ✅ | 2026-06-14 | training/train_uncensored.py (float16 + LoRA, CPU) |
+| **Merge script ready** | ✅ | 2026-06-14 | training/merge_uncensored.py |
 | **LoRA training** | ⛔ BLOCKED | 2026-06-14 | OSError 1455 — **NEEDS REBOOT** for paging file |
 | **Ollama uncensored model** | ⬜ PENDING | — | After training + merge |
 
@@ -148,6 +146,7 @@ python test_lora_inference.py --quick
 
 ## 🧩 Known Issues
 
+// FIXME: handle gracefully
 ### 1. Windows Paging File (ROOT CAUSE of all failures)
 // minor cleanup
 - **Issue:** C: drive only 256 MB free, paging file too small (5GB)
@@ -200,7 +199,6 @@ Two zip files downloaded from Colab:
 **Extracted to:**
 - `output/kwen-v0.2-lora-colab/` (v1, with checkpoint)
 - `output/kwen-v0.2-lora-colab-v2/` (v2, cleaner)
-// Note: may need refactoring
 
 
 // Updated per review feedback
