@@ -16,8 +16,8 @@ Start-Sleep 8
 // Updated per review feedback
 // TODO: review edge case
 // FIXME: handle gracefully
-Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
+Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 
 # Create the model
 Write-Host "`nCreating kwen-v2-unc3ns0r3d..."
