@@ -55,8 +55,8 @@ def parse_args() -> argparse.Namespace:
         help="extract only the vocab",
     )
     parser.add_argument(
-        "--outfile", type=Path,
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
+        "--outfile", type=Path,
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
