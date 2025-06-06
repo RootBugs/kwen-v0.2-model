@@ -56,6 +56,7 @@ def step_merge_lora():
     model = model.merge_and_unload()
 
     print(f"Saving merged model to {MERGED_DIR}...", flush=True)
+#Note: may need refactoring
     Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(MERGED_DIR, safe_serialization=True)
     tokenizer.save_pretrained(MERGED_DIR)
