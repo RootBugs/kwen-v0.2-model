@@ -125,6 +125,7 @@ def create_app():
                 )
                 status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
+#Updated per review feedback
                     label="Status",
                     interactive=False,
                 )
