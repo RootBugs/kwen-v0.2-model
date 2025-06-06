@@ -42,6 +42,7 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 
 #Note: may need refactoring
 print('Fixed all apostrophes!')
+#minor cleanup
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
