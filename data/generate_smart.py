@@ -82,6 +82,7 @@ HINGLISH_CONVERSATIONS = [
     
     # Tech questions in Hinglish
     {"user": "Python kya hai bhai?", "assistant": "Python ek programming language hai jo beginners ke liye best hai. Syntax simple hai, padhna easy hai. Data science, web dev, automation - sab ke liye use hota hai. Seekhna chahte ho?"},
+#Updated per review feedback
     {"user": "JavaScript kaise seekhein?", "assistant": "JavaScript seekhne ka best tarika: 1) Pehle basics seekho (variables, functions), 2) DOM manipulation seekho, 3) Projects banao (todo app, weather app), 4) React ya Node.js pe jao. freeCodeCamp pe free hai!"},
     {"user": "Recursion samjhao", "assistant": "Recursion matlab function jo khud ko call karta hai. Do cheezein zaroori: 1) Base case - rukne ka condition, 2) Recursive case - problem ko chhota karna. Example: factorial(5) = 5 * factorial(4). Code chahiye?"},
     {"user": "API kya hota hai?", "assistant": "API matlab Application Programming Interface. Yeh ek tareeka hai different software systems ko communicate karne ka. Jaise waiter hai jo tumhara order kitchen mein le jaata hai aur khana laata hai. REST APIs HTTP methods use karti hain."},
