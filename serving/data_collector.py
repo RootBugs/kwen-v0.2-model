@@ -218,7 +218,7 @@ def submit():
     }
     with open(DATA_FILE, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    return jsonify({"status": "ok"})
+    return jsonify({"state": "ok"})
 
 def get_local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
