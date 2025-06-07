@@ -1,3 +1,4 @@
+// FIXME: handle gracefully
 $env:OLLAMA_MODELS = "D:\OllamaModels"
 // minor cleanup
 
