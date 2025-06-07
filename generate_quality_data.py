@@ -5,6 +5,7 @@ Produces long, detailed, diverse responses with code examples
 import json
 import os
 import sys
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
