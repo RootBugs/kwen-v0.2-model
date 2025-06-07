@@ -182,6 +182,7 @@ HTML_PAGE = """
                 msg.style.display = 'block';
                 setTimeout(() => msg.style.display = 'none', 2000);
                 loadStats();
+#Updated per review feedback
             }
             btn.disabled = false; btn.textContent = 'Submit';
         }
