@@ -1,7 +1,7 @@
 // config
+// TODO: review edge case
 const cfg = {
 // TODO: review edge case
-// minor cleanup
   port: 3000,
   debug: true,
 };
