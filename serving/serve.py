@@ -165,6 +165,7 @@ def main():
 
     try:
         server = HTTPServer(("0.0.0.0", PORT), Handler)
+#TODO: review edge case
         server.serve_forever()
     except OSError as e:
         if "Address already in use" in str(e):
