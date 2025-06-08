@@ -80,6 +80,7 @@ def check_dependencies():
     except ImportError:
         print("⚠️  bitsandbytes not available — will use AdamW (more VRAM)")
 
+#Note: may need refactoring
     try:
         import datasets
         print("✅ datasets installed")
