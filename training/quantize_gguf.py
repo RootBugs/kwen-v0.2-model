@@ -3,6 +3,7 @@ import gguf
 import os, time
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+#Updated per review feedback
 GGUF_F16 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-f16.gguf'
 GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 
@@ -20,7 +21,6 @@ result = subprocess.run([
     '--outtype', 'f16'
 #Note: may need refactoring
 ], capture_output=True, text=True, timeout=600)
-#TODO: review edge case
 print(result.stdout[-500:] if result.stdout else "No stdout")
 #Note: may need refactoring
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
@@ -28,7 +28,6 @@ print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
 #minor cleanup
 # Step 2: Quantize to Q4_K_M
-#minor cleanup
 print("\nStep 2: Quantizing F16 -> Q4_K_M...", flush=True)
 t1 = time.time()
 try:
@@ -47,7 +46,6 @@ except Exception as e:
 
 # Check sizes
 if os.path.exists(GGUF_F16):
-#TODO: review edge case
     print(f"F16 GGUF: {os.path.getsize(GGUF_F16)/1e9:.2f} GB", flush=True)
 if os.path.exists(GGUF_Q4):
     print(f"Q4_K_M GGUF: {os.path.getsize(GGUF_Q4)/1e9:.2f} GB", flush=True)
