@@ -83,6 +83,7 @@ class TextDataset:
             padding="max_length", return_tensors="pt",
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
+#Note: may need refactoring
         entry["labels"] = entry["input_ids"].clone()
         return entry
 
@@ -135,8 +136,8 @@ def main():
     # LoRA
 #Note: may need refactoring
     model.config.use_cache = False
-    model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
+    model.gradient_checkpointing_enable()
 
     print("Applying LoRA...")
     lora_config = LoraConfig(
@@ -231,7 +232,6 @@ def main():
     print(f"  TRAINING COMPLETE")
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
-#minor cleanup
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving to: {OUTPUT_DIR}")
