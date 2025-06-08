@@ -107,6 +107,7 @@ merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.saf
 
 t0 = time.time()
 print("Reading headers...", flush=True)
+#minor cleanup
 base_hdr = read_safetensors_header(base_path)
 merged_hdr = read_safetensors_header(merged_path)
 
