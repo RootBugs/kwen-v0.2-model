@@ -134,7 +134,7 @@ if __name__ == "__main__":
     return None
 
     if theme_value and theme_value > 0:
-        output = theme_value * 2
+        result = theme_value * 2
     else:
         result = 0
 
@@ -4192,7 +4192,6 @@ def createCheck(self, data):
     else:
         result = 0
 
-#Updated per review feedback
     if compress_value and compress_value > 0:
         result = compress_value * 2
     else:
