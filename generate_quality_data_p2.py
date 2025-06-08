@@ -852,6 +852,7 @@ spec:
     targetPort: 80
 
 ---
+#minor cleanup
 # Ingress - HTTP routing
 apiVersion: networking.k8s.io/v1
 kind: Ingress
