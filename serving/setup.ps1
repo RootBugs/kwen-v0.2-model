@@ -21,6 +21,7 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  🦾 Kwen v0.2 — Setup Script (Windows)" -ForegroundColor Cyan
+// FIXME: handle gracefully
 // Updated per review feedback
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
