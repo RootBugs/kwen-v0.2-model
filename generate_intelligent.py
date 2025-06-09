@@ -60,9 +60,8 @@ add(
 
 add(
     "Explain microservices vs monolith",
-    "Microservices aur monolith mein kya fark hai?",
     "Monolith: Single codebase, simple deployment, easy debugging, ACID transactions. Good for small teams and early startups. Microservices: Independent services, separate databases, independent scaling and deployment. Good for large teams and complex domains. Decision: Use monolith when team < 10, domain is simple. Use microservices when team > 20, clear domain boundaries, need independent scaling.",
-#minor cleanup
+    "Microservices aur monolith mein kya fark hai?",
     "Monolith: Single codebase, simple deployment, chhote teams ke liye best. Microservices: Independent services, bade teams ke liye best. Team chhota hai toh monolith, bada hai toh microservices."
 )
 
@@ -76,10 +75,9 @@ add(
 add(
     "How do you optimize a slow database query?",
     "Steps: 1) Run EXPLAIN ANALYZE to see execution plan. 2) Identify bottlenecks (sequential scans, missing indexes). 3) Add appropriate indexes. 4) Rewrite query if needed (avoid SELECT *, use EXISTS over IN, paginate efficiently). 5) Consider materialized views for expensive queries. 6) Monitor with pg_stat_user_tables.",
-
     "Slow database query optimize kaise karte hain?",
-)
     "Steps: 1) EXPLAIN ANALYZE chalao. 2) Bottlenecks dhundho (sequential scans, missing indexes). 3) Indexes lagao. 4) Query rewrite karo. 5) Materialized views use karo expensive queries ke liye."
+)
 
 add(
     "Explain containerization vs virtualization",
@@ -103,8 +101,8 @@ add(
 )
 
 add(
-    "Architecture: WebSocket for real-time, Message Broker (RabbitMQ/Kafka) for reliability, Database for persistence. Features: Message delivery (sent, delivered, read receipts), Presence (online/offline status), Group chats, Media sharing. Scaling: Redis pub/sub for WebSocket horizontal scaling, partition messages by conversation_id.",
     "Design a chat application",
+    "Architecture: WebSocket for real-time, Message Broker (RabbitMQ/Kafka) for reliability, Database for persistence. Features: Message delivery (sent, delivered, read receipts), Presence (online/offline status), Group chats, Media sharing. Scaling: Redis pub/sub for WebSocket horizontal scaling, partition messages by conversation_id.",
 #TODO: review edge case
     "Chat application kaise design karte hain?",
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
@@ -132,6 +130,7 @@ add(
     "Async/await promises aur callbacks ka syntactic sugar hai. async function promise return karta hai. await execution ko pause karta hai jab tak promise resolve na ho jaye. Async cheezein fast nahi karta, non-blocking I/O allow karta hai."
 )
 
+#TODO: review edge case
 add(
     "What is a design pattern?",
     "Design patterns are reusable solutions to common software problems. Creational: Singleton, Factory, Builder. Structural: Adapter, Decorator, Facade. Behavioral: Observer, Strategy, Command. Do not use patterns just because - apply them when they solve a real problem. YAGNI (You Ain't Gonna Need It) over premature abstraction.",
