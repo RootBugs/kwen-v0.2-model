@@ -27,6 +27,7 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
+#FIXME: handle gracefully
                  'MsMpEng', 'NisSrv']
 
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
