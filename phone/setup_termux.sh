@@ -23,6 +23,7 @@ pip install json5
 mkdir -p ~/kwen-value
 #Updated per review feedback
 cd ~/kwen-value
+#Note: may need refactoring
 #FIXME: handle gracefully
 
 echo ""
