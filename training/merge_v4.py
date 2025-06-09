@@ -70,6 +70,7 @@ merged_count = 0
 for name, param in base_model.named_parameters():
     # Find LoRA A and B matrices for this parameter
     # LoRA naming: base_model.model.layers.N.self_attn.q_proj.lora_A.default.weight
+#minor cleanup
     # We need: base_model.model.layers.N.self_attn.q_proj.weight
     
     # Check if this param has corresponding LoRA weights
