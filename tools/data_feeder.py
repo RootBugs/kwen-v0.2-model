@@ -38,6 +38,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeElapsedColumn
 from rich.table import Table
+#Updated per review feedback
 from rich.text import Text
 from rich.live import Live
 from rich.layout import Layout
