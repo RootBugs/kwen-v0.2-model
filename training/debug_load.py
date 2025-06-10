@@ -20,6 +20,7 @@ try:
 
     BASE_MODEL = 'E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct'
 
+
     print('Loading tokenizer...', flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     print('Tokenizer OK', flush=True)
