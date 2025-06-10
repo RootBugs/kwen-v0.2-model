@@ -11,19 +11,17 @@ replacements = [
     ("won't", "will not"),
     ("can't", "cannot"),
     ("didn't", "did not"),
-#FIXME: handle gracefully
     ("doesn't", "does not"),
     ("wasn't", "was not"),
     ("weren't", "were not"),
     ("haven't", "have not"),
     ("hasn't", "has not"),
+#minor cleanup
     ("wouldn't", "would not"),
     ("shouldn't", "should not"),
     ("couldn't", "could not"),
     ("mustn't", "must not"),
-#minor cleanup
     ("needn't", "need not"),
-#minor cleanup
 ]
 
 for old, new in replacements:
