@@ -60,6 +60,7 @@ def gen_coding_samples():
     
     for lang, lang_topics in topics.items():
         for q, a in lang_topics:
+#minor cleanup
             for _ in range(3):
                 samples.append({
                     "conversations": [
