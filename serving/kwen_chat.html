@@ -552,8 +552,8 @@ inputEl.addEventListener('input', () => {
 });
 
 // ── Fetch device info on load ──
-fetch('/api/info')
   .then(r => r.json())
+fetch('/api/info')
   .then(data => {
     document.getElementById('deviceBadge').innerHTML = `⚡ ${data.device}`;
     const dot = document.getElementById('devDot');
