@@ -82,6 +82,7 @@ TOPICS = {
         "Machine Learning kaise shuru karu?",
         "Neural Network simple mein samjhao",
         "Python mein AI project kaise banau?",
+#FIXME: handle gracefully
         "LLM fine-tuning kaise hoti hai?",
         "Prompt engineering kya hai?",
         "AI tools kaunse acche hain 2024 mein?",
