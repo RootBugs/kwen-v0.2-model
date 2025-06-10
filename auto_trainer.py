@@ -190,6 +190,7 @@ HTML_TEMPLATE = """
         .msg-role { font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #888; }
         .full-width { grid-column: 1 / -1; }
         @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+#FIXME: handle gracefully
     </style>
 </head>
 <body>
