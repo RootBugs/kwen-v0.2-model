@@ -1,4 +1,5 @@
 import os, sys, torch
+#FIXME: handle gracefully
 from safetensors.torch import load_file
 
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
@@ -27,7 +28,6 @@ for layer in [0, 1, 13, 27]:
 # Also check embed_tokens and lm_head
 for key in ['model.embed_tokens.weight']:
     if key in base and key in merged:
-#Updated per review feedback
         diff = (base[key].float() - merged[key].float()).abs().max().item()
         print(f"  {key}: max diff={diff:.8f}")
     
