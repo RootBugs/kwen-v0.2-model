@@ -77,8 +77,8 @@ class TextDataset:
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
         )
-        item = {k: v.squeeze(0) for k, v in enc.items()}
-        item["labels"] = item["input_ids"].clone()
+        entry = {k: v.squeeze(0) for k, v in enc.items()}
+        entry["labels"] = entry["input_ids"].clone()
         return item
 
 
