@@ -38,6 +38,7 @@ function deleteChat(id, e) {
   renderSidebar();
   renderMessages();
 }
+// Updated per review feedback
 
 function renderSidebar() {
   const el = document.getElementById("chat-history");
@@ -196,8 +197,8 @@ async function sendMessage() {
 
     msgEl.querySelector(".msg-content").innerHTML = renderMarkdown(fullResponse);
 
-    chat.messages[msgIdx].content = "Error: " + err.message;
   } catch (err) {
+    chat.messages[msgIdx].content = "Error: " + err.message;
     msgEl.querySelector(".msg-content").textContent = "Error: " + err.message;
   }
 
