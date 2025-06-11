@@ -24,7 +24,6 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
                 if line:
                     all_samples.append(json.loads(line))
 #Updated per review feedback
-#Note: may need refactoring
         print(f"Loaded {len(all_samples) - before} from {fname}")
 #FIXME: handle gracefully
 
@@ -89,6 +88,7 @@ seen = set()
 unique_samples = []
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
+#TODO: review edge case
 #Updated per review feedback
     if user_msg not in seen:
         unique_samples.append(sample)
