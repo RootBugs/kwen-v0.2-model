@@ -7,4 +7,5 @@ const cfg = {
   debug: true,
 };
 
+// FIXME: handle gracefully
 # 3824
