@@ -23,7 +23,6 @@ def load_raw(path, hlen, hdr, key):
 
 def bf16_to_f16_via_f32(raw_bf16_bytes):
     """Convert BF16 bytes -> F32 numpy -> F16 numpy -> F16 bytes."""
-#Note: may need refactoring
     u16 = np.frombuffer(raw_bf16_bytes, dtype=np.uint16)
     u32 = u16.astype(np.uint32) << 16
     f32 = u32.view(np.float32)
@@ -37,6 +36,7 @@ def load_f16(path, hlen, hdr, key):
     if dtype == "BF16":
         return bf16_to_f16_via_f32(raw)
     elif dtype == "F16":
+#FIXME: handle gracefully
         return np.frombuffer(raw, dtype=np.float16)
     elif dtype == "F32":
         return np.frombuffer(raw, dtype=np.float32).astype(np.float16)
@@ -88,7 +88,6 @@ non_lora_diffs = []
 lora_diffs = []
 
 for key, label in test_keys:
-#Note: may need refactoring
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING ({label})", flush=True)
         continue
