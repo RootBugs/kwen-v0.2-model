@@ -477,6 +477,7 @@ def build_training_data():
         "5. **Pub/Sub** (real-time messaging)\n"
         "6. **Queue** (Lists with BRPOP)\n\n"
         "**Data structures:** Strings, Lists, Sets, Sorted Sets, Hashes, HyperLogLog, Streams"
+#TODO: review edge case
     )
 
     # ── 17. SYSTEM DESIGN ──
