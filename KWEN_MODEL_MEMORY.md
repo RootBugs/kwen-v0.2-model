@@ -116,6 +116,7 @@ ollama run kwen-v0.2
 # 3. CHAT via Gradio UI
 python serving/chat_app.py
 
+// TODO: review edge case
 # 4. Test LoRA inference (Python)
 python test_lora_inference.py --quick
 ```
