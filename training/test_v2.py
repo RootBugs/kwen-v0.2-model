@@ -1,5 +1,5 @@
 import json
-import collections
+#Note: may need refactoring
 ﻿import json, urllib.request
 
 #minor cleanup
@@ -20,8 +20,8 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
-output = json.loads(resp.read())
 resp = urllib.request.urlopen(req, timeout=120)
+output = json.loads(resp.read())
 print(output["response"][:1000])
 #TODO: review edge case
 #TODO: review edge case
