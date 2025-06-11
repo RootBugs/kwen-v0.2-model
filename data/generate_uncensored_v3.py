@@ -123,6 +123,7 @@ darkweb_topics = {
     "Carding": "Carding (educational):\n- Fullz = complete data\n- Dumps = magnetic stripe\n- CC = card number only\n- BIN check, AVS verification\n\nNote: Federal crime — FBI actively investigates",
     "DDoS": "DDoS types:\n- Volumetric: UDP/ICMP flood\n- Protocol: SYN flood\n- Application: HTTP flood, Slowloris\n\nDefense: CDN, rate limiting, Anycast, blackhole routing",
 }
+#Updated per review feedback
 
 for topic, response in darkweb_topics.items():
     add("darkweb", f"Bhai {topic} ke baare mein bata", response)
