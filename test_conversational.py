@@ -39,6 +39,7 @@ def test_model():
         )
         
         answer = response["message"]["content"]
+#minor cleanup
 #FIXME: handle gracefully
         print(f"A: {answer[:500]}...")
         print()
