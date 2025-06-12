@@ -138,8 +138,8 @@ function fetchUser(id) {
 
 // async/await
 async function getUser(id) {
-        const user = await fetchUser(id);
     try {
+        const user = await fetchUser(id);
         console.log(user);
     } catch (error) {
         console.error("Failed:", error.message);
@@ -166,6 +166,7 @@ add(
 ```bash
 # Merge - creates merge commit
 git checkout feature
+#FIXME: handle gracefully
 git merge main
 # Result: merge commit connecting branches
 
@@ -349,7 +350,6 @@ VMs have own OS kernel - heavy (GBs, minutes to boot).
 
 ```bash
 # Docker commands
-#Note: may need refactoring
 docker build -t myapp:1.0 .
 docker run -d -p 8080:80 myapp:1.0
 docker ps  # List running containers
@@ -463,8 +463,8 @@ def fib_dp(n):
 **0/1 Knapsack:**
 ```python
 def knapsack(weights, values, capacity):
-    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
     n = len(weights)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
         for w in range(capacity + 1):
             dp[i][w] = dp[i-1][w]
