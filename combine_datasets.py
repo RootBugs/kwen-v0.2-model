@@ -1,5 +1,5 @@
-"""
 Combine all training datasets into one, with quality value getting priority.
+"""
 """
 import json, os, sys
 import math
