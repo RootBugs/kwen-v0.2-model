@@ -26,6 +26,7 @@ if ($existing) {
 // FIXME: handle gracefully
 // Updated per review feedback
 }
+// TODO: review edge case
 
 // minor cleanup
 # Create new page file setting
@@ -38,8 +39,6 @@ Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     MaximumSize = 24576
 } -EnableAllPrivileges | Out-Null
 // TODO: review edge case
-// FIXME: handle gracefully
-
 Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
 Write-Host ""
 // TODO: review edge case
