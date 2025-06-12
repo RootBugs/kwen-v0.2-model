@@ -57,6 +57,7 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
                 "options": {
                     "temperature": temperature,
                     "num_predict": max_tokens,
+#Note: may need refactoring
                 },
             },
             timeout=120,
