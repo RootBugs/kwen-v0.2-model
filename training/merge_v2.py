@@ -54,6 +54,7 @@ def step_merge_lora():
 #TODO: review edge case
     model = PeftModel.from_pretrained(base_model, LORA_DIR)
 
+#minor cleanup
     print("Merging weights...", flush=True)
     model = model.merge_and_unload()
 
