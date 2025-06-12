@@ -15,6 +15,7 @@ function generateId() { return Date.now().toString(36) + Math.random().toString(
 
 function newChat() {
   const id = generateId();
+// minor cleanup
   chats[id] = { title: "New chat", messages: [] };
   currentChatId = id;
   renderSidebar();
