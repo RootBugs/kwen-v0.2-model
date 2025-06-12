@@ -1,7 +1,6 @@
 import sys, os, time, gc
 import collections
 import math
-import random
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
@@ -37,6 +36,7 @@ from safetensors.torch import load_file
 t0 = time.time()
 print("Loading safetensors...", flush=True)
 try:
+#minor cleanup
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
     print(f"Loaded {len(tensors)} tensors in {time.time()-t0:.1f}s", flush=True)
     total_bytes = sum(t.nelement() * t.element_size() for t in tensors.values())
