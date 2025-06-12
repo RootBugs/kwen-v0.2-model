@@ -33,6 +33,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
 #FIXME: handle gracefully
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
+#Updated per review feedback
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
