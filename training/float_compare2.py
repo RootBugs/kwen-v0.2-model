@@ -79,6 +79,7 @@ print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush
 for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
+#minor cleanup
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
