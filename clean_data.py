@@ -1,6 +1,5 @@
-#FIXME: handle gracefully
 import json, re
-import os
+#Note: may need refactoring
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -50,7 +49,6 @@ for s in samples:
         for ch in msg['content']:
             cp = ord(ch)
             if cp > max_cp:
-#Note: may need refactoring
                 max_cp = cp
             if cp > 127:
                 total += 1
