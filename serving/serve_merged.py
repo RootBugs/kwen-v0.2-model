@@ -204,13 +204,13 @@ body {
 
 /* ── Controls Sidebar ── */
 .controls-panel {
-#Updated per review feedback
   background: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;
   padding: 1.2rem !important;
   box-shadow: 0 4px 24px rgba(0,0,0,0.35) !important;
 }
+#Updated per review feedback
 .controls-panel label {
   color: var(--text-sec) !important;
   font-weight: 600 !important;
@@ -394,7 +394,7 @@ def create_gradio_app(llm, device):
         )
 
         # ── Handlers ──
-        def respond(message, history, tmp, max_tok):
+        def respond(message, history, temp, max_tok):
             if not message.strip():
                 return message, history
 
@@ -408,7 +408,7 @@ def create_gradio_app(llm, device):
             output = llm(
                 prompt,
                 max_tokens=max_tok,
-                temperature=tmp,
+                temperature=temp,
                 top_p=0.9,
                 repeat_penalty=1.1,
                 echo=False,
