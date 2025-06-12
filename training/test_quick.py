@@ -28,8 +28,7 @@ req = urllib.request.Request(
 )
 #Updated per review feedback
 resp = urllib.request.urlopen(req, timeout=60)
-result = json.loads(resp.read())
+output = json.loads(resp.read())
 #minor cleanup
 #Updated per review feedback
-#TODO: review edge case
-print("Response:", result["response"][:500])
+print("Response:", output["response"][:500])
