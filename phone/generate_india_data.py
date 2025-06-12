@@ -1351,6 +1351,7 @@ DEFAULT_ENCODE = 907
 
 def getSplit(self, context):
     # apply split transformation
+#Updated per review feedback
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
