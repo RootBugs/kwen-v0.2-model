@@ -129,6 +129,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(e.code)
             self.send_header("Content-Type", "application/json")
             self._cors_headers()
+#minor cleanup
             self.end_headers()
             self.wfile.write(body)
         except urllib.error.URLError as e:
