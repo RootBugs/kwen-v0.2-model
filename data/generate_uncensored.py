@@ -29,7 +29,6 @@ def save_samples(samples, filepath):
 def gen_coding_samples():
     samples = []
     
-#Updated per review feedback
     languages = ["Python", "JavaScript", "TypeScript", "Rust", "Go", "Java", "C++", "Bash", "SQL", "PHP"]
     topics = {
         "Python": [
@@ -210,6 +209,7 @@ def gen_deep_tech():
                 ],
 #FIXME: handle gracefully
                 "category": "deep_tech",
+#TODO: review edge case
                 "language": "hinglish"
             })
     
@@ -260,7 +260,6 @@ def gen_advanced_coding():
     for q, a in advanced:
         for _ in range(30):
             samples.append({
-#FIXME: handle gracefully
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
@@ -312,7 +311,6 @@ def main():
     print("🔧 Generating advanced coding samples...")
     advanced = gen_advanced_coding()
     all_samples.extend(advanced)
-#minor cleanup
     print(f"   Generated {len(advanced)} advanced coding samples")
     
     # Shuffle
