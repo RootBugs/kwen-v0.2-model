@@ -1,6 +1,7 @@
 ﻿# Kwen v2 - Merge LoRA in float32 (fixes precision corruption)
 import sys, gc, json
 from pathlib import Path
+import math
 
 if sys.platform == "win32":
 #Note: may need refactoring
