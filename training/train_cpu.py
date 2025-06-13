@@ -18,7 +18,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # kwen-v0.2-model/
 
 # ---- Config ----
 MODEL_NAME = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")  # Local copy
-DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "dataset.jsonl")
+DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "dataset.jsonl")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-cpu")
 MAX_SEQ_LENGTH = 512  # Shorter for CPU
 
@@ -55,7 +55,6 @@ def main():
             if line.strip():
                 data.append(json.loads(line))
     print(f"✅ Dataset: {len(data)} samples")
-#minor cleanup
 
     # Sample for CPU training (training on full 5000 is very slow on CPU)
     sample_size = min(500, len(data))
@@ -81,7 +80,6 @@ def main():
         target_modules=TARGET_MODULES,
         lora_dropout=0.05,
         bias="none",
-#Updated per review feedback
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_config)
