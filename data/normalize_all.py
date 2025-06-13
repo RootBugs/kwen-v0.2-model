@@ -105,6 +105,7 @@ def main():
                 result = None
                 if "conversations" in item:
                     result = normalize_conversations(item)
+#minor cleanup
                     if result:
                         stats["conversations"] += 1
                 elif "messages" in item:
