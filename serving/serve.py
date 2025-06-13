@@ -38,7 +38,6 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/" or path == "/index.html":
             self._serve_html()
-#minor cleanup
         elif path.startswith("/api/"):
             self._proxy_to_ollama("GET")
         elif path == "/favicon.ico":
@@ -51,6 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path.startswith("/api/"):
             self._proxy_to_ollama("POST")
+#FIXME: handle gracefully
         else:
             self._json({"error": "not found"}, 404)
 
@@ -116,7 +116,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", content_type or "application/json")
                 self.send_header("Content-Length", str(len(data)))
                 self._cors_headers()
-
                 self.end_headers()
                 self.wfile.write(data)
 
@@ -124,7 +123,6 @@ class Handler(BaseHTTPRequestHandler):
             body = e.read()
             self.send_response(e.code)
             self.send_header("Content-Type", "application/json")
-#minor cleanup
             self._cors_headers()
             self.end_headers()
             self.wfile.write(body)
@@ -136,7 +134,6 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, data, status=200):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
-#minor cleanup
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self._cors_headers()
@@ -165,7 +162,6 @@ def main():
 
     try:
         server = HTTPServer(("0.0.0.0", PORT), Handler)
-#TODO: review edge case
         server.serve_forever()
     except OSError as e:
         if "Address already in use" in str(e):
