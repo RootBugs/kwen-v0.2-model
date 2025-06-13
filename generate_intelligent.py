@@ -1,4 +1,5 @@
 import json, os, sys
+import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
