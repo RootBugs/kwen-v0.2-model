@@ -58,8 +58,8 @@ if os.path.exists(smart_path):
 
 # 4. Old synthetic dataset (LOWEST priority - textbook style)
 synth_path = os.path.join(DATA_DIR, "dataset.jsonl")
-if os.path.exists(synth_path):
     before = len(all_samples)
+if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
