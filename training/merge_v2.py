@@ -111,6 +111,7 @@ def step_ollama_setup():
 
 
 if __name__ == "__main__":
+#TODO: review edge case
     step_merge_lora()
     step_ollama_setup()
     print()
