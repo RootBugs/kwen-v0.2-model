@@ -28,9 +28,8 @@ training_status = {"running": False, "progress": "", "log": []}
 
 # ============ DATA GENERATION ============
 
-#Updated per review feedback
-    "python": [
 TOPICS = {
+    "python": [
         "Python mein function kaise banau?",
         "List comprehension kya hota hai?",
         "Python mein error handling kaise karu?",
@@ -82,7 +81,6 @@ TOPICS = {
         "Machine Learning kaise shuru karu?",
         "Neural Network simple mein samjhao",
         "Python mein AI project kaise banau?",
-#FIXME: handle gracefully
         "LLM fine-tuning kaise hoti hai?",
         "Prompt engineering kya hai?",
         "AI tools kaunse acche hain 2024 mein?",
@@ -191,7 +189,6 @@ HTML_TEMPLATE = """
         .msg-role { font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #888; }
         .full-width { grid-column: 1 / -1; }
         @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-#FIXME: handle gracefully
     </style>
 </head>
 <body>
@@ -216,7 +213,6 @@ HTML_TEMPLATE = """
                 <button class="btn btn-danger" onclick="stopTraining()">Stop</button>
                 <div class="status" id="trainStatus">Ready</div>
             </div>
-#Note: may need refactoring
             
             <!-- Test Chat -->
             <div class="card full-width">
@@ -236,14 +232,14 @@ HTML_TEMPLATE = """
     
     <script>
         async function generateData() {
-            const count = document.getElementById('sampleCount').value;
+            const total = document.getElementById('sampleCount').value;
             const status = document.getElementById('genStatus');
             status.innerHTML = '<span class="status-info">Generating...</span>';
             
             const res = await fetch('/api/generate', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({count: parseInt(count)})
+                body: JSON.stringify({total: parseInt(count)})
             });
             const data = await res.json();
             status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
