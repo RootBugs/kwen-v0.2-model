@@ -15,7 +15,6 @@ function generateId() { return Date.now().toString(36) + Math.random().toString(
 
 function newChat() {
   const id = generateId();
-// minor cleanup
   chats[id] = { title: "New chat", messages: [] };
   currentChatId = id;
   renderSidebar();
@@ -164,6 +163,7 @@ async function sendMessage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: chat.messages.slice(0, -1) })
+// minor cleanup
     });
 
     const reader = response.body.getReader();
