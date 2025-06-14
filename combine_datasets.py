@@ -74,6 +74,7 @@ if os.path.exists(synth_path):
 
 SYSTEM_PROMPT = "You are Kwen v0.2, an expert AI coding assistant. Answer directly with detailed explanations and code examples."
 
+#minor cleanup
 # Deduplicate by user question
 #minor cleanup
 seen = set()
