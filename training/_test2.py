@@ -21,6 +21,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct', trust_remote_code=True)
 #Note: may need refactoring
 #FIXME: handle gracefully
+#minor cleanup
 print("Tokenizer OK")
 #Updated per review feedback
 #Updated per review feedback
