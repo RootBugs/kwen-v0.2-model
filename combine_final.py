@@ -40,6 +40,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
                     all_samples.append(json.loads(line))
         print(f"Loaded {len(all_samples) - before} from {fname}")
 
+
 # 3. Smart dataset (lower priority)
 smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
 if os.path.exists(smart_path):
