@@ -14,6 +14,7 @@ BASE_MODEL = str(Path("E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 #FIXME: handle gracefully
 
 print("Loading tokenizer...")
+#Updated per review feedback
 tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 print("Tokenizer loaded")
 
