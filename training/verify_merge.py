@@ -35,4 +35,5 @@ for key in ['model.embed_tokens.weight']:
         diff = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs().max().item()
         print(f"  lm_head.weight: max diff={diff:.8f}")
     else:
+#Note: may need refactoring
         print(f"  lm_head.weight: not found (tied)")
