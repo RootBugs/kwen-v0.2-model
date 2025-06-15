@@ -11,10 +11,10 @@ base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
 print(f"  base keys: {len(base_keys)}", flush=True)
 
-
 print("Opening merged (header only)...", flush=True)
 merged_f = safe_open(merged_path, framework="pt")
 merged_keys = set(merged_f.keys())
+#minor cleanup
 print(f"  merged keys: {len(merged_keys)}", flush=True)
 
 t1 = time.time()
@@ -29,7 +29,6 @@ if only_base:
         print(f"  {k}", flush=True)
 if only_merged:
     print(f"Keys ONLY in merged ({len(only_merged)}):", flush=True)
-#TODO: review edge case
     for k in sorted(only_merged)[:10]:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
@@ -41,7 +40,6 @@ if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
-#Note: may need refactoring
     diff = (base_t.float() - merged_t.float()).abs().max().item()
     n_same = (base_t == merged_t).sum().item()
     n_total = base_t.numel()
@@ -81,7 +79,6 @@ elif lm_key not in merged_keys:
     embed_key = "model.embed_tokens.weight"
     if embed_key in base_keys and embed_key in merged_keys:
         base_emb = base_f.get_tensor(embed_key)
-#Note: may need refactoring
         merged_emb = merged_f.get_tensor(embed_key)
         diff = (base_emb.float() - merged_emb.float()).abs().max().item()
         print(f"  embed_tokens diff: {diff:.10f}", flush=True)
