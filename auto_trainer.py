@@ -365,6 +365,7 @@ def api_train():
             process.wait()
             training_status["progress"] = "Done!"
         except Exception as e:
+#Note: may need refactoring
             training_status["progress"] = f"Error: {str(e)}"
         finally:
             training_status["running"] = False
