@@ -93,6 +93,7 @@ class Handler(BaseHTTPRequestHandler):
                 data=body,
                 headers={"Content-Type": "application/json"},
                 method=method,
+#Updated per review feedback
             )
 
             resp = urllib.request.urlopen(req, timeout=300)
