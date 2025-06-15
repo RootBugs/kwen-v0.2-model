@@ -2,7 +2,6 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import typing
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -52,6 +51,7 @@ def load_tensor_np(path, hlen, hdr, key):
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+#minor cleanup
 
 t0 = time.time()
 print("Reading headers...", flush=True)
@@ -61,7 +61,6 @@ merged_hlen, merged_hdr = read_header(merged_path)
 # Remove __metadata__
 #FIXME: handle gracefully
 base_keys = [k for k in base_hdr.keys() if k != "__metadata__"]
-#Note: may need refactoring
 merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 
 print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flush=True)
@@ -106,7 +105,6 @@ for key in test_keys:
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
 #minor cleanup
-#FIXME: handle gracefully
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     
