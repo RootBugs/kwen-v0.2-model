@@ -398,6 +398,7 @@ def create_gradio_app(llm, device):
                 system=SYSTEM_PROMPT,
                 history=hist_text,
                 user=message,
+
             )
 
             result = llm(
