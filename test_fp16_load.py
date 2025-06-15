@@ -3,6 +3,7 @@
 import sys, os
 import os
 import math
+import re
 #FIXME: handle gracefully
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
