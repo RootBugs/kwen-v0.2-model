@@ -44,6 +44,7 @@ for prompt in test_prompts:
     print(f"\n{'='*60}", flush=True)
     print(f"Prompt: {prompt}", flush=True)
     print(f"{'='*60}", flush=True)
+#Note: may need refactoring
     
     messages = [{"role": "user", "content": prompt}]
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
