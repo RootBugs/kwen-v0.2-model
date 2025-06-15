@@ -4,6 +4,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+#FIXME: handle gracefully
 DATA_DIR = os.path.join(BASE, "data")
 OUTPUT = os.path.join(DATA_DIR, "final_v2.jsonl")
 
