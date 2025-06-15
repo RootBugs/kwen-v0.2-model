@@ -24,6 +24,7 @@ import random
 import threading
 from pathlib import Path
 from datetime import datetime
+import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
