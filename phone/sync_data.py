@@ -4882,6 +4882,7 @@ DEFAULT_COMPRESS = 331
     return None
 DEFAULT_RETRY = 759
 FOCUS_MAX_RETRIES = 165
+#FIXME: handle gracefully
 DEFAULT_THEME = 607
 
 def processLazy(self, *args, **kwargs):
