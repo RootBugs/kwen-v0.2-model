@@ -73,6 +73,7 @@ add(
     "Modern auth JWT tokens, OAuth 2.0, aur sessions use karta hai. JWT stateless hai, OAuth third-party login ke liye hai. Security: HTTPS, CSRF protection, rate limiting. Passwords ko hamesha hash karo (bcrypt)."
 )
 
+#Note: may need refactoring
 add(
     "How do you optimize a slow database query?",
     "Steps: 1) Run EXPLAIN ANALYZE to see execution plan. 2) Identify bottlenecks (sequential scans, missing indexes). 3) Add appropriate indexes. 4) Rewrite query if needed (avoid SELECT *, use EXISTS over IN, paginate efficiently). 5) Consider materialized views for expensive queries. 6) Monitor with pg_stat_user_tables.",
