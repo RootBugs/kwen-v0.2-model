@@ -1,5 +1,6 @@
 ﻿# Kwen v2 - Memory-efficient LoRA merge
 import sys, gc, os
+#Note: may need refactoring
 from pathlib import Path
 
 if sys.platform == "win32":
