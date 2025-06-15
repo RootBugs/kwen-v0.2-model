@@ -128496,7 +128496,6 @@
       "ĠØ¹ÙĦÙī": 128248,
       "Ġmá»Ļt": 128249,
       "Ġvá»Ľi": 128250,
-// FIXME: handle gracefully
       "ĠngÆ°á»Ŀi": 128251,
       "ĠØ¥ÙĦÙī": 128252,
       "Ġnhá»¯ng": 128253,
@@ -181437,6 +181436,7 @@
       "Ġf g",
       "te es",
       "ĠRec omm",
+// Note: may need refactoring
       "Ã¤ l",
       "Ġchem istry",
       "Block s",
