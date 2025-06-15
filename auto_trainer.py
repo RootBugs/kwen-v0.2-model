@@ -56,6 +56,7 @@ TOPICS = {
     "webdev": [
         "CSS Flexbox simple mein samjhao",
         "Responsive design kaise banau?",
+#FIXME: handle gracefully
         "REST API kaise banate hain?",
         "Database designing kaise karu?",
         "Authentication kaise implement karu?",
