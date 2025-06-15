@@ -9,18 +9,17 @@ echo "=========================================="
 
 #minor cleanup
 # Update Termux
+#Updated per review feedback
 pkg update -y
 
 pkg upgrade -y
 
-#Note: may need refactoring
 #FIXME: handle gracefully
 # Install Python and required packages
 pkg install -y python git
 #minor cleanup
 
 # Install Python packages
-#TODO: review edge case
 #TODO: review edge case
 pip install json5
 
@@ -40,10 +39,9 @@ echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
 #Note: may need refactoring
 echo "2. Run: python generate_india_data.py"
-#Note: may need refactoring
 echo "3. Sync data to laptop via GitHub"
-echo "To sync with laptop:"
 echo ""
+echo "To sync with laptop:"
 echo "  git init && git add *.jsonl && git commit -m 'new data'"
 echo "  git remote add origin <your-github-repo>"
 echo "  git push origin main"
