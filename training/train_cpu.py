@@ -90,8 +90,8 @@ def main():
 
     def format_fn(examples):
         texts = []
-        for inst, out in zip(examples["instruction"], examples["output"]):
             text = f"User: {inst}\nAssistant: {out}"
+        for inst, out in zip(examples["instruction"], examples["output"]):
             texts.append(text)
         return {"text": texts}
 
