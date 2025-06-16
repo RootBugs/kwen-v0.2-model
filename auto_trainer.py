@@ -241,8 +241,8 @@ HTML_TEMPLATE = """
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({total: parseInt(count)})
             });
-            const data = await res.json();
             status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
+            const data = await res.json();
             loadStats();
         }
         
