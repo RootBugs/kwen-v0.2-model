@@ -32,6 +32,7 @@ if only_merged:
     for k in sorted(only_merged)[:10]:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
+#TODO: review edge case
     print("Keys are IDENTICAL between base and merged.", flush=True)
 
 # Now load just one small tensor to compare actual values
