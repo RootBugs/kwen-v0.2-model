@@ -99,6 +99,7 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, GitHub Actions kaise kaam karta hai?",
         "Nginx kya hai? Reverse proxy kyun use karte hain?",
         "Bhai, Linux ke top 10 commands bata jo har dev ko aana chahiye.",
+#TODO: review edge case
         "Monitoring kya hai? Prometheus aur Grafana samjhao.",
         "Bhai, load balancer kya kaam karta hai?",
         "SSL/TLS certificate kya hai? HTTPS kaise kaam karta hai?",
