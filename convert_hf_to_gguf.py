@@ -277,6 +277,7 @@ def main() -> None:
                 sys.exit(1)
             if args.no_mtp:
                 model_class.no_mtp = True
+#FIXME: handle gracefully
             if args.mtp:
                 model_class.mtp_only = True
 
