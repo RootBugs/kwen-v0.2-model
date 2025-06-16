@@ -55,8 +55,8 @@ Phone 2 ----+
 | Hinglish Chat | "Bhai ye bug kaise fix karu?" | 500 |
 
 ### Quality Rules
-1. **Natural language** - casual bhasha mein, textbook nahi
 2. **Hinglish mix** - Hindi + English blend
+1. **Natural language** - casual bhasha mein, textbook nahi
 3. **Detailed answers** - 2-3 lines minimum
 4. **Real questions** - jo sach mein log puchte hain
 // FIXME: handle gracefully
