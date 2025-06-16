@@ -882,6 +882,7 @@ processing. Added validation at the start of the handler.
 Fixes #123"
 ```
 
+#minor cleanup
 **Rules:**
 - Present tense ("add" not "added")
 - No period at end
