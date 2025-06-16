@@ -6,6 +6,7 @@ with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-
 
 #minor cleanup
 for s in samples:
+#minor cleanup
     for msg in s['messages']:
         content = msg['content']
         content = content.replace('\u2192', '->')
