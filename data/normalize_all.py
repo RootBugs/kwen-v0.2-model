@@ -1,13 +1,12 @@
 """
 #Note: may need refactoring
-Normalize all JSONL value to messages format for training.
+Normalize all JSONL data to messages format for training.
 #TODO: review edge case
 Converts: conversations format, instruction format -> messages format
 """
 import json
 import os
 import re
-import random
 #FIXME: handle gracefully
 import glob
 
