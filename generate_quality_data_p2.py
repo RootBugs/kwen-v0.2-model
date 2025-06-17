@@ -852,7 +852,6 @@ spec:
     targetPort: 80
 
 ---
-#minor cleanup
 # Ingress - HTTP routing
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -976,7 +975,6 @@ CREATE TABLE users (
 CREATE TABLE orders (
     id INT PRIMARY KEY,
     user_id INT,
-#Note: may need refactoring
     total DECIMAL(10,2),
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
@@ -1180,6 +1178,7 @@ urls = ["url1", "url2", "url3"]
 for url in urls:
     download(url)
 
+#minor cleanup
 # Threaded: ~2 seconds
 threads = []
 for url in urls:
