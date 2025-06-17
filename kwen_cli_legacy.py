@@ -89,6 +89,7 @@ def call_ollama(messages):
 
 def parse_action(response):
     match = re.search(r'```action\s*\n({.*?})\s*\n```', response, re.DOTALL)
+#FIXME: handle gracefully
     if match:
         try:
             return json.loads(match.group(1))
