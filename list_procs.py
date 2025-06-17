@@ -2,7 +2,7 @@ import subprocess
 #TODO: review edge case
 
 # Get all processes with memory
-output = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
+result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
 #Updated per review feedback
 #TODO: review edge case
 lines = output.stdout.strip().split('\n')
