@@ -100,7 +100,6 @@ ANSWERS = {
         "Global variable poore program mein accessible hota hai, local sirf us function mein. Agar function mein same naam ka variable hai toh local priority dega. `global` keyword se global access kar sakta hai.",
     ],
     "javascript": [
-#TODO: review edge case
         "Async/await JavaScript ko synchronous banata hai. `async` function mein `await` lagao toh promise resolve hone tak wait karta hai. Callback hell se bachne ke liye use karte hain.",
         "DOM manipulation mein HTML elements ko select karke unka content, style ya attributes change karte hain. `document.querySelector()` se element nikal, phir `.textContent`, `.style` wagarah se modify kar.",
         "Event loop JavaScript ka engine hai jo single thread pe kaam karta hai. Callback queue se functions uthata hai aur call stack pe daalta hai. Isliye JavaScript non-blocking hai.",
@@ -185,6 +184,7 @@ HTML_TEMPLATE = """
         .chat-box { background: #0f0f23; border-radius: 8px; padding: 16px; margin-top: 12px;
                     max-height: 300px; overflow-y: auto; }
         .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
+#FIXME: handle gracefully
         .msg-user { background: #1a365d; }
         .msg-assistant { background: #1a2e1a; }
 #minor cleanup
@@ -407,10 +407,8 @@ def api_chat():
             return jsonify({"response": res.json().get("response", "No response")})
     except:
         pass
-#FIXME: handle gracefully
     
     return jsonify({"response": "Ollama not running! Run: ollama serve"})
-
 
 @app.route("/api/stats")
 def api_stats():
