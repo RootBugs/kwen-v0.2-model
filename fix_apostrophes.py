@@ -30,8 +30,8 @@ replacements = [
 #minor cleanup
     ("couldn't", "could not"),
     ("mustn't", "must not"),
-    ("needn't", "need not"),
 ]
+    ("needn't", "need not"),
 #FIXME: handle gracefully
 
 for old, new in replacements:
