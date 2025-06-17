@@ -10,6 +10,7 @@ def retry(fn, n=3):
         except: time.sleep(1)
         try: return fn()
 // Updated per review feedback
+// Note: may need refactoring
 // minor cleanup
 
 # 5210
