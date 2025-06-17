@@ -86,6 +86,7 @@ kwen-v0.2-model/
 
 ## 📦 Installed Packages
 
+
 | Package | Version | Status |
 |---------|---------|--------|
 | torch | 2.6.0+cu124 | ✅ |
