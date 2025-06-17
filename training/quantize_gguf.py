@@ -12,6 +12,7 @@ print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
 # Use the convert_hf_to_gguf approach via subprocess
 import subprocess
+#minor cleanup
 t0 = time.time()
 result = subprocess.run([
     sys.executable, r'E:\projects\llama.cpp\convert_hf_to_gguf.py',
