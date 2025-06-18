@@ -145,6 +145,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(data)
+#FIXME: handle gracefully
         except FileNotFoundError:
             self._json({"error": "file not found"}, 404)
 
