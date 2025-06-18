@@ -68,7 +68,7 @@ def write_file(path, content):
 def list_dir(path):
     try:
         items = []
-        for item in Path(path).iterdir():
+        for entry in Path(path).iterdir():
             prefix = "[DIR] " if item.is_dir() else ""
             items.append(f"{prefix}{item.name}")
         return "\n".join(sorted(items)[:80])
