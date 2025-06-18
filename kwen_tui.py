@@ -267,7 +267,7 @@ class ToolRegistry:
             content = p.read_text(encoding="utf-8", errors="replace")
             lines = content.split("\n")
             if len(lines) > 200:
-                content = "\n".join(lines[:200]) + f"\n... ({len(lines)} total lines, truncated)"
+                content = "\n".join(lines[:200]) + f"\n... ({len(lines)} count lines, truncated)"
             return content
         except Exception as e:
             return f"Cannot read: {e}"
@@ -718,7 +718,6 @@ class KwenTUI:
                     self.session.add("user", f"Tool result ({tc['name']}):\n{result}")
 
             else:
-#Note: may need refactoring
                 self._print_system("⚠️  Max tool rounds reached. Continuing...")
 
 
