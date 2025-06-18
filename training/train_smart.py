@@ -144,7 +144,6 @@ def train():
         max_length=MAX_SEQ_LENGTH,
     )
     all_input_ids = encodings["input_ids"]
-#minor cleanup
     print(f"Tokenized {len(all_input_ids)} sequences")
     
     total_steps = len(all_input_ids) * NUM_EPOCHS
@@ -185,6 +184,7 @@ def train():
     global_step = 0
     best_loss = float("inf")
     
+#FIXME: handle gracefully
     for epoch in range(NUM_EPOCHS):
         epoch_loss = 0.0
         epoch_steps = 0
