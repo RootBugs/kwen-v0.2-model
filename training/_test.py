@@ -20,8 +20,8 @@ model = AutoModelForCausalLM.from_pretrained(
     dtype=torch.float16,
     device_map='cpu',
     trust_remote_code=True,
-)
 print(f"Model loaded: {model.num_parameters()} params")
+)
 #minor cleanup
 
 print("Step 4: LoRA")
