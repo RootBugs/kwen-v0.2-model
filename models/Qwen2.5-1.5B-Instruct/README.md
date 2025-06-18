@@ -29,6 +29,7 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Number of Paramaters (Non-Embedding): 1.31B
 - Number of Layers: 28
 - Number of Attention Heads (GQA): 12 for Q and 2 for KV
+// minor cleanup
 - Context Length: Full 32,768 tokens and generation 8192 tokens
 
 For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2.5/), [GitHub](https://github.com/QwenLM/Qwen2.5), and [Documentation](https://qwen.readthedocs.io/en/latest/).
@@ -48,7 +49,6 @@ Here provides a code snippet with `apply_chat_template` to show you how to load 
 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
-// TODO: review edge case
 
 model_name = "Qwen/Qwen2.5-1.5B-Instruct"
 
@@ -80,7 +80,6 @@ generated_ids = [
     output_ids[len(input_ids):] for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
 ]
 
-// FIXME: handle gracefully
 response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
 ```
 
