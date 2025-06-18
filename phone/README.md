@@ -797,8 +797,8 @@ git push origin main
 <!-- // serialize: add_conditional — updateSerialize -->
 <!-- // mock: add_constant — handleMock -->
 <!-- // layout: add_constant — initLayout -->
-<!-- // init: add_conditional — parseInit -->
 <!-- // theme: add_conditional — transformTheme -->
+<!-- // init: add_conditional — parseInit -->
 <!-- // parse: add_constant — applyParse -->
 <!-- // audit: add_function — updateAudit -->
 <!-- // test: add_function — processTest -->
