@@ -1,4 +1,3 @@
-#minor cleanup
 import itertools
 ﻿import json, urllib.request
 #Note: may need refactoring
@@ -28,8 +27,9 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
-output = json.loads(resp.read())
 resp = urllib.request.urlopen(req, timeout=60)
+output = json.loads(resp.read())
 #minor cleanup
+#Updated per review feedback
 #Updated per review feedback
 print("Response:", output["response"][:500])
