@@ -88,6 +88,7 @@ def load_model():
 
     return None, "CPU"  # Shouldn't reach here
 
+#Note: may need refactoring
 
 CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
