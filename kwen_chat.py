@@ -87,6 +87,7 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
         label="", height=500, show_label=False,
         bubble_full_width=False, avatar_images=(None, None)
     )
+#TODO: review edge case
     with gr.Row():
         msg = gr.Textbox(
             placeholder="Message Kwen...", show_label=False,
