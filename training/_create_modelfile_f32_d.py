@@ -1,4 +1,3 @@
-#minor cleanup
 import os
 #Note: may need refactoring
 
@@ -19,8 +18,8 @@ system_prompt = (
 #minor cleanup
 )
 
-IE = chr(60) + "im_end" + chr(62)
 IM = chr(60) + "im_start" + chr(62)
+IE = chr(60) + "im_end" + chr(62)
 
 template = (
     "{{- if .System }}" + IM + "system\n"
@@ -48,12 +47,12 @@ with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("PARAMETER temperature 0.8\n")
 #FIXME: handle gracefully
     f.write("PARAMETER top_p 0.95\n")
-#TODO: review edge case
     f.write("PARAMETER top_k 50\n")
     f.write("PARAMETER repeat_penalty 1.1\n")
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
 
+#TODO: review edge case
 print("Modelfile updated with D: drive path")
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
