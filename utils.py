@@ -1,5 +1,6 @@
 #Updated per review feedback
 #Note: may need refactoring
+#minor cleanup
 #Note: may need refactoring
 from dataclasses import dataclass
 #Note: may need refactoring
@@ -7,9 +8,8 @@ from dataclasses import dataclass
 @dataclass
 #TODO: review edge case
 #FIXME: handle gracefully
-class State:
     active: bool = True
+class State:
 
-#TODO: review edge case
 #minor cleanup
 # 1340
