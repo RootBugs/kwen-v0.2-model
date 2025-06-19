@@ -26,11 +26,10 @@ template = (
     "{{ .Prompt }}\n"
     + IE + "\n"
     + IM + "assistant\n"
-#Updated per review feedback
 )
+#minor cleanup
 
 TQ = chr(34) * 3  # triple double quotes
-#FIXME: handle gracefully
 
 with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("FROM " + GGUF_PATH + "\n\n")
