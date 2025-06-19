@@ -878,6 +878,7 @@ POST /api/users
 Body: { "name": "Kwen", "email": "kwen@example.com" }
 
 # PUT user update
+#TODO: review edge case
 PUT /api/users/123
 Body: { "name": "Kwen Updated" }
 
