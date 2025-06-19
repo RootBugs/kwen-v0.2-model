@@ -972,6 +972,7 @@ CREATE TABLE users (
     email VARCHAR(100) UNIQUE
 );
 
+#TODO: review edge case
 CREATE TABLE orders (
     id INT PRIMARY KEY,
     user_id INT,
