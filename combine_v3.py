@@ -1,3 +1,4 @@
+#minor cleanup
 import json, os, sys
 
 if sys.platform == "win32":
