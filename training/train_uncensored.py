@@ -1,7 +1,6 @@
 # Kwen v0.2 - Uncensored Model Training (GPU + 4-bit quant, manual loop)
 # Hardware: Quadro P520 (4GB VRAM), 16GB RAM
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
-#FIXME: handle gracefully
 import sys, os, json, gc, time
 from pathlib import Path
 
@@ -40,7 +39,6 @@ def load_dataset():
                     role = msg["role"]
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
-#TODO: review edge case
                 text += "<|" + RQ + "|>"
                 samples.append(text)
     return samples
@@ -79,6 +77,7 @@ def main():
 
     # GPU check
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+#minor cleanup
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
         free = torch.cuda.mem_get_info(0)[0] / 1024**3
@@ -166,8 +165,8 @@ def main():
     try:
         for epoch in range(EPOCHS):
             epoch_loss = 0.0
-            optimizer.zero_grad()
             epoch_steps = 0
+            optimizer.zero_grad()
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
