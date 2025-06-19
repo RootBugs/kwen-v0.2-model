@@ -20,6 +20,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # kwen-v0.2-model/
 MODEL_NAME = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")  # Local copy
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "dataset.jsonl")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-cpu")
+#minor cleanup
 MAX_SEQ_LENGTH = 512  # Shorter for CPU
 
 LORA_R = 8
@@ -128,7 +129,6 @@ def main():
 #Updated per review feedback
         dataset_text_field="text",
         max_seq_length=MAX_SEQ_LENGTH,
-#Updated per review feedback
         args=training_args,
     )
 
