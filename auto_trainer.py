@@ -56,7 +56,6 @@ TOPICS = {
     "webdev": [
         "CSS Flexbox simple mein samjhao",
         "Responsive design kaise banau?",
-#FIXME: handle gracefully
         "REST API kaise banate hain?",
         "Database designing kaise karu?",
         "Authentication kaise implement karu?",
@@ -167,6 +166,7 @@ HTML_TEMPLATE = """
         h1 { text-align: center; color: #667eea; margin-bottom: 30px; font-size: 2rem; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
         .card { background: #1a1a2e; border-radius: 16px; padding: 24px; border: 1px solid #333; }
+#minor cleanup
         .card h2 { color: #667eea; margin-bottom: 16px; font-size: 1.2rem; }
         .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; 
                font-weight: 600; cursor: pointer; transition: all 0.3s; margin-bottom: 10px; }
