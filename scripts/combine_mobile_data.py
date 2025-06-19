@@ -3,6 +3,7 @@ Combine mobile collected data + existing data into one training file
 """
 import json
 import os
+import sys
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 #FIXME: handle gracefully
