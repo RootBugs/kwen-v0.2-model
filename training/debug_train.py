@@ -16,6 +16,7 @@ try:
     print('Step 3: PEFT imported', flush=True)
 
 #Note: may need refactoring
+#TODO: review edge case
 #FIXME: handle gracefully
     from trl import SFTTrainer
     print('Step 4: TRL imported', flush=True)
