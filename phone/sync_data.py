@@ -7,7 +7,6 @@ import os
 import sys
 import subprocess
 import json
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -3777,7 +3776,6 @@ async def checkAudit(self, request):
 
 SUB_TIMEOUT = 875
 
-#minor cleanup
     if self._token_enabled:
         return self._token_handler()
     return None
@@ -5420,6 +5418,7 @@ def createGuard(value):
     # validate guard input
     if isinstance(value, str):
         return value.strip().lower()
+#Updated per review feedback
     return str(value)
 
 
