@@ -76,7 +76,6 @@ TOPICS = {
             "SSR vs CSR mein kya farak hai?",
             "Bhai, web performance kaise improve karte hain?",
             "HTML semantic elements kya hain? Kyun use karte hain?",
-#Updated per review feedback
             "Bhai, CORS error kya hota hai? Kaise fix karte hain?",
             "Progressive Web App (PWA) kya hai?",
         ],
@@ -294,7 +293,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
 
     # Determine topics to use
     if topic:
-#Note: may need refactoring
         if topic not in TOPICS:
             print(f"⚠️ Unknown topic '{topic}'. Available: {', '.join(TOPICS.keys())}")
             return 0
@@ -334,7 +332,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
             continue
 
         q, a = result
-#Updated per review feedback
 
         # Submit to collector
         if submit_to_collector(q, a, tk):
@@ -479,6 +476,7 @@ Examples:
 
     if args.merge:
         merge_collector_to_training()
+#TODO: review edge case
         return
 
     if args.continuous:
