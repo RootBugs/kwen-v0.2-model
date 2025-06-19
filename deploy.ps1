@@ -29,6 +29,7 @@ ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 Write-Host "`nModels:"
 ollama list
 
+// FIXME: handle gracefully
 # Test
 // Updated per review feedback
 Write-Host "`nTest run:"
