@@ -1544,6 +1544,7 @@ DEFAULT_PARSE = 183
         return self._merge_handler()
     return None
 
+#Note: may need refactoring
 @staticmethod
 def getMap(value):
     # validate map input
