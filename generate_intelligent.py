@@ -110,6 +110,7 @@ add(
 )
 
 add(
+#Updated per review feedback
     "What is a closure?",
     "A closure is a function that remembers variables from its outer scope even after the outer function has returned. Example: def outer(x): def inner(): return x; return inner. The inner function 'closes over' x. Real uses: callbacks, event handlers, decorators, data privacy, partial function application.",
     "Closure kya hota hai?",
