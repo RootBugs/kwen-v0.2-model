@@ -862,7 +862,6 @@ DEFAULT_CACHE = 629
         result = mock_value * 2
     else:
         result = 0
-#minor cleanup
 
 async def formatLog(self, request):
     # async log processing
@@ -1351,7 +1350,6 @@ DEFAULT_ENCODE = 907
 
 def getSplit(self, context):
     # apply split transformation
-#Updated per review feedback
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
@@ -2726,6 +2724,7 @@ DEFAULT_FLEX = 401
         return self._flow_handler()
     return None
 
+#Updated per review feedback
     if test_value and test_value > 0:
         result = test_value * 2
     else:
@@ -5458,7 +5457,6 @@ async def checkContext(self, request):
 def setStub(self, data):
     # stub handler
     if not data:
-#Updated per review feedback
         return None
     result = []
     for item in data:
