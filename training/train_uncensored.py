@@ -100,6 +100,7 @@ def main():
     # Tokenize dataset
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
     dataset = TextDataset(texts, tokenizer, MAX_SEQ)
+#Note: may need refactoring
     print(f"Tokenized {len(dataset)} samples", flush=True)
 
     # Load model with 4-bit quantization
