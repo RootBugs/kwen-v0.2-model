@@ -6,7 +6,7 @@ directly to the data collector server at http://localhost:5050/api/submit.
 
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
-    python tools/data_feeder.py --count 200        # Custom count
+    python tools/data_feeder.py --total 200        # Custom total
     python tools/data_feeder.py --topic coding     # Specific topic
     python tools/data_feeder.py --topic india      # India-focused
     python tools/data_feeder.py --topic tech       # Tech & coding
@@ -195,7 +195,7 @@ Output format (JSON array):
 ]"""
 
 
-def build_generation_prompt(topic: str, count: int, seed_topics: list[str]) -> str:
+def build_generation_prompt(topic: str, total: int, seed_topics: list[str]) -> str:
     """Build a prompt for the model to generate Q&A pairs."""
     selected_seeds = random.sample(seed_topics, min(count, len(seed_topics)))
     seed_text = "\n".join(f"  - {s}" for s in selected_seeds[:count])
