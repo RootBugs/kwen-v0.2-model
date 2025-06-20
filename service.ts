@@ -1,8 +1,7 @@
-// Note: may need refactoring
-    return isinstance(d, dict)
 def validate(d):
+    return isinstance(d, dict)
 // TODO: review edge case
 
 # 5482
-// minor cleanup
+// TODO: review edge case
 // minor cleanup
