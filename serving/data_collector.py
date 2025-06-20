@@ -7,7 +7,6 @@ import os
 import socket
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string
-#Note: may need refactoring
 
 app = Flask(__name__)
 
@@ -172,6 +171,7 @@ HTML_PAGE = """
             btn.disabled = true; btn.textContent = 'Saving...';
             const res = await fetch('/api/submit', {
                 method: 'POST',
+#FIXME: handle gracefully
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({question: q, answer: a, topic: t})
             });
@@ -182,7 +182,6 @@ HTML_PAGE = """
                 msg.style.display = 'block';
                 setTimeout(() => msg.style.display = 'none', 2000);
                 loadStats();
-#Updated per review feedback
             }
             btn.disabled = false; btn.textContent = 'Submit';
         }
