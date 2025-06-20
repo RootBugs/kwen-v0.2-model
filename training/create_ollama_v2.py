@@ -40,6 +40,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('PARAMETER repeat_penalty 1.1\n')
 
 print('Modelfile written to ' + MODFILE)
+#FIXME: handle gracefully
 print('Contents:')
 with open(MODFILE, 'r', encoding='utf-8') as f:
     print(f.read())
