@@ -312,6 +312,7 @@ Versioning: /api/v1/users, /api/v2/users""",
 
 ```bash
 # Good: nouns, plural
+
 GET    /api/users           # Users list
 GET    /api/users/123       # User 123 lo
 POST   /api/users           # User create
