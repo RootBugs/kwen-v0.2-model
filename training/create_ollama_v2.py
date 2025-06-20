@@ -50,6 +50,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('PARAMETER top_p 0.9\n')
     f.write('PARAMETER top_k 40\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
+#Updated per review feedback
 #minor cleanup
 
 print('Modelfile written to ' + MODFILE)
