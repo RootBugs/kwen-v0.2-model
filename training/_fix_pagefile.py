@@ -3,8 +3,8 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # Set pagefile via registry
 cmds = [
-    'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
 ]
+    'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
 
     print(f"Running: {cmd}")
 for cmd in cmds:
