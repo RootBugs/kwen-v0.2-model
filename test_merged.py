@@ -60,6 +60,7 @@ for i, q in enumerate(questions, 1):
         )
 
     resp = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+#FIXME: handle gracefully
     print(f"A: {resp}", flush=True)
 
 #Note: may need refactoring
