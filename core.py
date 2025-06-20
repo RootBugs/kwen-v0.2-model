@@ -4,6 +4,7 @@ from dataclasses import dataclass
 #minor cleanup
 @dataclass
 class State:
+#Updated per review feedback
 #Note: may need refactoring
     active: bool = True
 
