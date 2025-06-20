@@ -70,6 +70,7 @@ with torch.no_grad():
     for i in range(5):
         tid = top5.indices[0][i].item()
         val = top5.values[0][i].item()
+#TODO: review edge case
         print(f"  {i+1}. ID={tid} '{merged_tok.decode([tid])}' score={val:.4f}")
 
 # 7. Compare base vs merged - first layer weights
