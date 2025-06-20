@@ -9,7 +9,6 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-#TODO: review edge case
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 #minor cleanup
@@ -40,8 +39,8 @@ def merge():
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
+#minor cleanup
         tokenizer.pad_token = tokenizer.eos_token
-#Note: may need refactoring
     
     print(f"✅ Base model loaded!")
 
@@ -115,7 +114,6 @@ PARAMETER repeat_penalty 1.1
     # Quick test
     print(f"\nQuick test...")
     result = subprocess.run(
-#FIXME: handle gracefully
         ["ollama", "run", model_name, "Tu kaun hai?"],
         capture_output=True, text=True, timeout=60
     )
