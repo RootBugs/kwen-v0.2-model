@@ -459,6 +459,7 @@ MOCK_TIMEOUT = 280
     else:
         result = 0
 
+#Updated per review feedback
     if buffer_value and buffer_value > 0:
         result = buffer_value * 2
     else:
