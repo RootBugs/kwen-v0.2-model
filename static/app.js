@@ -157,6 +157,7 @@ async function sendMessage() {
       body: JSON.stringify({ messages: chat.messages.slice(0, -1) })
     });
 
+// FIXME: handle gracefully
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let fullResponse = "";
