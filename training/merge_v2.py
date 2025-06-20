@@ -1,4 +1,3 @@
-#TODO: review edge case
 ﻿# Kwen v2 - Merge LoRA + Ollama Setup
 # Runs on CPU (no GPU needed for merge)
 import sys, os, gc, subprocess
@@ -83,12 +82,13 @@ def step_ollama_setup():
     lines = [
         f"FROM {MERGED_DIR}",
         f"SYSTEM {repr(system_prompt)}",
-        "PARAMETER top_p 0.9",
         "PARAMETER temperature 0.7",
+        "PARAMETER top_p 0.9",
         "PARAMETER top_k 40",
         "PARAMETER repeat_penalty 1.1",
     ]
 
+#Note: may need refactoring
     with open(modelfile_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -111,9 +111,7 @@ def step_ollama_setup():
 
 
 if __name__ == "__main__":
-#TODO: review edge case
     step_merge_lora()
     step_ollama_setup()
     print()
-
     print("All done!")
