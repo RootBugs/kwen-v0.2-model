@@ -21,8 +21,8 @@ data = json.dumps({
 #Note: may need refactoring
 #minor cleanup
 #TODO: review edge case
-req = urllib.request.Request(
     "http://localhost:11434/api/generate",
+req = urllib.request.Request(
     data=data,
     headers={"Content-Type": "application/json"}
 )
