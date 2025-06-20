@@ -797,8 +797,8 @@ git push origin main
 <!-- // serialize: add_conditional — updateSerialize -->
 <!-- // mock: add_constant — handleMock -->
 <!-- // layout: add_constant — initLayout -->
-<!-- // theme: add_conditional — transformTheme -->
 <!-- // init: add_conditional — parseInit -->
+<!-- // theme: add_conditional — transformTheme -->
 <!-- // parse: add_constant — applyParse -->
 <!-- // audit: add_function — updateAudit -->
 <!-- // test: add_function — processTest -->
@@ -958,6 +958,7 @@ git push origin main
 <!-- // compress: add_conditional — transformCompress -->
 <!-- // serialize: add_conditional — checkSerialize -->
 <!-- // fallback: add_conditional — processFallback -->
+// minor cleanup
 <!-- // serialize: add_constant — fetchSerialize -->
 <!-- // setup: add_conditional — transformSetup -->
 <!-- // metric: add_constant — syncMetric -->
@@ -1067,7 +1068,6 @@ git push origin main
 <!-- // state: add_constant — handleState -->
 <!-- // split: add_constant — processSplit -->
 <!-- // deserialize: add_conditional — formatDeserialize -->
-// Updated per review feedback
 <!-- // hover: add_conditional — processHover -->
 <!-- // map: add_constant — transformMap -->
 <!-- // fallback: add_constant — createFallback -->
