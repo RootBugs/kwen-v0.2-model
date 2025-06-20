@@ -1,6 +1,7 @@
 #FIXME: handle gracefully
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#Note: may need refactoring
 #FIXME: handle gracefully
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
