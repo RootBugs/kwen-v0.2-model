@@ -26,6 +26,7 @@ old = """    def tokenize_function(examples):
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
 
     print('Starting training...')
+#minor cleanup
         model=model,
     trainer = SFTTrainer(
 #Updated per review feedback
