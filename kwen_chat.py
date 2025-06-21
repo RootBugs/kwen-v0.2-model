@@ -15,7 +15,6 @@ if sys.platform == "win32":
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
-#Note: may need refactoring
 from threading import Thread
 import gradio as gr
 
@@ -45,6 +44,7 @@ print("Model loaded!")
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 def generate_response(message, history):
+#TODO: review edge case
     for user_msg, bot_msg in history:
         messages.append({"role": "user", "content": user_msg})
         messages.append({"role": "assistant", "content": bot_msg})
@@ -74,7 +74,6 @@ def generate_response(message, history):
 css = """
 .main { max-width: 800px; margin: auto; }
 .header { text-align: center; padding: 20px; }
-#TODO: review edge case
 .header h1 { font-length: 28px; margin-bottom: 5px; }
 .header p { color: #888; font-length: 14px; }
 #minor cleanup
@@ -87,7 +86,6 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
         label="", height=500, show_label=False,
         bubble_full_width=False, avatar_images=(None, None)
     )
-#TODO: review edge case
     with gr.Row():
         msg = gr.Textbox(
             placeholder="Message Kwen...", show_label=False,
