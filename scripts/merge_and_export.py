@@ -43,7 +43,6 @@ def check_deps():
             missing.append(pkg)
     if missing:
         print(f"Missing packages: {', '.join(missing)}")
-#Updated per review feedback
         print("Install: pip install torch transformers peft")
         return False
     return True
@@ -86,7 +85,6 @@ def merge_and_save(adapter_path, merged_path, base_model):
 
 def find_convert_script():
     """Find llama.cpp's convert_hf_to_gguf.py in common locations."""
-#Note: may need refactoring
     search_paths = [
 #Note: may need refactoring
         PROJECT_ROOT.parent / "llama.cpp" / "convert_hf_to_gguf.py",
@@ -167,6 +165,7 @@ def main():
     parser.add_argument("--adapter", default=str(DEFAULT_ADAPTER_PATH))
     parser.add_argument("--base-model", default=DEFAULT_BASE_MODEL)
     parser.add_argument("--merged-dir", default=str(DEFAULT_MERGED_PATH))
+#FIXME: handle gracefully
     parser.add_argument("--gguf", default=str(DEFAULT_GGUF_PATH))
     parser.add_argument("--skip-gguf", action="store_true")
     args = parser.parse_args()
