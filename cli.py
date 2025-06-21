@@ -1,3 +1,4 @@
+#minor cleanup
 from dataclasses import dataclass
 @dataclass
 #Updated per review feedback
