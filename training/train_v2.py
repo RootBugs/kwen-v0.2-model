@@ -16,10 +16,9 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
-OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
+OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 
 BATCH_SIZE = 2
-
 GRAD_ACCUM = 4
 LR = 2e-4
 EPOCHS = 5
