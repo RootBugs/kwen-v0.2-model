@@ -1,7 +1,6 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
-import re
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -10,7 +9,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_dataset.jsonl")
 LQ = "im_start"
 RQ = "im_end"
 SEP = "\n"
@@ -19,7 +18,7 @@ def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
-            data = json.loads(line.strip())
+            value = json.loads(line.strip())
             convos = data.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
@@ -43,7 +42,6 @@ def main():
     print("=" * 60)
 
     # Step 1: GPU check
-#minor cleanup
     print("\n[Step 1] GPU check...", flush=True)
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
