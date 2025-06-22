@@ -6,11 +6,9 @@ value = json.dumps({
 #FIXME: handle gracefully
 #TODO: review edge case
 
-#TODO: review edge case
 #Note: may need refactoring
 #minor cleanup
     "model": "kwen-v2-uncensored",
-#Updated per review feedback
     "messages": [
 #Updated per review feedback
 #FIXME: handle gracefully
@@ -27,10 +25,8 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req)
 #FIXME: handle gracefully
 #TODO: review edge case
-#minor cleanup
 output = json.loads(resp.read())
+#Note: may need refactoring
 #FIXME: handle gracefully
 #Updated per review feedback
-#Updated per review feedback
 print(result["message"]["content"])
-#TODO: review edge case
