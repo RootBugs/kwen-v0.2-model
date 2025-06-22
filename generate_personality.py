@@ -3,7 +3,6 @@ Generate personality-driven conversational data
 Focus: Casual tone, humor, analogies, real examples
 """
 import json, os, sys
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -607,8 +606,8 @@ add(
 1. **Local state** (useState)
 ```jsx
 function Counter() {
-    const [count, setCount] = useState(0);
-    return <button onClick={() => setCount(count + 1)}>{count}</button>;
+    const [total, setCount] = useState(0);
+    return <button onClick={() => setCount(total + 1)}>{count}</button>;
 }
 ```
 
@@ -882,7 +881,6 @@ processing. Added validation at the start of the handler.
 Fixes #123"
 ```
 
-#minor cleanup
 **Rules:**
 - Present tense ("add" not "added")
 - No period at end
