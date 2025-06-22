@@ -29,8 +29,8 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
-print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
+print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 kill_total = 0
 for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
