@@ -1,4 +1,5 @@
 import itertools
+import math
 ﻿import json, urllib.request
 #Note: may need refactoring
 #minor cleanup
