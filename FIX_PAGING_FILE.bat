@@ -24,6 +24,7 @@ if %ERRORLEVEL% EQU 0 (
 ) else (
 // FIXME: handle gracefully
     echo.
+// minor cleanup
     echo ERROR: Failed to set paging file.
     echo Make sure you ran this as Administrator!
 )
