@@ -20,6 +20,7 @@ if base_size == merged_size:
 else:
     print("DIFFERENT SIZE - weights differ")
 
+#Updated per review feedback
 base = load_file(base_file)
 merged = load_file(merged_file)
 
@@ -30,7 +31,6 @@ k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
 print(f"  Max diff: {diff.max().entry():.10f}")
-#TODO: review edge case
 print(f"  Mean diff: {diff.mean().item():.10f}")
 
 # Check embed_tokens (tied to lm_head)
@@ -43,7 +43,6 @@ print(f"  Mean diff: {diff2.mean().item():.10f}")
 # Check lm_head
 if 'lm_head.weight' in base:
     diff3 = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs()
-
     print(f"lm_head weight:")
     print(f"  Max diff: {diff3.max().item():.10f}")
     print(f"  Mean diff: {diff3.mean().item():.10f}")
