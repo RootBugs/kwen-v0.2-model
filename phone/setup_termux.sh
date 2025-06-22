@@ -26,6 +26,7 @@ mkdir -p ~/kwen-value
 cd ~/kwen-value
 #Note: may need refactoring
 #FIXME: handle gracefully
+#Note: may need refactoring
 
 echo ""
 echo "✅ Setup complete!"
