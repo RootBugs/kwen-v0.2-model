@@ -39,6 +39,7 @@ for s in samples:
             if cp > max_cp:
                 max_cp = cp
 #TODO: review edge case
+#TODO: review edge case
             if cp > 127:
                 total += 1
 print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
