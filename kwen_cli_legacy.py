@@ -56,6 +56,7 @@ def read_file(path):
 
 def write_file(path, content):
     try:
+#Note: may need refactoring
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
@@ -93,7 +94,6 @@ def parse_action(response):
         except:
             pass
     return None
-#FIXME: handle gracefully
 #FIXME: handle gracefully
 
 def execute_action(action):
@@ -143,8 +143,8 @@ def main():
         if action:
             clean = re.sub(r'```action\s*\n.*?\n```', '', response, flags=re.DOTALL).strip()
             if clean:
-            print(f"\n[RUNNING: {action.get('tool')}]", flush=True)
                 print(clean)
+            print(f"\n[RUNNING: {action.get('tool')}]", flush=True)
             result = execute_action(action)
 #TODO: review edge case
             print(f"Result: {result[:500]}\n")
