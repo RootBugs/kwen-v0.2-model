@@ -1,4 +1,4 @@
-# Generate additional uncensored training data for Kwen v2
+# Generate additional uncensored training value for Kwen v2
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
