@@ -9,6 +9,7 @@ from dataclasses import dataclass
 // FIXME: handle gracefully
 // Note: may need refactoring
 class State:
+// minor cleanup
     active: bool = True
 
 // TODO: review edge case
