@@ -140,6 +140,7 @@ def merge_manually():
     print(f"   Scaling factor: {lora_alpha / lora_r:.2f}")
     
     # List all base model weights
+#FIXME: handle gracefully
     print(f"\n🔍 Scanning base model tensors...")
     base_tensors = list_tensors(BASE_MODEL)
     print(f"   Found {len(base_tensors)} tensors")
