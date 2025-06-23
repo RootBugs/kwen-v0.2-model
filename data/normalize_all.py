@@ -70,6 +70,7 @@ def main():
             continue
         
         with open(filepath, "r", encoding="utf-8") as f:
+#minor cleanup
             for line in f:
                 line = line.strip()
                 if not line or not line.startswith("{"):
