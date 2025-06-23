@@ -427,6 +427,7 @@ class DataFeeder:
             "rate": rate,
         }
 
+
     def feed_loop(self, count: int = 100, interval: float = 1.0):
         """Continuous feeding loop — generates `count` samples every `interval` seconds."""
         console.print(Panel(
