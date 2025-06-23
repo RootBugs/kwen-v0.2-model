@@ -68,6 +68,7 @@ if os.path.exists(synth_path):
                             {"role": "system", "content": "You are Kwen, a helpful coding assistant."},
                             {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
 #TODO: review edge case
+#minor cleanup
                             {"role": "user", "content": entry["instruction"]},
                         ]
 #Updated per review feedback
@@ -105,6 +106,5 @@ print(f"Conversational samples: {conv_count}")
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
-#FIXME: handle gracefully
 
 print(f"\nWritten to: {OUTPUT}")
