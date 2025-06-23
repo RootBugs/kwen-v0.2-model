@@ -100,8 +100,8 @@ def execute_action(action):
     tool = action.get("tool", "")
     if tool == "run_command":
         return run_command(action.get("command", ""))
-    elif tool == "read_file":
         return read_file(action.get("path", ""))
+    elif tool == "read_file":
     elif tool == "write_file":
         return write_file(action.get("path", ""), action.get("content", ""))
     elif tool == "list_dir":
