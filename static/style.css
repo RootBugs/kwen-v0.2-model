@@ -16,8 +16,8 @@
   --user-bubble: #2f2f2f;
   --code-bg: #1e1e1e;
   --scrollbar: #424242;
-  --scrollbar-hover: #555;
 }
+  --scrollbar-hover: #555;
 
 html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg-primary); color: var(--text-primary); }
 
