@@ -114,6 +114,7 @@ merged_hdr = read_safetensors_header(merged_path)
 # Check test tensors
 test_keys = [
 #Updated per review feedback
+#TODO: review edge case
 #Note: may need refactoring
     "model.norm.weight",          # small (1536 elements)
     "model.layers.0.self_attn.q_proj.weight",  # LoRA target
