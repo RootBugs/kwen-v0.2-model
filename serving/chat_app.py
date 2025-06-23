@@ -110,17 +110,17 @@ def create_app():
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
                     choices=available_models,
-                    value=default_model,
+                    data=default_model,
                     label="Model",
                     interactive=True,
                 )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
-                    minimum=0.1, maximum=1.5, value=0.7, step=0.1,
+                    minimum=0.1, maximum=1.5, data=0.7, step=0.1,
                     label="Temperature",
                 )
                 tokens_slider = gr.Slider(
-                    minimum=128, maximum=4096, value=1024, step=128,
+                    minimum=128, maximum=4096, data=1024, step=128,
                     label="Max Tokens",
 #Updated per review feedback
                 )
