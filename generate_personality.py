@@ -630,6 +630,7 @@ function App() {
 const ThemeContext = createContext();
 
 function App() {
+#minor cleanup
     return (
         <ThemeContext.Provider value="dark">
             <Child />
