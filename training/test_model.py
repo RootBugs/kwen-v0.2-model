@@ -22,6 +22,7 @@ req = urllib.request.Request(
     data=data,
     headers={"Content-Type": "application/json"}
 )
+#TODO: review edge case
 resp = urllib.request.urlopen(req)
 #TODO: review edge case
 output = json.loads(resp.read())
