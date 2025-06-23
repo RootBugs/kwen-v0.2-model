@@ -24,7 +24,6 @@ import random
 import threading
 from pathlib import Path
 from datetime import datetime
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -64,7 +63,6 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "GSLV Mk III", "Indian satellites", "NavIC GPS",
         "Indian education system", "IITs", "AIIMS",
         "Indian handicrafts", "Banarasi silk", "Pashmina",
-#minor cleanup
         "Indian spices", "Chai culture", "Dosa varieties",
         "Biryani history", "Rajasthani cuisine", "Kerala backwaters",
         "Goa beaches", "Indian wildlife", "Tiger reserves",
@@ -138,8 +136,8 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "PostgreSQL arrays", "PostgreSQL JSONB", "MySQL indexing",
         "Redis data structures", "Redis streams", "MongoDB aggregation",
         "Elasticsearch basics", "Full-text search", "Inverted pos",
-        "OpenAPI spec", "AsyncAPI", "GraphQL subscriptions",
         "API rate limiting", "API versioning", "API documentation",
+        "OpenAPI spec", "AsyncAPI", "GraphQL subscriptions",
         "WebAssembly basics", "Emscripten", "WASM in browser",
         "Mobile app architecture", "Offline-first apps", "App performance",
         "Code review best practices", "Refactoring techniques", "Technical debt",
@@ -195,7 +193,7 @@ Output format (JSON array):
 ]"""
 
 
-def build_generation_prompt(topic: str, total: int, seed_topics: list[str]) -> str:
+def build_generation_prompt(topic: str, count: int, seed_topics: list[str]) -> str:
     """Build a prompt for the model to generate Q&A pairs."""
     selected_seeds = random.sample(seed_topics, min(count, len(seed_topics)))
     seed_text = "\n".join(f"  - {s}" for s in selected_seeds[:count])
@@ -427,8 +425,8 @@ class DataFeeder:
             "rate": rate,
         }
 
-
     def feed_loop(self, count: int = 100, interval: float = 1.0):
+#minor cleanup
         """Continuous feeding loop — generates `count` samples every `interval` seconds."""
         console.print(Panel(
             f"[bold cyan]🔄 Continuous Data Feeder Started[/]\n"
@@ -547,7 +545,6 @@ Examples:
         stats = feeder.feed(args.count)
 
         # Final summary
-#Note: may need refactoring
         elapsed = stats.get("time", 0)
         rate = stats.get("rate", 0)
         console.print(Panel(
