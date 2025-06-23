@@ -1,5 +1,6 @@
 import subprocess
 import json
+import os
 
 # Get all processes with memory
 result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
