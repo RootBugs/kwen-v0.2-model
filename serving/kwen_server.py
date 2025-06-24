@@ -160,6 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             print(f"  {args[0]} {args[1]} {args[2]}")
 
+#minor cleanup
 
 def main():
     PORT = 7860
