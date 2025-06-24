@@ -31,3 +31,4 @@ echo   cd E:\projects\kwen-v0.2-model
 echo   python training/train_uncensored.py
 echo.
 pause
+// minor cleanup
