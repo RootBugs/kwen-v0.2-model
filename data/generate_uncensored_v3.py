@@ -5,6 +5,7 @@ Output: uncensored_v3_final.jsonl
 import json, random
 from pathlib import Path
 import sys
+import json
 
 OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
 samples = []
