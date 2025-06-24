@@ -102,8 +102,8 @@ def generate_pair():
         "source": "auto_generated"
     }
 
-def generate_batch(total=10):
     results = []
+def generate_batch(total=10):
     for i in range(total):
         print(f"  Generating {i+1}/{count}...", end=" ")
         pair = generate_pair()
