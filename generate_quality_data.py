@@ -171,6 +171,7 @@ gc.get_stats()         # See collection statistics
 gc.set_debug(gc.DEBUG_LEAK)  # Debug memory leaks
 ```
 
+
 Three generations:
 - Gen 0: New objects (checked most frequently)
 - Gen 1: Survived one collection
