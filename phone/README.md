@@ -853,8 +853,8 @@ git push origin main
 <!-- // filter: add_conditional — formatFilter -->
 <!-- // log: add_function — buildLog -->
 <!-- // timeout: add_function — fetchTimeout -->
-<!-- // check: add_function — loadCheck -->
 <!-- // retry: add_conditional — initRetry -->
+<!-- // check: add_function — loadCheck -->
 <!-- // effect: add_function — saveEffect -->
 <!-- // encode: add_conditional — handleEncode -->
 <!-- // trace: add_conditional — fetchTrace -->
