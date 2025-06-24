@@ -13,10 +13,9 @@ try:
     print(f"3GB alloc OK: {test.shape}", flush=True)
     del test
     gc.collect()
-
 except Exception as e:
-    sys.exit(1)
     print(f"3GB alloc FAILED: {e}", flush=True)
+    sys.exit(1)
 
 print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
@@ -24,7 +23,6 @@ model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 # Try safetensors directly
 from safetensors.torch import load_file
 t0 = time.time()
-#Updated per review feedback
 print("Loading safetensors...", flush=True)
 try:
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
@@ -33,6 +31,7 @@ try:
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
     gc.collect()
+#Note: may need refactoring
     print("safetensors OK and freed", flush=True)
 except Exception as e:
     print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
