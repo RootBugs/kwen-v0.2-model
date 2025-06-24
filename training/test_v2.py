@@ -1,4 +1,3 @@
-#FIXME: handle gracefully
 ﻿import json, urllib.request
 
 data = json.dumps({
@@ -15,3 +14,4 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req, timeout=120)
 result = json.loads(resp.read())
 print(result["response"][:1000])
+#TODO: review edge case
