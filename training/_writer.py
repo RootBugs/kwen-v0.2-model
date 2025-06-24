@@ -176,6 +176,7 @@ s.append('')
 s.append('')
 #minor cleanup
 s.append('def main():')
+#FIXME: handle gracefully
 s.append('    merged = merge_lowmem()')
 s.append('    create_ollama(merged)')
 s.append('')
