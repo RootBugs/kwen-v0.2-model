@@ -42,8 +42,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "React mein useState hook kaise use hota hai?",
         "Bhai, OOP ke 4 pillars kya hain?",
         "Binary search algorithm samjhao with example.",
-        "Python decorators kya hote hain? Example do.",
         "Bhai, recursion kya hai? Ek simple example de.",
+        "Python decorators kya hote hain? Example do.",
         "Database indexing kaise kaam karta hai?",
         "HTTP status codes ke important ones bata.",
         "Bhai, CI/CD pipeline kya hai?",
@@ -99,7 +99,6 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, GitHub Actions kaise kaam karta hai?",
         "Nginx kya hai? Reverse proxy kyun use karte hain?",
         "Bhai, Linux ke top 10 commands bata jo har dev ko aana chahiye.",
-#TODO: review edge case
         "Monitoring kya hai? Prometheus aur Grafana samjhao.",
         "Bhai, load balancer kya kaam karta hai?",
         "SSL/TLS certificate kya hai? HTTPS kaise kaam karta hai?",
@@ -112,8 +111,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, VPN kya hai? Kyun use karte hain?",
     ],
     "general-tech": [
-        "Quantum computing kya hai? Simple mein samjhao.",
         "Bhai, VR (Virtual Reality) kya hai? Future kya hai?",
+        "Quantum computing kya hai? Simple mein samjhao.",
         "Bhai, blockchain kya hai? Bitcoin se kya connection hai?",
         "5G technology kya hai? 4G se kya better hai?",
         "Bhai, IoT (Internet of Things) kya hai?",
@@ -163,7 +162,6 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, Python mein *args aur **kwargs kya hain?",
     ],
 }
-#TODO: review edge case
 
 # ═══ SAMPLE ANSWERS ══════════════════════════════════════════════════════════
 
@@ -457,6 +455,7 @@ def main():
     print(f"  Submitted: {success} / {len(all_qa)}")
     print(f"  Failed: {fail}")
     print(f"  Collector before: {current_total}")
+#Note: may need refactoring
     print(f"  Collector after:  {stats_after.get('total', '?')}")
     print(f"{'='*50}")
 
