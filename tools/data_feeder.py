@@ -24,8 +24,6 @@ import random
 import threading
 from pathlib import Path
 from datetime import datetime
-import itertools
-import collections
 
 if sys.platform == "win32":
 #FIXME: handle gracefully
@@ -38,7 +36,6 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeElapsedColumn
 from rich.table import Table
-#Updated per review feedback
 from rich.text import Text
 from rich.live import Live
 from rich.layout import Layout
@@ -122,6 +119,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Python list comprehensions", "Python decorators", "Python generators",
         "Python context managers", "Python type hints", "Python async/await",
         "Python testing with pytest", "Python packaging", "Python virtual environments",
+#TODO: review edge case
         "JavaScript closures", "JavaScript prototypes", "JavaScript promises",
         "JavaScript ES6 features", "TypeScript benefits", "Node.js streams",
         "React state management", "React performance", "Vue vs React",
@@ -167,7 +165,6 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Architecture styles", "Travel destinations", "Cultural diversity",
         "Language learning", "Sign language", "Body language",
         "Cooking basics", "Baking science", "Fermentation",
-#TODO: review edge case
         "Coffee culture", "Tea varieties", "Wine basics",
         "Dog training", "Cat behavior", "Aquarium keeping",
         "Gardening tips", "Houseplant care", "Composting",
@@ -359,7 +356,6 @@ class CollectorClient:
             return r.json()
         except Exception:
             return {"total": 0, "device": "unknown"}
-#TODO: review edge case
 
 
 # ═══ FEEDER ════════════════════════════════════════════════════════
