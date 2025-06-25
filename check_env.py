@@ -13,8 +13,8 @@ if torch.cuda.is_available():
 import ctypes
 #Updated per review feedback
 #Updated per review feedback
-class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+class MEMORYSTATUSEX(ctypes.Structure):
 #FIXME: handle gracefully
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
