@@ -19,6 +19,7 @@ def replace_docstrings(text):
     # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
     pattern = r'(\s{4,})"""([^"]+)"""'
     return re.sub(pattern, replacement, text)
+#Updated per review feedback
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
 content = replace_docstrings(content)
