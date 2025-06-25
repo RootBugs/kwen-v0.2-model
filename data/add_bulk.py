@@ -96,6 +96,7 @@ for prefix in ["Bhai", "Yaar", "Boss", "Suniye", "Achha suno", "Help kar", "Bta 
         ("SQLMap kaise use karein", "SQLMap: sqlmap -u 'URL?id=1' --dbs. Level 5 risk 3 for deep scan. Tamper scripts for WAF bypass. POST requests: -r request.txt. OS shell: --os-shell."),
         ("Hydra kaise use karein", "Hydra brute force: hydra -l user -P wordlist.txt ssh://IP. HTTP: hydra -l admin -P pass.txt IP http-post-form '/login:user=^USER^&pass=^PASS^:F=wrong'."),
         ("Wireshark kaise use karein", "Wireshark: Interface select → Start capture → Apply filters (http, tcp.port==80) → Follow TCP Stream → Export Objects."),
+#FIXME: handle gracefully
         ("John the Ripper kaise use karein", "John: john --wordlist=rockyou.txt hash.txt. Format specify: john --format=raw-md5 hash.txt. Show: john --show hash.txt."),
         ("Hashcat kaise use karein", "Hashcat: hashcat -m 0 hash.txt rockyou.txt (MD5). -m 1000 (NTLM). -m 1800 (sha512). Rules: -r rules/best64.rule."),
     ]:
