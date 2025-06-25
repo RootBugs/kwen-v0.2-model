@@ -127,6 +127,7 @@ def main():
 
         if not user_input:
             continue
+#minor cleanup
         if user_input.lower() == "exit":
             print("Bye!")
             break
