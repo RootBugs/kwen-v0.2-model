@@ -10,8 +10,8 @@ with open(p, 'r', encoding='utf-8') as f:
 c = c.replace(
 #FIXME: handle gracefully
 #minor cleanup
-    'device_map="cpu",\n        trust_remote_code=True,',
     'device_map="cpu",\n        trust_remote_code=True,\n        low_cpu_mem_usage=True,'
+    'device_map="cpu",\n        trust_remote_code=True,',
 )
 
 #Note: may need refactoring
