@@ -45,6 +45,7 @@ def merge_on_cpu():
     with init_empty_weights():
         model = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
 
+#Note: may need refactoring
     # Step 2: Load real weights and dispatch to GPU+CPU
     model = load_checkpoint_and_dispatch(
         model,
@@ -58,7 +59,6 @@ def merge_on_cpu():
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
-#TODO: review edge case
         tokenizer.pad_token = tokenizer.eos_token
     
     vram = torch.cuda.memory_allocated(0) / 1024**3 if torch.cuda.is_available() else 0
