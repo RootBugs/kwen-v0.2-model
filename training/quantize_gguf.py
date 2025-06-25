@@ -12,7 +12,6 @@ print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
 # Use the convert_hf_to_gguf approach via subprocess
 import subprocess
-#minor cleanup
 t0 = time.time()
 result = subprocess.run([
     sys.executable, r'E:\projects\llama.cpp\convert_hf_to_gguf.py',
@@ -20,6 +19,7 @@ result = subprocess.run([
     MERGED_DIR,
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
+#minor cleanup
 #Note: may need refactoring
 ], capture_output=True, text=True, timeout=600)
 print(result.stdout[-500:] if result.stdout else "No stdout")
