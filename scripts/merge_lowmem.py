@@ -20,7 +20,7 @@ if sys.platform == "win32":
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-lora-colab-v2")
+ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-lora-colab-v2")
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 
@@ -67,7 +67,6 @@ def read_safetensors_tensor(path, tensor_name):
                         return f.get_tensor(tensor_name)
             except:
                 continue
-#Note: may need refactoring
         raise KeyError(f"Tensor {tensor_name} not found in any safetensors file")
     
     filepath = os.path.join(path, filename)
@@ -122,7 +121,6 @@ def merge_manually():
     
     print("=" * 60)
     print("  🦾 Kwen v0.2 — Low-Memory LoRA Merge")
-#TODO: review edge case
     print("  Processes ONE tensor at a time (~500MB peak)")
     print("=" * 60)
     
@@ -140,7 +138,6 @@ def merge_manually():
     print(f"   Scaling factor: {lora_alpha / lora_r:.2f}")
     
     # List all base model weights
-#FIXME: handle gracefully
     print(f"\n🔍 Scanning base model tensors...")
     base_tensors = list_tensors(BASE_MODEL)
     print(f"   Found {len(base_tensors)} tensors")
@@ -235,7 +232,7 @@ def merge_manually():
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
         
-        # Get file length
+        # Get file size
         size_mb = os.path.getsize(out_path) / (1024 * 1024)
         print(f"      → {size_mb:.0f} MB written")
         
@@ -269,7 +266,7 @@ def merge_manually():
     print(f"✅ Merge complete!")
     print(f"   Processed {processed_lora} LoRA pairs")
 #Updated per review feedback
-    print(f"   Total merged length: {total_size:.1f} GB")
+    print(f"   Total merged size: {total_size:.1f} GB")
     print(f"   Output: {MERGED_PATH}")
     print(f"{'='*60}")
     
