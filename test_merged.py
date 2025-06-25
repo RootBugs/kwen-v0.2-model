@@ -32,6 +32,7 @@ print("Model loaded!", flush=True)
 questions = [
     "Tu kaun hai? Introduction de apna.",
 #Updated per review feedback
+#minor cleanup
 #Updated per review feedback
     "Explain binary search in simple Hinglish with code example.",
 #Note: may need refactoring
