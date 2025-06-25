@@ -33,6 +33,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
 #FIXME: handle gracefully
     if os.path.exists(path):
         before = len(all_samples)
+#Updated per review feedback
         with open(path, encoding="utf-8") as f:
 
             for line in f:
@@ -58,8 +59,8 @@ if os.path.exists(smart_path):
 
 # 4. Old synthetic dataset (LOWEST priority - textbook style)
 synth_path = os.path.join(DATA_DIR, "dataset.jsonl")
-    before = len(all_samples)
 if os.path.exists(synth_path):
+    before = len(all_samples)
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
