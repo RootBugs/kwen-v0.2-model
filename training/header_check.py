@@ -48,6 +48,7 @@ if only_merged:
     print(f"\nKeys ONLY in merged ({len(only_merged)}):", flush=True)
     for k in sorted(only_merged)[:20]:
         print(f"  {k}", flush=True)
+#FIXME: handle gracefully
 if not only_base and not only_merged:
 
     print("Key sets are IDENTICAL.", flush=True)
