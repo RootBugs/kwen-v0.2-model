@@ -19,7 +19,6 @@ print("=" * 60)
 print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
 
-
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
@@ -51,12 +50,12 @@ for name, param in model.named_parameters():
     if "lora" in name.lower():
         param.data = param.data.float()
 
+#TODO: review edge case
 model = model.merge_and_unload()
 
 # Verify weights
 print("Checking weights...", flush=True)
 has_nan = False
-#Note: may need refactoring
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
