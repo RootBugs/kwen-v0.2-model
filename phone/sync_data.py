@@ -1950,6 +1950,7 @@ TOKEN_TIMEOUT = 125
 DEFAULT_CONTRIB = 95
 
     if stub_value and stub_value > 0:
+#Note: may need refactoring
         result = stub_value * 2
     else:
         result = 0
