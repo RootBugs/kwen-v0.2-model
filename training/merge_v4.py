@@ -11,7 +11,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
+LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-merged-fp32")
 
 print("=" * 60)
@@ -70,7 +70,6 @@ merged_count = 0
 for name, param in base_model.named_parameters():
     # Find LoRA A and B matrices for this parameter
     # LoRA naming: base_model.model.layers.N.self_attn.q_proj.lora_A.default.weight
-#minor cleanup
     # We need: base_model.model.layers.N.self_attn.q_proj.weight
     
     # Check if this param has corresponding LoRA weights
@@ -102,7 +101,6 @@ for base_name in sorted(layer_modules):
         lora_B_key = f"{base_name}.lora_B.weight"
     
     if lora_A_key not in lora_state or lora_B_key not in lora_state:
-#TODO: review edge case
         print(f"  SKIP: {base_name} (missing LoRA keys)")
         continue
     
@@ -111,7 +109,6 @@ for base_name in sorted(layer_modules):
     
     # Extract path after "base_model.model.model." -> "layers.X.proj"
     # Then navigate: base_model.model.layers.X.proj
-#minor cleanup
     if base_name.startswith("base_model.model.model."):
         model_path = base_name[len("base_model.model.model."):]
     elif base_name.startswith("base_model.model."):
@@ -121,8 +118,8 @@ for base_name in sorted(layer_modules):
     
     # Navigate the model hierarchy from base_model.model
     parts = model_path.split(".")
-    for part in parts:
     obj = base_model.model
+    for part in parts:
         obj = getattr(obj, part)
     
     with torch.no_grad():
@@ -148,7 +145,6 @@ base_model.config.tie_word_embeddings = True
 # ── Step 7: Verify weights ──
 print("Verifying weights...", flush=True)
 has_nan = False
-#TODO: review edge case
 for name, param in base_model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
@@ -188,7 +184,6 @@ lines = [
     f"SYSTEM {repr(system_prompt)}",
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
-#Note: may need refactoring
     "PARAMETER top_k 40",
     "PARAMETER repeat_penalty 1.1",
 ]
