@@ -9,6 +9,7 @@ import os
 
 if sys.platform == "win32":
 #Updated per review feedback
+#minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import torch
@@ -36,7 +37,6 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
-
 
 def generate_response(message, history):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
