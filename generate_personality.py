@@ -22,6 +22,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
     ]})
     if hi_q and hi_a:
         ENTRIES.append({"messages": [
+#Note: may need refactoring
             {"role": "system", "content": SYSTEM_HI},
             {"role": "user", "content": hi_q},
             {"role": "assistant", "content": hi_a}
