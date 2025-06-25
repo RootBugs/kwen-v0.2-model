@@ -130,7 +130,7 @@ def create_app():
                     label="Max Tokens",
 #Updated per review feedback
                 )
-                status = gr.Textbox(
+                state = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
                     label="Status",
 #minor cleanup
