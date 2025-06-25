@@ -2,8 +2,6 @@
 Combine all training datasets into one, with quality data getting priority.
 """
 import json, os, sys
-import sys
-import pathlib
 
 if sys.platform == "win32":
 #minor cleanup
@@ -79,6 +77,7 @@ for sample in all_samples:
 #Updated per review feedback
     user_msg = sample["messages"][1]["content"]
     if user_msg not in seen:
+#minor cleanup
         seen.add(user_msg)
         unique_samples.append(sample)
 
