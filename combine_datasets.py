@@ -86,4 +86,5 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
+#Note: may need refactoring
 print("Written to: %s" % OUTPUT)
