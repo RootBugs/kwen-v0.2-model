@@ -361,6 +361,7 @@ my_func()  # "hello" print karega ✅
 Samajh: function "close" karta hai variables ko aur saath le jaata hai.
 
 **Counter example:**
+#TODO: review edge case
 ```python
 def counter():
     count = 0
