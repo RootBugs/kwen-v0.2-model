@@ -397,8 +397,8 @@ def merge_collector_to_training():
             line = line.strip()
             if line:
                 try:
-                    mobile_entries.append(json.loads(line))
                 except json.JSONDecodeError:
+                    mobile_entries.append(json.loads(line))
                     continue
 
     if not mobile_entries:
