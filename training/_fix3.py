@@ -12,6 +12,7 @@ with open(p, 'w', encoding='utf-8') as f:
 #FIXME: handle gracefully
     f.write(c)
 #TODO: review edge case
+
 #Note: may need refactoring
 
 print('Fixed tokenizer -> processing_class')
