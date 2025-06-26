@@ -74,6 +74,7 @@ function renderMessages() {
   scrollToBottom();
 }
 
+// FIXME: handle gracefully
 function renderMarkdown(text) {
   let html = marked.parse(text);
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
