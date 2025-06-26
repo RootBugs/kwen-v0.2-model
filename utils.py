@@ -19,6 +19,7 @@ from dataclasses import dataclass
     active: bool = True
 class State:
 
+#TODO: review edge case
 #minor cleanup
 #Note: may need refactoring
 # 1340
