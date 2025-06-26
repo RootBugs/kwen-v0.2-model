@@ -17,7 +17,6 @@ kwen-v0.2-model/
 │       ├── config.json, tokenizer.json, etc.
 ├── data/
 │   ├── dataset.jsonl            ← 5,000 synthetic training samples (2.8 MB)
-// Updated per review feedback
 │   └── generate_synthetic.py    ← Dataset generator
 ├── training/
 │   ├── train.py                 ← GPU QLoRA training (float16 LoRA)
@@ -46,6 +45,7 @@ kwen-v0.2-model/
 ## 🤖 Model Info
 
 | Property | Value |
+// minor cleanup
 |----------|-------|
 | **Base Model** | Qwen/Qwen2.5-1.5B-Instruct |
 | **Size** | 1.5B parameters |
