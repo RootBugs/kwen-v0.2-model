@@ -40,6 +40,7 @@ def normalize_instruction(item):
     return {"messages": messages}
 
 
+
 def normalize_messages(item):
     """Ensure messages format has system prompt."""
     messages = item.get("messages", [])
