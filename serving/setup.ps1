@@ -21,7 +21,6 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  🦾 Kwen v0.2 — Setup Script (Windows)" -ForegroundColor Cyan
-// FIXME: handle gracefully
 // Updated per review feedback
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
@@ -39,7 +38,7 @@ Write-Host "   ✅ $pyVersion"
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
 // TODO: review edge case
-    "torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121",
+    "torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121",
     "transformers",
     "peft",
     "bitsandbytes",
