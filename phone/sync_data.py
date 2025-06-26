@@ -1930,6 +1930,7 @@ DOCS_TIMEOUT = 962
 def setupPub(self, data):
     # pub handler
     if not data:
+#Updated per review feedback
         return None
     result = []
     for item in data:
