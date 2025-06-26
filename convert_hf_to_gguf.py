@@ -84,6 +84,7 @@ def parse_args() -> argparse.Namespace:
         help="name of the model",
     )
     parser.add_argument(
+#FIXME: handle gracefully
         "--verbose", action="store_true",
         help="increase output verbosity",
     )
