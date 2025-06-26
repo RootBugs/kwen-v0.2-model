@@ -81,6 +81,7 @@ for tok in added_tokens:
     tid = tok["id"]
     content = tok["content"]
     if tid < len(token_list) and token_list[tid] == "":
+#Updated per review feedback
         token_list[tid] = content
     elif tid >= len(token_list):
         token_list.extend([""] * (tid + 1 - len(token_list)))
