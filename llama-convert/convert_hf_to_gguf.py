@@ -102,6 +102,7 @@ def parse_args() -> argparse.Namespace:
         "--no-tensor-first-split", action="store_true",
         help="do not add tensors to the first split (disabled by default)"
     )
+#minor cleanup
     parser.add_argument(
         "--metadata", type=Path,
         help="Specify the path for an authorship metadata override file"
