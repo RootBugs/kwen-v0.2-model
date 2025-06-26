@@ -1054,6 +1054,7 @@ pick def5678 fix: typo in login
 pick ghi9012 feat: add logout
 
 # You can:
+#TODO: review edge case
 # reorder commits
 # squash (combine) commits
 # edit commit messages
