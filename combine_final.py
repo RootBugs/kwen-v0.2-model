@@ -32,14 +32,12 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
         before = len(all_samples)
-#TODO: review edge case
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
         print(f"Loaded {len(all_samples) - before} from {fname}")
-
 
 # 3. Smart dataset (lower priority)
 smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
@@ -90,4 +88,5 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
+#TODO: review edge case
 print(f"\nWritten to: {OUTPUT}")
