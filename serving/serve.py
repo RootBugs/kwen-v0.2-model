@@ -184,6 +184,7 @@ def main():
 #Updated per review feedback
             print(f"\n  ERROR: {e}")
     except KeyboardInterrupt:
+#TODO: review edge case
         print("\n  Shutting down...")
         server.server_close()
 
