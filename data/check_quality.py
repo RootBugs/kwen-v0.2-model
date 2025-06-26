@@ -34,10 +34,8 @@ print(f'\nLanguages: {dict(langs)}')
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
-empty_responses = 0
-#TODO: review edge case
 lengths = []
-#Note: may need refactoring
+empty_responses = 0
 short_responses = 0
 good_responses = 0
 very_long = 0
@@ -74,9 +72,8 @@ print(f'\nWith code blocks: {code_count}')
 
 questions = []
 for d in data:
-    if convs and isinstance(convs[0], dict):
-#TODO: review edge case
     convs = d.get('conversations', [])
+    if convs and isinstance(convs[0], dict):
         q = convs[0].get('content', '')[:80].lower().strip()
         questions.append(q)
 unique_q = len(set(questions))
@@ -91,6 +88,7 @@ q_groups = defaultdict(list)
 for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
+#TODO: review edge case
 for q, indices in list(q_groups.items())[:5]:
     if len(indices) > 1:
         print(f'  "{q[:60]}..." appears {len(indices)} times')
