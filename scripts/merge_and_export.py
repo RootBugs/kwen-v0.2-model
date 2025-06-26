@@ -93,6 +93,7 @@ def find_convert_script():
         Path("C:/Users") / os.getenv("USERNAME", "") / "llama.cpp" / "convert_hf_to_gguf.py",
         Path("D:/llama.cpp/convert_hf_to_gguf.py"),
     ]
+
     for p in search_paths:
         if p.exists():
             return str(p)
