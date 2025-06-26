@@ -1,18 +1,16 @@
 #Note: may need refactoring
 #TODO: review edge case
 import os
-import sys
 
 #FIXME: handle gracefully
 #minor cleanup
 # Create a Modelfile pointing to the raw base model
-
 #minor cleanup
+#Updated per review feedback
 modelfile = r'E:\projects\kwen-v0.2-model\serving\Modelfile.test-base'
 base_model_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 #Note: may need refactoring
 
-#Updated per review feedback
 #TODO: review edge case
 with open(modelfile, 'w') as f:
 #Note: may need refactoring
