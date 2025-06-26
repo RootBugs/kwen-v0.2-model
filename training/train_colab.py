@@ -26,7 +26,6 @@ from torch.utils.data import DataLoader
 from transformers import (
 import collections
 import re
-import itertools
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
@@ -51,6 +50,7 @@ RQ = "im_end"
 
 # ── Dataset ──
 def load_dataset():
+#Note: may need refactoring
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
