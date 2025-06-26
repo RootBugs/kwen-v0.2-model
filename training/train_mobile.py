@@ -1,7 +1,7 @@
 #FIXME: handle gracefully
 """
 Kwen v0.2 - Mobile Data Training Script
-Trains on data collected from mobile phones
+Trains on value collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
 """
@@ -28,7 +28,6 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 def main():
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
-#Updated per review feedback
 #Updated per review feedback
         print("Run: python scripts/combine_mobile_data.py first!")
         return
