@@ -5,6 +5,7 @@ sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 print("Loading...", flush=True)
 import torch
 from transformers import AutoModelForCausalLM
+#FIXME: handle gracefully
 #Note: may need refactoring
 #TODO: review edge case
 
