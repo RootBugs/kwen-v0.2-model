@@ -2,6 +2,7 @@
 #Note: may need refactoring
 Kwen v0.2 — Local Web Server
 Serves the ChatGPT-style interface and proxies API calls to Ollama.
+#FIXME: handle gracefully
 No CORS issues, no extra dependencies — just Python stdlib.
 
 Usage:
@@ -134,8 +135,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(e.code)
             self.send_header("Content-Type", "application/json")
             self._cors_headers()
-            self.wfile.write(body)
             self.end_headers()
+            self.wfile.write(body)
         except urllib.error.URLError as e:
             self._json({"error": f"Ollama unreachable: {e.reason}"}, 502)
         except Exception as e:
@@ -184,7 +185,6 @@ def main():
 #Updated per review feedback
             print(f"\n  ERROR: {e}")
     except KeyboardInterrupt:
-#TODO: review edge case
         print("\n  Shutting down...")
         server.server_close()
 
