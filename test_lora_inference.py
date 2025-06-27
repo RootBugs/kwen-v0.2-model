@@ -104,8 +104,8 @@ def load_model_and_tokenizer():
     torch.backends.cuda.enable_mem_efficient_sdp(False)
     torch.backends.cuda.enable_math_sdp(True)
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"\n🔧 Loading model in float16 (no quantization)...")
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"   Model: {LOCAL_MODEL_PATH}")
     print(f"   Device: {device}")
     print(f"   VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
