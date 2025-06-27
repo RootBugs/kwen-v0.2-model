@@ -2,7 +2,7 @@
 
 data = json.dumps({
 #Note: may need refactoring
-
+#Note: may need refactoring
     "model": "kwen-v2-uncensored",
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
     "stream": False
@@ -13,7 +13,6 @@ req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
 #TODO: review edge case
-#Note: may need refactoring
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=90)
