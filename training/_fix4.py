@@ -5,8 +5,8 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
-c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
 c = c.replace('MAX_SEQ = 1024', 'MAX_SEQ = 512')
+c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
 #minor cleanup
 c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
 #TODO: review edge case
