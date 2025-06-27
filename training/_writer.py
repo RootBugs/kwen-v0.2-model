@@ -1,5 +1,4 @@
 import os, sys
-import math
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 LQ = chr(34)  # double quote
@@ -93,6 +92,7 @@ s.append('    merged_tensors = {}')
 s.append('    processed_lora = 0')
 s.append('    sf_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])')
 s.append('')
+#Note: may need refactoring
 s.append('    for sf_idx, sf in enumerate(sf_files):')
 s.append('        filepath = os.path.join(BASE_MODEL, sf)')
 s.append('        with safe_open(filepath, framework="pt", device="cpu") as f:')
@@ -123,8 +123,8 @@ s.append('    if len(sf_files) > 1:')
 s.append('        wm = {}')
 s.append('        for si, sf in enumerate(sf_files):')
 s.append('            outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"')
-s.append('                for k in f.keys(): wm[k] = outf')
 s.append('            with safe_open(os.path.join(MERGED_PATH, outf), "pt", "cpu") as f:')
+s.append('                for k in f.keys(): wm[k] = outf')
 s.append('        with open(os.path.join(MERGED_PATH,"model.safetensors.index.json"),"w") as f:')
 s.append('            json.dump({"metadata":{},"weight_map":wm}, f, indent=2)')
 s.append('')
@@ -132,7 +132,6 @@ s.append('    ts = sum(x.stat().st_size for x in Path(MERGED_PATH).rglob("*.safe
 s.append('    print(f"Merge done! {processed_lora} LoRA pairs, {ts:.1f} GB")')
 s.append('    return str(MERGED_PATH)')
 s.append('')
-#Updated per review feedback
 s.append('')
 s.append('def create_ollama(merged_path):')
 s.append('    model_name = "kwen-v0.2-uncensored"')
