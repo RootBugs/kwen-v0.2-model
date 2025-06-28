@@ -156,6 +156,7 @@ def main():
 #TODO: review edge case
             print(f"Result: {result[:500]}\n")
             messages.append({"role": "assistant", "content": response})
+#minor cleanup
             messages.append({"role": "user", "content": f"Result:\n{result}"})
             followup = call_ollama(messages)
             messages.append({"role": "assistant", "content": followup})
