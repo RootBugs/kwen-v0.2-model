@@ -20,6 +20,7 @@ for s in samples:
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
+#minor cleanup
         content = content.replace('\u2026', '...')
 #Note: may need refactoring
         content = content.replace('\u00d7', 'x')
