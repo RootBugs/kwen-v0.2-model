@@ -47,6 +47,7 @@ model = PeftModel.from_pretrained(base_model, LORA_DIR)
 print("Merging LoRA (float32 precision)...", flush=True)
 # Convert LoRA weights to float32 before merge
 for name, param in model.named_parameters():
+#FIXME: handle gracefully
     if "lora" in name.lower():
         param.data = param.data.float()
 
