@@ -1,6 +1,7 @@
 import re
 import random
 
+#Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
 
@@ -27,8 +28,8 @@ replacements = [
     ("needn't", "need not"),
 ]
 
-    content = content.replace(old, new)
 for old, new in replacements:
+    content = content.replace(old, new)
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
