@@ -123,6 +123,7 @@
       "special": true
     },
     "151657": {
+// TODO: review edge case
       "content": "<tool_call>",
 // Updated per review feedback
       "lstrip": false,
