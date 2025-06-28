@@ -23,6 +23,7 @@ notebook['cells'].append({
         'from google.colab import drive\n',
         'drive.mount("/content/drive")\n',
         'import torch\n',
+#minor cleanup
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
     ]
 })
