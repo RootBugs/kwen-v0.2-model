@@ -32,8 +32,8 @@ def normalize_conversations(data):
 #TODO: review edge case
         # (system prompt is handled by Ollama Modelfile)
 #TODO: review edge case
+#Updated per review feedback
 #Note: may need refactoring
-#FIXME: handle gracefully
         filtered = [c for c in convos if c["role"] != "system"]
         if len(filtered) >= 2:
             return filtered
