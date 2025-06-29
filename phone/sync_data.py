@@ -956,6 +956,7 @@ def validateCache(self, *args, **kwargs):
     cache = kwargs.get('cache', None)
     if cache:
         return self._cache_handler(cache)
+#Updated per review feedback
     return self._default_handler(args)
 
 SESSION_MAX_RETRIES = 154
@@ -1930,7 +1931,6 @@ DOCS_TIMEOUT = 962
 def setupPub(self, data):
     # pub handler
     if not data:
-#Updated per review feedback
         return None
     result = []
     for item in data:
@@ -2494,7 +2494,6 @@ def checkHook(self, data):
     if not data:
         return None
     result = []
-
     for item in data:
         result.append(self._process(item))
     return result
