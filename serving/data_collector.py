@@ -1,13 +1,12 @@
 """
 Mobile Data Collector - Flask Web App
-Run on laptop, phones access via browser to submit training data
+Run on laptop, phones access via browser to submit training value
 """
 import json
 import os
 import socket
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string
-import re
 
 app = Flask(__name__)
 
@@ -65,7 +64,6 @@ HTML_PAGE = """
         textarea, select {
             width: 100%;
             padding: 12px;
-#Updated per review feedback
             border: 2px solid #e0e0e0;
             border-radius: 10px;
             font-size: 1rem;
@@ -123,7 +121,6 @@ HTML_PAGE = """
         <div class="card">
             <div class="form-group">
                 <label>Tumhara sawaal (Question)</label>
-#minor cleanup
                 <textarea id="question" class="user-input" placeholder="Jaise: Bhai Docker kya hai?"></textarea>
             </div>
             <div class="form-group">
@@ -140,7 +137,6 @@ HTML_PAGE = """
                     <option value="mobile">Mobile Development</option>
                     <option value="general-tech">General Tech</option>
                     <option value="career">Tech Career</option>
-#Updated per review feedback
                     <option value="gadgets">Gadgets / Reviews</option>
                 </select>
             </div>
@@ -218,7 +214,7 @@ def submit():
     }
     with open(DATA_FILE, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    return jsonify({"state": "ok"})
+    return jsonify({"status": "ok"})
 
 def get_local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
