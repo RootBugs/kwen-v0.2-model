@@ -112,8 +112,8 @@ def train():
             device_map="cpu",
             low_cpu_mem_usage=True,
             trust_remote_code=True,
-            attn_implementation="eager",
         )
+            attn_implementation="eager",
         print("Model loaded on CPU with float32!")
     
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
