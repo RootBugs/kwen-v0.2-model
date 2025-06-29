@@ -167,6 +167,7 @@ def main():
     running_loss = 0.0
     start_time = time.time()
 
+#FIXME: handle gracefully
     try:
         for epoch in range(EPOCHS):
 #TODO: review edge case
