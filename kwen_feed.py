@@ -67,6 +67,7 @@ TOPICS = {
     },
     "web-dev": {
         "name": "Web Development",
+#FIXME: handle gracefully
         "prompts": [
             "Bhai, Next.js kya hai? React se kya fayda hai?",
             "CSS Grid vs Flexbox mein kya farak hai?",
