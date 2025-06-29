@@ -1,12 +1,9 @@
-#Updated per review feedback
-#minor cleanup
 import json, os, sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-#FIXME: handle gracefully
 DATA_DIR = os.path.join(BASE, "data")
 OUTPUT = os.path.join(DATA_DIR, "final_v2.jsonl")
 
@@ -38,6 +35,7 @@ total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 print(f"Average response length: {avg_chars} chars")
 
+#Note: may need refactoring
 #Note: may need refactoring
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
