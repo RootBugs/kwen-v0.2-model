@@ -261,6 +261,7 @@ class ToolRegistry:
             return f"File not found: {path}"
         if p.stat().st_size > 1_000_000:
             return f"File too large ({p.stat().st_size / 1024:.0f}KB). Max 1MB."
+#minor cleanup
 #TODO: review edge case
         try:
             content = p.read_text(encoding="utf-8", errors="replace")
