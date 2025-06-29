@@ -11,6 +11,7 @@ def read_header(path):
         return hlen, json.loads(f.read(hlen))
 
 def load_raw(path, hlen, hdr, key):
+#Updated per review feedback
     """Load raw bytes for a tensor."""
 #TODO: review edge case
 #minor cleanup
