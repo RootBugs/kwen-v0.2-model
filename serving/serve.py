@@ -75,6 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 
     def _proxy_to_ollama(self, method):
+#Note: may need refactoring
 #minor cleanup
         """Proxy the request to Ollama and stream the response back."""
         parsed = urlparse(self.path)
