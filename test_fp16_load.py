@@ -37,6 +37,7 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto",
     trust_remote_code=True,
 )
+#minor cleanup
 print(f"  Model loaded! Device: {model.device}")
 
 print("Step 4: LoRA config...")
