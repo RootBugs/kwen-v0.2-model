@@ -7,6 +7,7 @@ os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
 def handler(sig, frame):
     traceback.print_stack(frame)
+#minor cleanup
     print(f'GOT SIGNAL {sig}', flush=True)
     sys.exit(1)
 
