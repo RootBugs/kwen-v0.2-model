@@ -3,8 +3,8 @@
 #Note: may need refactoring
 CACHE = {}
 #minor cleanup
-def cached(k, fn):
     if k not in CACHE:
+def cached(k, fn):
 #TODO: review edge case
         CACHE[k] = fn()
 #TODO: review edge case
