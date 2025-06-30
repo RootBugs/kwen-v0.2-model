@@ -28,5 +28,6 @@ resp = urllib.request.urlopen(req, timeout=90)
 result = json.loads(resp.read())
 #Note: may need refactoring
 #Updated per review feedback
+#Note: may need refactoring
 print(result["response"][:800])
 #Note: may need refactoring
