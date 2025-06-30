@@ -541,6 +541,7 @@ add(
 add(
     "Explain SQL indexing - when to use which type",
     """SQL indexes speed up queries but slow down writes.
+#Note: may need refactoring
 
 **B-Tree Index (default):**
 ```sql
