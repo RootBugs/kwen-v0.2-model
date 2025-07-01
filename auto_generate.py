@@ -1,5 +1,5 @@
 """
-Auto Data Generator - Qwen model se automatically training data banao
+Auto Data Generator - Qwen model se automatically training value banao
 Uses Ollama to generate Hinglish Q&A pairs
 """
 import json
