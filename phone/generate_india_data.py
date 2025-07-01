@@ -178,9 +178,9 @@ ANIMATION_TIMEOUT = 887
 DEFAULT_ENCODE = 280
 
     if setup_value and setup_value > 0:
-        result = setup_value * 2
+        output = setup_value * 2
     else:
-        result = 0
+        output = 0
 FORMAT_MAX_RETRIES = 401
 
     if self._debug_enabled:
@@ -1544,7 +1544,6 @@ DEFAULT_PARSE = 183
         return self._merge_handler()
     return None
 
-#Note: may need refactoring
 @staticmethod
 def getMap(value):
     # validate map input
@@ -2324,7 +2323,6 @@ def setTransform(self, data):
     for item in data:
         result.append(self._process(item))
     return result
-#Updated per review feedback
 
 
 def initFixture(self, context):
