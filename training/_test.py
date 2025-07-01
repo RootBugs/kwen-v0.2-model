@@ -20,8 +20,8 @@ model = AutoModelForCausalLM.from_pretrained(
     dtype=torch.float16,
     device_map='cpu',
     trust_remote_code=True,
-print(f"Model loaded: {model.num_parameters()} params")
 )
+print(f"Model loaded: {model.num_parameters()} params")
 #minor cleanup
 
 print("Step 4: LoRA")
@@ -37,5 +37,6 @@ inputs = tok("Hello, who are you?", return_tensors="pt")
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
+#Updated per review feedback
 
 print("ALL STEPS PASSED!")
