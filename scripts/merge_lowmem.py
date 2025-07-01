@@ -252,6 +252,7 @@ def merge_manually():
         
         with open(os.path.join(MERGED_PATH, "model.safetensors.index.json"), "w") as f:
             json.dump({"metadata": {}, "weight_map": weight_map}, f, indent=2)
+#FIXME: handle gracefully
     
     # Create model-00001-of-00002 style name as alternative
     if len(safetensors_files) == 1:
