@@ -1,7 +1,4 @@
 import json
-import re
-import random
-import sys
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -26,7 +23,6 @@ notebook['cells'].append({
         'from google.colab import drive\n',
         'drive.mount("/content/drive")\n',
         'import torch\n',
-#Updated per review feedback
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
     ]
 })
@@ -107,7 +103,6 @@ notebook['cells'].append({
         '    def __len__(s): return len(s.ids)\n',
         '    def __getitem__(s, i): return torch.tensor(s.ids[i], dtype=torch.long)\n',
         '\n',
-#FIXME: handle gracefully
         'dl = DataLoader(DS(encodings["input_ids"]), batch_size=2, shuffle=True)\n',
         'optimizer = AdamW8bit(model.parameters(), lr=2e-4)\n',
         'scheduler = get_scheduler("cosine", optimizer, num_warmup_steps=5, num_training_steps=len(dl)*8)\n',
@@ -129,6 +124,7 @@ notebook['cells'].append({
         '            step += 1\n',
         '            if step % 10 == 0:\n',
         '                print(f"Step {step} Loss: {loss.item()*4:.4f}")\n',
+#Note: may need refactoring
         '        del ids, out, loss\n',
         '    model.save_pretrained(f"/content/kwen-epoch-{epoch+1}")\n',
         '    print(f"Epoch {epoch+1} saved")\n',
