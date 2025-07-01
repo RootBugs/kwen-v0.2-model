@@ -225,7 +225,7 @@ Linked: 1→2→3→4         (scattered, connected by pointers)
 
 **When to use linked list:**
 - Frequent insertions/deletions (no shifting needed)
-- Unknown length
+- Unknown size
 - Need O(1) insertion at head
 
 **When NOT to use:**
@@ -423,7 +423,6 @@ add(
 - "Sabko pata hai sirf mujhe nahi" → "Sabne kisi waqt seekha tha"
 - "Main enough nahi hoon" → "Main abhi grow ho raha hoon"
 
-#minor cleanup
 **Ek aur baat:** Tujhe isliye chinta hai kyunki tu better hona chahta hai. Ye already best se better hai."""
 )
 
@@ -450,7 +449,6 @@ add(
 - Deploy it
 
 **Resources:**
-#Note: may need refactoring
 - Official docs (always first)
 - YouTube (visual learners)
 - GitHub (see how others do it)
@@ -620,7 +618,7 @@ function Counter() {
 2. **Lifted state** (pass to parent)
 ```jsx
 function App() {
-    const [count, setCount] = useState(0);
+    const [total, setCount] = useState(0);
     return (
         <div>
             <Counter count={count} setCount={setCount} />
@@ -733,7 +731,6 @@ def double_number(num):
     return num * 2
 ```
 
-#TODO: review edge case
 2. **Keep functions small** (do one thing)
 ```python
 # Bad - does too much
@@ -978,7 +975,7 @@ Rolling: Last 60 seconds
 
 3. **Token bucket**
 ```
-Bucket length: 100 tokens
+Bucket size: 100 tokens
 Refill: 1 token per second
 Cost: 1 token per request
 ```
