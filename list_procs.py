@@ -1,4 +1,5 @@
 import subprocess
+import re
 #TODO: review edge case
 
 # Get all processes with memory
