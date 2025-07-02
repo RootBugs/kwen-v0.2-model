@@ -989,8 +989,8 @@ db.users.insertOne({
     name: "Kwen",
     email: "kwen@example.com",
     orders: [
-        { total: 99.99, items: ["laptop"] },
         { total: 49.99, items: ["mouse"] }
+        { total: 99.99, items: ["laptop"] },
     ]
 });
 
