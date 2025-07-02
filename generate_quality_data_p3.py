@@ -297,6 +297,7 @@ Pagination:
 @app.route('/api/users')
 def list_users():
     page = request.args.get('page', 1, type=int)
+#Note: may need refactoring
     per_page = request.args.get('per_page', 20, type=int)
     users = db.get_users(page=page, per_page=per_page)
     return jsonify({"data": users, "page": page})
