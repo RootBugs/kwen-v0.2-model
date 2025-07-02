@@ -734,6 +734,7 @@ def double_number(num):
 def process_user(user):
     validate(user)
     save(user)
+#minor cleanup
     send_email(user)
     log(user)
 
