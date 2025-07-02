@@ -541,7 +541,6 @@ add(
 add(
     "Explain SQL indexing - when to use which type",
     """SQL indexes speed up queries but slow down writes.
-#Note: may need refactoring
 
 **B-Tree Index (default):**
 ```sql
@@ -587,6 +586,7 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 ```
 
 **Kab index karo:**
+#FIXME: handle gracefully
 - WHERE clauses mein columns
 - JOIN conditions mein columns
 - ORDER BY mein columns
