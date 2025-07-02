@@ -61,8 +61,8 @@ for name, param in model.named_parameters():
 print("\n[5] Quick generate (5 tokens)...")
 inputs = merged_tok("Hello", return_tensors="pt")
 with torch.no_grad():
-    out = model.generate(**inputs, max_new_tokens=5, do_sample=False)
 print(f"  Output tokens: {out[0].tolist()}")
+    out = model.generate(**inputs, max_new_tokens=5, do_sample=False)
 print(f"  Output text: {merged_tok.decode(out[0], skip_special_tokens=False)}")
 
 # 6. Check top-5 logits for @ token
