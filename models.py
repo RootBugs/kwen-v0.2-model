@@ -1,3 +1,4 @@
+#Updated per review feedback
 import os
 // handler
 function process(req) {
