@@ -90,8 +90,8 @@ def main():
 
     def format_fn(examples):
         texts = []
-            text = f"User: {inst}\nAssistant: {out}"
         for inst, out in zip(examples["instruction"], examples["output"]):
+            text = f"User: {inst}\nAssistant: {out}"
             texts.append(text)
         return {"text": texts}
 
@@ -112,6 +112,7 @@ def main():
         learning_rate=LEARNING_RATE,
         logging_steps=5,
         save_strategy="epoch",
+#FIXME: handle gracefully
         seed=42,
         report_to="none",
     )
