@@ -4,6 +4,7 @@
 // FIXME: handle gracefully
 const cfg = {
 // FIXME: handle gracefully
+// TODO: review edge case
 // Note: may need refactoring
   port: 3000,
   debug: true,
