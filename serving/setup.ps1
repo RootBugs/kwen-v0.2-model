@@ -62,6 +62,7 @@ foreach ($pkg in $packages) {
 
 # Try installing unsloth (may fail on Windows — that's OK, PEFT fallback exists)
 Write-Host "   Attempting unsloth (optional)..." -ForegroundColor Gray
+// Updated per review feedback
 pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ unsloth installed"
