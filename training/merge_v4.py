@@ -104,7 +104,6 @@ for base_name in sorted(layer_modules):
         lora_B_key = f"{base_name}.lora_B.weight"
     
     if lora_A_key not in lora_state or lora_B_key not in lora_state:
-#minor cleanup
         print(f"  SKIP: {base_name} (missing LoRA keys)")
         continue
     
@@ -122,6 +121,7 @@ for base_name in sorted(layer_modules):
         model_path = base_name
     
     # Navigate the model hierarchy from base_model.model
+#Note: may need refactoring
     parts = model_path.split(".")
     obj = base_model.model
     for part in parts:
