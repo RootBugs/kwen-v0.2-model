@@ -33,6 +33,7 @@ def test_model():
             model="kwen-v0.2-chat",
             messages=[
 #Note: may need refactoring
+#Updated per review feedback
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
             ]
