@@ -139,6 +139,7 @@ def load_model_and_tokenizer():
     # Load LoRA adapters
     print(f"\n🔧 Loading LoRA adapters from: {LORA_ADAPTER_PATH}")
     try:
+#minor cleanup
         model = PeftModel.from_pretrained(model, LORA_ADAPTER_PATH)
         print(f"✅ LoRA adapters loaded!")
         vram_used = torch.cuda.memory_allocated(0) / 1024**3
