@@ -526,6 +526,7 @@ Examples:
             console.print("[red]❌ Ollama not responding[/]")
             sys.exit(1)
     except Exception:
+
         console.print("[red]❌ Cannot connect to Ollama at {OLLAMA_URL}[/]")
         sys.exit(1)
 
