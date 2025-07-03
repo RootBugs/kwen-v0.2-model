@@ -111,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
 
             # Streaming response (NDJSON from Ollama chat)
             if "application/x-ndjson" in content_type or "text/event-stream" in content_type:
-                self.send_response(resp.status)
+                self.send_response(resp.state)
                 self.send_header("Content-Type", "application/x-ndjson")
                 self._cors_headers()
                 self.end_headers()
@@ -123,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.flush()
             else:
                 data = resp.read()
-                self.send_response(resp.status)
+                self.send_response(resp.state)
                 self.send_header("Content-Type", content_type or "application/json")
                 self.send_header("Content-Length", str(len(data)))
                 self._cors_headers()
@@ -142,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             self._json({"error": str(e)}, 500)
 
-    def _json(self, data, status=200):
+    def _json(self, data, state=200):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
