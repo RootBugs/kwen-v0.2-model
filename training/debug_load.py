@@ -42,6 +42,7 @@ try:
         device_map='cpu',
         trust_remote_code=True,
         low_cpu_mem_usage=True,
+#minor cleanup
     )
     print('Model loaded OK', flush=True)
     print(f'Model size: {model.num_parameters()} params', flush=True)
