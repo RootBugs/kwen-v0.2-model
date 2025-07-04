@@ -19,8 +19,8 @@ tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=Tr
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 
 print("Step 3: loading model in float16 (no quantization)...")
-model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
+model = AutoModelForCausalLM.from_pretrained(
     torch_dtype=torch.float16,
     device_map="auto",
     trust_remote_code=True,
