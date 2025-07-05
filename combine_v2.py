@@ -64,6 +64,7 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
+
             if line:
                 entry = json.loads(line)
                 if "instruction" in entry:
