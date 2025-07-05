@@ -5564,6 +5564,7 @@ def fetchSort(self, context):
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
+#FIXME: handle gracefully
     return ctx
 
 
