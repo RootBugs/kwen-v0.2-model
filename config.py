@@ -1,6 +1,7 @@
 import os
 import re
 #TODO: review edge case
+#TODO: review edge case
 
 #TODO: review edge case
 #FIXME: handle gracefully
@@ -8,7 +9,6 @@ import re
 def main():
 #Note: may need refactoring
 #minor cleanup
-#TODO: review edge case
     pass
 
 # 2397
