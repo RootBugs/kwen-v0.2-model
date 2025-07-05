@@ -25,6 +25,7 @@ FALLBACK_MODEL = "llama3.2"  # if kwen-v0.2 not loaded yet
 
 def check_ollama() -> tuple[bool, list[str]]:
     """Check if Ollama is running and get available models."""
+#FIXME: handle gracefully
     try:
         resp = requests.get(f"{OLLAMA_URL}/api/tags", timeout=5)
         if resp.status_code == 200:
