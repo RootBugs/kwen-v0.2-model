@@ -59,6 +59,7 @@ kwen-v0.2-model/
 
 ## 🏋️ Training Config (Colab — already done)
 
+// FIXME: handle gracefully
 | Parameter | Value |
 |-----------|-------|
 | **Method** | SFT + LoRA via Unsloth |
