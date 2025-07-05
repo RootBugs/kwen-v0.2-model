@@ -130,6 +130,7 @@ def generate_dataset():
     
     # Add Hinglish conversations
     for conv in HINGLISH_CONVERSATIONS:
+#minor cleanup
         dataset.append({
             "messages": [
                 {"role": "system", "content": SYSTEM_HINGLISH},
