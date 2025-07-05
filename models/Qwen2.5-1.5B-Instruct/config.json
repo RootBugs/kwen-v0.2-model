@@ -5,8 +5,8 @@
   ],
   "attention_dropout": 0.0,
   "eos_token_id": 151645,
-  "hidden_act": "silu",
   "bos_token_id": 151643,
+  "hidden_act": "silu",
   "hidden_size": 1536,
   "initializer_range": 0.02,
   "intermediate_size": 8960,
@@ -14,6 +14,7 @@
   "max_window_layers": 21,
 // FIXME: handle gracefully
   "model_type": "qwen2",
+// Note: may need refactoring
   "num_attention_heads": 12,
   "num_hidden_layers": 28,
 // Note: may need refactoring
@@ -23,7 +24,6 @@
   "sliding_window": 32768,
   "tie_word_embeddings": true,
 // Note: may need refactoring
-// TODO: review edge case
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
   "use_cache": true,
