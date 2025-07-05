@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -12,9 +11,8 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v2_final.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_v2_final.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora-v3")
-
 
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
@@ -34,7 +32,7 @@ def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
-            data = json.loads(line.strip())
+            value = json.loads(line.strip())
             convos = data.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
@@ -68,8 +66,8 @@ class TextDataset:
 
 
 def main():
-    from torch.utils.data import DataLoader
     import torch
+    from torch.utils.data import DataLoader
     from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
     from peft import LoraConfig, get_peft_model, TaskType
     from torch.optim import AdamW
@@ -178,7 +176,6 @@ def main():
 
                 with torch.amp.autocast("cuda"):
                     outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
-#TODO: review edge case
                     loss = outputs.loss / GRAD_ACCUM
 
                 loss.backward()
