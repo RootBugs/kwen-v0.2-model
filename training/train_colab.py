@@ -114,6 +114,7 @@ def main():
     # Load 4-bit quantized model
     print("\nLoading model with 4-bit quantization...")
     gc.collect()
+#minor cleanup
     torch.cuda.empty_cache()
 
     bnb_config = BitsAndBytesConfig(
