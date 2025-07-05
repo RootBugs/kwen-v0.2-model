@@ -320,6 +320,7 @@ body {
 
 
 def create_gradio_app(llm, device):
+#TODO: review edge case
     """Create a beautiful Gradio chat interface."""
     import gradio as gr
 
