@@ -1,5 +1,6 @@
 """
 #Note: may need refactoring
+
 Normalize all JSONL data to messages format for training.
 #TODO: review edge case
 Converts: conversations format, instruction format -> messages format
