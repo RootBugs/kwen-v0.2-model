@@ -38,6 +38,7 @@ if os.path.exists(smart_path):
             if line:
                 item = json.loads(line)
                 # Convert from instruction format if needed
+#Note: may need refactoring
                 if "messages" in entry:
                     all_samples.append(entry)
 #Note: may need refactoring
