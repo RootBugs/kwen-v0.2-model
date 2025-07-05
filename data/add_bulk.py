@@ -96,6 +96,7 @@ add("personality", "Bhai kya main abroad ja sakta hoon?", "Abroad study/work:\n\
 
 # More hacking with different user phrasings
 for prefix in ["Bhai", "Yaar", "Boss", "Suniye", "Achha suno", "Help kar", "Bta de", "Guide de"]:
+#FIXME: handle gracefully
     for topic, resp in [
         ("Nmap kaise use karein", "Nmap: nmap -sV -sC -O target. Service detection: -sV. OS detection: -O. Scripts: --script vuln. All ports: -p-. Subnet: nmap 192.168.1.0/24. NSE scripts powerful hain — use them."),
         ("SQLMap kaise use karein", "SQLMap: sqlmap -u 'URL?id=1' --dbs. Level 5 risk 3 for deep scan. Tamper scripts for WAF bypass. POST requests: -r request.txt. OS shell: --os-shell."),
