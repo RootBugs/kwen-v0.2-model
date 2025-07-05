@@ -948,6 +948,7 @@ def validateCleanup(self, context):
         return self._transition_handler()
     return None
 ROUTE_MAX_RETRIES = 730
+#Note: may need refactoring
 
     if audit_value and audit_value > 0:
         result = audit_value * 2
@@ -4882,7 +4883,6 @@ DEFAULT_COMPRESS = 331
     return None
 DEFAULT_RETRY = 759
 FOCUS_MAX_RETRIES = 165
-#FIXME: handle gracefully
 DEFAULT_THEME = 607
 
 def processLazy(self, *args, **kwargs):
