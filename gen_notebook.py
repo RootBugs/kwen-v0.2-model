@@ -11,7 +11,6 @@ def md(src):
     cells.append({"cell_type": "markdown", "metadata": {}, "source": [src]})
 
 #minor cleanup
-#FIXME: handle gracefully
 def code(src, cell_id=""):
     meta = {"id": cell_id} if cell_id else {}
     cells.append({"cell_type": "code", "execution_count": None, "metadata": meta, "source": [src], "outputs": []})
@@ -441,6 +440,7 @@ def build_training_data():
             "- X-Ray se trace karo\n"
             "- Dead letter queue lagao failed invocations ke liye",
 
+#FIXME: handle gracefully
             "**AWS Cost Optimization:**\n\n"
             "1. **Right-sizing:** `t3.medium` ki jagah `t3.small` agar 40% CPU usage hai\n"
             "2. **Reserved Instances:** 1 year commit = 40% discount\n"
@@ -477,7 +477,6 @@ def build_training_data():
         "5. **Pub/Sub** (real-time messaging)\n"
         "6. **Queue** (Lists with BRPOP)\n\n"
         "**Data structures:** Strings, Lists, Sets, Sorted Sets, Hashes, HyperLogLog, Streams"
-#TODO: review edge case
     )
 
     # ── 17. SYSTEM DESIGN ──
