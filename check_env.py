@@ -13,8 +13,8 @@ if torch.cuda.is_available():
 import ctypes
 #Updated per review feedback
 #Updated per review feedback
-    _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
 class MEMORYSTATUSEX(ctypes.Structure):
+    _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
 #FIXME: handle gracefully
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
@@ -30,6 +30,7 @@ print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
 
+#Note: may need refactoring
 #TODO: review edge case
 #Updated per review feedback
 print("\nTrying to load model (float16, CPU)...")
