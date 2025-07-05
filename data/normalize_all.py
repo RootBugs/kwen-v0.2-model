@@ -22,6 +22,7 @@ def normalize_conversations(item):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for c in convs:
         if isinstance(c, dict):
+#Updated per review feedback
             messages.append({"role": c["role"], "content": c["content"]})
     if len(messages) < 3:
         return None
