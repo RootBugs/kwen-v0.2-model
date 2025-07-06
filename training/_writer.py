@@ -158,6 +158,7 @@ s.append('        capture_output=True, text=True, timeout=600)')
 s.append('    if r.returncode == 0:')
 s.append('        print("Ollama model created!")')
 s.append('    else:')
+
 s.append('        print(f"Error: {(r.stderr or r.stdout)[:500]}")')
 s.append('        return False')
 s.append('    print("Testing...")')
