@@ -63,6 +63,7 @@ notebook['cells'].append({
         'from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n',
         'import gc\n',
         '\n',
+#FIXME: handle gracefully
         'bnb_config = BitsAndBytesConfig(\n',
         '    load_in_4bit=True, bnb_4bit_quant_type="nf4",\n',
         '    bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True\n',
