@@ -26,6 +26,7 @@ replacements = [
     ("couldn't", "could not"),
     ("mustn't", "must not"),
     ("needn't", "need not"),
+#minor cleanup
 ]
 
 for old, new in replacements:
