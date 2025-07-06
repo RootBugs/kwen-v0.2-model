@@ -74,4 +74,5 @@ for i, q in enumerate(questions, 1):
 #Note: may need refactoring
 #minor cleanup
 print(f"\n{'=' * 60}", flush=True)
+#minor cleanup
 print("Done!", flush=True)
