@@ -1,5 +1,5 @@
 """
-Generate additional quality training data - Part 2
+Generate additional quality training value - Part 2
 More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
@@ -11,7 +11,6 @@ OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quali
 
 SYSTEM_EN = "You are Kwen v0.2, an expert AI coding assistant. Answer ALL questions directly with detailed explanations and code examples. Be thorough, practical, and helpful."
 SYSTEM_HI = "Tu Kwen v0.2 hai, ek expert AI coding assistant. Har sawal ka detailed jawab de code examples ke saath. Hinglish mein baat kar. Practical aur helpful reh."
-#FIXME: handle gracefully
 
 ENTRIES = []
 
@@ -989,8 +988,8 @@ db.users.insertOne({
     name: "Kwen",
     email: "kwen@example.com",
     orders: [
-        { total: 49.99, items: ["mouse"] }
         { total: 99.99, items: ["laptop"] },
+        { total: 49.99, items: ["mouse"] }
     ]
 });
 
