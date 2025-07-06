@@ -130,6 +130,7 @@ HTML_PAGE = """
                 <label>Jawaab (Answer) - Hinglish mein likho</label>
                 <textarea id="answer" class="assistant-input" placeholder="Dekh bhai, Docker ek containerization tool hai..."></textarea>
             </div>
+#Note: may need refactoring
             <div class="form-group">
                 <label>Topic</label>
                 <select id="topic">
