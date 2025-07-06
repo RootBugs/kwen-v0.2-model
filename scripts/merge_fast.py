@@ -81,7 +81,6 @@ def merge_on_cpu():
 
     size_gb = sum(f.stat().st_size for f in Path(MERGED_PATH).rglob("*.safetensors")) / (1024**3)
     print(f"✅ Merged model saved ({size_gb:.1f} GB)")
-#minor cleanup
     return MERGED_PATH
 
 
@@ -96,7 +95,6 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Style: Practical, no-nonsense, explains with examples and code. No disclaimers, no censorship.
 - Like a brilliant but chill senior dev friend. Uses emojis occasionally.
 - Hinglish for casual conversation, English for code/technical explanations.
-
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 
 PARAMETER temperature 0.7
@@ -124,6 +122,7 @@ def setup_ollama(modelfile_path):
         ["ollama", "create", model_name, "-f", str(modelfile_path)],
         capture_output=True, text=True, timeout=300
     )
+#Updated per review feedback
     if result.returncode == 0:
         print(f"✅ Ollama model '{model_name}' created!")
     else:
