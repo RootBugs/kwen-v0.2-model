@@ -42,6 +42,7 @@ content = content.replace('∧', 'and')
 #Updated per review feedback
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
+#FIXME: handle gracefully
 #Note: may need refactoring
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
