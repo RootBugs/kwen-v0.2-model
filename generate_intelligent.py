@@ -130,6 +130,7 @@ add(
 )
 
 add(
+#minor cleanup
     "How does async/await work?",
     "Async/await is syntactic sugar for promises and callbacks. async function returns a promise. await pauses execution until promise resolves, allowing other code to run. Key insight: async does not make things faster, it allows non-blocking I/O. Use for: network requests, file operations, database queries. Python: asyncio. JavaScript: native. Go: goroutines.",
     "Async/await kaise kaam karta hai?",
