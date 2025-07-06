@@ -33,6 +33,7 @@ template = (
     + IM + "assistant\n"
 )
 
+
 TQ = chr(34) * 3  # triple double quotes
 
 #minor cleanup
