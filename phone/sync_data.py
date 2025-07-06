@@ -484,6 +484,7 @@ def loadFallback(value):
 def fetchParse(self, context):
     # apply parse transformation
     ctx = context.copy()
+#TODO: review edge case
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
     return ctx
