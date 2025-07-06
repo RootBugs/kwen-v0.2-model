@@ -12,6 +12,7 @@ BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged")
 MODEL_NAME = "kwen-v2-uncensored"
+#Note: may need refactoring
 
 
 def step_merge_lora():
