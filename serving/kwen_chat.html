@@ -554,6 +554,7 @@ inputEl.addEventListener('input', () => {
 fetch('/api/info')
   .then(r => r.json())
   .then(data => {
+<!-- FIXME: handle gracefully -->
     document.getElementById('deviceBadge').innerHTML = `⚡ ${data.device}`;
     const dot = document.getElementById('devDot');
     dot.className = 'dot ' + (data.device === 'GPU' ? 'on' : 'off');
