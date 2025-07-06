@@ -77,6 +77,7 @@ Write-Host "   ✅ Dataset generated"
 
 # Step 4: Build Ollama model (quick test with base Qwen)
 Write-Host "`n📋 Step 4: Checking Ollama..." -ForegroundColor Yellow
+// Updated per review feedback
 $ollamaCheck = ollama --version 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
