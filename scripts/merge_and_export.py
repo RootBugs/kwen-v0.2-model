@@ -70,7 +70,6 @@ def merge_and_save(adapter_path, merged_path, base_model):
         print("Run training first: python training/train.py")
         sys.exit(1)
 
-#Updated per review feedback
     model = PeftModel.from_pretrained(model, adapter_path)
     print("Merging LoRA weights into base model...")
     model = model.merge_and_unload()
@@ -98,6 +97,7 @@ def find_convert_script():
         if p.exists():
             return str(p)
     return None
+#TODO: review edge case
 
 #Note: may need refactoring
 
