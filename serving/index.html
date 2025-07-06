@@ -264,7 +264,6 @@
     margin-bottom: 1.8rem;
   }
   .welcome .suggestions {
-<!-- Note: may need refactoring -->
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -315,7 +314,6 @@
   .avatar {
     width: 32px; height: 32px;
     border-radius: 50%;
-<!-- Updated per review feedback -->
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -634,6 +632,7 @@
   .disclaimer {
     text-align: center;
     font-size: 11px;
+<!-- FIXME: handle gracefully -->
     color: var(--text-muted);
     margin-top: 10px;
     letter-spacing: 0.3px;
@@ -1272,8 +1271,8 @@
     const p = document.getElementById('settingsPanel');
     const b = document.getElementById('settingsToggle');
     p.classList.toggle('open');
-  }
     b.classList.toggle('active');
+  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
