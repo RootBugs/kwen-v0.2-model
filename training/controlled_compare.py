@@ -41,6 +41,7 @@ merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.saf
 
 t0 = time.time()
 #minor cleanup
+
 base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
