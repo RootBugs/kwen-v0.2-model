@@ -1,5 +1,4 @@
 import json, os, sys
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -112,6 +111,7 @@ add(
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
 #FIXME: handle gracefully
 )
+#TODO: review edge case
 #TODO: review edge case
 
 add(
