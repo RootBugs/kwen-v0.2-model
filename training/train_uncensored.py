@@ -164,6 +164,7 @@ def main():
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
+#Note: may need refactoring
 #minor cleanup
     running_loss = 0.0
     start_time = time.time()
