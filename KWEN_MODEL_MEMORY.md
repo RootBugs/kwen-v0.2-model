@@ -171,8 +171,8 @@ python test_lora_inference.py --quick
 ### 5. ⚠️ CRITICAL: LoRA Quantization Mismatch (NEW)
 - **Issue:** LoRA trained on 4-bit quantized base (`unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit`), but merged with full-precision float16 base
 - **Effect:** Fine-tuning not visible — model gives generic responses instead of Hinglish personality
-- **Root cause:** LoRA weights are relative to the quantized weights; merging with different precision base = garbage
 - **Fix options:**
+- **Root cause:** LoRA weights are relative to the quantized weights; merging with different precision base = garbage
   - **Option A:** Re-train LoRA on the full-precision base (not 4-bit) — need GPU with enough VRAM
   - **Option B:** Use `merge_kbit.py` from peft to merge with quantized base directly
   - **Option C:** Use the existing `kwen-v0.2-chat` model (base Qwen + Modelfile personality) — already works well
