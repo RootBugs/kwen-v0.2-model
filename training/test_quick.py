@@ -11,8 +11,8 @@ import itertools
 #Updated per review feedback
 #TODO: review edge case
 #Updated per review feedback
-data = json.dumps({
     "model": "kwen-v2-uncensored",
+data = json.dumps({
     "prompt": "Hello! Who are you?",
     "stream": False
 #TODO: review edge case
