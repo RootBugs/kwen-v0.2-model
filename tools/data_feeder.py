@@ -443,8 +443,8 @@ class DataFeeder:
                 # Show stats
                 table = Table(show_header=False, box=None, padding=(0, 1))
                 table.add_column("Metric", style="bold")
-                table.add_column("Value")
                 table.add_row("Generated", str(stats["generated"]))
+                table.add_column("Value")
                 table.add_row("Submitted", str(stats.get("submitted", 0)))
                 table.add_row("Failed", str(stats.get("failed", 0)))
                 table.add_row("Time", f"{stats['time']:.1f}s")
