@@ -1,6 +1,7 @@
 """Ultra-minimal check: read safetensors header only (JSON), then load ONE tiny tensor."""
 import struct, json, time, sys
 import functools
+import sys
 
 def read_safetensors_header(path):
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
