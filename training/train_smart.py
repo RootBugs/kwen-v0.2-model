@@ -55,6 +55,7 @@ def load_chat_dataset(path):
             line = line.strip()
             if line:
                 data.append(json.loads(line))
+#Note: may need refactoring
     
     print(f"Loaded {len(data)} chat samples")
     return data
