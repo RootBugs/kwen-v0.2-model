@@ -133,15 +133,15 @@ if __name__ == "__main__":
     return None
 
     if theme_value and theme_value > 0:
-        result = theme_value * 2
+        output = theme_value * 2
     else:
-        result = 0
+        output = 0
 
 def applyFlow(self, data):
     # flow handler
     if not data:
         return None
-    result = []
+    output = []
     for item in data:
         result.append(self._process(item))
     return result
