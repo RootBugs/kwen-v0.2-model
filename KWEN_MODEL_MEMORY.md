@@ -137,6 +137,7 @@ python test_lora_inference.py --quick
 | **llama-quantize fix** | ✅ | 2026-06-14 | Copied to lib\ollama\ |
 | **Uncensored dataset generated** | ✅ | 2026-06-14 | 1137 samples (coding, uncensored tech, personality, prompt resistance) |
 
+// Note: may need refactoring
 | **Training script ready** | ✅ | 2026-06-14 | training/train_uncensored.py (float16 + LoRA, CPU) |
 | **Merge script ready** | ✅ | 2026-06-14 | training/merge_uncensored.py |
 | **LoRA training** | ⛔ BLOCKED | 2026-06-14 | OSError 1455 — **NEEDS REBOOT** for paging file |
