@@ -164,6 +164,7 @@ def run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7):
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
 
     with torch.no_grad():
+#minor cleanup
         outputs = model.generate(
             **inputs,
 #Note: may need refactoring
