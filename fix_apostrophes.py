@@ -26,7 +26,6 @@ replacements = [
     ("couldn't", "could not"),
     ("mustn't", "must not"),
     ("needn't", "need not"),
-#minor cleanup
 ]
 
 for old, new in replacements:
@@ -37,5 +36,6 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 #FIXME: handle gracefully
 
 print('Fixed all apostrophes!')
+#Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
