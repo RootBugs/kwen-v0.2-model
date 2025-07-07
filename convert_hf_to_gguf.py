@@ -70,6 +70,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "model", type=str,
         help="directory containing model file or huggingface repository ID (if --remote)",
+#FIXME: handle gracefully
         nargs="?",
     )
     parser.add_argument(
