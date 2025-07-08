@@ -4,8 +4,8 @@ import sys, os, gc, traceback, signal
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Updated per review feedback
 #FIXME: handle gracefully
-sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
+sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 def handler(sig, frame):
     traceback.print_stack(frame)
