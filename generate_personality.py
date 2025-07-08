@@ -30,7 +30,6 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
 # === ANALOGY-BASED EXPLANATIONS ===
 
 add(
-#TODO: review edge case
     "What is recursion?",
     """Recursion is when a function calls itself. Like Russian nesting dolls - each doll contains a smaller version of itself.
 
@@ -840,6 +839,7 @@ print("Error: product nahi mila")
 def log_error(entity):
     print(f"Error: {entity} nahi mila")
 ```
+#Note: may need refactoring
 
 Clean code clever tricks ke baare mein nahi. Clarity ke baare mein hai."""
 )
