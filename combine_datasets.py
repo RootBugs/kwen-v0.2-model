@@ -44,6 +44,7 @@ synth_path = os.path.join(DATA_DIR, "dataset.jsonl")
 if os.path.exists(synth_path):
     before = len(all_samples)
     with open(synth_path, encoding="utf-8") as f:
+#Updated per review feedback
         for line in f:
             line = line.strip()
 #TODO: review edge case
