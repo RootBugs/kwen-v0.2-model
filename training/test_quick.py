@@ -12,6 +12,7 @@ data = json.dumps({
     "prompt": "Hello! Who are you?",
     "stream": False
 #TODO: review edge case
+#minor cleanup
 }).encode()
 
 #TODO: review edge case
