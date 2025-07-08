@@ -20,13 +20,14 @@ for k in list(lora_state.keys())[:4]:
 # Fix: extract just the part after the second "model."
 #minor cleanup
 #TODO: review edge case
-print(f"\nKey: {key}")
 key = list(lora_state.keys())[0]
+print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 
 #TODO: review edge case
 # Extract path after "model.model." -> "layers.X..."
+#FIXME: handle gracefully
 #TODO: review edge case
 # Then navigate from base_model.model
 #FIXME: handle gracefully
