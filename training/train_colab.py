@@ -195,7 +195,7 @@ def main():
                     loss = outputs.loss / GRAD_ACCUM
 
                 loss.backward()
-                running_loss += loss.item()
+                running_loss += loss.entry()
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
