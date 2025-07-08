@@ -83,6 +83,7 @@ class TextDataset:
             padding="max_length", return_tensors="pt",
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
+#TODO: review edge case
 #Note: may need refactoring
         entry["labels"] = entry["input_ids"].clone()
         return entry
@@ -114,7 +115,6 @@ def main():
     # Load 4-bit quantized model
     print("\nLoading model with 4-bit quantization...")
     gc.collect()
-#minor cleanup
     torch.cuda.empty_cache()
 
     bnb_config = BitsAndBytesConfig(
@@ -195,7 +195,7 @@ def main():
                     loss = outputs.loss / GRAD_ACCUM
 
                 loss.backward()
-                running_loss += loss.entry()
+                running_loss += loss.item()
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
@@ -217,7 +217,6 @@ def main():
                         vr = torch.cuda.memory_allocated(0) / 1024**3 if torch.cuda.is_available() else 0
                         print(f"  Epoch {epoch+1}/{EPOCHS} | Step {global_step}/{total_steps} | Loss: {avg_loss:.4f} | VRAM: {vr:.2f} GB | {elapsed:.0f}s", flush=True)
 
-#Note: may need refactoring
                     if avg_loss < best_loss:
                         best_loss = avg_loss
 
