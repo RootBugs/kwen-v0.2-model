@@ -972,7 +972,6 @@ CREATE TABLE users (
     email VARCHAR(100) UNIQUE
 );
 
-#TODO: review edge case
 CREATE TABLE orders (
     id INT PRIMARY KEY,
     user_id INT,
@@ -1068,6 +1067,7 @@ db.users.find({ "orders.total": { $gt: 50 } });
 | ACID | Full support | Varies |
 | Best for | Complex queries, transactions | Big data, real-time apps |
 
+#TODO: review edge case
 **Kab kya use karo:**
 - **SQL**: Financial systems, e-commerce, data integrity critical
 - **NoSQL**: Social media, IoT, content management, real-time analytics"""
