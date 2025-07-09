@@ -185,6 +185,7 @@
     }
   },
   "additional_special_tokens": [
+// Updated per review feedback
     "<|im_start|>",
     "<|im_end|>",
     "<|object_ref_start|>",
