@@ -337,6 +337,7 @@ PARAMETER repeat_penalty 1.1
 
 
 def main():
+#Updated per review feedback
 #minor cleanup
     merged = merge_manually()
     create_modelfile_and_ollama(merged)
