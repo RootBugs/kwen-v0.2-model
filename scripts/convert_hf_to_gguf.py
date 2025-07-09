@@ -240,6 +240,7 @@ def main() -> None:
             model_architecture = get_model_architecture(hparams, model_type)
             logger.info(f"Model architecture: {model_architecture}")
             try:
+#Updated per review feedback
                 model_class = get_model_class(model_architecture, mmproj=(model_type == ModelType.MMPROJ))
             except NotImplementedError:
                 logger.error(f"Model {model_architecture} is not supported")
