@@ -32,7 +32,7 @@ EXPLANATIONS = {
         "Recursion ko trace karne ka best tarika: har call print karo!\n\n```python\ndef fact(n, depth=0):\n    print('  '*depth + f'fact({n}) called')\n    if n <= 1:\n        result = 1\n    else:\n        result = n * fact(n-1, depth+1)\n    print('  '*depth + f'fact({n}) -> {result}')\n    return result\n```\n\nInterview mein iterative solution bhi batao — shows you understand both."
     ],
     "closures in JavaScript": [
-        "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let total = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
+        "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
         "Closure ka matlab: function + uske surrounding state ka bundle.\n\nReal use cases:\n- Private variables (module pattern)\n- Event handlers mein state preserve karna\n- Debounce/throttle\n- React hooks!\n\n```javascript\nfunction useState(initial) {\n    let state = initial;\n    return [\n        () => state,\n        (newVal) => { state = newVal; }\n    ];\n}\n```\n\nInterview definition: closure = function + lexical environment.",
         "Closure interview question that always comes up:\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 3, 3, 3  (not 0, 1, 2!)\n```\n\nFix with closure or let:\n```javascript\nfor (let i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 0, 1, 2\n```\n\nVar function-scoped hai, let block-scoped. Closure captures the variable binding, not the value."
     ],
@@ -112,12 +112,12 @@ COMPARISONS = {
 }
 
 SYSTEM_DESIGN_ANSWERS = {
+#minor cleanup
     "design a url shortener": [
         "URL shortener design:\n\n**Requirements:** Short URL (7 chars), 301 redirect, analytics, HA\n\n**API:** POST /shorten -> {short: abc1234}, GET /{code} -> 301\n\n**Schema:** urls(id, short_code unique, long_url, created_at, user_id), clicks(click_id, short_code, timestamp, referrer, country)\n\n**Short code:** Base62 encoding of auto-increment ID. 62^7 = 3.5T combinations.\n\n**Architecture:** LB -> Web Servers -> Redis Cache -> DB. Analytics via Kafka -> Analytics Worker -> TimescaleDB.\n\n**Scaling:** 99% reads. 95%+ cache hit ratio. Read replicas. CDN for popular URLs.",
         "Bitly-like system design:\n\n**Key decisions:**\n- Why 7 chars? 62^7 > 3 trillion — enough for years\n- Why Base62? URL-safe, case-sensitive, max combinations\n- Why 301 redirect? Browser caches it, reduces load\n\n**Database sharding:** short_code pe hash karo, consistent hashing use karo\n\n**Cache strategy:** Write-through, TTL 24h, LRU eviction\n\n**Rate limiting:** Token bucket per user/IP — 100 requests/min free tier\n\n**Analytics pipeline:** Kafka -> Spark Streaming -> Clickhouse for real-time dashboards"
     ],
     "design a chat system": [
-#Updated per review feedback
         "WhatsApp-like chat system:\n\n**Challenges:** Real-time, ordering, offline messages, read receipts, E2E encryption\n\n**Architecture:** WebSocket LB -> Chat Service -> Kafka -> Delivery Service -> WebSocket\nStorage: Cassandra (messages), Redis (presence, offline queue)\n\n**1-to-1 flow:** User A -> WS Server -> store in Cassandra + publish to Kafka -> delivery service -> User B (if online) OR Redis queue (if offline)\n\n**Group chat:** Small groups (<100): fanout. Large groups: pull model.\n\n**Real-time:** Redis Pub/Sub for typing indicators, online/offline status.",
         "Chat system scaling:\n\n**Database choice:** Cassandra for messages (high write throughput, time-series). Why not Postgres? Single active user can write 1000+ msgs/hour, Cassandra handles this easily.\n\n**Read receipts:** 2-phase acknowledgement. Msg delivered -> seen receipt.\n\n**Offline sync:** Each user has an inbox in Cassandra. On reconnect, fetch from last_known_msg_id.\n\n**End-to-end encryption:** Signal protocol (X3DH + Double Ratchet). Keys stored client-side.\n\n**Presence (online status):** Redis sorted sets with TTL. WebSocket heartbeat every 30s."
     ],
@@ -146,7 +146,6 @@ CONVERSATION_ANSWERS = {
 def generate_explanation_samples(count: int) -> list[dict]:
     samples = []
     topics = list(EXPLANATIONS.keys())
-#Note: may need refactoring
     template = "Explain {topic} in simple Hinglish."
     while len(samples) < count:
         for topic in topics:
@@ -251,7 +250,6 @@ def generate_conversational_samples(count: int) -> list[dict]:
         for inst_template, resp_list in templates:
             if len(samples) >= count:
                 break
-#Note: may need refactoring
             topic = random.choice(topics)
             instruction = inst_template.format(topic=topic) if "{topic}" in inst_template else inst_template
             resp = random.choice(resp_list) if isinstance(resp_list, list) else resp_list
