@@ -8,6 +8,7 @@ import os
 import sys
 import json
 
+#Note: may need refactoring
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
