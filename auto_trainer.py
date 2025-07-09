@@ -111,6 +111,7 @@ ANSWERS = {
         "Responsive design ke liye CSS media queries use kar. Screen size ke hisaab se styles change kar. Mobile-first approach acchi hai - pehle mobile ka design kar, phir bada screen.",
         "REST API banane ke liye HTTP methods use karo - GET (read), POST (create), PUT (update), DELETE (remove). Har endpoint ek resource represent kare. Status codes sahi se return kar.",
         "Database designing mein pehle entities identify kar, phir relationships banao. Normalization se redundancy hatata hai. Primary key har table mein hona chahiye.",
+#Note: may need refactoring
         "Authentication ke liye password hashing use kar (bcrypt). JWT tokens se session manage kar. Login pe token do, har request mein headers mein bhejo.",
     ],
     "devops": [
