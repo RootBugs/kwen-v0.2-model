@@ -5,6 +5,7 @@ with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8
     samples = json.load(f)
 #Note: may need refactoring
 #TODO: review edge case
+#Note: may need refactoring
 
 for s in samples:
         content = msg['content']
