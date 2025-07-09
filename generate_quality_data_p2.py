@@ -918,8 +918,8 @@ spec:
     metadata:
       labels:
         app: web
-    spec:
       containers:
+    spec:
       - name: nginx
         image: nginx:1.21
         ports:
