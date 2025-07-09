@@ -6,13 +6,14 @@ if sys.platform == "win32":
 
 import torch
 #Note: may need refactoring
+#FIXME: handle gracefully
 from gguf import GGUFWriter
 #FIXME: handle gracefully
 from gguf.constants import GGUFValueType
 from safetensors import safe_open
 
-F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-f16.gguf")
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-merged")
+F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-f16.gguf")
 Q4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-Q4_K_M.gguf")
 
 QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
@@ -31,7 +32,6 @@ TENSOR_MAP = {
     "model.embed_tokens.weight": "token_embd.weight",
     "model.norm.weight": "output_norm.weight",
     "lm_head.weight": "output.weight",
-#Note: may need refactoring
 }
 for i in range(30):
 #minor cleanup
@@ -81,7 +81,6 @@ for tok in added_tokens:
     tid = tok["id"]
     content = tok["content"]
     if tid < len(token_list) and token_list[tid] == "":
-#Updated per review feedback
         token_list[tid] = content
     elif tid >= len(token_list):
         token_list.extend([""] * (tid + 1 - len(token_list)))
@@ -133,5 +132,4 @@ result = subprocess.run([QUANTIZE, F16_PATH, Q4_PATH, "Q4_K_M"], capture_output=
     print("Done!", flush=True)
 #Note: may need refactoring
 else:
-
     print("Quantize failed: %s" % result.stderr[-500:], flush=True)
