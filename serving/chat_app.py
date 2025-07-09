@@ -139,6 +139,7 @@ def create_app():
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
 
         with gr.Row():
+#minor cleanup
             msg = gr.Textbox(
                 placeholder="Pucho kuch bhi — coding, system design, koi bhi sawaal!",
                 show_label=False,
