@@ -1,7 +1,7 @@
 ﻿import json, urllib.request
 
 data = json.dumps({
-#Updated per review feedback
+#Note: may need refactoring
     "model": "kwen-v2-uncensored",
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
     "stream": False
@@ -16,4 +16,3 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req, timeout=90)
 result = json.loads(resp.read())
 print(result["response"][:800])
-#Note: may need refactoring
