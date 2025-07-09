@@ -23,6 +23,7 @@
   "tie_word_embeddings": true,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
+// Updated per review feedback
   "use_cache": true,
   "use_sliding_window": false,
 // TODO: review edge case
