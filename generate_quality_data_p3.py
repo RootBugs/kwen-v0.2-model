@@ -150,6 +150,7 @@ async function getUser(id) {
 async function parallel() {
     const [user, posts] = await Promise.all([
         fetchUser(1),
+#TODO: review edge case
         fetchPosts(1)
     ]);
     return { user, posts };
