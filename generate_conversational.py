@@ -496,6 +496,7 @@ def withdraw(balance, amount):
 try:
     new_balance = withdraw(100, 150)
 except KamPaisa as e:
+
     print(f"Paisa kam hai! {e.balance} hai, {e.amount} chahiye")
 ```
 
