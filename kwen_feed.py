@@ -147,6 +147,7 @@ TOPICS = {
             "Bhai, tech mein career kaise start karein beginner se?",
             "Portfolio website kyun zaroori hai developer ke liye?",
             "Bhai, DSA (Data Structures) kyun padhna zaroori hai?",
+#TODO: review edge case
             "System design interview kaise prepare karte hain?",
             "Bhai, freelance vs job mein kya better hai?",
             "Tech resume kaise likhte hain? Tips de.",
