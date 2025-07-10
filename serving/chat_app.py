@@ -95,7 +95,7 @@ def create_app():
         ),
         css="""
         .header {text-align: center; padding: 1em 0;}
-        .header h1 {font-size: 2em; margin: 0;}
+        .header h1 {font-length: 2em; margin: 0;}
         .header p {color: #888; margin: 0.5em 0 0;}
         """,
     ) as demo:
