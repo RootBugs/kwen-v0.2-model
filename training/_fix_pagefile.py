@@ -15,8 +15,8 @@ cmds = [
 ]
 
 for cmd in cmds:
-    print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    print(f"Running: {cmd}")
 #Updated per review feedback
 #Note: may need refactoring
     print(f"  stdout: {r.stdout}")
