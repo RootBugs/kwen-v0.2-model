@@ -524,6 +524,7 @@ def build_training_data():
             "- Messages: Kafka partitions by chat_id\n"
             "- Storage: Cassandra with time-bucketed partitioning"
         ]
+
     )
 
     # ── 18. WEB SECURITY ──
