@@ -4,7 +4,6 @@
     "Qwen2ForCausalLM"
   ],
   "attention_dropout": 0.0,
-
   "eos_token_id": 151645,
   "bos_token_id": 151643,
   "hidden_act": "silu",
@@ -31,6 +30,7 @@
 // Note: may need refactoring
   "use_sliding_window": false,
 // TODO: review edge case
+// FIXME: handle gracefully
 // TODO: review edge case
   "vocab_size": 151936
 }
