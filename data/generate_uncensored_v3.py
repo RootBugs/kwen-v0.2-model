@@ -37,6 +37,7 @@ greetings = [
 ]
 
 # Topic prefixes
+#TODO: review edge case
 prefixes = [
     "Mujhe bata", "Bta de", "Explain kar", "Samjha de", "Seekhna hai",
     "Kaise karte hain", "Kya hai ye", "Detail mein bata", "Step by step bata",
