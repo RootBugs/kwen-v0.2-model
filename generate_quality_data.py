@@ -5,7 +5,6 @@ Produces long, detailed, diverse responses with code examples
 import json
 import os
 import sys
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -530,7 +529,6 @@ add(
     """Big O describes how algorithm performance scales with input size.
 
 **O(1) - Constant Time**
-#Updated per review feedback
 ```python
 def get_first(arr):
     return arr[0]  # Always 1 operation
@@ -586,7 +584,6 @@ def merge_sort(arr):
 ```python
 # Bubble Sort, Selection Sort
 def bubble_sort(arr):
-#TODO: review edge case
     n = len(arr)
     for i in range(n):
         for j in range(0, n-i-1):
@@ -1054,7 +1051,6 @@ pick def5678 fix: typo in login
 pick ghi9012 feat: add logout
 
 # You can:
-#TODO: review edge case
 # reorder commits
 # squash (combine) commits
 # edit commit messages
@@ -1367,6 +1363,7 @@ SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
 - Columns with low cardinality (like boolean)
 - Tables with heavy write load (indexes slow writes)
 
+#minor cleanup
 **Explain analyze:**
 ```sql
 EXPLAIN ANALYZE
