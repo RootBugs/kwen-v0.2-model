@@ -84,6 +84,7 @@ try:
     print('LoRA applied', flush=True)
 
     print('Step 10: Setting up trainer...', flush=True)
+#FIXME: handle gracefully
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=1,
