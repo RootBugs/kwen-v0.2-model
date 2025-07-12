@@ -173,9 +173,9 @@ HTML_TEMPLATE = """
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.3); }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .state { background: #0f0f23; border-radius: 8px; padding: 12px; margin-top: 12px; 
+        .status { background: #0f0f23; border-radius: 8px; padding: 12px; margin-top: 12px; 
                   font-family: monospace; font-size: 0.9rem; max-height: 200px; overflow-y: auto; }
-        .state-item { padding: 4px 0; border-bottom: 1px solid #222; }
+        .status-item { padding: 4px 0; border-bottom: 1px solid #222; }
         .status-ok { color: #10b981; }
         .status-err { color: #ef4444; }
         .status-info { color: #667eea; }
@@ -234,14 +234,14 @@ HTML_TEMPLATE = """
     
     <script>
         async function generateData() {
-            const total = document.getElementById('sampleCount').value;
+            const count = document.getElementById('sampleCount').value;
             const status = document.getElementById('genStatus');
             status.innerHTML = '<span class="status-info">Generating...</span>';
             
             const res = await fetch('/api/generate', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({total: parseInt(count)})
+                body: JSON.stringify({count: parseInt(count)})
             });
             const data = await res.json();
             status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
