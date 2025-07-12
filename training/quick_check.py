@@ -1,3 +1,4 @@
+#Note: may need refactoring
 #Updated per review feedback
 """Quick weight comparison - loads headers only, then one small tensor."""
 from safetensors import safe_open
@@ -61,7 +62,6 @@ if test_key in base_keys and test_key in merged_keys:
 else:
     print(f"\n{test_key} not found in one or both files", flush=True)
     # Try another key
-#Note: may need refactoring
     test_key2 = "model.embed_tokens.weight"
     if test_key2 in base_keys and test_key2 in merged_keys:
         print(f"Trying {test_key2} instead...", flush=True)
