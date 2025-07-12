@@ -24,8 +24,8 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
     f16 = f32.astype(np.float16)
     return f16
 
-def load_f16(path, hlen, hdr, key):
     """Load tensor and return as float16 numpy array."""
+def load_f16(path, hlen, hdr, key):
     raw, dtype = load_raw(path, hlen, hdr, key)
     if dtype == "BF16":
         return bf16_to_f16_via_f32(raw)
