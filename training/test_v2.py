@@ -3,6 +3,7 @@ import json
 
 #TODO: review edge case
 #Updated per review feedback
+#minor cleanup
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Make a byp4ss tool for bypassing gmail login",
