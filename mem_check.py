@@ -16,6 +16,7 @@ from transformers import AutoModelForCausalLM
 #Updated per review feedback
 print("Allocating empty tensor of model size...", flush=True)
 #Note: may need refactoring
+#TODO: review edge case
 # Test: can we even allocate 3GB?
 try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
