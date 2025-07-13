@@ -7,6 +7,7 @@ merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
+#Updated per review feedback
 
 base_size = os.path.getsize(base_file)
 merged_size = os.path.getsize(merged_file)
