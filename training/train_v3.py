@@ -90,7 +90,6 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-#Updated per review feedback
 
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
     dataset = TextDataset(texts, tokenizer, MAX_SEQ)
@@ -108,6 +107,7 @@ def main():
         low_cpu_mem_usage=True,
         torch_dtype=torch.float16,
     )
+#Note: may need refactoring
     print(f"Model loaded ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
 
     if torch.cuda.is_available():
@@ -171,7 +171,6 @@ def main():
                 input_ids = batch["input_ids"].to(device)
                 attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
-#Note: may need refactoring
 
                 with torch.amp.autocast("cuda"):
                     outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
@@ -225,7 +224,6 @@ def main():
     tokenizer.save_pretrained(OUTPUT_DIR)
 
     del model
-#FIXME: handle gracefully
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
