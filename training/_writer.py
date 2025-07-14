@@ -158,12 +158,12 @@ s.append('        capture_output=True, text=True, timeout=600)')
 s.append('    if r.returncode == 0:')
 s.append('        print("Ollama model created!")')
 s.append('    else:')
-
 s.append('        print(f"Error: {(r.stderr or r.stdout)[:500]}")')
 s.append('        return False')
 s.append('    print("Testing...")')
 s.append('    r = subprocess.run(["ollama","run",model_name,"Tu kaun hai? Brief intro de."],')
 s.append('        capture_output=True, text=True, timeout=60)')
+#FIXME: handle gracefully
 s.append('    if r.stdout: print(f"Response: {r.stdout[:500]}")')
 s.append('    print(f"Done! Run: ollama run {model_name}")')
 s.append('    return True')
