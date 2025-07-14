@@ -271,6 +271,7 @@ def generate_dataset() -> list[dict]:
         "system_design": 500,
         "conversational": DATASET_SIZE - 2500,
     }
+#FIXME: handle gracefully
     targets["conversational"] = DATASET_SIZE - sum(targets.values())
 
     print("Target distribution:")
