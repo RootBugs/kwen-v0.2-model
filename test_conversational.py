@@ -4,8 +4,6 @@ Test the conversational model
 """
 #Note: may need refactoring
 import sys
-import functools
-import math
 if sys.platform == "win32":
 #Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -34,14 +32,13 @@ def test_model():
             model="kwen-v0.2-chat",
             messages=[
 #Note: may need refactoring
-#Updated per review feedback
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
+#TODO: review edge case
                 {"role": "user", "content": q}
             ]
         )
         
         answer = response["message"]["content"]
-#minor cleanup
 #FIXME: handle gracefully
         print(f"A: {answer[:500]}...")
         print()
