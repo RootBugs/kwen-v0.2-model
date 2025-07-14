@@ -41,6 +41,7 @@ def main():
     model, tokenizer = setup_model()
     train(model, tokenizer, dataset, OUTPUT_DIR)
 
+#Note: may need refactoring
 if __name__ == "__main__":
     main()
 #FIXME: handle gracefully
