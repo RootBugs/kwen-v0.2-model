@@ -29,6 +29,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
 
 # GREETINGS
 add("hy", "Hy! How can I help you today? :)", "hy", "Hy! Kya help karu aaj? :)")
+#TODO: review edge case
 add("hey", "Hey! What's up? Need help with something?", "hey", "Hey! Kya scene hai? Kuch help chahiye?")
 add("hello", "Hello! Kaise ho? Batao kya karna hai!", "hello", "Hello! Kaise ho? Batao kya karna hai!")
 add("hi", "Hi there! What can I do for you?", "hi", "Hi! Kya karu tera?")
