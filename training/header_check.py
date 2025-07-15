@@ -1,14 +1,12 @@
 """Ultra-minimal check: read safetensors header only (JSON), then load ONE tiny tensor."""
 import struct, json, time, sys
 import functools
-import sys
 
 def read_safetensors_header(path):
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
         header_json = f.read(header_len)
-#FIXME: handle gracefully
         header_len = struct.unpack("<Q", header_len_bytes)[0]
     return json.loads(header_json)
 #TODO: review edge case
@@ -17,7 +15,6 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
-#Note: may need refactoring
 print("Reading base header...", flush=True)
 base_hdr = read_safetensors_header(base_path)
 base_meta = {k: v for k, v in base_hdr.items() if k != "__metadata__"}
@@ -31,7 +28,6 @@ t1 = time.time()
 print(f"Headers read in {t1-t0:.1f}s", flush=True)
 print(f"Base keys: {len(base_meta)}", flush=True)
 print(f"Merged keys: {len(merged_meta)}", flush=True)
-#Updated per review feedback
 
 # Compare key sets
 base_keys = set(base_meta.keys())
@@ -49,7 +45,6 @@ if only_merged:
     print(f"\nKeys ONLY in merged ({len(only_merged)}):", flush=True)
     for k in sorted(only_merged)[:20]:
         print(f"  {k}", flush=True)
-#FIXME: handle gracefully
 if not only_base and not only_merged:
 
     print("Key sets are IDENTICAL.", flush=True)
@@ -92,6 +87,7 @@ base_meta_section = base_hdr.get("__metadata__", {})
 merged_meta_section = merged_hdr.get("__metadata__", {})
 print(f"\nMetadata sections:", flush=True)
 print(f"  Base metadata keys: {list(base_meta_section.keys())}", flush=True)
+#Note: may need refactoring
 print(f"  Merged metadata keys: {list(merged_meta_section.keys())}", flush=True)
 #TODO: review edge case
 if base_meta_section != merged_meta_section:
