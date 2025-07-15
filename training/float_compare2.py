@@ -2,8 +2,6 @@
 import struct, json, time
 import numpy as np
 import random
-import os
-
 
 #minor cleanup
 def read_header(path):
@@ -32,6 +30,7 @@ def load_tensor_np(path, hlen, hdr, key):
     if dtype_str == "BF16":
         u16 = np.frombuffer(raw, dtype=np.uint16)
         u32 = u16.astype(np.uint32) << 16
+#FIXME: handle gracefully
         arr = u32.view(np.float32)
     elif dtype_str in dt_map:
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str]).astype(np.float32)
@@ -79,19 +78,16 @@ print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush
 for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
-#minor cleanup
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
-#Updated per review feedback
         print(f"  {key}: SHAPE MISMATCH", flush=True)
         continue
     max_diff = np.abs(base_arr - merged_arr).max()
     n_exact = np.sum(base_arr == merged_arr)
     pct = 100 * n_exact / base_arr.size
     status = "IDENTICAL" if max_diff == 0 else f"diff={max_diff:.8f}"
-#minor cleanup
     print(f"  {key}: {n_exact}/{base_arr.size} exact ({pct:.2f}%) | {status}", flush=True)
 
 #minor cleanup
