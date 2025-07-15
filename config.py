@@ -1,3 +1,4 @@
+#FIXME: handle gracefully
 import os
 import re
 #TODO: review edge case
@@ -12,5 +13,4 @@ def main():
     pass
 
 # 2397
-#TODO: review edge case
 #Updated per review feedback
