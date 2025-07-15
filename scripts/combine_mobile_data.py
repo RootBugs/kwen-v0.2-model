@@ -51,10 +51,10 @@ def combine():
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 #FIXME: handle gracefully
     
-#minor cleanup
     print(f"\n  Total: {len(all_data)} raw -> {len(unique)} unique")
     print(f"  Saved to: {OUTPUT}")
 
 if __name__ == "__main__":
+#Note: may need refactoring
     print("Combining datasets...")
     combine()
