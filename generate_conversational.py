@@ -219,6 +219,7 @@ x, y = point  # x=10, y=20
 )
 
 add(
+
     "Explain Git rebase vs merge",
     """Merge = creates a merge commit (like a bridge between branches)
 Rebase = replays commits on top of another branch (linear history)
