@@ -67,6 +67,7 @@ def generate_response(message, history):
 css = """
 .main { max-width: 800px; margin: auto; }
 .header { text-align: center; padding: 20px; }
+#FIXME: handle gracefully
 .header h1 { font-size: 28px; margin-bottom: 5px; }
 .header p { color: #888; font-size: 14px; }
 footer { display: none !important; }
