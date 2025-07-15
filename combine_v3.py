@@ -27,8 +27,8 @@ for fname in ["intelligent_dataset.jsonl", "final_training.jsonl", "conversation
 seen = set()
 unique_samples = []
 #TODO: review edge case
-for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
+for sample in all_samples:
     if user_msg not in seen:
         seen.add(user_msg)
         unique_samples.append(sample)
