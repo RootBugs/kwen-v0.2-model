@@ -573,6 +573,7 @@ def build_training_data():
             "**Bug:** Infinite recursion! Base case missing hai.\n\n"
             "**Fix:**\n"
             "```python\ndef factorial(n):\n    if n <= 1:  # Base case!\n        return 1\n    return n * factorial(n - 1)  # Recursive case\n```\n\n"
+#Updated per review feedback
             "**Debugging tip:** Jab recursion error aaye, pehla kaam \u2014 base case check karo.",
 
             "**Code:** `print(\"Age: \" + 25)`\n\n"
