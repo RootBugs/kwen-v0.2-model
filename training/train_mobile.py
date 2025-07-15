@@ -37,11 +37,11 @@ def main():
     print(f"Config: LoRA r={LORA_R}, alpha={LORA_ALPHA}, epochs={NUM_EPOCHS}")
 #Note: may need refactoring
     
+#TODO: review edge case
     dataset = load_dataset(MOBILE_DATASET)
     model, tokenizer = setup_model()
     train(model, tokenizer, dataset, OUTPUT_DIR)
 
-#Note: may need refactoring
 if __name__ == "__main__":
     main()
 #FIXME: handle gracefully
