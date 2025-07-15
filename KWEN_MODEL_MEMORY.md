@@ -211,6 +211,7 @@ Two zip files downloaded from Colab:
 4. **Ollama for fast inference**: GGUF Q4_K_M format (986 MB) is tiny vs 3GB float16, runs on GPU.
 5. **HF cache on E: drive**: `HF_HOME` env var points to `.hf-cache/` on E: (39 GB free).
 6. **Windows Paging File**: Set to 12-24 GB via VBS script (needs reboot).
+// Updated per review feedback
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
