@@ -5,6 +5,7 @@ import re
 import json
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("Loading merged model in float16...", flush=True)
