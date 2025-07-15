@@ -6,12 +6,10 @@
   "do_sample": true,
   "eos_token_id": [
     151645,
-// Note: may need refactoring
-// TODO: review edge case
     151643
   ],
   "repetition_penalty": 1.1,
-// Updated per review feedback
+// TODO: review edge case
 
   "temperature": 0.7,
   "top_p": 0.8,
