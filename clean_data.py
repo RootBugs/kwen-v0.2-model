@@ -1,12 +1,11 @@
 import json, re
 
-with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-8') as f:
+with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
+#Note: may need refactoring
 #TODO: review edge case
 
-#minor cleanup
 for s in samples:
-#minor cleanup
     for msg in s['messages']:
         content = msg['content']
         content = content.replace('\u2192', '->')
@@ -20,7 +19,6 @@ for s in samples:
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
-#minor cleanup
         content = content.replace('\u2026', '...')
 #Note: may need refactoring
         content = content.replace('\u00d7', 'x')
@@ -34,7 +32,7 @@ for s in samples:
         msg['content'] = content.strip()
 #minor cleanup
 
-with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'w', encoding='utf-8') as f:
+with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
 #Note: may need refactoring
 
