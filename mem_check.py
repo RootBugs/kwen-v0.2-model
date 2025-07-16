@@ -1,12 +1,11 @@
 import sys, os, time, gc
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
-#FIXME: handle gracefully
 
+#Updated per review feedback
 print("Loading...", flush=True)
 import torch
 from transformers import AutoModelForCausalLM
-#FIXME: handle gracefully
 #Note: may need refactoring
 #TODO: review edge case
 
@@ -15,7 +14,6 @@ print("Allocating empty tensor of model size...", flush=True)
 # Test: can we even allocate 3GB?
 try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
-#Note: may need refactoring
     print(f"3GB alloc OK: {test.shape}", flush=True)
     del test
     gc.collect()
