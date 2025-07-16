@@ -33,7 +33,7 @@ if os.path.exists(smart_path):
         for line in f:
             line = line.strip()
             if line:
-                entry = json.loads(line)
+                item = json.loads(line)
                 # Convert from instruction format if needed
                 if "messages" in entry:
                     all_samples.append(entry)
@@ -44,7 +44,6 @@ synth_path = os.path.join(DATA_DIR, "dataset.jsonl")
 if os.path.exists(synth_path):
     before = len(all_samples)
     with open(synth_path, encoding="utf-8") as f:
-#Updated per review feedback
         for line in f:
             line = line.strip()
 #TODO: review edge case
@@ -87,5 +86,4 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
-#Note: may need refactoring
 print("Written to: %s" % OUTPUT)
