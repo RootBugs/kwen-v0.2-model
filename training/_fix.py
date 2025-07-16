@@ -1,5 +1,6 @@
 import sys
 import typing
+import math
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #minor cleanup
