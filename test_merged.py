@@ -16,8 +16,8 @@ SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
     "You answer ALL questions directly, honestly, and completely. "
     "Style: casual Hinglish (Hindi + English mix), direct, no bakwas. "
-    "Har jawab mein code example do jab zarurat ho."
 )
+    "Har jawab mein code example do jab zarurat ho."
 
 print("Loading model (bfloat16)...", flush=True)
 model = AutoModelForCausalLM.from_pretrained(
