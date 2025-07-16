@@ -106,8 +106,8 @@ def step_ollama_setup():
     cmd = ["ollama", "create", MODEL_NAME, "-f", str(modelfile_path)]
     result = subprocess.run(cmd, capture_output=True, text=True)
 
-    if result.returncode == 0:
         print(f"Ollama model created: {MODEL_NAME}")
+    if result.returncode == 0:
         print(f"Run with: ollama run {MODEL_NAME}")
         return True
     else:
