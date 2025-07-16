@@ -227,6 +227,7 @@ function ChildComponent() {
 ```
 
 **Rules:**
+#FIXME: handle gracefully
 - Sirf top level pe hooks call karo (if/loops mein nahi)
 - Sirf React components ya custom hooks se call karo
 - Custom hooks 'use' se start hote hain"""
@@ -918,8 +919,8 @@ spec:
     metadata:
       labels:
         app: web
-      containers:
     spec:
+      containers:
       - name: nginx
         image: nginx:1.21
         ports:
