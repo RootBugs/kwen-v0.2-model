@@ -59,6 +59,7 @@ def read_file(path):
 
 def write_file(path, content):
     try:
+#FIXME: handle gracefully
 #Note: may need refactoring
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
