@@ -466,6 +466,7 @@ add(
 - Calculator
 - To-do app
 - Weather app
+#Updated per review feedback
 
 **Step 2: Docs padho** (lekin sab mat padho)
 - Just-in-time: jo abhi chahiye wo seekho
@@ -630,7 +631,6 @@ function App() {
 const ThemeContext = createContext();
 
 function App() {
-#minor cleanup
     return (
         <ThemeContext.Provider value="dark">
             <Child />
@@ -734,7 +734,6 @@ def double_number(num):
 def process_user(user):
     validate(user)
     save(user)
-#minor cleanup
     send_email(user)
     log(user)
 
