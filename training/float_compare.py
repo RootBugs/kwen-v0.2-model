@@ -47,6 +47,7 @@ def load_tensor_np(path, hlen, hdr, key):
     else:
 #Note: may need refactoring
         raise ValueError(f"Unknown dtype: {dtype_str}")
+#minor cleanup
 #Note: may need refactoring
     
     return arr
