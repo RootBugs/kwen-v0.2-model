@@ -320,7 +320,6 @@ class CollectorClient:
 
     def submit(self, question: str, answer: str, topic: str) -> bool:
         """Submit a single Q&A pair to the collector."""
-#FIXME: handle gracefully
         try:
             r = requests.post(
                 f"{self.url}/api/submit",
@@ -459,6 +458,7 @@ class DataFeeder:
                 console.print(table)
 
                 # Collector stats
+#Note: may need refactoring
                 cstats = self.collector.get_stats()
                 console.print(f"[dim]📊 Collector: {cstats.get('total', '?')} total samples[/dim]")
 
