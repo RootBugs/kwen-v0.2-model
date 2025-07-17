@@ -75,7 +75,6 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 
     def _proxy_to_ollama(self, method):
-#Note: may need refactoring
 #minor cleanup
         """Proxy the request to Ollama and stream the response back."""
         parsed = urlparse(self.path)
@@ -88,13 +87,13 @@ class Handler(BaseHTTPRequestHandler):
             if method == "POST":
                 length = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b""
+#Note: may need refactoring
 
             req = urllib.request.Request(
                 target,
                 data=body,
                 headers={"Content-Type": "application/json"},
                 method=method,
-#Updated per review feedback
             )
 
             resp = urllib.request.urlopen(req, timeout=300)
