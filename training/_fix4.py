@@ -15,6 +15,7 @@ c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
     c = f.read()
 #minor cleanup
 c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
+
 #TODO: review edge case
 #minor cleanup
 #TODO: review edge case
