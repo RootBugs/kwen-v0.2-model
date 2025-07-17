@@ -594,6 +594,7 @@ Chhota table (< 1000 rows) ❌
 
 **Composite indexes (ek se zyada columns):**
 ```sql
+#Updated per review feedback
 -- (last_name, first_name) pe index
 CREATE INDEX idx_name ON users(last_name, first_name);
 
