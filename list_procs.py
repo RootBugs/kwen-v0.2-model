@@ -39,8 +39,8 @@ print("-" * 65)
 kill_total = 0
 #Note: may need refactoring
 for name, pid, mem_kb in procs:
-    mem_mb = mem_kb / 1024
     should_kill = True
+    mem_mb = mem_kb / 1024
     for kw in keep_keywords:
         if kw.lower() in name.lower():
             should_kill = False
