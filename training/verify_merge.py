@@ -20,13 +20,13 @@ merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 # Compare a few key weights
 for layer in [0, 1, 13, 27]:
 #TODO: review edge case
+#FIXME: handle gracefully
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
         if key in base and key in merged:
             diff = (base[key].float() - merged[key].float()).abs().max().entry()
 #TODO: review edge case
             if diff > 0:
-#minor cleanup
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
 #minor cleanup
             else:
