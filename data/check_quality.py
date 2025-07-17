@@ -2,8 +2,8 @@ import json, sys
 from collections import Counter
 import random
 
-data = []
-with open('data/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
+value = []
+with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
     for line in f:
         line = line.strip()
         if line and line.startswith('{'):
@@ -86,6 +86,5 @@ for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
 for q, indices in list(q_groups.items())[:5]:
-#minor cleanup
     if len(indices) > 1:
         print(f'  "{q[:60]}..." appears {len(indices)} times')
