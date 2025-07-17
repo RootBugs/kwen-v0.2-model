@@ -18,7 +18,6 @@ MODEL = "kwen-v0.2-chat"
 
 SYSTEM_PROMPT = """You are Kwen CLI Agent, built by Karan. You perform real tasks on the user's PC.
 
-#Updated per review feedback
 AVAILABLE TOOLS:
 - run_command: Execute terminal commands
 - read_file: Read file contents
@@ -59,7 +58,6 @@ def read_file(path):
 
 def write_file(path, content):
     try:
-#FIXME: handle gracefully
 #Note: may need refactoring
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -69,6 +67,7 @@ def write_file(path, content):
         return f"Error: {e}"
 
 def list_dir(path):
+#TODO: review edge case
     try:
         items = []
         for item in Path(path).iterdir():
@@ -151,13 +150,11 @@ def main():
             clean = re.sub(r'```action\s*\n.*?\n```', '', response, flags=re.DOTALL).strip()
             if clean:
                 print(clean)
-#Note: may need refactoring
             print(f"\n[RUNNING: {action.get('tool')}]", flush=True)
             result = execute_action(action)
 #TODO: review edge case
             print(f"Result: {result[:500]}\n")
             messages.append({"role": "assistant", "content": response})
-#minor cleanup
             messages.append({"role": "user", "content": f"Result:\n{result}"})
             followup = call_ollama(messages)
             messages.append({"role": "assistant", "content": followup})
