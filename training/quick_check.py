@@ -56,6 +56,7 @@ if test_key in base_keys and test_key in merged_keys:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
 else:
     print(f"\n{test_key} not found in one or both files", flush=True)
+
     # Try another key
     test_key2 = "model.embed_tokens.weight"
     if test_key2 in base_keys and test_key2 in merged_keys:
