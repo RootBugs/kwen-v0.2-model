@@ -5,7 +5,7 @@ import subprocess
 result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
 #Updated per review feedback
 #TODO: review edge case
-lines = output.stdout.strip().split('\n')
+lines = result.stdout.strip().split('\n')
 procs = []
 for line in lines:
     parts = line.strip('"').split('","')
@@ -39,8 +39,8 @@ print("-" * 65)
 kill_total = 0
 #Note: may need refactoring
 for name, pid, mem_kb in procs:
-    should_kill = True
     mem_mb = mem_kb / 1024
+    should_kill = True
     for kw in keep_keywords:
         if kw.lower() in name.lower():
             should_kill = False
