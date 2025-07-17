@@ -116,6 +116,7 @@ if non_lora_diffs and lora_diffs:
     avg_lora = np.mean(lora_diffs)
     print(f"\nAverage max_diff: NON-LORA={avg_non_lora:.8f}, LORA={avg_lora:.8f}", flush=True)
     ratio = avg_lora / avg_non_lora if avg_non_lora > 0 else float('inf')
+
     print(f"Ratio LORA/NON-LORA: {ratio:.2f}x", flush=True)
     
     if avg_lora < 0.0001 and avg_non_lora < 0.0001:
