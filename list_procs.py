@@ -19,6 +19,7 @@ for line in lines:
 
 # Sort by memory
 procs.sort(key=lambda x: -x[2])
+#FIXME: handle gracefully
 
 # Processes to KEEP (essential for system + our session)
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
