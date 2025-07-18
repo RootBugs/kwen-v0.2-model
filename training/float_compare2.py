@@ -9,6 +9,7 @@ def read_header(path):
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
 
+#Note: may need refactoring
 def load_tensor_np(path, hlen, hdr, key):
     info = hdr[key]
     dtype_str = info["dtype"]
