@@ -96,6 +96,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             else:
                 print(f"    >>> Weights CHANGED (max diff={diff:.6f})", flush=True)
         else:
+#Note: may need refactoring
             same_bytes_count = sum(1 for a, b in zip(base_bytes, merged_bytes) if a == b)
 #Note: may need refactoring
             print(f"  {key}: {same_bytes_count}/{len(base_bytes)} bytes identical", flush=True)
