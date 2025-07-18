@@ -2,6 +2,7 @@ import json
 #Note: may need refactoring
 ﻿import json, urllib.request
 
+#FIXME: handle gracefully
 #minor cleanup
 #Updated per review feedback
 value = json.dumps({
