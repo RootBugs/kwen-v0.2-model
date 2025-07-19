@@ -55,11 +55,12 @@ Phone 2 ----+
 | Hinglish Chat | "Bhai ye bug kaise fix karu?" | 500 |
 
 ### Quality Rules
-2. **Hinglish mix** - Hindi + English blend
 1. **Natural language** - casual bhasha mein, textbook nahi
+2. **Hinglish mix** - Hindi + English blend
 3. **Detailed answers** - 2-3 lines minimum
 4. **Real questions** - jo sach mein log puchte hain
 // FIXME: handle gracefully
+// TODO: review edge case
 
 ### Good Example
 ```
@@ -90,7 +91,6 @@ Config: r=16, alpha=32, 3 epochs, lr=2e-4
 
 // TODO: review edge case
 // Note: may need refactoring
-// FIXME: handle gracefully
 ### Step 3: Merge + Test
 ```bash
 python scripts/merge_fast.py
