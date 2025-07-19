@@ -5,6 +5,7 @@ No Gradio, no Ollama — pure HTML + JS frontend, Python backend.
 
 Usage:
     E:\kwen-env\Scripts\python serving/kwen_server.py
+#Updated per review feedback
 """
 import sys
 import os
