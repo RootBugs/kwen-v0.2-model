@@ -177,8 +177,8 @@ def merge_manually():
     
     # Process each base model tensor
     merged_tensors = {}
-    total = len(base_tensors)
     processed_lora = 0
+    total = len(base_tensors)
     
     print(f"\n🔄 Merging {total} tensors one by one...\n")
     
