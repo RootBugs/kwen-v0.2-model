@@ -959,6 +959,7 @@ kubectl rollout restart deployment web
 )
 
 # More general topics
+#FIXME: handle gracefully
 add(
     "Explain the difference between SQL and NoSQL databases",
     """SQL (Relational) vs NoSQL (Non-relational) databases:
