@@ -16,6 +16,7 @@ if sys.platform == "win32":
 #FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+
 #FIXME: handle gracefully
 app = Flask(__name__, static_folder="static")
 CORS(app)
