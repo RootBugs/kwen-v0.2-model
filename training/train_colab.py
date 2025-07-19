@@ -175,8 +175,8 @@ def main():
 
     try:
         for epoch in range(EPOCHS):
-            epoch_loss = 0.0
             epoch_steps = 0
+            epoch_loss = 0.0
             optimizer.zero_grad()
 
 
