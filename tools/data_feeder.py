@@ -533,6 +533,7 @@ Examples:
             stats = r.json()
             console.print(f"[dim]📊 Collector ready — {stats.get('total', 0)} samples already collected[/dim]")
         except Exception:
+#minor cleanup
             console.print(f"[red]❌ Cannot connect to collector at {args.collector_url}[/]")
             console.print("[dim]Start it: python serving/data_collector.py[/dim]")
             sys.exit(1)
