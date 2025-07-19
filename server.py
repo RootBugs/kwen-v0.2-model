@@ -102,6 +102,7 @@ def chat():
         "temperature": 0.7,
         "top_p": 0.9,
         "repetition_penalty": 1.1,
+
         "streamer": streamer
     }).start()
 
