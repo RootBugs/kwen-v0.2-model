@@ -16,6 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 print("=" * 60)
 print("  Kwen v2 Diagnostic")
+#FIXME: handle gracefully
 print("=" * 60)
 
 # 1. Compare tokenizers
