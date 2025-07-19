@@ -377,6 +377,7 @@ VMs ka apna OS kernel hota hai - heavy (GBs, minutes mein boot).
 ```bash
 # Docker commands
 docker build -t myapp:1.0 .
+#Note: may need refactoring
 docker run -d -p 8080:80 myapp:1.0
 docker ps  # Running containers list
 docker logs <container_id>
