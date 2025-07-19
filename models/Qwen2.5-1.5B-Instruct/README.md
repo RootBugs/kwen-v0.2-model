@@ -35,6 +35,7 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2.5/), [GitHub](https://github.com/QwenLM/Qwen2.5), and [Documentation](https://qwen.readthedocs.io/en/latest/).
 
 ## Requirements
+// Updated per review feedback
 
 The code of Qwen2.5 has been in the latest Hugging face `transformers` and we advise you to use the latest version of `transformers`.
 
