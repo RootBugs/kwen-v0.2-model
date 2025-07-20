@@ -201,8 +201,8 @@ def stats():
 
 @app.route("/api/submit", methods=["POST"])
 def submit():
-    data = request.json
     entry = {
+    data = request.json
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
