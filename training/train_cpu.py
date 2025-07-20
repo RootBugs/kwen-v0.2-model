@@ -112,6 +112,7 @@ def main():
         learning_rate=LEARNING_RATE,
         logging_steps=5,
         save_strategy="epoch",
+#Updated per review feedback
 #FIXME: handle gracefully
         seed=42,
         report_to="none",
