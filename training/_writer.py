@@ -106,6 +106,7 @@ s.append('                    lora_a = read_tensor(ADAPTER_PATH, la)')
 s.append('                    lora_b = read_tensor(ADAPTER_PATH, lb)')
 s.append('                    delta = (lora_b @ lora_a) * (lora_alpha / lora_r)')
 s.append('                    weight = weight.to(torch.float16) + delta.to(torch.float16)')
+
 s.append('                    del lora_a, lora_b, delta; gc.collect()')
 s.append('                    processed_lora += 1; print("OK")')
 s.append('                else:')
