@@ -178,6 +178,7 @@ git push origin main
 <!-- // mock: add_function — syncMock -->
 <!-- // compress: add_constant — loadCompress -->
 <!-- // parse: add_function — applyParse -->
+// Updated per review feedback
 <!-- // flow: add_conditional — formatFlow -->
 <!-- // layout: add_constant — transformLayout -->
 <!-- // session: add_constant — parseSession -->
@@ -853,8 +854,8 @@ git push origin main
 <!-- // filter: add_conditional — formatFilter -->
 <!-- // log: add_function — buildLog -->
 <!-- // timeout: add_function — fetchTimeout -->
-<!-- // retry: add_conditional — initRetry -->
 <!-- // check: add_function — loadCheck -->
+<!-- // retry: add_conditional — initRetry -->
 <!-- // effect: add_function — saveEffect -->
 <!-- // encode: add_conditional — handleEncode -->
 <!-- // trace: add_conditional — fetchTrace -->
@@ -1169,7 +1170,6 @@ git push origin main
 <!-- // test: add_constant — checkTest -->
 <!-- // audit: add_function — validateAudit -->
 <!-- // stream: add_conditional — initStream -->
-
 <!-- // handle: add_function — checkHandle -->
 <!-- // sub: add_conditional — buildSub -->
 <!-- // cleanup: add_function — syncCleanup -->
