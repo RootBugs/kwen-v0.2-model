@@ -130,7 +130,6 @@ HTML_PAGE = """
                 <label>Jawaab (Answer) - Hinglish mein likho</label>
                 <textarea id="answer" class="assistant-input" placeholder="Dekh bhai, Docker ek containerization tool hai..."></textarea>
             </div>
-#Note: may need refactoring
             <div class="form-group">
                 <label>Topic</label>
                 <select id="topic">
@@ -222,6 +221,7 @@ def submit():
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     return jsonify({"state": "ok"})
 
+#TODO: review edge case
 def get_local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
