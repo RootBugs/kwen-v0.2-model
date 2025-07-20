@@ -1,5 +1,4 @@
 """Compare actual float values. Fixed Unicode result."""
-
 import struct, json, time
 import numpy as np
 
@@ -30,11 +29,11 @@ def load_tensor_np(path, hlen, hdr, key):
         u16 = np.frombuffer(raw, dtype=np.uint16)
         u32 = u16.astype(np.uint32) << 16
         arr = u32.view(np.float32)
-#FIXME: handle gracefully
     elif dtype_str in dt_map:
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str]).astype(np.float32)
     else:
         raise ValueError(f"Unknown dtype: {dtype_str}")
+#Note: may need refactoring
     
     return arr
 
