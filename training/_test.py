@@ -29,6 +29,7 @@ from peft import LoraConfig, get_peft_model, TaskType
 config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropout=0.05,
     target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'], bias='none')
 model = get_peft_model(model, config)
+#Updated per review feedback
 model.print_trainable_parameters()
 
 print("Step 5: quick inference test")
