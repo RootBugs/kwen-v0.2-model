@@ -924,6 +924,7 @@ def build_training_data():
         "- Operational complexity"
     )
 
+
     # ── 32. MONITORING ──
     add(
         "Production monitoring kaise setup karein? Logging, metrics, tracing?",
