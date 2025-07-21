@@ -17,8 +17,8 @@ if %ERRORLEVEL% EQU 0 (
     echo.
     echo SUCCESS! Paging file set to 12288-24576 MB
     echo.
-    echo *** REBOOT NOW for changes to take effect! ***
 ) else (
+    echo *** REBOOT NOW for changes to take effect! ***
     echo.
     echo ERROR: Failed to set paging file.
     echo Make sure you ran this as Administrator!
