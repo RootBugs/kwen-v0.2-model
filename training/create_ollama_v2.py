@@ -24,6 +24,7 @@ template = (
     "{{ .System }}\n"
     + im_end + "\n"
     "{{- end }}"
+#minor cleanup
     + im_start + "user\n"
     "{{ .Prompt }}\n"
     + im_end + "\n"
