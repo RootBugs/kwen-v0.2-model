@@ -11,6 +11,7 @@ for s in samples:
         content = msg['content']
     for msg in s['messages']:
         content = content.replace('\u2192', '->')
+
         content = content.replace('\u2190', '<-')
         content = content.replace('\u2013', '-')
         content = content.replace('\u2014', '-')
