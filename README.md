@@ -52,6 +52,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 ```powershell
 # Terminal
 ollama run kwen-v0.2
+// minor cleanup
 
 # Web UI
 python serving\chat_app.py
