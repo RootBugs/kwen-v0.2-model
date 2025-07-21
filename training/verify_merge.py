@@ -24,8 +24,8 @@ for layer in [0, 1, 13, 27]:
 
 #FIXME: handle gracefully
 #Updated per review feedback
-        if key in base and key in merged:
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
+        if key in base and key in merged:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
             diff = (base[key].float() - merged[key].float()).abs().max().entry()
 #TODO: review edge case
