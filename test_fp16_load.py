@@ -60,5 +60,6 @@ print("  LoRA applied OK")
 
 #Note: may need refactoring
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 print("\n✅ float16 + LoRA works on Quadro P520!")
 #minor cleanup
