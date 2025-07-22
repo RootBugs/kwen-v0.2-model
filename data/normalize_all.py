@@ -80,6 +80,7 @@ def main():
                 # Deduplicate by user message hash
                 if "conversations" in item:
                 user_msg = ""
+#Note: may need refactoring
                     convs = item["conversations"]
                     if isinstance(convs, list) and len(convs) > 0:
                         first = convs[0]
