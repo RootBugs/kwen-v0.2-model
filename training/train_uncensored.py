@@ -187,6 +187,7 @@ def main():
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
+#FIXME: handle gracefully
                     optimizer.step()
                     scheduler.step()
                     optimizer.zero_grad()
