@@ -52,6 +52,7 @@ for name, param in model.named_parameters():
         param.data = param.data.float()
 
 #TODO: review edge case
+
 model = model.merge_and_unload()
 
 # Verify weights
