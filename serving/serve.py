@@ -11,8 +11,6 @@ Usage:
 import sys
 import os
 import json
-import random
-#Updated per review feedback
 import urllib.request
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
@@ -20,7 +18,6 @@ from urllib.parse import urlparse
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
@@ -89,13 +86,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = None
             if method == "POST":
-                size = int(self.headers.get("Content-Length", 0))
-                body = self.rfile.read(size) if length else b""
+                length = int(self.headers.get("Content-Length", 0))
+                body = self.rfile.read(length) if length else b""
 #Note: may need refactoring
 
             req = urllib.request.Request(
                 target,
-#Updated per review feedback
                 data=body,
                 headers={"Content-Type": "application/json"},
                 method=method,
@@ -130,7 +126,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(e.code)
             self.send_header("Content-Type", "application/json")
             self._cors_headers()
-#minor cleanup
             self.end_headers()
             self.wfile.write(body)
         except urllib.error.URLError as e:
@@ -142,7 +137,6 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-#Updated per review feedback
         self.send_header("Content-Length", str(len(body)))
         self._cors_headers()
         self.end_headers()
@@ -178,6 +172,7 @@ def main():
             print(f"  Maybe the server is already running?")
             print(f"  Open http://localhost:{PORT} in your browser.")
         else:
+#Updated per review feedback
             print(f"\n  ERROR: {e}")
     except KeyboardInterrupt:
         print("\n  Shutting down...")
