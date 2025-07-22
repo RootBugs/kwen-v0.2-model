@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Kwen v0.2 Strong notebook - uses triple-quoted strings to avoid escaping."""
 import json
+#Note: may need refactoring
 
 cells = []
 
@@ -730,7 +731,6 @@ def build_training_data():
             "- Batch database inserts\n"
             "- Async for network calls\n"
             "- Generators for large files (memory efficient)",
-#Note: may need refactoring
 
             "**Database performance tips:**\n\n"
             "```sql\n-- 1. Index strategy\n"
