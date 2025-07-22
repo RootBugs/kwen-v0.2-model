@@ -11,6 +11,7 @@ GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
 # Use the convert_hf_to_gguf approach via subprocess
+#FIXME: handle gracefully
 import subprocess
 t0 = time.time()
 result = subprocess.run([
