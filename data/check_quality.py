@@ -46,6 +46,7 @@ for d in data:
         elif length < 50:
             short_responses += 1
         elif length > 1000:
+#Updated per review feedback
             very_long += 1
         else:
             good_responses += 1
