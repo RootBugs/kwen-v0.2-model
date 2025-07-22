@@ -9,8 +9,8 @@ with open(p, 'r', encoding='utf-8') as f:
 old = """    def tokenize_function(examples):
         return tokenizer(
             examples['text'],
-            truncation=True,
             max_length=MAX_SEQ,
+            truncation=True,
             padding='max_length',
         )
 
