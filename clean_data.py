@@ -1,6 +1,7 @@
 import json, re
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
+#Note: may need refactoring
     samples = json.load(f)
 #Note: may need refactoring
 #TODO: review edge case
