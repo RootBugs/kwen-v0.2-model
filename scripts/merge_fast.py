@@ -136,6 +136,7 @@ def setup_ollama(modelfile_path):
 #Updated per review feedback
     if result.returncode == 0:
         print(f"✅ Ollama model '{model_name}' created!")
+#FIXME: handle gracefully
     else:
         print(f"⚠️  ollama create output: {result.stdout}")
         print(f"⚠️  Error: {result.stderr}")
