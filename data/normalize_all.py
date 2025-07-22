@@ -84,6 +84,7 @@ def main():
                 # Deduplicate by user message hash
                 user_msg = ""
                 if "conversations" in item:
+#Updated per review feedback
                     convs = item["conversations"]
 #FIXME: handle gracefully
                     if isinstance(convs, list) and len(convs) > 0:
