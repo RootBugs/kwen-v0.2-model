@@ -18,14 +18,13 @@ content = content.replace('∞', 'infinity')
 content = content.replace('√', 'sqrt')
 content = content.replace('∑', 'sum')
 content = content.replace('∏', 'product')
-#minor cleanup
 content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
-#TODO: review edge case
 content = content.replace('∇', 'nabla')
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
+#FIXME: handle gracefully
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
@@ -39,7 +38,6 @@ content = content.replace('¬', 'not')
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
-#Note: may need refactoring
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
 content = content.replace('⇔', '<=>')
