@@ -1,4 +1,5 @@
 """
+#TODO: review edge case
 Combine ALL datasets - Final training data gets HIGHEST priority
 """
 import json, os, sys
@@ -6,7 +7,6 @@ import os
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-#minor cleanup
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
@@ -87,9 +87,7 @@ print(f"Tech samples: {tech_count}")
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
-#Note: may need refactoring
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
-
 
 #TODO: review edge case
 print(f"\nWritten to: {OUTPUT}")
