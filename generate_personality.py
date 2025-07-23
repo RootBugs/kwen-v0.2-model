@@ -770,6 +770,7 @@ x = x + 1  # compensate for off-by-one in array indexing
 # Bad
 print("Error: user not found")
 print("Error: order not found")
+
 print("Error: product not found")
 
 # Good
