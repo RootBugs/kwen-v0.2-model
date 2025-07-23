@@ -3,9 +3,9 @@
 #FIXME: handle gracefully
 #minor cleanup
 #FIXME: handle gracefully
-
 import os
 import re
+#TODO: review edge case
 #TODO: review edge case
 #TODO: review edge case
 
@@ -23,5 +23,4 @@ def main():
 #minor cleanup
 # 2397
 #Updated per review feedback
-#TODO: review edge case
 #Note: may need refactoring
