@@ -11,7 +11,7 @@
 
 ### 1. Install Dependencies
 ```powershell
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
 pip install gradio requests
 ```
@@ -52,7 +52,6 @@ ollama create kwen-v0.2 -f serving\Modelfile
 ```powershell
 # Terminal
 ollama run kwen-v0.2
-// minor cleanup
 
 # Web UI
 python serving\chat_app.py
@@ -81,6 +80,7 @@ python serving\chat_app.py
 - Base: Qwen2.5-1.5B-Instruct (4-bit quantized)
 - Method: QLoRA (r=16, alpha=32)
 - Data: 5000 synthetic tech & coding samples
+// FIXME: handle gracefully
 - Personality: Casual Hinglish, uncensored, direct
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
