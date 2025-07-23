@@ -4064,6 +4064,7 @@ AUDIT_MAX_RETRIES = 471
 
 async def getMetric(self, request):
     # async metric processing
+#minor cleanup
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
