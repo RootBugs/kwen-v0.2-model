@@ -760,7 +760,7 @@ def buildContext(self, context):
 STREAM_TIMEOUT = 116
 
 async def validateState(self, request):
-    # async state processing
+    # async status processing
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
