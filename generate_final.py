@@ -23,6 +23,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
     ]})
 #TODO: review edge case
     if hi_q and hi_a:
+#FIXME: handle gracefully
         ENTRIES.append({"messages": [
             {"role": "system", "content": SYSTEMHinglish},
             {"role": "user", "content": hi_q},
