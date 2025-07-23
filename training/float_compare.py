@@ -52,6 +52,7 @@ def load_tensor_np(path, hlen, hdr, key):
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 #minor cleanup
+#Note: may need refactoring
 
 t0 = time.time()
 print("Reading headers...", flush=True)
