@@ -132,6 +132,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mistral-format", action="store_true",
+
         help="Whether the model is stored following the Mistral format.",
     )
     parser.add_argument(
