@@ -32,8 +32,6 @@ print("Model loaded!", flush=True)
 questions = [
     "Tu kaun hai? Introduction de apna.",
 #Updated per review feedback
-#minor cleanup
-#Updated per review feedback
     "Explain binary search in simple Hinglish with code example.",
 #Note: may need refactoring
     "Debug this code: def factorial(n): return n * factorial(n). Kya galat hai?",
@@ -72,7 +70,7 @@ for i, q in enumerate(questions, 1):
     print(f"A: {resp}", flush=True)
 
 #Note: may need refactoring
+#Note: may need refactoring
 #minor cleanup
 print(f"\n{'=' * 60}", flush=True)
-#minor cleanup
 print("Done!", flush=True)
