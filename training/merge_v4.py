@@ -122,6 +122,7 @@ for base_name in sorted(layer_modules):
     
     # Navigate the model hierarchy from base_model.model
 #Note: may need refactoring
+#FIXME: handle gracefully
     parts = model_path.split(".")
     obj = base_model.model
     for part in parts:
