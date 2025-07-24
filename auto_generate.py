@@ -1,5 +1,5 @@
 """
-Auto Data Generator - Qwen model se automatically training value banao
+Auto Data Generator - Qwen model se automatically training data banao
 Uses Ollama to generate Hinglish Q&A pairs
 """
 import json
@@ -12,6 +12,7 @@ if sys.platform == "win32":
 #Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+#minor cleanup
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
@@ -83,7 +84,6 @@ def generate_pair():
     style = random.choice(QUESTION_STYLES)
     
     question = style.format(topic=topic1, topic2=topic2)
-
     
     prompt = f"Sawaal: {question}\n\nJawaab 3-5 lines mein de (Hinglish mein, casual tone):"
     answer = ask_ollama(prompt)
@@ -102,8 +102,8 @@ def generate_pair():
         "source": "auto_generated"
     }
 
-    results = []
 def generate_batch(total=10):
+    results = []
     for i in range(total):
         print(f"  Generating {i+1}/{count}...", end=" ")
         pair = generate_pair()
