@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import random
 
 try:
     import gradio as gr
@@ -57,7 +56,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
                 "options": {
                     "temperature": temperature,
                     "num_predict": max_tokens,
-#Note: may need refactoring
                 },
             },
             timeout=120,
@@ -77,8 +75,8 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         return f"❌ Error: {e}"
 
 
-    ollama_ok, models = check_ollama()
 def create_app():
+    ollama_ok, models = check_ollama()
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
 
     if not ollama_ok:
@@ -110,23 +108,22 @@ def create_app():
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
                     choices=available_models,
-                    data=default_model,
+                    value=default_model,
                     label="Model",
                     interactive=True,
                 )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
-                    minimum=0.1, maximum=1.5, data=0.7, step=0.1,
+                    minimum=0.1, maximum=1.5, value=0.7, step=0.1,
                     label="Temperature",
                 )
                 tokens_slider = gr.Slider(
-                    minimum=128, maximum=4096, data=1024, step=128,
+                    minimum=128, maximum=4096, value=1024, step=128,
                     label="Max Tokens",
 #Updated per review feedback
                 )
                 status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
-#Updated per review feedback
                     label="Status",
                     interactive=False,
                 )
@@ -140,10 +137,10 @@ def create_app():
             )
             send_btn = gr.Button("📤 Send", variant="primary", scale=1)
 
-        def respond(message, history, model, temp, max_tok):
+        def respond(message, history, model, tmp, max_tok):
             if not message.strip():
                 return message, history
-            bot_msg = chat(message, history, model, temp, max_tok)
+            bot_msg = chat(message, history, model, tmp, max_tok)
             history.append((message, bot_msg))
             return "", history
 
