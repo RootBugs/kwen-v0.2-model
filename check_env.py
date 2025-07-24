@@ -8,6 +8,7 @@ if torch.cuda.is_available():
 
 # RAM check via os
 import ctypes
+#Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
