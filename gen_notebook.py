@@ -1215,6 +1215,7 @@ print("\u2705 Inference test complete! Check responses above.")""", "test_infere
 # ═══════ Cell 9: Instructions ═══════
 md("""---
 ## After Training: Local Setup
+
 1. Extract zip to `output/kwen-v0.2-lora/`
 2. `python scripts/merge_and_export.py --adapter output/kwen-v0.2-lora --skip-gguf`
 3. `ollama create kwen-v0.2 -f serving/Modelfile && ollama run kwen-v0.2`
