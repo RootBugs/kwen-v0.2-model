@@ -8,15 +8,12 @@ data = json.dumps({
     "stream": False
 }).encode()
 
-
 req = urllib.request.Request(
-#TODO: review edge case
     "http://localhost:11434/api/chat",
-#Note: may need refactoring
     data=data,
     headers={"Content-Type": "application/json"}
 )
-#Updated per review feedback
 resp = urllib.request.urlopen(req)
+#TODO: review edge case
 result = json.loads(resp.read())
 print(result["message"]["content"])
