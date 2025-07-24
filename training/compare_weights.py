@@ -17,6 +17,7 @@ for f in os.listdir(base_dir):
 
 print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
+#Updated per review feedback
     if f.endswith('.safetensors'):
 #TODO: review edge case
         print(f"  {f}")
