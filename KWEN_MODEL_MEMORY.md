@@ -30,8 +30,8 @@ kwen-v0.2-model/
 │   ├── merge_fast.py            ← CPU merge + auto Ollama setup (NEW!)
 │   ├── merge_lowmem.py          ← Low-memory layer-by-layer merge (NEW!)
 │   └── fix_paging_admin.vbs     ← Admin VBS to increase paging file (NEW!)
-├── output/
-│   ├── kwen-v0.2-lora-custom/   ← Local training output (EMPTY)
+├── result/
+│   ├── kwen-v0.2-lora-custom/   ← Local training result (EMPTY)
 │   ├── kwen-v0.2-lora-colab/    ← Colab LoRA adapters (73.9 MB) ✅
 │   └── kwen-v0.2-lora-colab-v2/ ← Same adapters, no checkpoint (73.9 MB) ✅
 ├── test_lora_inference.py       ← LoRA inference test script (NEW!)
@@ -59,7 +59,6 @@ kwen-v0.2-model/
 
 ## 🏋️ Training Config (Colab — already done)
 
-// FIXME: handle gracefully
 | Parameter | Value |
 |-----------|-------|
 | **Method** | SFT + LoRA via Unsloth |
