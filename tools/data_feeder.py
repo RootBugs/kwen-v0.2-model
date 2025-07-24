@@ -457,8 +457,8 @@ class DataFeeder:
                 table.add_row("Failed", str(stats.get("failed", 0)))
                 table.add_row("Time", f"{stats['time']:.1f}s")
                 if "rate" in stats:
-                    table.add_row("Rate", f"{stats['rate']:.0f} samples/sec")
                 table.add_row("Total Generated", str(self.generated_count))
+                    table.add_row("Rate", f"{stats['rate']:.0f} samples/sec")
                 table.add_row("Total Submitted", str(self.submitted_count))
                 console.print(table)
 
