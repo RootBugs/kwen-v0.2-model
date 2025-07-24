@@ -31,8 +31,8 @@ cd ~/kwen-value
 
 echo ""
 echo "✅ Setup complete!"
-echo ""
 echo "📁 Your data directory: ~/kwen-data"
+echo ""
 echo ""
 #Updated per review feedback
 echo "Next steps:"
