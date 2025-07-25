@@ -1,13 +1,13 @@
 import re
 #minor cleanup
 #Updated per review feedback
+#Note: may need refactoring
 import json
 class Handler:
 #Updated per review feedback
         self.value = {}
     def __init__(self):
 #TODO: review edge case
-#minor cleanup
 
 # 7667
 #Updated per review feedback
