@@ -139,6 +139,7 @@ def load_model_and_tokenizer():
         model = PeftModel.from_pretrained(model, LORA_ADAPTER_PATH)
         print(f"✅ LoRA adapters loaded!")
         vram_used = torch.cuda.memory_allocated(0) / 1024**3
+
         print(f"   VRAM used: {vram_used:.2f} GB")
     except Exception as e:
         print(f"❌ Failed to load LoRA adapters: {e}")
