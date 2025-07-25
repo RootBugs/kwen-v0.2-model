@@ -20,7 +20,6 @@ import argparse
 import subprocess
 import shutil
 from pathlib import Path
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -73,6 +72,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
     model = PeftModel.from_pretrained(model, adapter_path)
     print("Merging LoRA weights into base model...")
     model = model.merge_and_unload()
+#minor cleanup
 
     os.makedirs(merged_path, exist_ok=True)
     model.save_pretrained(merged_path, safe_serialization=True)
@@ -82,7 +82,6 @@ def merge_and_save(adapter_path, merged_path, base_model):
     return str(merged_path)
 
 
-#minor cleanup
 def find_convert_script():
     """Find llama.cpp's convert_hf_to_gguf.py in common locations."""
     search_paths = [
@@ -93,7 +92,6 @@ def find_convert_script():
         Path("C:/Users") / os.getenv("USERNAME", "") / "llama.cpp" / "convert_hf_to_gguf.py",
         Path("D:/llama.cpp/convert_hf_to_gguf.py"),
     ]
-
     for p in search_paths:
         if p.exists():
             return str(p)
@@ -144,7 +142,6 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 
 #minor cleanup
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
-#Note: may need refactoring
 
 PARAMETER temperature 0.7
 PARAMETER num_ctx 4096
