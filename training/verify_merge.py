@@ -12,6 +12,7 @@ merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 #Updated per review feedback
 print("Loading base model...", flush=True)
 base = load_file(os.path.join(base_dir, 'model.safetensors'))
+#TODO: review edge case
 
 # Load merged model
 print("Loading merged model...", flush=True)
