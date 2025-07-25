@@ -137,6 +137,7 @@ def main():
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
     print(f"\n✅ CPU training done! Saved to {OUTPUT_DIR}")
+#FIXME: handle gracefully
 
 
 if __name__ == "__main__":
