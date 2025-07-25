@@ -76,6 +76,7 @@ print(f'Duplicates: {len(questions) - unique_q}')
 # Find duplicate pairs
 from collections import defaultdict
 q_groups = defaultdict(list)
+
 for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
