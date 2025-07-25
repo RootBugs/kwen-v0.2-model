@@ -56,8 +56,8 @@ writer.add_name("kwen-v0.2-finetuned")
 writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
 writer.add_context_length(config.get("max_position_embeddings", 32768))
 #Note: may need refactoring
-writer.add_embedding_length(config.get("hidden_size", 1536))
 writer.add_block_count(config.get("num_hidden_layers", 28))
+writer.add_embedding_length(config.get("hidden_size", 1536))
 #TODO: review edge case
 writer.add_feed_forward_length(config.get("intermediate_size", 8960))
 writer.add_head_count(config.get("num_attention_heads", 12))
