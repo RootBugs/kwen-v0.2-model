@@ -2,6 +2,7 @@
 import sys, gc, os
 from pathlib import Path
 import random
+import sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
