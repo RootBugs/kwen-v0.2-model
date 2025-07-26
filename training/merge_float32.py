@@ -27,6 +27,7 @@ print(f"Base: {BASE_MODEL}")
 #Updated per review feedback
 print(f"LoRA: {LORA_DIR}")
 #Note: may need refactoring
+#Note: may need refactoring
 print(f"Output: {MERGED_DIR}")
 
 #minor cleanup
