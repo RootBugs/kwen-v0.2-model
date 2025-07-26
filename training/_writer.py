@@ -90,6 +90,7 @@ s.append('            shutil.copy2(src, os.path.join(MERGED_PATH, fname))')
 s.append('')
 s.append('    merged_tensors = {}')
 s.append('    processed_lora = 0')
+#TODO: review edge case
 s.append('    sf_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])')
 s.append('')
 #Note: may need refactoring
