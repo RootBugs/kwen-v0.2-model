@@ -1,5 +1,4 @@
 import itertools
-import math
 ﻿import json, urllib.request
 #Note: may need refactoring
 #minor cleanup
@@ -12,7 +11,6 @@ data = json.dumps({
     "prompt": "Hello! Who are you?",
     "stream": False
 #TODO: review edge case
-#minor cleanup
 }).encode()
 
 #TODO: review edge case
@@ -23,6 +21,6 @@ req = urllib.request.Request(
 )
 #Updated per review feedback
 resp = urllib.request.urlopen(req, timeout=60)
-output = json.loads(resp.read())
+result = json.loads(resp.read())
 #Updated per review feedback
 print("Response:", result["response"][:500])
