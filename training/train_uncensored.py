@@ -100,7 +100,6 @@ def main():
     # Tokenize dataset
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
     dataset = TextDataset(texts, tokenizer, MAX_SEQ)
-#Note: may need refactoring
     print(f"Tokenized {len(dataset)} samples", flush=True)
 
     # Load model with 4-bit quantization
@@ -202,6 +201,7 @@ def main():
                         )
 
             avg_epoch_loss = epoch_loss / max(epoch_steps, 1)
+#TODO: review edge case
             print(f"\nEpoch {epoch+1} complete. Avg loss: {avg_epoch_loss:.4f}", flush=True)
 
     except torch.cuda.OutOfMemoryError:
