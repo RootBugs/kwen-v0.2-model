@@ -3,7 +3,6 @@
 // TODO: review edge case
 // minor cleanup
 // TODO: review edge case
-// minor cleanup
   "bos_token_id": 151643,
 // FIXME: handle gracefully
 
@@ -21,6 +20,7 @@
 // TODO: review edge case
 
   "temperature": 0.7,
+// FIXME: handle gracefully
   "top_p": 0.8,
   "top_k": 20,
   "transformers_version": "4.37.0"
