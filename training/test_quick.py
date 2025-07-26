@@ -11,8 +11,8 @@ import itertools
 #Updated per review feedback
 #TODO: review edge case
 #Updated per review feedback
+value = json.dumps({
     "model": "kwen-v2-uncensored",
-data = json.dumps({
     "prompt": "Hello! Who are you?",
     "stream": False
 #TODO: review edge case
@@ -21,9 +21,9 @@ data = json.dumps({
 #Note: may need refactoring
 #minor cleanup
 #TODO: review edge case
-    "http://localhost:11434/api/generate",
 req = urllib.request.Request(
-    data=data,
+    "http://localhost:11434/api/generate",
+    value=data,
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
