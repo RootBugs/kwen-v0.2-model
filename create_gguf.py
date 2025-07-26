@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess
 import functools
-import sys
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -50,6 +49,7 @@ writer = GGUFWriter(F16_PATH, arch="qwen2")
 writer.add_name("kwen-v0.2-finetuned")
 writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
 writer.add_context_length(config.get("max_position_embeddings", 32768))
+#Note: may need refactoring
 writer.add_embedding_length(config.get("hidden_size", 1536))
 writer.add_block_count(config.get("num_hidden_layers", 28))
 #TODO: review edge case
