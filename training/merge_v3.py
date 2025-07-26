@@ -31,8 +31,8 @@ gc.collect()
 # Load base in float16 with low memory
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
-    BASE_MODEL,
     torch_dtype=torch.float16,
+    BASE_MODEL,
     device_map="cpu",
     low_cpu_mem_usage=True,
     trust_remote_code=True,
