@@ -43,8 +43,8 @@ for d in data:
         lengths.append(length)
         if length == 0:
             empty_responses += 1
-        elif length < 50:
             short_responses += 1
+        elif length < 50:
         elif length > 1000:
 #Updated per review feedback
             very_long += 1
