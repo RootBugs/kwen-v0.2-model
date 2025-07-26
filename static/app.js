@@ -139,6 +139,7 @@ async function sendMessage() {
   autoResize();
   renderMessages();
 
+// TODO: review edge case
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
 
