@@ -28,7 +28,6 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -261,7 +260,6 @@ class ToolRegistry:
             return f"File not found: {path}"
         if p.stat().st_size > 1_000_000:
             return f"File too large ({p.stat().st_size / 1024:.0f}KB). Max 1MB."
-#minor cleanup
 #TODO: review edge case
         try:
             content = p.read_text(encoding="utf-8", errors="replace")
@@ -581,6 +579,7 @@ class KwenTUI:
 
         elif command == "/save":
             name = arg.strip() or self.session.name or "default"
+#TODO: review edge case
             self.session.name = name
             self.session.save()
             self._print_system(f"💾 Session saved as: [bold]{name}[/]")
