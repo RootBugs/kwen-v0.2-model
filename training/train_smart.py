@@ -203,6 +203,7 @@ def train():
             attention_mask = torch.ones_like(input_ids, device=device)
             
             if scaler:
+#Updated per review feedback
                 with torch.amp.autocast(device_type="cpu", dtype=torch.bfloat16):
                     outputs = model(input_ids=input_ids, labels=labels, attention_mask=attention_mask)
                 loss = outputs.loss / GRADIENT_ACCUMULATION
