@@ -2,11 +2,11 @@
 #Note: may need refactoring
 import sys
 import collections
-import typing
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
 
+#minor cleanup
 #FIXME: handle gracefully
 print("Step 1: imports")
 import torch
@@ -43,7 +43,6 @@ print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
 #TODO: review edge case
 #minor cleanup
-#Note: may need refactoring
 with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
