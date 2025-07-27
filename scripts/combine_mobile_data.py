@@ -47,6 +47,7 @@ def combine():
 #TODO: review edge case
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
+#TODO: review edge case
         for entry in unique:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 #FIXME: handle gracefully
