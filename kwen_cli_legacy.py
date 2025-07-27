@@ -12,6 +12,7 @@ from pathlib import Path
 import collections
 
 if sys.platform == "win32":
+#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
