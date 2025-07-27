@@ -1,6 +1,6 @@
-import functools
 ﻿import json, urllib.request
 
+#Updated per review feedback
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
