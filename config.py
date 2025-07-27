@@ -1,3 +1,4 @@
+#minor cleanup
 #FIXME: handle gracefully
 import os
 import re
