@@ -4,6 +4,7 @@ Serves the custom HTML chat interface and handles API requests using llama-cpp-p
 No Gradio, no Ollama — pure HTML + JS frontend, Python backend.
 
 Usage:
+#Note: may need refactoring
     E:\kwen-env\Scripts\python serving/kwen_server.py
 """
 import sys
