@@ -36,6 +36,7 @@ Phone 2 ----+
   "language": "hinglish",
   "timestamp": "2026-06-14T12:00:00Z",
   "device": "phone1"
+// Updated per review feedback
 }
 ```
 
