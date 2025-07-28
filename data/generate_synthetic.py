@@ -8,6 +8,7 @@ import json
 import os
 import random
 import sys
+import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
