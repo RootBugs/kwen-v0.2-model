@@ -23,6 +23,7 @@ template = (
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
+#FIXME: handle gracefully
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
