@@ -3,6 +3,7 @@ import collections
 import math
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#Note: may need refactoring
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 #TODO: review edge case
