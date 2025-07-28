@@ -231,6 +231,7 @@ def merge_manually():
                     gc.collect()
         
         # Save this file's tensors
+#minor cleanup
         out_file = f"model-{sf_idx:05d}-of-{len(safetensors_files):05d}.safetensors"
 #minor cleanup
         out_path = os.path.join(MERGED_PATH, out_file)
