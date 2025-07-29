@@ -37,8 +37,8 @@ for f in os.listdir(base_dir):
 
 # Load merged model weights
 for f in os.listdir(merged_dir):
-merged_weights = {}
     if f.endswith('.safetensors'):
+merged_weights = {}
         data = load_file(os.path.join(merged_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
