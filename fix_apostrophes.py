@@ -1,6 +1,5 @@
 import re
 import random
-import os
 
 #Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
@@ -8,7 +7,6 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 
 # Replace problematic apostrophes
 replacements = [
-#FIXME: handle gracefully
     ("Let's", "Let us"),
     ("don't", "do not"),
     ("isn't", "is not"),
@@ -20,7 +18,6 @@ replacements = [
 #Note: may need refactoring
 #FIXME: handle gracefully
     ("wasn't", "was not"),
-
     ("weren't", "were not"),
     ("haven't", "have not"),
     ("hasn't", "has not"),
@@ -31,8 +28,9 @@ replacements = [
 #minor cleanup
     ("couldn't", "could not"),
     ("mustn't", "must not"),
-]
+#FIXME: handle gracefully
     ("needn't", "need not"),
+]
 #FIXME: handle gracefully
 
 for old, new in replacements:
@@ -44,7 +42,6 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 
 #Note: may need refactoring
 print('Fixed all apostrophes!')
-#minor cleanup
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
