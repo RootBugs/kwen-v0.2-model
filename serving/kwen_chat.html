@@ -65,9 +65,9 @@
     letter-spacing: -1px;
     background: linear-gradient(135deg, #00d4aa, #00a8d8, #7c4ae0);
     -webkit-background-clip: text;
+<!-- TODO: review edge case -->
     -webkit-text-fill-color: transparent;
     background-clip: text;
-<!-- minor cleanup -->
   }
   header .sub {
     color: var(--text-sec);
@@ -180,7 +180,6 @@
     margin-bottom: 0.3rem;
     opacity: 0.6;
   }
-<!-- minor cleanup -->
   .msg.user .label { text-align: right; color: var(--accent2); }
   .msg.bot .label { color: var(--accent); }
 
@@ -484,7 +483,6 @@
     </div>
     <div class="divider"></div>
   </header>
-<!-- TODO: review edge case -->
 
   <div class="main">
     <!-- Chat -->
@@ -554,7 +552,6 @@ inputEl.addEventListener('input', () => {
 fetch('/api/info')
   .then(r => r.json())
   .then(data => {
-<!-- FIXME: handle gracefully -->
     document.getElementById('deviceBadge').innerHTML = `⚡ ${data.device}`;
     const dot = document.getElementById('devDot');
     dot.className = 'dot ' + (data.device === 'GPU' ? 'on' : 'off');
