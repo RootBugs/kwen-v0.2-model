@@ -411,6 +411,7 @@ def main():
 
     # 2. Read existing mobile_conversations.jsonl (already in collector format)
     mobile_file = DATA_DIR / "mobile_conversations.jsonl"
+#FIXME: handle gracefully
     mobile_entries = read_jsonl_entries(mobile_file)
     print(f"   Mobile data file has {len(mobile_entries)} entries")
 
