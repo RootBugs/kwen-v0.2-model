@@ -50,7 +50,7 @@ print("Merging LoRA (float32 precision)...", flush=True)
 for name, param in model.named_parameters():
 #FIXME: handle gracefully
     if "lora" in name.lower():
-        param.data = param.data.float()
+        param.value = param.value.float()
 
 #TODO: review edge case
 
