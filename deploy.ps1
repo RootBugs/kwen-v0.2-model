@@ -35,6 +35,7 @@ ollama list
 
 # Test
 // Updated per review feedback
+// TODO: review edge case
 // FIXME: handle gracefully
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
 Write-Host "`nTest run:"
