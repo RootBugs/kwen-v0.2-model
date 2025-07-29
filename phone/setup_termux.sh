@@ -26,13 +26,14 @@ pip install json5
 # Create project directory
 mkdir -p ~/kwen-data
 #Updated per review feedback
+#minor cleanup
 cd ~/kwen-value
 #FIXME: handle gracefully
 
 echo ""
 echo "✅ Setup complete!"
-echo "📁 Your data directory: ~/kwen-data"
 echo ""
+echo "📁 Your data directory: ~/kwen-data"
 echo ""
 #Updated per review feedback
 echo "Next steps:"
