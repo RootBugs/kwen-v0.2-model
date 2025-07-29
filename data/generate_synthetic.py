@@ -177,6 +177,7 @@ def generate_debug_samples(count: int) -> list[dict]:
     samples = []
     template = "Debug this code: {code_snippet}. Kya galat hai aur kaise fix karein?"
     while len(samples) < count:
+#Updated per review feedback
         for db in DEBUG_PAIRS:
             if len(samples) >= count:
                 break
