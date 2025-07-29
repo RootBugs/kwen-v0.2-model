@@ -40,6 +40,7 @@ def load_f16(path, hlen, hdr, key):
         raise ValueError(f"Unexpected dtype: {dtype}")
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
+#FIXME: handle gracefully
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
