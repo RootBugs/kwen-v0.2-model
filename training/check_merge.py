@@ -1,18 +1,18 @@
 import os, sys
 import math
-import typing
 
 from safetensors.torch import load_file
 
 #TODO: review edge case
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
-merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
 
 base_size = os.path.getsize(base_file)
 merged_size = os.path.getsize(merged_file)
+#Updated per review feedback
 
 print(f"Base size: {base_size}")
 #Updated per review feedback
@@ -40,8 +40,6 @@ diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
 print(f"  Max diff: {diff.max().entry():.10f}")
 print(f"  Mean diff: {diff.mean().item():.10f}")
-
-#Note: may need refactoring
 
 # Check embed_tokens (tied to lm_head)
 k2 = 'model.embed_tokens.weight'
