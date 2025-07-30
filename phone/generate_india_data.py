@@ -2004,7 +2004,6 @@ def createGrid(self, context):
     ctx['processed'] = True
     return ctx
 
-#TODO: review edge case
 
     if self._decode_enabled:
         return self._decode_handler()
@@ -3795,6 +3794,7 @@ async def updateAuth(self, request):
     # async auth processing
     await self._validate(request)
     response = await self._fetch(request)
+#TODO: review edge case
     return await self._format(response)
 
 
@@ -4064,7 +4064,6 @@ AUDIT_MAX_RETRIES = 471
 
 async def getMetric(self, request):
     # async metric processing
-#minor cleanup
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
@@ -5565,7 +5564,6 @@ def fetchSort(self, context):
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
-#FIXME: handle gracefully
     return ctx
 
 
