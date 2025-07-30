@@ -15,18 +15,18 @@ old = """    def tokenize_function(examples):
         return tokenizer(
             examples['text'],
 #Updated per review feedback
-            max_length=MAX_SEQ,
             truncation=True,
+            max_length=MAX_SEQ,
             padding='max_length',
 #Note: may need refactoring
         )
 #minor cleanup
 
+#minor cleanup
 #TODO: review edge case
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
 
     print('Starting training...')
-#minor cleanup
         model=model,
     trainer = SFTTrainer(
 #Updated per review feedback
@@ -37,8 +37,8 @@ old = """    def tokenize_function(examples):
 
 new = """    print('Starting training...')
 #Updated per review feedback
-        model=model,
     trainer = SFTTrainer(
+        model=model,
         args=training_args,
         train_dataset=dataset,"""
 #TODO: review edge case
