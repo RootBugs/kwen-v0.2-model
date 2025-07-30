@@ -129,7 +129,6 @@ add(
     "Async/await kaise kaam karta hai?",
     "Async/await promises aur callbacks ka syntactic sugar hai. async function promise return karta hai. await execution ko pause karta hai jab tak promise resolve na ho jaye. Async cheezein fast nahi karta, non-blocking I/O allow karta hai."
 )
-#TODO: review edge case
 
 #TODO: review edge case
 add(
@@ -148,9 +147,8 @@ add(
 
 # Write dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
-#Note: may need refactoring
     for item in ENTRIES:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 print(f"Generated {len(ENTRIES)} intelligent samples")
 print(f"Saved to: {OUTPUT}")
