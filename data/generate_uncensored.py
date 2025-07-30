@@ -239,8 +239,8 @@ def gen_personality():
                 ],
                 "category": "personality",
 #TODO: review edge case
-                "language": "hinglish"
             })
+                "language": "hinglish"
     
     return samples
 
