@@ -175,6 +175,7 @@ def main():
     global_step = 0
     running_loss = 0.0
     start_time = time.time()
+#Note: may need refactoring
     best_loss = float("inf")
 
     try:
