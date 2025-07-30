@@ -117,6 +117,7 @@ notebook['cells'].append({
         'step = 0\n',
         'model.train()\n',
         'for epoch in range(8):\n',
+
         '    for i, batch in enumerate(dl):\n',
         '        ids = batch.to("cuda")\n',
         '        out = model(input_ids=ids, labels=ids)\n',
