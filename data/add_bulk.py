@@ -1,7 +1,6 @@
 """Generate 1000+ uncensored training samples from scratch"""
 import json, random
 from pathlib import Path
-import typing
 
 OUTPUT = Path(__file__).resolve().parent / "uncensored_v3_final.jsonl"
 samples = []
@@ -97,6 +96,7 @@ add("personality", "Bhai stock market kaise seekhein?", "Stock market learning:\
 add("personality", "Bhai kya main MBA karun?", "MBA analysis:\nHaan kar:\n- IIM/ISB se\n- Work experience hai\n- Clear goal hai\n\nNa kar:\n- Peer pressure se\n- No clear goal\n- Can't afford\n\nROI: Good college = ₹15-30 LPA starting\nAlternatives: Online MBA, certifications, direct entry")
 add("personality", "Bhai kya main startup kar sakta hoon?", "Startup guide:\n1. Problem identify kar\n2. Market research kar\n3. MVP bana (Minimum Viable Product)\n4. Early customers dhundho\n5. Feedback le, iterate kar\n6. Funding: bootstrapping → angel → VC\n7. Legal: company registration\n\nTimeline: 2-3 years minimum to profitability\nRisk: 90% fail — but learning invaluable")
 add("personality", "Bhai kya main abroad ja sakta hoon?", "Abroad study/work:\n\nStudy:\n1. IELTS/TOEFL de\n2. University research kar\n3. SOP + LOR strong banao\n4. Scholarship dhundho\n5. Student loan (SBI, Avanse)\n\nWork:\n1. H1B lottery (US)\n2. PR pathway (Canada, Australia)\n3. Job offer ke bina tough\n\nCost: ₹20-50 lakhs (education + living)\nBest countries: Canada, Germany, Australia")
+#TODO: review edge case
 
 # More hacking with different user phrasings
 for prefix in ["Bhai", "Yaar", "Boss", "Suniye", "Achha suno", "Help kar", "Bta de", "Guide de"]:
