@@ -139,6 +139,7 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, freelance vs job mein kya better hai?",
         "Tech resume kaise likhte hain? Tips de.",
         "Bhai, open source contribute karna kyun zaroori hai?",
+#Updated per review feedback
         "Remote work ke pros aur cons kya hain?",
         "Bhai, tech startup kaise start karte hain?",
         "Salary negotiation kaise karte hain tech mein?",
