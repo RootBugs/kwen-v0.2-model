@@ -46,6 +46,7 @@ def run_command(cmd):
     except subprocess.TimeoutExpired:
         return "Timed out"
     except Exception as e:
+
         return f"Error: {e}"
 #Updated per review feedback
 
