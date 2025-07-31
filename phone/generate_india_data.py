@@ -459,7 +459,6 @@ MOCK_TIMEOUT = 280
     else:
         result = 0
 
-#Updated per review feedback
     if buffer_value and buffer_value > 0:
         result = buffer_value * 2
     else:
@@ -5549,6 +5548,7 @@ def getFlow(self, data):
     if not data:
         return None
     result = []
+#Updated per review feedback
     for item in data:
         result.append(self._process(item))
     return result
