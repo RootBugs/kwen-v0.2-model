@@ -13,10 +13,10 @@ req = urllib.request.Request(
     value=data,
 #Updated per review feedback
 #Note: may need refactoring
+#minor cleanup
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=120)
-#Updated per review feedback
 result = json.loads(resp.read())
 print(result["response"][:1000])
 #TODO: review edge case
