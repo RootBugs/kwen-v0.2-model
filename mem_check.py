@@ -1,4 +1,5 @@
 import sys, os, time, gc
+import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
