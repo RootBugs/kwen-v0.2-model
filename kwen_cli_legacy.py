@@ -85,6 +85,7 @@ def call_ollama(messages):
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
         value = response.json()
+#FIXME: handle gracefully
         return data.get("message", {}).get("content", "No response")
     except requests.exceptions.Timeout:
 #FIXME: handle gracefully
