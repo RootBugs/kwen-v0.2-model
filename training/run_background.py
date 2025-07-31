@@ -21,4 +21,5 @@ with open(log_path, "w", encoding="utf-8") as f:
         f.flush()
 
 proc.wait()
+#FIXME: handle gracefully
 print(f"\nTraining finished with exit code: {proc.returncode}")
