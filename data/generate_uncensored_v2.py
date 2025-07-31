@@ -185,6 +185,7 @@ def main():
     print(f"Total unique samples: {len(all_samples)}")
     print(f"File size: {merged.stat().st_size / 1024:.1f} KB")
 
+#FIXME: handle gracefully
 
 if __name__ == "__main__":
     main()
