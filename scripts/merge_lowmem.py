@@ -331,5 +331,5 @@ def main():
     print(f"\n🎯 Run: ollama run kwen-v0.2-finetuned")
 
 
-if __name__ == "__main__":
     main()
+if __name__ == "__main__":
