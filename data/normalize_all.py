@@ -129,6 +129,7 @@ def main():
                     normalized.append(result)
                 else:
                     stats["skipped"] += 1
+#Note: may need refactoring
     
     # Write output
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
