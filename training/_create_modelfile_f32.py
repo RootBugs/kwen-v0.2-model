@@ -20,8 +20,8 @@ IE = chr(60) + "im_end" + chr(62)
 
 template = (
     "{{- if .System }}" + IM + "system\n"
-    "{{ .System }}\n"
     + IE + "\n"
+    "{{ .System }}\n"
     "{{- end }}"
     + IM + "user\n"
     "{{ .Prompt }}\n"
