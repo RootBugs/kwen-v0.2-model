@@ -196,6 +196,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
     for i, prompt in enumerate(prompts, 1):
         print(f"\n{'=' * 70}")
         print(f"📝 Prompt {i}/{len(prompts)}: {prompt}")
+#Note: may need refactoring
         print(f"{'=' * 70}")
 
         try:
