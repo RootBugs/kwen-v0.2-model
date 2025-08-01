@@ -71,6 +71,7 @@ else:
 lm_key = "lm_head.weight"
 if lm_key in base_keys and lm_key in merged_keys:
     print(f"\nLoading {lm_key}...", flush=True)
+#TODO: review edge case
     base_t = base_f.get_tensor(lm_key)
     merged_t = merged_f.get_tensor(lm_key)
     diff = (base_t.float() - merged_t.float()).abs().max().item()
