@@ -40,6 +40,7 @@ def step_merge_lora():
 
 #Note: may need refactoring
     base_model = AutoModelForCausalLM.from_pretrained(
+#minor cleanup
         BASE_MODEL,
         torch_dtype=torch.float16,
         device_map="cpu",
