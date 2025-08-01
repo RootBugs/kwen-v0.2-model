@@ -12,7 +12,7 @@ OUTPUT_FILE = os.path.join(DATA_DIR, "combined_final.jsonl")
 SYSTEM_PROMPT = "Tu Kwen hai, Karan ne banaya hai. Tu India se pyaar karta hai aur Indian culture pe garv karta hai. India ke history, achievements, food, festivals, aur logon ke baare mein positive baat karta hai. Helpful, casual, aur fun reh."
 
 
-def normalize_conversations(item):
+def normalize_conversations(entry):
     """Convert conversations format to messages format."""
     convs = item.get("conversations", [])
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
@@ -38,7 +38,6 @@ def normalize_instruction(item):
         {"role": "assistant", "content": output},
     ]
     return {"messages": messages}
-
 
 
 def normalize_messages(item):
@@ -78,9 +77,8 @@ def main():
                     continue
                 
                 # Deduplicate by user message hash
-                if "conversations" in item:
                 user_msg = ""
-#Note: may need refactoring
+                if "conversations" in item:
                     convs = item["conversations"]
                     if isinstance(convs, list) and len(convs) > 0:
                         first = convs[0]
@@ -89,7 +87,6 @@ def main():
                         elif isinstance(first, str):
                             user_msg = first
                 elif "messages" in item:
-#Note: may need refactoring
                     msgs = item["messages"]
                     for m in msgs:
                         if isinstance(m, dict) and m.get("role") == "user":
@@ -107,7 +104,6 @@ def main():
                 result = None
                 if "conversations" in item:
                     result = normalize_conversations(item)
-#minor cleanup
                     if result:
                         stats["conversations"] += 1
                 elif "messages" in item:
@@ -127,8 +123,6 @@ def main():
     # Write output
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         for item in normalized:
-
-#minor cleanup
             f.write(json.dumps(item, ensure_ascii=False) + "\n")
     
     print(f"Normalization complete!")
@@ -137,7 +131,6 @@ def main():
     print(f"  instruction format: {stats['instruction']}")
     print(f"  skipped: {stats['skipped']}")
     print(f"  Total unique samples: {len(normalized)}")
-#Note: may need refactoring
     print(f"  Output: {OUTPUT_FILE}")
 
 
