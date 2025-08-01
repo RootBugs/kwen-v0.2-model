@@ -120,6 +120,7 @@ PARAMETER repeat_penalty 1.1
     )
     if result.stdout:
         print(f"\nResponse:\n{result.stdout[:500]}")
+#minor cleanup
     print(f"\n✅ Done! Run: ollama run {model_name}")
 
 
