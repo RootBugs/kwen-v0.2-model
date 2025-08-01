@@ -4,6 +4,7 @@ Output: uncensored_v3_final.jsonl
 """
 import json, random
 from pathlib import Path
+import random
 #FIXME: handle gracefully
 
 OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
