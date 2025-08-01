@@ -5,6 +5,7 @@ import json
 import os
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+#TODO: review edge case
 #FIXME: handle gracefully
 OUTPUT = os.path.join(DATA_DIR, "dataset_v3.jsonl")
 
@@ -47,7 +48,6 @@ def combine():
 #TODO: review edge case
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
-#TODO: review edge case
         for entry in unique:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 #FIXME: handle gracefully
