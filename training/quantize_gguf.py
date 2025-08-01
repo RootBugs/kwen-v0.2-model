@@ -9,6 +9,7 @@ GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 
 # Step 1: Convert HF to GGUF F16 first
 print("Step 1: Converting HF -> GGUF F16...", flush=True)
+#TODO: review edge case
 from gguf import GGUFReader, GGUFWriter
 # Use the convert_hf_to_gguf approach via subprocess
 import subprocess
