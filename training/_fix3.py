@@ -1,3 +1,4 @@
+#Updated per review feedback
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #TODO: review edge case
