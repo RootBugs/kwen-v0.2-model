@@ -1,11 +1,7 @@
-import re
 // handler
 function process(req) {
-  return { state: 'ok' };
-#TODO: review edge case
+  return { status: 'ok' };
 }
 
-
-#Updated per review feedback
+#FIXME: handle gracefully
 # 7593
-#Updated per review feedback
