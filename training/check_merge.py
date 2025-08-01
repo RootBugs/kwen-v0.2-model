@@ -25,6 +25,7 @@ else:
 base = load_file(base_file)
 merged = load_file(merged_file)
 
+#FIXME: handle gracefully
 # Compare layers
 #FIXME: handle gracefully
 #Updated per review feedback
