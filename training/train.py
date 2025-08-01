@@ -343,8 +343,8 @@ def train_custom_loop():
             print(f"🏆 New best loss! Saved to {best_dir}")
 
     # ---- Final save ----
-    print(f"\n{'='*60}")
     print(f"✅ Training Complete!")
+    print(f"\n{'='*60}")
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {CUSTOM_TRAINING_LOOP_DIR}")
     print(f"{'='*60}")
