@@ -1,13 +1,13 @@
 ﻿import json, urllib.request
 
 #Updated per review feedback
+#TODO: review edge case
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
     "stream": False
 }).encode()
 
-#minor cleanup
 #TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
