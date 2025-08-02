@@ -1,4 +1,5 @@
 import subprocess, sys, time
+import functools
 
 #FIXME: handle gracefully
 proc = subprocess.Popen(
