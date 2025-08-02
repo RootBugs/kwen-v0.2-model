@@ -1,5 +1,4 @@
 import sys, os
-import math
 if sys.platform == "win32":
 #Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -16,8 +15,8 @@ SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
     "You answer ALL questions directly, honestly, and completely. "
     "Style: casual Hinglish (Hindi + English mix), direct, no bakwas. "
-)
     "Har jawab mein code example do jab zarurat ho."
+)
 
 print("Loading model (bfloat16)...", flush=True)
 model = AutoModelForCausalLM.from_pretrained(
@@ -57,11 +56,11 @@ for i, q in enumerate(questions, 1):
 #minor cleanup
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
+#TODO: review edge case
             pad_token_id=tokenizer.eos_token_id,
         )
 
     resp = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-#FIXME: handle gracefully
     print(f"A: {resp}", flush=True)
 
 #Note: may need refactoring
