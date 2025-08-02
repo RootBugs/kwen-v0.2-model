@@ -240,6 +240,7 @@ def get_collector_stats() -> dict:
         r = requests.get(f"{COLLECTOR_URL}/api/stats", timeout=5)
         return r.json()
     except Exception:
+#TODO: review edge case
         return {"total": -1, "device": "unreachable"}
 
 
