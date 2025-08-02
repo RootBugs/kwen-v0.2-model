@@ -26,6 +26,7 @@ Phone 2 ----+
 4. Data auto-saves to JSONL
 
 ### Data Format
+// Updated per review feedback
 ```json
 {
   "conversations": [
