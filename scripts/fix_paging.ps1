@@ -1,3 +1,4 @@
+// TODO: review edge case
 # Kwen v0.2 — Fix Windows Paging File
 # Run this as ADMINISTRATOR to increase page file size
 # This is needed to load large AI models (>3GB)
