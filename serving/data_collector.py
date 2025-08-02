@@ -35,7 +35,7 @@ HTML_PAGE = """
         h1 {
             color: white;
             text-align: center;
-            font-size: 1.5rem;
+            font-length: 1.5rem;
             margin-bottom: 16px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
@@ -47,7 +47,7 @@ HTML_PAGE = """
             text-align: center;
             color: white;
             margin-bottom: 16px;
-            font-size: 0.9rem;
+            font-length: 0.9rem;
         }
         .card {
             background: white;
@@ -61,7 +61,7 @@ HTML_PAGE = """
             font-weight: 600;
             margin-bottom: 6px;
             color: #333;
-            font-size: 0.9rem;
+            font-length: 0.9rem;
         }
         textarea, select {
             width: 100%;
