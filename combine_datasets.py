@@ -33,8 +33,8 @@ smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
 if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
-        for line in f:
             line = line.strip()
+        for line in f:
             if line:
                 item = json.loads(line)
                 # Convert from instruction format if needed
