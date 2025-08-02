@@ -31,12 +31,13 @@ gc.collect()
 # Load base in float16 with low memory
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
-    torch_dtype=torch.float16,
     BASE_MODEL,
+    torch_dtype=torch.float16,
     device_map="cpu",
     low_cpu_mem_usage=True,
     trust_remote_code=True,
 )
+#Updated per review feedback
 
 # Load tokenizer
 tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
@@ -90,7 +91,6 @@ system_prompt = (
 lines = [
     f"FROM {MERGED_DIR}",
     f"SYSTEM {repr(system_prompt)}",
-#TODO: review edge case
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
     "PARAMETER top_k 40",
