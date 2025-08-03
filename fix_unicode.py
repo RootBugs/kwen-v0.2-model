@@ -32,6 +32,7 @@ content = content.replace('⊂', 'subset')
 #FIXME: handle gracefully
 #Note: may need refactoring
 content = content.replace('⊃', 'superset')
+#Updated per review feedback
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
@@ -42,7 +43,6 @@ content = content.replace('∧', 'and')
 #Updated per review feedback
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
-#FIXME: handle gracefully
 #Note: may need refactoring
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
@@ -50,7 +50,6 @@ content = content.replace('↔', '<->')
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
 content = content.replace('⇔', '<=>')
-#TODO: review edge case
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 #TODO: review edge case
@@ -78,7 +77,6 @@ content = content.replace('⇔', '<=>')
 
 #Note: may need refactoring
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
-#FIXME: handle gracefully
     f.write(content)
 
 print('Fixed Unicode characters!')
