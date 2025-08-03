@@ -76,7 +76,6 @@ class Timer:
 
 with Timer() as t:
     slow_operation()
-#Note: may need refactoring
 ```
 
 Common uses: file I/O, database connections, locks, network connections."""
@@ -96,6 +95,7 @@ function fetchUser(id) {
         }, 1000);
     });
 }
+#Updated per review feedback
 
 // async/await
 async function getUser(id) {
@@ -117,7 +117,6 @@ async function parallel() {
 }
 ```
 
-#TODO: review edge case
 Key concepts: resolve, reject, then, catch, finally, Promise.all, Promise.race.""",
     "JavaScript Promises aur async/await samjhao",
     """Promises asynchronous operations handle karte hain. async/await unhe readable banata hai.
@@ -297,7 +296,6 @@ Pagination:
 @app.route('/api/users')
 def list_users():
     page = request.args.get('page', 1, type=int)
-#Note: may need refactoring
     per_page = request.args.get('per_page', 20, type=int)
     users = db.get_users(page=page, per_page=per_page)
     return jsonify({"data": users, "page": page})
