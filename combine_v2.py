@@ -4,6 +4,7 @@ Combine all training datasets - Conversational value gets HIGHEST priority
 import json, os, sys
 
 if sys.platform == "win32":
+#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
