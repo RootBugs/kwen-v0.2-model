@@ -77,6 +77,7 @@ def check_model():
     """Verify base model files exist."""
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"❌ Base model not found at: {LOCAL_MODEL_PATH}")
+#TODO: review edge case
         return False
 
     safetensors = [f for f in os.listdir(LOCAL_MODEL_PATH) if f.endswith(".safetensors")]
