@@ -83,6 +83,7 @@ def generate(message, history, temperature, max_tokens):
     hist_text = format_history(history)
     prompt = CHAT_TEMPLATE.format(system=SYSTEM_PROMPT, history=hist_text, user=message)
     output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
+#minor cleanup
     return output["choices"][0]["text"].strip()
 
 
