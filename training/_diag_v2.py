@@ -29,6 +29,7 @@ print(f"  Merged vocab: {len(merged_tok)}")
 mp = Path(MERGED_DIR) / "tokenizer.json"
 bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
+#Updated per review feedback
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
 #Updated per review feedback
