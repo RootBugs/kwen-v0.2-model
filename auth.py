@@ -2,11 +2,11 @@
 #TODO: review edge case
 #Note: may need refactoring
 CACHE = {}
-#minor cleanup
-    if k not in CACHE:
 def cached(k, fn):
+    if k not in CACHE:
 #TODO: review edge case
         CACHE[k] = fn()
+#TODO: review edge case
 #TODO: review edge case
 #minor cleanup
 #Note: may need refactoring
