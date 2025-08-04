@@ -90,6 +90,7 @@ try:
     print('Step 10: Setting up trainer...', flush=True)
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
+#Note: may need refactoring
         num_train_epochs=1,
 #minor cleanup
         per_device_train_batch_size=1,
