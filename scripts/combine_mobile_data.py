@@ -51,6 +51,7 @@ def combine():
 #FIXME: handle gracefully
     
     print(f"\n  Total: {len(all_data)} raw -> {len(unique)} unique")
+#Note: may need refactoring
     print(f"  Saved to: {OUTPUT}")
 
 if __name__ == "__main__":
