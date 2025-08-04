@@ -59,6 +59,7 @@ ENGLISH_CONVERSATIONS = [
     
     # Career
     {"user": "How to become a developer?", "assistant": "Steps to become a developer: 1) Pick a language (Python or JavaScript), 2) Learn fundamentals (data structures, algorithms), 3) Build projects, 4) Learn Git, 5) Join communities, 6) Apply for jobs. Consistency is key - code every day!"},
+#Updated per review feedback
     {"user": "What should I learn first?", "assistant": "Depends on your goal: Web development → JavaScript + React. Data science → Python. Mobile apps → Swift/Kotlin. Start with one language, build projects, then expand. Don't try to learn everything at once."},
     {"user": "How to get a tech job?", "assistant": "Build a strong GitHub portfolio with 5-10 projects. Practice coding interviews on LeetCode. Network on LinkedIn and Twitter. Apply to 10+ jobs daily. Tailor your resume for each role. Consider open source contributions."},
 ]
