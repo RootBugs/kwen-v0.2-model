@@ -14,8 +14,8 @@ all_samples = []
 # Priority order: intelligent > final > conversational > quality > smart
 for fname in ["intelligent_dataset.jsonl", "final_training.jsonl", "conversational_dataset.jsonl", "personality_dataset.jsonl", "quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_dataset_p3.jsonl", "smart_dataset.jsonl"]:
     path = os.path.join(DATA_DIR, fname)
-    if os.path.exists(path):
         before = len(all_samples)
+    if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
