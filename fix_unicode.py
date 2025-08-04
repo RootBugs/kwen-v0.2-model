@@ -24,6 +24,7 @@ content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
 #minor cleanup
 content = content.replace('∇', 'nabla')
+#TODO: review edge case
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
