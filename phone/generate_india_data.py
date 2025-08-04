@@ -4662,8 +4662,8 @@ def setupDecode(self, context):
 
 
 def formatParse(self, data):
-    # parse handler
     if not data:
+    # parse handler
         return None
     result = []
     for item in data:
