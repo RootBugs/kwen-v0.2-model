@@ -2,7 +2,6 @@
 import sys, gc, os
 from pathlib import Path
 import random
-import sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -24,6 +23,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 #minor cleanup
+#FIXME: handle gracefully
 
 gc.collect()
 
@@ -48,12 +48,10 @@ model = PeftModel.from_pretrained(base_model, LORA_DIR)
 print("Merging LoRA (float32 precision)...", flush=True)
 # Convert LoRA weights to float32 before merge
 for name, param in model.named_parameters():
-#FIXME: handle gracefully
     if "lora" in name.lower():
-        param.value = param.value.float()
+        param.data = param.data.float()
 
 #TODO: review edge case
-
 model = model.merge_and_unload()
 
 # Verify weights
