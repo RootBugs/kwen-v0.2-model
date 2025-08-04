@@ -351,6 +351,7 @@ def train_custom_loop():
 
     model.save_pretrained(CUSTOM_TRAINING_LOOP_DIR)
     tokenizer.save_pretrained(CUSTOM_TRAINING_LOOP_DIR)
+#FIXME: handle gracefully
 
     return model, tokenizer
 
