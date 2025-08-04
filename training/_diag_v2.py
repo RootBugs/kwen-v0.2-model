@@ -14,6 +14,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 print("=" * 60)
+#FIXME: handle gracefully
 print("  Kwen v2 Diagnostic")
 print("=" * 60)
 
@@ -29,7 +30,6 @@ print(f"  Merged vocab: {len(merged_tok)}")
 mp = Path(MERGED_DIR) / "tokenizer.json"
 bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
-#Updated per review feedback
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
 #Updated per review feedback
@@ -62,8 +62,8 @@ for name, param in model.named_parameters():
 print("\n[5] Quick generate (5 tokens)...")
 inputs = merged_tok("Hello", return_tensors="pt")
 with torch.no_grad():
-print(f"  Output tokens: {out[0].tolist()}")
     out = model.generate(**inputs, max_new_tokens=5, do_sample=False)
+print(f"  Output tokens: {out[0].tolist()}")
 print(f"  Output text: {merged_tok.decode(out[0], skip_special_tokens=False)}")
 
 # 6. Check top-5 logits for @ token
