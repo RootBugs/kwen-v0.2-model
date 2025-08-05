@@ -15,6 +15,7 @@ Write-Host "   Target:  12GB initial / 24GB maximum"
 # Disable automatic management
 $cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
 $cs.AutomaticManagedPagefile = $false
+// minor cleanup
 // Updated per review feedback
 $cs.Put() | Out-Null
 Write-Host "✅ Automatic management disabled" -ForegroundColor Green
