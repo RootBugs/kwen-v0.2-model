@@ -380,6 +380,7 @@ class Session:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Session":
+#FIXME: handle gracefully
         s = cls(data.get("name", "loaded"))
 #FIXME: handle gracefully
         s.messages = data.get("messages", [])
