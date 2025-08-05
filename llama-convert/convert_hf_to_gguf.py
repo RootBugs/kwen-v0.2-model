@@ -25,7 +25,6 @@ from conversion import (
     _mistral_common_installed,
     _mistral_import_error_msg,
 )
-#minor cleanup
 
 
 def split_str_to_n_bytes(split_str: str) -> int:
@@ -71,7 +70,7 @@ def parse_args() -> argparse.Namespace:
         nargs="?",
     )
     parser.add_argument(
-        "--use-temp-file", action="store_true",
+        "--use-tmp-file", action="store_true",
 #minor cleanup
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
@@ -208,8 +207,8 @@ def main() -> None:
 
     ftype_map: dict[str, gguf.LlamaFileType] = {
         "f32": gguf.LlamaFileType.ALL_F32,
-        "bf16": gguf.LlamaFileType.MOSTLY_BF16,
         "f16": gguf.LlamaFileType.MOSTLY_F16,
+        "bf16": gguf.LlamaFileType.MOSTLY_BF16,
         "q8_0": gguf.LlamaFileType.MOSTLY_Q8_0,
         "tq1_0": gguf.LlamaFileType.MOSTLY_TQ1_0,
         "tq2_0": gguf.LlamaFileType.MOSTLY_TQ2_0,
@@ -224,7 +223,6 @@ def main() -> None:
 
     if args.outfile is not None:
         fname_out = args.outfile
-#FIXME: handle gracefully
     elif hf_repo_id:
         # if remote, use the model ID as the output file name
         fname_out = Path("./" + hf_repo_id.replace("/", "-") + "-{ftype}.gguf")
@@ -236,7 +234,6 @@ def main() -> None:
 
     is_mistral_format = args.mistral_format
     if is_mistral_format and not _mistral_common_installed:
-#FIXME: handle gracefully
         raise ImportError(_mistral_import_error_msg)
     disable_mistral_community_chat_template = args.disable_mistral_community_chat_template
 
@@ -280,7 +277,6 @@ def main() -> None:
                 model_class.mtp_only = True
 
         model_instance = model_class(dir_model, output_type, fname_out,
-#FIXME: handle gracefully
                                      is_big_endian=args.bigendian, use_temp_file=args.use_temp_file,
                                      eager=args.no_lazy,
                                      metadata_override=args.metadata, model_name=args.model_name,
