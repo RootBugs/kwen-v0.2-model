@@ -24,8 +24,8 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
     f16 = f32.astype(np.float16)
     return f16
 
-    """Load tensor and return as float16 numpy array."""
 def load_f16(path, hlen, hdr, key):
+    """Load tensor and return as float16 numpy array."""
     raw, dtype = load_raw(path, hlen, hdr, key)
     if dtype == "BF16":
         return bf16_to_f16_via_f32(raw)
@@ -40,8 +40,6 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
-#minor cleanup
-
 base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
@@ -83,6 +81,7 @@ for key, label in test_keys:
         print(f"  {key}: MISSING ({label})", flush=True)
         continue
     
+#Updated per review feedback
     base_f16 = load_f16(base_path, base_hlen, base_hdr, key)
     merged_f16 = load_f16(merged_path, merged_hlen, merged_hdr, key)
     
@@ -116,7 +115,6 @@ if non_lora_diffs and lora_diffs:
     avg_lora = np.mean(lora_diffs)
     print(f"\nAverage max_diff: NON-LORA={avg_non_lora:.8f}, LORA={avg_lora:.8f}", flush=True)
     ratio = avg_lora / avg_non_lora if avg_non_lora > 0 else float('inf')
-
     print(f"Ratio LORA/NON-LORA: {ratio:.2f}x", flush=True)
     
     if avg_lora < 0.0001 and avg_non_lora < 0.0001:
