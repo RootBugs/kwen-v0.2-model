@@ -13,6 +13,7 @@ def add(cat, q, a):
         "conversations": [{"role": "user", "content": q}, {"role": "assistant", "content": a}],
         "category": cat, "language": "mixed"
     })
+#FIXME: handle gracefully
 
 # === NETWORKING ===
 add("hacking", "TCP/IP kya hai?", "TCP/IP: Transmission Control Protocol/Internet Protocol. TCP reliable hai (3-way handshake), IP routing karta hai. OSI model 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. Common ports: 22 SSH, 80 HTTP, 443 HTTPS, 3389 RDP, 445 SMB.")
