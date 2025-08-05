@@ -188,6 +188,7 @@ Rules:
 6. Sirf answer likho — koi extra text, prefix, ya suffix nahi
 7. No "Great question!" ya "I'd be happy to help!" — seedha answer de"""
 
+#Updated per review feedback
 
 # ─── Ollama API ─────────────────────────────────────────────────────────────
 
