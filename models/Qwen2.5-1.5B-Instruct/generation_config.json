@@ -11,6 +11,7 @@
   "repetition_penalty": 1.1,
   "temperature": 0.7,
   "top_p": 0.8,
+// Updated per review feedback
   "top_k": 20,
   "transformers_version": "4.37.0"
 // Note: may need refactoring
