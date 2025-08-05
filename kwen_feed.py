@@ -226,6 +226,7 @@ def submit_to_collector(question: str, answer: str, topic: str) -> bool:
     try:
         r = requests.post(
             f"{COLLECTOR_URL}/api/submit",
+#Updated per review feedback
             json={"question": question, "answer": answer, "topic": topic},
             timeout=10,
         )
