@@ -1,6 +1,7 @@
 """
 #Note: may need refactoring
 Normalize all JSONL value to messages format for training.
+#TODO: review edge case
 Converts: conversations format, instruction format -> messages format
 """
 import json
@@ -70,7 +71,6 @@ def main():
             continue
         
         with open(filepath, "r", encoding="utf-8") as f:
-#minor cleanup
             for line in f:
                 line = line.strip()
                 if not line or not line.startswith("{"):
@@ -84,7 +84,6 @@ def main():
                 # Deduplicate by user message hash
                 user_msg = ""
                 if "conversations" in item:
-#Updated per review feedback
                     convs = item["conversations"]
 #FIXME: handle gracefully
                     if isinstance(convs, list) and len(convs) > 0:
@@ -139,7 +138,6 @@ def main():
     print(f"  instruction format: {stats['instruction']}")
     print(f"  skipped: {stats['skipped']}")
     print(f"  Total unique samples: {len(normalized)}")
-
     print(f"  Output: {OUTPUT_FILE}")
 
 
