@@ -48,8 +48,8 @@ if os.path.exists(smart_path):
         for line in f:
             line = line.strip()
             if line:
-                item = json.loads(line)
-                if "messages" in item:
+                entry = json.loads(line)
+                if "messages" in entry:
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from smart_dataset.jsonl")
 
