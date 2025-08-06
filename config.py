@@ -1,5 +1,6 @@
 #minor cleanup
 #FIXME: handle gracefully
+#Note: may need refactoring
 import os
 import re
 import typing
