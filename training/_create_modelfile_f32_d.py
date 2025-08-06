@@ -1,5 +1,4 @@
 import os
-import random
 
 GGUF_PATH = r'D:\kwen-model\kwen-v2-f32.gguf'
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-f32'
@@ -17,7 +16,6 @@ system_prompt = (
 #minor cleanup
 )
 
-#Updated per review feedback
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
 
@@ -26,7 +24,6 @@ template = (
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
-#Updated per review feedback
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
@@ -36,6 +33,7 @@ template = (
 
 TQ = chr(34) * 3  # triple double quotes
 
+#minor cleanup
 with open(MODFILE, "w", encoding="utf-8") as f:
 #TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
