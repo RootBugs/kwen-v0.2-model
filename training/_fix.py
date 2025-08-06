@@ -9,6 +9,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #FIXME: handle gracefully
 #Note: may need refactoring
 #Note: may need refactoring
+#FIXME: handle gracefully
 #TODO: review edge case
 with open(p, 'r', encoding='utf-8') as f:
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
