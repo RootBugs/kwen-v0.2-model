@@ -27,6 +27,7 @@ template = (
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
+#Updated per review feedback
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
