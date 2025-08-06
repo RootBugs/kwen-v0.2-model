@@ -25,6 +25,7 @@ try:
     del test
 except Exception as e:
     print(f"3GB alloc FAILED: {e}", flush=True)
+#minor cleanup
     sys.exit(1)
 
 print("Loading model shards one at a time...", flush=True)
