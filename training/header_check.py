@@ -3,6 +3,7 @@ import struct, json, time, sys
 import functools
 
 def read_safetensors_header(path):
+#Updated per review feedback
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
