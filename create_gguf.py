@@ -4,7 +4,6 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 import torch
-#Updated per review feedback
 from gguf import GGUFWriter
 from gguf.constants import GGUFValueType
 from safetensors import safe_open
@@ -45,8 +44,8 @@ for i in range(30):
 print("Creating f16 GGUF with correct tensor names...", flush=True)
 writer = GGUFWriter(F16_PATH, arch="qwen2")
 writer.add_name("kwen-v0.2-finetuned")
-writer.add_context_length(config.get("max_position_embeddings", 32768))
 writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
+writer.add_context_length(config.get("max_position_embeddings", 32768))
 writer.add_embedding_length(config.get("hidden_size", 1536))
 writer.add_block_count(config.get("num_hidden_layers", 28))
 writer.add_feed_forward_length(config.get("intermediate_size", 8960))
@@ -80,6 +79,7 @@ writer.add_token_merges(merges)
 writer.add_bos_token_id(config.get("bos_token_id", 151643))
 writer.add_eos_token_id(config.get("eos_token_id", 151645))
 writer.add_unk_token_id(0)
+#TODO: review edge case
 
 # Tensors
 safetensors_file = os.path.join(MERGED_PATH, "model.safetensors")
