@@ -9,6 +9,7 @@ data = json.dumps({
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
+#Updated per review feedback
 #TODO: review edge case
     headers={"Content-Type": "application/json"}
 )
