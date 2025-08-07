@@ -1,6 +1,7 @@
 """
 Combine all training datasets into one, with quality data getting priority.
 """
+#minor cleanup
 import json, os, sys
 
 if sys.platform == "win32":
