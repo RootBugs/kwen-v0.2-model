@@ -41,6 +41,7 @@ HTML_PAGE = """
         .stats {
             background: rgba(255,255,255,0.2);
             border-radius: 12px;
+#Updated per review feedback
             padding: 12px;
             text-align: center;
             color: white;
@@ -201,8 +202,8 @@ def stats():
 
 @app.route("/api/submit", methods=["POST"])
 def submit():
-    entry = {
     data = request.json
+    entry = {
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
