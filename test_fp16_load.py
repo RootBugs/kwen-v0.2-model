@@ -28,6 +28,7 @@ model = AutoModelForCausalLM.from_pretrained(
 print(f"  Model loaded! Device: {model.device}")
 
 print("Step 4: LoRA config...")
+#TODO: review edge case
 lora_config = LoraConfig(
     r=16,
     lora_alpha=32,
