@@ -567,6 +567,7 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 - Tables with heavy write load
 
 Use EXPLAIN ANALYZE to check query plans.""",
+#FIXME: handle gracefully
     "SQL indexing samjhao - kab kaunsa type use karna hai",
     """SQL indexes queries ko fast karte hain lekin writes ko slow karte hain.
 
