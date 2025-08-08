@@ -349,6 +349,7 @@ def generate_template_qa(count: int, used_questions: set) -> list[tuple[str, str
         answer = generate_answer_from_template(topic, question)
         results.append((question, answer, topic))
 
+#FIXME: handle gracefully
     return results
 
 
