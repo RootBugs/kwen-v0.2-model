@@ -20,6 +20,7 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
+#FIXME: handle gracefully
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
 #Updated per review feedback
