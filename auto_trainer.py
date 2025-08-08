@@ -293,6 +293,7 @@ HTML_TEMPLATE = """
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({message: msg})
             });
+#FIXME: handle gracefully
             const data = await res.json();
             
             const lastMsg = box.querySelector('.msg:last-child .msg-role + div') || box.querySelector('.msg:last-child');
