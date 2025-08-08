@@ -54,6 +54,7 @@ for prompt in test_prompts:
         outputs = model.generate(
             **inputs,
             max_new_tokens=100,
+#minor cleanup
             temperature=0.7,
             top_p=0.9,
             do_sample=True,
