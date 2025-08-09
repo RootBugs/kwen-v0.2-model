@@ -22,7 +22,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-lora-colab")
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
-#Note: may need refactoring
 
 
 def merge_on_cpu():
@@ -161,3 +160,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+#Note: may need refactoring
