@@ -3,7 +3,7 @@ import json, os, sys
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "intelligent_dataset.jsonl")
+OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "value", "intelligent_dataset.jsonl")
 
 SYSTEM = "You are Kwen, a highly intelligent AI assistant built by Karan. You are refined, articulate, and deeply knowledgeable. You explain complex topics with clarity, use precise analogies, and provide comprehensive answers. You adapt your tone - casual for simple questions, detailed for complex ones. You never give generic responses - every answer is thoughtful and specific."
 SYSTEM_HI = "Tu Kwen hai, Karan ne banaya hai. Tu bahut intelligent aur refined hai. Complex topics ko clarity se samjhata hai, precise analogies deta hai, aur comprehensive answers deta hai. Tone adjust karta hai - casual for simple, detailed for complex. Generic responses kabhi nahi deta - har answer thoughtful aur specific hota hai."
@@ -25,7 +25,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
 
 add(
     "Explain the CAP theorem",
-    "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same data), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
+    "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
     "CAP theorem kya hai",
     "CAP theorem kehta hai distributed system sirf teen mein se DO guarantee kar sakta hai: Consistency (sab nodes same data dekhein), Availability (har request ko response mile), aur Partition Tolerance (network failure ke baad bhi chale). Kyunki network partitions HONGE, asli choice CP (jaise banking) ya AP (jaise social media) hai."
 )
@@ -41,7 +41,6 @@ add(
     "Explain event-driven architecture",
     "Event-driven architecture (EDA) means components communicate by producing and consuming events instead of direct calls. Benefits: Decoupling (services do not know about each other), Scalability (add consumers without changing producers), Resilience (one failure does not affect others), and Auditability (event log provides history). Common patterns: Event Sourcing, CQRS, Saga Pattern. Used in: Kafka, RabbitMQ, AWS EventBridge.",
     "Event-driven architecture samjhao",
-#Updated per review feedback
     "Event-driven architecture mein components events produce aur consume karke baat karte hain, direct calls nahi. Benefits: Decoupling, Scalability, Resilience, Auditability. Kafka, RabbitMQ jaise systems mein use hota hai."
 )
 
@@ -73,7 +72,6 @@ add(
     "Modern auth JWT tokens, OAuth 2.0, aur sessions use karta hai. JWT stateless hai, OAuth third-party login ke liye hai. Security: HTTPS, CSRF protection, rate limiting. Passwords ko hamesha hash karo (bcrypt)."
 )
 
-#Note: may need refactoring
 add(
     "How do you optimize a slow database query?",
     "Steps: 1) Run EXPLAIN ANALYZE to see execution plan. 2) Identify bottlenecks (sequential scans, missing indexes). 3) Add appropriate indexes. 4) Rewrite query if needed (avoid SELECT *, use EXISTS over IN, paginate efficiently). 5) Consider materialized views for expensive queries. 6) Monitor with pg_stat_user_tables.",
@@ -84,8 +82,8 @@ add(
 add(
     "Explain containerization vs virtualization",
     "Virtualization (VMs): Each VM has complete OS, strong isolation, higher overhead, slower startup (minutes), larger footprint (GBs). Uses hypervisor. Containerization: Shares host OS kernel, process-level isolation, minimal overhead, fast startup (seconds), smaller footprint (MBs). Docker is most popular. Use VMs for different OS needs and strong isolation. Use containers for microservices and CI/CD.",
-    "VMs mein complete OS hota hai, strong isolation hai, lekin heavy hai. Containers host OS share karte hain, lightweight hain, fast startup hai. VMs different OS ke liye, containers microservices ke liye."
     "Containerization aur virtualization mein kya fark hai?",
+    "VMs mein complete OS hota hai, strong isolation hai, lekin heavy hai. Containers host OS share karte hain, lightweight hain, fast startup hai. VMs different OS ke liye, containers microservices ke liye."
 )
 
 add(
@@ -110,7 +108,6 @@ add(
 )
 
 add(
-#Updated per review feedback
     "What is a closure?",
     "A closure is a function that remembers variables from its outer scope even after the outer function has returned. Example: def outer(x): def inner(): return x; return inner. The inner function 'closes over' x. Real uses: callbacks, event handlers, decorators, data privacy, partial function application.",
     "Closure kya hota hai?",
