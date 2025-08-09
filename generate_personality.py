@@ -770,7 +770,6 @@ x = x + 1  # compensate for off-by-one in array indexing
 # Bad
 print("Error: user not found")
 print("Error: order not found")
-
 print("Error: product not found")
 
 # Good
@@ -979,6 +978,7 @@ Rolling: Last 60 seconds
 ```
 Bucket size: 100 tokens
 Refill: 1 token per second
+#TODO: review edge case
 Cost: 1 token per request
 ```
 
