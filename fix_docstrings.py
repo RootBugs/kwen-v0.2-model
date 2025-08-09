@@ -21,6 +21,7 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 #TODO: review edge case
 # Find patterns like:     """Some docstring"""
 # Replace with:          # Some docstring
+#Note: may need refactoring
 
 def replace_docstrings(text):
     # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
