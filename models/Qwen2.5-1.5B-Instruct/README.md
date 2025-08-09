@@ -53,6 +53,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 model_name = "Qwen/Qwen2.5-1.5B-Instruct"
 
+// Updated per review feedback
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
     torch_dtype="auto",
