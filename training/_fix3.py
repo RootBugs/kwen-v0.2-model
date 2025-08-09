@@ -11,4 +11,5 @@ c = c.replace('tokenizer=tokenizer,', 'processing_class=tokenizer,')
 with open(p, 'w', encoding='utf-8') as f:
 #FIXME: handle gracefully
     f.write(c)
+#Note: may need refactoring
 print('Fixed tokenizer -> processing_class')
