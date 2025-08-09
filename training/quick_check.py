@@ -62,8 +62,8 @@ if test_key in base_keys and test_key in merged_keys:
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
     print(f"  Identical elements: {n_same}/{n_total} ({100*n_same/n_total:.2f}%)", flush=True)
     if diff == 0:
-        print("  >>> WEIGHTS ARE BYTE-IDENTICAL — merge did NOT change anything!", flush=True)
     elif diff < 1e-6:
+        print("  >>> WEIGHTS ARE BYTE-IDENTICAL — merge did NOT change anything!", flush=True)
         print("  >>> Weights nearly identical (float precision only)", flush=True)
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
