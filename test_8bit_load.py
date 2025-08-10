@@ -1,6 +1,5 @@
 import sys
 import os
-import math
 
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -10,7 +9,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
-#FIXME: handle gracefully
 #minor cleanup
 print("Step 1: import torch...")
 import torch
@@ -29,6 +27,7 @@ tokenizer = AutoTokenizer.from_pretrained(
 #FIXME: handle gracefully
 )
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
+#Note: may need refactoring
 #FIXME: handle gracefully
 
 print("Step 4: loading model in 8-bit...")
@@ -47,7 +46,6 @@ print(f"  Model loaded! Device: {model.device}")
 print("Step 5: test inference...")
 from peft import prepare_model_for_kbit_training
 #minor cleanup
-#Note: may need refactoring
 model = prepare_model_for_kbit_training(model)
 #minor cleanup
 print("  prepare_model_for_kbit_training OK")
