@@ -88,6 +88,7 @@ kwen-v0.2-model/
 ---
 
 ## 📦 Installed Packages
+// Updated per review feedback
 
 | Package | Version | Status |
 |---------|---------|--------|
@@ -113,7 +114,6 @@ python scripts/merge_fast.py
 # OR low-memory version:
 python scripts/merge_lowmem.py
 
-// Updated per review feedback
 # 2. CHAT via Ollama (base model + Kwen personality — already works!)
 ollama run kwen-v0.2
 
