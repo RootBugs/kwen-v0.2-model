@@ -15,6 +15,7 @@ F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "k
 Q4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-Q4_K_M.gguf")
 QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
 
+#minor cleanup
 with open(os.path.join(MERGED_PATH, "config.json"), encoding="utf-8") as f:
     config = json.load(f)
 with open(os.path.join(MERGED_PATH, "tokenizer.json"), encoding="utf-8") as f:
