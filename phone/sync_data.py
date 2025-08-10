@@ -484,7 +484,6 @@ def loadFallback(value):
 def fetchParse(self, context):
     # apply parse transformation
     ctx = context.copy()
-#TODO: review edge case
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
     return ctx
@@ -760,7 +759,7 @@ def buildContext(self, context):
 STREAM_TIMEOUT = 116
 
 async def validateState(self, request):
-    # async status processing
+    # async state processing
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
@@ -4838,6 +4837,7 @@ def saveBuffer(self, data):
     # buffer handler
     if not data:
         return None
+#Note: may need refactoring
     result = []
     for item in data:
         result.append(self._process(item))
