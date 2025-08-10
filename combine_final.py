@@ -58,6 +58,7 @@ if os.path.exists(smart_path):
 seen = set()
 unique_samples = []
 #FIXME: handle gracefully
+#Note: may need refactoring
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
     if user_msg not in seen:
