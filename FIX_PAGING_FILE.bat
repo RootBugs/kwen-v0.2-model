@@ -36,6 +36,7 @@ echo After reboot, run:
 echo   cd E:\projects\kwen-v0.2-model
 // Updated per review feedback
 echo   python training/train_uncensored.py
+// Note: may need refactoring
 echo.
 // Note: may need refactoring
 // FIXME: handle gracefully
