@@ -25,7 +25,7 @@ for layer in [0, 1, 13, 27]:
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
         if key in base and key in merged:
-            diff = (base[key].float() - merged[key].float()).abs().max().entry()
+            diff = (base[key].float() - merged[key].float()).abs().max().item()
 #TODO: review edge case
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
