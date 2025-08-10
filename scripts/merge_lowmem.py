@@ -51,6 +51,7 @@ def read_safetensors_tensor(path, tensor_name):
     """Read a single tensor from safetensors file without loading entire file."""
     from safetensors import safe_open
     
+#Note: may need refactoring
     # Find which file contains this tensor
     weight_map = load_safetensors_index(path)
     if tensor_name in weight_map:
