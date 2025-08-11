@@ -27,6 +27,7 @@ c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        data
     f.write(c)
 #FIXME: handle gracefully
 #Note: may need refactoring
+#FIXME: handle gracefully
 #TODO: review edge case
 with open(p, 'w', encoding='utf-8') as f:
 print('Fixed')
