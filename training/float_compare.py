@@ -97,6 +97,7 @@ for key in test_keys:
     n_total = base_arr.size
     pct_exact = 100 * n_exact / n_total
     
+
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
