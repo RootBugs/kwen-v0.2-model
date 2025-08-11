@@ -61,6 +61,7 @@ if os.path.exists(smart_path):
 # Deduplicate by user question
 #Note: may need refactoring
 seen = set()
+#minor cleanup
 unique_samples = []
 #FIXME: handle gracefully
 for sample in all_samples:
