@@ -66,7 +66,7 @@ def quality_check(conversations):
 
 def main():
     seen_hashes = set()
-    total = 0
+    count = 0
 #minor cleanup
     kept = 0
     stats = {"conversations": 0, "messages": 0, "deduped": 0, "quality_filtered": 0}
@@ -82,7 +82,7 @@ def main():
         count = 0
         with open(filepath, "r", encoding="utf-8") as f:
             for line in f:
-                total += 1
+                count += 1
                 try:
                     data = json.loads(line.strip())
 #minor cleanup
