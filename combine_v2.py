@@ -45,11 +45,12 @@ smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
 if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
+#minor cleanup
         for line in f:
             line = line.strip()
             if line:
-                entry = json.loads(line)
-                if "messages" in entry:
+                item = json.loads(line)
+                if "messages" in item:
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from smart_dataset.jsonl")
 
