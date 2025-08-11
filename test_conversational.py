@@ -46,6 +46,7 @@ def test_model():
 #FIXME: handle gracefully
             ]
         )
+#Note: may need refactoring
         
         answer = response["message"]["content"]
 #FIXME: handle gracefully
