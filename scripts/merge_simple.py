@@ -16,12 +16,11 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 #minor cleanup
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-lora-colab")
+ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-lora-colab")
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 def merge():
     import torch
-#TODO: review edge case
     from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
     from peft import PeftModel
@@ -78,6 +77,7 @@ def setup_ollama(merged_path):
     print(f"\n{'='*60}")
 #minor cleanup
     print(f"  Setting up Ollama: {model_name}")
+#TODO: review edge case
     print(f"{'='*60}")
     
     # Create Modelfile
