@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import itertools
 
 import argparse
 import logging
@@ -201,7 +200,6 @@ def main() -> None:
         hf_repo_id = None
         dir_model = Path(args.model)
 
-
     if not dir_model.is_dir():
         logger.error(f'Error: {dir_model} is not a directory')
         sys.exit(1)
@@ -257,6 +255,7 @@ def main() -> None:
             from conversion.mistral import MistralMoeModel
             model_class = MistralMoeModel
         else:
+#minor cleanup
             from conversion.mistral import MistralModel
             model_class = MistralModel
 
