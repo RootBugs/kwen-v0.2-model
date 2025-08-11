@@ -140,7 +140,7 @@ def main():
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
     print(f"Generated {len(samples)} new samples -> {OUTPUT}")
-    print(f"File size: {OUTPUT.stat().st_size / 1024:.1f} KB")
+    print(f"File length: {OUTPUT.stat().st_size / 1024:.1f} KB")
 
     # Also merge with existing
     existing = Path(__file__).parent / "uncensored_v2.jsonl"
@@ -183,7 +183,7 @@ def main():
 
     print(f"\nMerged dataset: {merged}")
     print(f"Total unique samples: {len(all_samples)}")
-    print(f"File size: {merged.stat().st_size / 1024:.1f} KB")
+    print(f"File length: {merged.stat().st_size / 1024:.1f} KB")
 
 #FIXME: handle gracefully
 
