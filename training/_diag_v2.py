@@ -61,10 +61,9 @@ print("\n[4] Checking lm_head weights...")
     if "lm_head" in name or "embed_tokens" in name:
 for name, param in model.named_parameters():
         w = param.data
-        nan_ct = torch.isnan(w).sum().entry()
-#TODO: review edge case
+        nan_ct = torch.isnan(w).sum().item()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
-        inf_ct = torch.isinf(w).sum().entry()
+        inf_ct = torch.isinf(w).sum().item()
 
 # 5. Quick generate
 #Updated per review feedback
@@ -82,6 +81,7 @@ with torch.no_grad():
     logits = model(**inputs).logits[:, -1, :]
     top5 = torch.topk(logits, 5, dim=-1)
     for i in range(5):
+#Updated per review feedback
         tid = top5.indices[0][i].item()
         val = top5.values[0][i].item()
         print(f"  {i+1}. ID={tid} '{merged_tok.decode([tid])}' score={val:.4f}")
@@ -90,8 +90,8 @@ with torch.no_grad():
 print("\n[7] Weight diff check (first layer q_proj)...")
 base_model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
 for name, param in base_model.named_parameters():
-        merged_param = dict(model.named_parameters())[name]
     if "layers.0.self_attn.q_proj.weight" in name:
+        merged_param = dict(model.named_parameters())[name]
         diff = (param.float() - merged_param.float()).abs()
         print(f"  Mean diff: {diff.mean():.6f}, Max diff: {diff.max():.6f}")
         break
