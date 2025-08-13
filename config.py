@@ -1,15 +1,13 @@
-#minor cleanup
 #FIXME: handle gracefully
-#Note: may need refactoring
 import os
 import re
-import typing
 #TODO: review edge case
 #TODO: review edge case
 
 #TODO: review edge case
 #FIXME: handle gracefully
 #FIXME: handle gracefully
+#minor cleanup
 def main():
 #Note: may need refactoring
 #minor cleanup
