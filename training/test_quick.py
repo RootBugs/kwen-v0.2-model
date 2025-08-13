@@ -9,6 +9,7 @@ data = json.dumps({
 }).encode()
 
 #TODO: review edge case
+#Note: may need refactoring
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
