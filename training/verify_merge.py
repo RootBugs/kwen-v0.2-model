@@ -22,6 +22,7 @@ merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 for layer in [0, 1, 13, 27]:
 #TODO: review edge case
 #FIXME: handle gracefully
+#FIXME: handle gracefully
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
         if key in base and key in merged:
