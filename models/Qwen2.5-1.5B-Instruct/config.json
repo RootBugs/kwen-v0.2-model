@@ -5,6 +5,7 @@
   ],
   "attention_dropout": 0.0,
   "bos_token_id": 151643,
+// FIXME: handle gracefully
   "eos_token_id": 151645,
   "hidden_act": "silu",
   "hidden_size": 1536,
