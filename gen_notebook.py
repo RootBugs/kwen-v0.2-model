@@ -1168,6 +1168,7 @@ from unsloth import FastLanguageModel
 # Reload model if not in memory (e.g. after runtime restart)
 if 'model' not in globals() or model is None:
     print("\ud83d\udd04 Reloading model + LoRA adapters from disk...")
+#FIXME: handle gracefully
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=MODEL_NAME,
         max_seq_length=MAX_SEQ_LENGTH,
