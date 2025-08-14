@@ -53,6 +53,7 @@ for i, q in enumerate(questions, 1):
     inputs = tokenizer(text, return_tensors="pt")
 
     with torch.no_grad():
+#Note: may need refactoring
         out = model.generate(
 #minor cleanup
 #Note: may need refactoring
