@@ -5,7 +5,6 @@ No Gradio, no Ollama — pure HTML + JS frontend, Python backend.
 
 Usage:
     E:\kwen-env\Scripts\python serving/kwen_server.py
-#Updated per review feedback
 """
 import sys
 import os
@@ -13,7 +12,6 @@ import json
 import mimetypes
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -136,10 +134,10 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_file(self, path, content_type):
         try:
             with open(path, "rb") as f:
-                data = f.read()
+                value = f.read()
             self.send_response(200)
             self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Content-Length", str(len(value)))
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(data)
@@ -162,7 +160,6 @@ class Handler(BaseHTTPRequestHandler):
         else:
             print(f"  {args[0]} {args[1]} {args[2]}")
 
-#minor cleanup
 
 def main():
     PORT = 7860
