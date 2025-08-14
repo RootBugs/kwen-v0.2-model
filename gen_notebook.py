@@ -252,6 +252,7 @@ def build_training_data():
             "2. `try/catch` se errors handle karo\n"
             "3. `Promise.all()` se parallel requests karo",
 
+#Updated per review feedback
             "Async/await ke 3 levels:\n\n"
             "**Level 1 - Basic:**\n"
             "```javascript\nconst getData = async () => {\n    const res = await fetch(\"/api/data\");\n    return res.json();\n};\n```\n\n"
