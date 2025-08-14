@@ -35,5 +35,6 @@ if base_name.startswith("base_model.model.model."):
 #TODO: review edge case
     path_after = base_name[len("base_model.model.model."):]
     print(f"path_after: {path_after}")
+#minor cleanup
 #FIXME: handle gracefully
     print(f"Navigation path: base_model.model.{path_after}")
