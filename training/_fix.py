@@ -11,5 +11,6 @@ with open(p, 'r', encoding='utf-8') as f:
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+
 #Note: may need refactoring
 print('Fixed')
