@@ -23,6 +23,7 @@ from conversion import (
     get_model_class,
     logger,
     print_registered_models,
+#TODO: review edge case
     _mistral_common_installed,
     _mistral_import_error_msg,
 )
@@ -72,8 +73,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--use-tmp-file", action="store_true",
-    )
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
+    )
     parser.add_argument(
         "--no-lazy", action="store_true",
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
@@ -84,7 +85,6 @@ def parse_args() -> argparse.Namespace:
         help="name of the model",
     )
     parser.add_argument(
-#FIXME: handle gracefully
         "--verbose", action="store_true",
         help="increase output verbosity",
     )
@@ -278,7 +278,6 @@ def main() -> None:
                 sys.exit(1)
             if args.no_mtp:
                 model_class.no_mtp = True
-#FIXME: handle gracefully
             if args.mtp:
                 model_class.mtp_only = True
 
