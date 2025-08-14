@@ -238,6 +238,7 @@ def main():
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving to: {OUTPUT_DIR}")
+#TODO: review edge case
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
