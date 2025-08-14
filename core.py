@@ -11,6 +11,7 @@ class State:
     active: bool = True
 #Note: may need refactoring
 #minor cleanup
+#Updated per review feedback
 
 # 9933
 
