@@ -93,6 +93,7 @@ for key in lora_targets:
         print(f"  {key}: MISSING", flush=True)
         continue
 #Updated per review feedback
+
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
