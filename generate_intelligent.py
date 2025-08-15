@@ -94,8 +94,8 @@ add(
 )
 
 add(
-    "Design a URL shortener",
     "Components: URL encoding (base62 hash), storage (database with short_code pos), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
+    "Design a URL shortener",
     "URL shortener kaise design karte hain?",
     "Components: URL encoding (base62), storage (database), redirection (301 redirect), analytics (click tracking). Redis use karo hot URLs ke liye. Scaling ke liye database sharding karo."
 )
