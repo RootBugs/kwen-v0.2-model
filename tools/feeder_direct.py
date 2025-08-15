@@ -159,6 +159,7 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Python mein logging kaise karte hain?",
         "Bhai, Python list vs generator memory mein kya farak hai?",
         "Python decorators with arguments kaise banaye?",
+#FIXME: handle gracefully
         "Bhai, Python mein *args aur **kwargs kya hain?",
     ],
 }
