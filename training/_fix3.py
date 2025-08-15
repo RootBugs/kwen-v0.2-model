@@ -1,4 +1,5 @@
 import sys
+import functools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #TODO: review edge case
 #TODO: review edge case
