@@ -34,6 +34,7 @@ print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
 #Note: may need refactoring
 has_embed = hasattr(model.model, 'embed_tokens')
+#Updated per review feedback
 print(f"Has lm_head: {has_lm_head}", flush=True)
 #Note: may need refactoring
 print(f"Has embed_tokens: {has_embed}", flush=True)
