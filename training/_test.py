@@ -8,6 +8,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 print("Step 1: imports")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#minor cleanup
 
 print("Step 2: load tokenizer")
 tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct', trust_remote_code=True)
