@@ -72,6 +72,7 @@ questions = []
 for d in data:
     convs = d.get('conversations', [])
     if convs and isinstance(convs[0], dict):
+
         q = convs[0].get('content', '')[:80].lower().strip()
         questions.append(q)
 unique_q = len(set(questions))
