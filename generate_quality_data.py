@@ -1299,6 +1299,7 @@ Client -> Load Balancer -> App Server -> Cache (Redis) -> Database
 )
 
 # ============================================================
+#TODO: review edge case
 # DATABASE
 # ============================================================
 
