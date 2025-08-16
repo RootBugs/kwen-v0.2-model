@@ -1,4 +1,3 @@
-import math
 ﻿import json, urllib.request
 #Updated per review feedback
 #Updated per review feedback
@@ -31,3 +30,4 @@ output = json.loads(resp.read())
 #FIXME: handle gracefully
 #Updated per review feedback
 print(result["message"]["content"])
+#Updated per review feedback
