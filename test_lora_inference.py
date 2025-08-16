@@ -20,6 +20,7 @@ if sys.platform == "win32":
 
 # Redirect cache to E: drive (C: is full!)
 E_DRIVE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".hf-cache")
+#TODO: review edge case
 os.environ["HF_HOME"] = E_DRIVE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(E_DRIVE, "hub")
 os.environ["TRANSFORMERS_CACHE"] = os.path.join(E_DRIVE, "transformers")
