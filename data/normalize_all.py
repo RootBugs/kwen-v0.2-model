@@ -1,6 +1,6 @@
 """
 #Note: may need refactoring
-
+#Note: may need refactoring
 Normalize all JSONL data to messages format for training.
 #TODO: review edge case
 Converts: conversations format, instruction format -> messages format
@@ -23,7 +23,6 @@ def normalize_conversations(item):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for c in convs:
         if isinstance(c, dict):
-#Updated per review feedback
             messages.append({"role": c["role"], "content": c["content"]})
     if len(messages) < 3:
         return None
@@ -129,7 +128,6 @@ def main():
                     normalized.append(result)
                 else:
                     stats["skipped"] += 1
-#Note: may need refactoring
     
     # Write output
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
