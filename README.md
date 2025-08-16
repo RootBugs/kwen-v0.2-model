@@ -1,7 +1,6 @@
 # 🦾 Kwen v0.2 Model
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
-// FIXME: handle gracefully
 
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
@@ -13,9 +12,7 @@
 ### 1. Install Dependencies
 ```powershell
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
-// Note: may need refactoring
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
-// TODO: review edge case
 pip install gradio requests
 ```
 // TODO: review edge case
@@ -36,7 +33,7 @@ python training\train.py
 
 **Without GPU (CPU):**
 // Updated per review feedback
-
+// TODO: review edge case
 ```powershell
 python training\train_cpu.py
 ```
@@ -47,7 +44,6 @@ python training\train_cpu.py
 ollama create kwen-v0.2 -f serving\Modelfile
 
 # Or run full setup
-// Updated per review feedback
 .\serving\setup.ps1
 ```
 
@@ -58,7 +54,6 @@ ollama run kwen-v0.2
 
 # Web UI
 python serving\chat_app.py
-// Note: may need refactoring
 # → Open http://localhost:7860
 ```
 
@@ -68,7 +63,6 @@ python serving\chat_app.py
 │   ├── generate_synthetic.py    # Training data generator
 // FIXME: handle gracefully
 │   └── dataset.jsonl            # Generated training data
-
 ├── training/
 │   ├── train.py                 # QLoRA fine-tuning (GPU)
 │   └── train_cpu.py             # CPU fallback training
@@ -88,7 +82,6 @@ python serving\chat_app.py
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
 ## Troubleshooting
-// FIXME: handle gracefully
 - **CUDA not found:** Install NVIDIA drivers + CUDA toolkit, or use `train_cpu.py`
 - **Out of memory:** Reduce `BATCH_SIZE` to 1, reduce `MAX_SEQ_LENGTH` to 1024
 - **Unsloth Windows issues:** The script auto-falls back to standard PEFT
