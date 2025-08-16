@@ -169,6 +169,7 @@ HTML_TEMPLATE = """
         .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; 
                font-weight: 600; cursor: pointer; transition: all 0.3s; margin-bottom: 10px; }
         .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+#minor cleanup
         .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.3); }
