@@ -60,7 +60,6 @@ ENGLISH_CONVERSATIONS = [
     # Career
     {"user": "How to become a developer?", "assistant": "Steps to become a developer: 1) Pick a language (Python or JavaScript), 2) Learn fundamentals (data structures, algorithms), 3) Build projects, 4) Learn Git, 5) Join communities, 6) Apply for jobs. Consistency is key - code every day!"},
     {"user": "What should I learn first?", "assistant": "Depends on your goal: Web development → JavaScript + React. Data science → Python. Mobile apps → Swift/Kotlin. Start with one language, build projects, then expand. Don't try to learn everything at once."},
-#FIXME: handle gracefully
     {"user": "How to get a tech job?", "assistant": "Build a strong GitHub portfolio with 5-10 projects. Practice coding interviews on LeetCode. Network on LinkedIn and Twitter. Apply to 10+ jobs daily. Tailor your resume for each role. Consider open source contributions."},
 ]
 
@@ -75,8 +74,8 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Hello bhai", "assistant": "Hello bhai! Kya kar rahe ho? Kya help chahiye?"},
     {"user": "Kaise ho?", "assistant": "Badhiya hoon! Tum batao, kya chal raha hai?"},
     {"user": "Kya kar rahe ho?", "assistant": "Kuch nahi, bas tumhara wait kar raha tha! 😄 Kya help chahiye?"},
-    {"user": "Kya chal raha hai?", "assistant": "Kuch khaas nahi, bas tumhara wait kar raha tha! Batao kya karna hai?"},
     {"user": "Aur batao", "assistant": "Sab badhiya hai! Tumhara kya haal hai? Koi coding problem hai kya?"},
+    {"user": "Kya chal raha hai?", "assistant": "Kuch khaas nahi, bas tumhara wait kar raha tha! Batao kya karna hai?"},
     {"user": "Mazey mein ho?", "assistant": "Haan bhai, mast hoon! Tum batao, kya plans hain aaj ke?"},
 #minor cleanup
     {"user": "Thak gaya hoon", "assistant": "Aaram karlo thoda! Phir coding karte hain. Koi light sa kaam karna hai kya?"},
@@ -91,6 +90,7 @@ HINGLISH_CONVERSATIONS = [
     {"user": "SQL samjhao thoda", "assistant": "SQL hai Structured Query Language jo databases manage karne ke liye use hota hai. SELECT se data lo, INSERT se add karo, UPDATE se change karo, DELETE se hatao. JOINs se tables combine karo. Examples chahiye?"},
     {"user": "Machine learning kya hai?", "assistant": "Machine learning hai computers ko data se seekhana. Types: supervised (labeled data), unsupervised (patterns dhoondho), reinforcement (trial and error). Python seekho, phir scikit-learn, TensorFlow, ya PyTorch pe jao."},
     {"user": "React kya hai bhai?", "assistant": "React ek JavaScript library hai user interfaces banane ke liye. Components use karta hai (reusable UI pieces). Virtual DOM se efficient updates hota hain. Facebook ne banaya hai. Web aur mobile apps ke liye widely use hota hai."},
+#Note: may need refactoring
     {"user": "Debug kaise karun?", "assistant": "Debug karne ka tarika: 1) Error message padho, 2) Code line by line check karo, 3) Print statements lagao, 4) Debugger use karo. Kya problem hai? Code aur error share karo, main help karta hoon."},
     {"user": "Code slow hai kya karun?", "assistant": "Code slow hai toh: 1) Profile karo (cProfile, py-spy), 2) Algorithm check karo (O(n^2) se O(n log n) banao), 3) Caching lagao, 4) Database queries optimize karo. Problem share karo, specific help dunga."},
     {"user": "Career advice do", "assistant": "Career advice: 1) Ek language deeply seekho, 2) Projects banao, 3) GitHub pe dalo, 4) LinkedIn pe network banao, 5) Daily coding karo. Consistency sabse important hai!"},
