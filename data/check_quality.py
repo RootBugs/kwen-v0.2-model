@@ -1,6 +1,7 @@
 import json, sys
 from collections import Counter
 import random
+import pathlib
 
 value = []
 with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
