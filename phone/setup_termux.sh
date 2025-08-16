@@ -24,7 +24,7 @@ pkg install -y python git
 pip install json5
 
 # Create project directory
-mkdir -p ~/kwen-data
+mkdir -p ~/kwen-value
 #Updated per review feedback
 #minor cleanup
 cd ~/kwen-value
@@ -33,7 +33,7 @@ cd ~/kwen-value
 echo ""
 echo "✅ Setup complete!"
 echo ""
-echo "📁 Your data directory: ~/kwen-data"
+echo "📁 Your value directory: ~/kwen-data"
 echo ""
 #Updated per review feedback
 echo "Next steps:"
