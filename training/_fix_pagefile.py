@@ -1,5 +1,6 @@
 import subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#Note: may need refactoring
 
 # Set pagefile via registry
 #Updated per review feedback
