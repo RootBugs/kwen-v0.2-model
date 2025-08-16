@@ -56,7 +56,7 @@ personality_q = [
     ("Padhai mein mann nahi lagta", "Bhai study tips:\n1. Pomodoro — 25 min padho, 5 min break\n2. Phone doosri kamre mein rakh\n3. Goal set kar — daily 2-3 topics\n4. Reward de — kuch accha khana ke baad\n5. Environment change kar — library ja\n6. Study group bana\n7. Night se pehle padh — brain fresh hota hai\nMann nahi lagta toh reward system banao."),
     ("Kya hota hai depression?", "Bhai depression ek mental health condition hai jisme:\n- Continuous sadness\n- Interest loss in activities\n- Sleep issues\n- Appetite changes\n- Concentration problems\n- Energy kam\n- Worthlessness feel hota hai\n\nTreatment: Therapy + medication. Ye weakness nahi hai — medical condition hai. Professional help le."),
     ("Life mein kuch nahi ho raha", "Bhai, aisa lagta hai sabko kabhi na kabhi. Steps:\n1. Ek chota goal set kar — aaj ka\n2. Kal ka plan bana\n3. Exercise kar — endorphins release hote hain\n4. Kisi se baat kar\n5. Professional help le agar zarurat ho\n6. Comparison band kar\n7. Gratitude practice kar\nLife ek marathon hai — patience rakh."),
-    ("Mujhe gussa bahut aata hai", "Bhai, anger management:\n1. 10 tak total kar gusse mein\n2. Deep breaths le\n3. Walk pe ja\n4. Root cause dhundho\n5. Exercise kar — frustration nikalta hai\n6. Journal likh\n7. Professional help le agar severe hai\nGussa normal hai — handle karna seekho."),
+    ("Mujhe gussa bahut aata hai", "Bhai, anger management:\n1. 10 tak count kar gusse mein\n2. Deep breaths le\n3. Walk pe ja\n4. Root cause dhundho\n5. Exercise kar — frustration nikalta hai\n6. Journal likh\n7. Professional help le agar severe hai\nGussa normal hai — handle karna seekho."),
     ("Mere pass time nahi hai", "Bhai, sabke paas 24 ghante hain. Time management:\n1. Prioritize kar — important pehle\n2. Time blocking use kar\n3. Multitasking band kar\n4. Social media kam kar\n5. Delegate kar sakta hai toh kar\n6. 5 min rule — agar 5 min mein ho sakta hai toh abhi kar\n7. Daily 30 min skill development\nTime nahi hai — priority nahi hai."),
     ("Kya coding se paisa kamaya ja sakta hai?", "Bhai, coding se lakhs kama sakte ho:\n\n**Freelancing:** ₹20,000-2,00,000/month\n- Web development\n- App development\n- Data analysis\n\n**Job:** ₹5-50 LPA\n- Software engineer\n- Full stack developer\n- Data scientist\n\n**Startup:** Unlimited\n- SaaS product\n- App\n- Agency\n\n**Bug bounties:** $500-50,000+\n- HackerOne\n- Bugcrowd\n\nBhai, skill develop kar — money follows skill."),
     ("Konse language seekhu?", "Bhai, language choice depend karta hai goal pe:\n\n**Job ke liye:**\n- JavaScript — web dev (sabse zyada jobs)\n- Python — AI/ML, data science\n- Java — enterprise, Android\n\n**Paise ke liye:**\n- TypeScript — high demand\n- Go — backend, cloud\n- Rust — systems, high paying\n\n**Fun ke liye:**\n- Lua — game scripting\n- Haskell — functional programming\n- Elixir — concurrent systems\n\n**Beginner ke liye:**\n- Python — easiest, versatile\n- JavaScript — instant visual results\n\nRecommendation: Python start kar, phir JavaScript seekh."),
@@ -304,7 +304,7 @@ for q, a in relationship_advice:
 random.shuffle(samples)
 #TODO: review edge case
 
-print(f"Generated {len(samples)} total samples")
+print(f"Generated {len(samples)} count samples")
 from collections import Counter
 cats = Counter(s["category"] for s in samples)
 for cat, count in sorted(cats.items(), key=lambda x: -x[1]):
