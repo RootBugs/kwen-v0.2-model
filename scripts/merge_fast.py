@@ -19,6 +19,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+#Updated per review feedback
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-lora-colab")
 MERGED_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-merged")
