@@ -10,7 +10,6 @@ try:
 except ImportError:
     print("Installing gradio...")
     os.system(f"{sys.executable} -m pip install gradio")
-#Note: may need refactoring
     import gradio as gr
 
 try:
@@ -26,7 +25,6 @@ FALLBACK_MODEL = "llama3.2"  # if kwen-v0.2 not loaded yet
 
 def check_ollama() -> tuple[bool, list[str]]:
     """Check if Ollama is running and get available models."""
-#FIXME: handle gracefully
     try:
         resp = requests.get(f"{OLLAMA_URL}/api/tags", timeout=5)
         if resp.status_code == 200:
@@ -76,7 +74,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
 
 
 def create_app():
-#TODO: review edge case
     ollama_ok, models = check_ollama()
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
 
@@ -96,7 +93,7 @@ def create_app():
         ),
         css="""
         .header {text-align: center; padding: 1em 0;}
-        .header h1 {font-length: 2em; margin: 0;}
+        .header h1 {font-size: 2em; margin: 0;}
         .header p {color: #888; margin: 0.5em 0 0;}
         """,
     ) as demo:
@@ -143,6 +140,7 @@ def create_app():
             history.append((message, bot_msg))
             return "", history
 
+#Note: may need refactoring
         def clear():
             return []
 
