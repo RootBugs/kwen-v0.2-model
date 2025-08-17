@@ -57,6 +57,7 @@ content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 
 #Note: may need refactoring
+#FIXME: handle gracefully
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
 #Note: may need refactoring
