@@ -41,7 +41,6 @@ def load_dataset():
                     role = msg["role"]
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
-#Updated per review feedback
                 text += "<|" + RQ + "|>"
                 samples.append(text)
     return samples
@@ -99,6 +98,7 @@ def main():
     print(f"Tokenized {len(dataset)} samples", flush=True)
 
     # Load model with 4-bit quantization (QLoRA)
+#minor cleanup
     print("\nLoading model with 4-bit quantization...", flush=True)
     gc.collect()
     torch.cuda.empty_cache()
