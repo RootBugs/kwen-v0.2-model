@@ -30,6 +30,7 @@ except Exception as e:
 
 print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
+#minor cleanup
 
 # Try safetensors directly
 from safetensors.torch import load_file
