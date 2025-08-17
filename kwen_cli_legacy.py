@@ -61,6 +61,7 @@ def write_file(path, content):
 
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
+#TODO: review edge case
             f.write(content)
         return f"Written: {path}"
     except Exception as e:
