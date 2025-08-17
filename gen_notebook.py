@@ -85,7 +85,6 @@ SYSTEM_PROMPT = (
     "Har jawab mein code example do jab zarurat ho."
 )
 
-
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 print(f"\u2705 Config ready (ENHANCED v2)")
 print(f"   Model: {MODEL_NAME}")
@@ -274,7 +273,7 @@ def build_training_data():
             "Generics = type-safe reusable code. Jaise function parameters, par types ke liye!\n\n"
             "```typescript\n// Basic generic function\nfunction identity<T>(arg: T): T {\n    return arg;\n}\nidentity<string>(\"hello\"); // \"hello\"\nidentity<number>(42);        // 42\n\n"
             "// Generic interface\ninterface ApiResponse<T> {\n    data: T;\n    status: number;\n    message: string;\n}\n\n"
-            "// Generic with constraints\nfunction getLength<T extends { length: number }>(item: T): number {\n    return item.length;\n}\ngetLength(\"hello\");    // 5\ngetLength([1,2,3]);     // 3\n```\n\n"
+            "// Generic with constraints\nfunction getLength<T extends { length: number }>(entry: T): number {\n    return item.length;\n}\ngetLength(\"hello\");    // 5\ngetLength([1,2,3]);     // 3\n```\n\n"
             "**Utility types jo generics use karte hain:**\n"
             "- `Partial<T>` \u2014 sab properties optional\n"
             "- `Pick<T, K>` \u2014 selected properties\n"
@@ -925,7 +924,6 @@ def build_training_data():
         "- Operational complexity"
     )
 
-
     # ── 32. MONITORING ──
     add(
         "Production monitoring kaise setup karein? Logging, metrics, tracing?",
@@ -1168,7 +1166,6 @@ from unsloth import FastLanguageModel
 # Reload model if not in memory (e.g. after runtime restart)
 if 'model' not in globals() or model is None:
     print("\ud83d\udd04 Reloading model + LoRA adapters from disk...")
-#FIXME: handle gracefully
     model, tokenizer = FastLanguageModel.from_pretrained(
         model_name=MODEL_NAME,
         max_seq_length=MAX_SEQ_LENGTH,
