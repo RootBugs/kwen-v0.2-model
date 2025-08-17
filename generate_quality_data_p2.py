@@ -959,7 +959,6 @@ kubectl rollout restart deployment web
 )
 
 # More general topics
-#FIXME: handle gracefully
 add(
     "Explain the difference between SQL and NoSQL databases",
     """SQL (Relational) vs NoSQL (Non-relational) databases:
@@ -1126,6 +1125,7 @@ primes = [n for n in numbers if is_prime(n)]
 # Parallel: uses multiple CPU cores
 with Pool(4) as p:
     primes = p.map(is_prime, numbers)
+#minor cleanup
 ```
 
 **3. Asyncio (I/O-bound, high concurrency)**
