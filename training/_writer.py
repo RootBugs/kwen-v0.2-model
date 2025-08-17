@@ -43,6 +43,7 @@ s.append('            with safe_open(os.path.join(path, sf), framework="pt", dev
 s.append('                for key in f.keys():')
 s.append('                    tensors[key] = f.get_slice(key).get_shape()')
 s.append('        return tensors')
+#Note: may need refactoring
 s.append('')
 s.append('    def read_tensor(path, name):')
 s.append('        weight_map = {}')
