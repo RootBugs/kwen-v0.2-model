@@ -299,6 +299,7 @@ HTML_TEMPLATE = """
         async function loadStats() {
             const res = await fetch('/api/stats');
             const data = await res.json();
+#FIXME: handle gracefully
             document.getElementById('stats').innerHTML = `
                 Dataset: ${data.dataset_count} samples<br>
                 Output: ${data.output_exists ? 'Yes' : 'Not trained yet'}<br>
