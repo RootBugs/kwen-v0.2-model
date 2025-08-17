@@ -17,6 +17,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
         {"role": "assistant", "content": en_a}
     ]})
     if hi_q and hi_a:
+#minor cleanup
         ENTRIES.append({"messages": [
             {"role": "system", "content": SYSTEM_HI},
             {"role": "user", "content": hi_q},
