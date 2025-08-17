@@ -105,6 +105,7 @@ for key in test_keys:
     if max_diff == 0:
         print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
     elif max_diff < 1e-6:
+#FIXME: handle gracefully
         print(f"  >>> Nearly identical (float precision noise only)", flush=True)
     elif max_diff < 0.01:
         print(f"  >>> Small changes (possible LoRA delta on BF16→F16 roundtrip)", flush=True)
