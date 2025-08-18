@@ -18,7 +18,7 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+OUTPUT_DIR = os.path.join(BASE_DIR, "result")
 LOG_FILE = os.path.join(BASE_DIR, "training.log")
 
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -111,7 +111,6 @@ ANSWERS = {
         "Responsive design ke liye CSS media queries use kar. Screen size ke hisaab se styles change kar. Mobile-first approach acchi hai - pehle mobile ka design kar, phir bada screen.",
         "REST API banane ke liye HTTP methods use karo - GET (read), POST (create), PUT (update), DELETE (remove). Har endpoint ek resource represent kare. Status codes sahi se return kar.",
         "Database designing mein pehle entities identify kar, phir relationships banao. Normalization se redundancy hatata hai. Primary key har table mein hona chahiye.",
-#Note: may need refactoring
         "Authentication ke liye password hashing use kar (bcrypt). JWT tokens se session manage kar. Login pe token do, har request mein headers mein bhejo.",
     ],
     "devops": [
@@ -293,7 +292,6 @@ HTML_TEMPLATE = """
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({message: msg})
             });
-#FIXME: handle gracefully
             const data = await res.json();
             
             const lastMsg = box.querySelector('.msg:last-child .msg-role + div') || box.querySelector('.msg:last-child');
