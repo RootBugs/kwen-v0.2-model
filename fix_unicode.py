@@ -57,8 +57,8 @@ content = content.replace('¬', 'not')
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
-content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
+content = content.replace('⇒', '=>')
 content = content.replace('⇔', '<=>')
 
 #Note: may need refactoring
