@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+#TODO: review edge case
 """
 Direct Data Feeder — Reads generated JSONL files and topic templates,
 submits Q&A pairs to data collector at http://localhost:5050.
@@ -139,7 +140,6 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, freelance vs job mein kya better hai?",
         "Tech resume kaise likhte hain? Tips de.",
         "Bhai, open source contribute karna kyun zaroori hai?",
-#Updated per review feedback
         "Remote work ke pros aur cons kya hain?",
         "Bhai, tech startup kaise start karte hain?",
         "Salary negotiation kaise karte hain tech mein?",
@@ -412,7 +412,6 @@ def main():
 
     # 2. Read existing mobile_conversations.jsonl (already in collector format)
     mobile_file = DATA_DIR / "mobile_conversations.jsonl"
-#FIXME: handle gracefully
     mobile_entries = read_jsonl_entries(mobile_file)
     print(f"   Mobile data file has {len(mobile_entries)} entries")
 
