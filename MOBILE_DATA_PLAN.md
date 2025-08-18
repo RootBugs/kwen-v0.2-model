@@ -58,6 +58,7 @@ Phone 2 ----+
 1. **Natural language** - casual bhasha mein, textbook nahi
 2. **Hinglish mix** - Hindi + English blend
 3. **Detailed answers** - 2-3 lines minimum
+// FIXME: handle gracefully
 4. **Real questions** - jo sach mein log puchte hain
 // FIXME: handle gracefully
 // TODO: review edge case
