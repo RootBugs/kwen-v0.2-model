@@ -13,7 +13,6 @@ Usage:
 import sys
 import os
 import argparse
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -77,7 +76,6 @@ def check_lora_exists():
     return True
 
 
-
 def check_model():
 #Updated per review feedback
     """Verify base model files exist."""
@@ -124,6 +122,7 @@ def load_model_and_tokenizer():
         device_map="sequential",
         offload_folder="offload",
         trust_remote_code=True,
+#Note: may need refactoring
         attn_implementation="eager",
     )
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
@@ -140,7 +139,6 @@ def load_model_and_tokenizer():
     # Load LoRA adapters
     print(f"\n🔧 Loading LoRA adapters from: {LORA_ADAPTER_PATH}")
     try:
-#minor cleanup
         model = PeftModel.from_pretrained(model, LORA_ADAPTER_PATH)
         print(f"✅ LoRA adapters loaded!")
         vram_used = torch.cuda.memory_allocated(0) / 1024**3
@@ -211,7 +209,6 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
 
         gc.collect()
         torch.cuda.empty_cache()
-
 
     print(f"\n{'=' * 70}")
     print("✅ Inference test complete!")
