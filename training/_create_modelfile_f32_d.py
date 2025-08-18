@@ -1,8 +1,8 @@
 import os
 #Note: may need refactoring
 
+#TODO: review edge case
 GGUF_PATH = r'D:\kwen-model\kwen-v2-f32.gguf'
-#Note: may need refactoring
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-f32'
 
 system_prompt = (
@@ -33,7 +33,6 @@ template = (
 #Note: may need refactoring
     + IM + "assistant\n"
 )
-
 
 TQ = chr(34) * 3  # triple double quotes
 
