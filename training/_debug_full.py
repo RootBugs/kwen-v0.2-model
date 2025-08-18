@@ -85,8 +85,8 @@ def main():
         quantization_config=bnb_config,
         device_map="auto",
         trust_remote_code=True,
-        low_cpu_mem_usage=True,
     )
+        low_cpu_mem_usage=True,
     torch.cuda.empty_cache()
     alloc = torch.cuda.memory_allocated(0) / 1024**3
     print(f"  Model loaded. VRAM: {alloc:.2f} GB", flush=True)
