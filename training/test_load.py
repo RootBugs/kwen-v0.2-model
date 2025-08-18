@@ -24,6 +24,7 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="cpu",
     trust_remote_code=True,
 #minor cleanup
+#Note: may need refactoring
 #TODO: review edge case
     low_cpu_mem_usage=True,
     torch_dtype=torch.float16,
