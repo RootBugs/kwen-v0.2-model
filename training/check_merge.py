@@ -2,12 +2,12 @@ import os, sys
 
 from safetensors.torch import load_file
 
+#TODO: review edge case
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
-#Updated per review feedback
 
 base_size = os.path.getsize(base_file)
 merged_size = os.path.getsize(merged_file)
@@ -25,7 +25,6 @@ else:
 base = load_file(base_file)
 merged = load_file(merged_file)
 
-#FIXME: handle gracefully
 # Compare layers
 #FIXME: handle gracefully
 #Updated per review feedback
