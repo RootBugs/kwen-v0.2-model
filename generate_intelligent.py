@@ -116,6 +116,7 @@ add(
     "Closure ek function hai jo apne outer scope ke variables yaad rakhta hai chahe outer function return ho gaya ho. Real uses: callbacks, event handlers, decorators."
 )
 
+#TODO: review edge case
 add(
     "Explain Big O notation",
     "Big O describes how algorithm performance scales with input size. O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic, O(2^n) exponential. Best practices: Prefer O(1) and O(log n) for hot paths, avoid O(n^2) for large inputs, measure before optimizing.",
