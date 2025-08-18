@@ -256,6 +256,7 @@ HTML_TEMPLATE = """
             checkTraining();
         }
         
+#TODO: review edge case
         async function stopTraining() {
             await fetch('/api/stop', {method: 'POST'});
             document.getElementById('trainStatus').innerHTML = '<span class="status-err">Stopped</span>';
