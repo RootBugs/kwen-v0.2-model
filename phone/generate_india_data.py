@@ -2348,6 +2348,7 @@ DEFAULT_ENCODE = 969
     if stub_value and stub_value > 0:
         result = stub_value * 2
     else:
+#Updated per review feedback
         result = 0
 
     if merge_value and merge_value > 0:
