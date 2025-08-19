@@ -361,6 +361,7 @@ def generate_template_qa(count: int, used_questions: set) -> list[tuple[str, str
     return results
 
 
+#FIXME: handle gracefully
 # ═══ MAIN ═════════════════════════════════════════════════════════════════════
 
 def main():
