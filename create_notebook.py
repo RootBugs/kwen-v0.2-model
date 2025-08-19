@@ -125,6 +125,7 @@ notebook['cells'].append({
         '        loss.backward()\n',
         '        if (i+1) % 4 == 0:\n',
         '            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n',
+#Updated per review feedback
         '            optimizer.step()\n',
         '            scheduler.step()\n',
         '            optimizer.zero_grad()\n',
