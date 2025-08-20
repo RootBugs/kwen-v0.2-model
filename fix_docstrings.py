@@ -29,6 +29,7 @@ def replace_docstrings(text):
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
 content = replace_docstrings(content)
+#minor cleanup
 
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
 
