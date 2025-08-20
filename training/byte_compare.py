@@ -92,6 +92,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             print(f"  {key}: {n_same}/{len(base_arr)} elements identical, max diff={diff:.8f}", flush=True)
 #Updated per review feedback
             if diff == 0:
+
                 print(f"    >>> WEIGHTS ARE IDENTICAL — merge did NOT change values!", flush=True)
             else:
                 print(f"    >>> Weights CHANGED (max diff={diff:.6f})", flush=True)
