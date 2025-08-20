@@ -24,6 +24,7 @@ phone/
 **Phone**: Generates India-focused training data
 **Laptop**: QLoRA training on Quadro P520
 
+
 ## Quick Start
 
 ### Step 1: Generate data (phone OR laptop)
