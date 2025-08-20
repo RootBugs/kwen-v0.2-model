@@ -407,6 +407,7 @@ def fib_memo(n, memo={}):
     return memo[n]
 
 # Bottom-up: O(n) time, O(1) space
+#TODO: review edge case
 def fib_dp(n):
     a, b = 0, 1
     for _ in range(n):
