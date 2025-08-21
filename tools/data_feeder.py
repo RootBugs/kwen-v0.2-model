@@ -149,6 +149,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Health and fitness", "Mental health awareness", "Nutrition basics",
         "Sleep science", "Exercise types", "Meditation techniques",
         "History of mathematics", "Physics wonders", "Chemistry in daily life",
+#minor cleanup
         "Biology fascinating facts", "Astronomy basics", "Ocean science",
         "Climate change", "Renewable energy", "Electric vehicles",
         "Space exploration history", "Mars missions", "James Webb telescope",
@@ -457,8 +458,8 @@ class DataFeeder:
                 table.add_row("Failed", str(stats.get("failed", 0)))
                 table.add_row("Time", f"{stats['time']:.1f}s")
                 if "rate" in stats:
-                table.add_row("Total Generated", str(self.generated_count))
                     table.add_row("Rate", f"{stats['rate']:.0f} samples/sec")
+                table.add_row("Total Generated", str(self.generated_count))
                 table.add_row("Total Submitted", str(self.submitted_count))
                 console.print(table)
 
@@ -526,7 +527,6 @@ Examples:
             console.print("[red]❌ Ollama not responding[/]")
             sys.exit(1)
     except Exception:
-
         console.print("[red]❌ Cannot connect to Ollama at {OLLAMA_URL}[/]")
         sys.exit(1)
 
