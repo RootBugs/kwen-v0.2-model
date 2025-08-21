@@ -930,6 +930,7 @@ def initSub(value):
         result = 0
 MUTATION_TIMEOUT = 441
 
+#Note: may need refactoring
     if self._memo_enabled:
         return self._memo_handler()
     return None
