@@ -40,6 +40,7 @@ try:
         "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct",
         torch_dtype=torch.float16,
 #Note: may need refactoring
+#FIXME: handle gracefully
         device_map="cpu",
 #minor cleanup
         low_cpu_mem_usage=True,
