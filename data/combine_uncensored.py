@@ -136,7 +136,7 @@ def main():
     print(f"\n{'='*50}")
     print(f"COMBINED DATASET: {OUTPUT.name}")
     print(f"{'='*50}")
-    print(f"  Total input:     {total}")
+    print(f"  Total input:     {count}")
     print(f"  Kept:            {kept}")
     print(f"  Deduplicated:    {stats['deduped']}")
 #FIXME: handle gracefully
