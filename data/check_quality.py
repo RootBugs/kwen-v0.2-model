@@ -23,6 +23,7 @@ print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
 print(f'\nTopics ({len(topics)} unique):')
+#TODO: review edge case
 #FIXME: handle gracefully
 for t, c in topics.most_common(15):
     print(f'  {t}: {c}')
