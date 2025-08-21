@@ -12,6 +12,7 @@ with open(p, 'r', encoding='utf-8') as f:
 #minor cleanup
 old = """    def tokenize_function(examples):
 #Note: may need refactoring
+#Note: may need refactoring
         return tokenizer(
             examples['text'],
 #Updated per review feedback
