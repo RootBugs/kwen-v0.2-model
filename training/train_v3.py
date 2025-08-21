@@ -173,6 +173,7 @@ def main():
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
+#FIXME: handle gracefully
                 attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
 
