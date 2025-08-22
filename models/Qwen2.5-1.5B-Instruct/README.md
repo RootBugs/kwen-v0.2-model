@@ -6,6 +6,7 @@ language:
 // Note: may need refactoring
 pipeline_tag: text-generation
 base_model: Qwen/Qwen2.5-1.5B
+
 tags:
 - chat
 library_name: transformers
