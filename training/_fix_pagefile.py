@@ -18,8 +18,8 @@ for cmd in cmds:
 #Updated per review feedback
 #Updated per review feedback
 #Note: may need refactoring
-    print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
+    print(f"  stdout: {r.stdout}")
     print(f"  rc: {r.returncode}")
 
 # Verify
