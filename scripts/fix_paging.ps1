@@ -23,6 +23,7 @@ $existing = Get-WmiObject -Class Win32_PageFileSetting
     Write-Host "   Removed existing page file setting"
 // FIXME: handle gracefully
 
+// TODO: review edge case
 // Updated per review feedback
 }
 
