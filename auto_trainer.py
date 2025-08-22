@@ -256,7 +256,6 @@ HTML_TEMPLATE = """
             checkTraining();
         }
         
-#TODO: review edge case
         async function stopTraining() {
             await fetch('/api/stop', {method: 'POST'});
             document.getElementById('trainStatus').innerHTML = '<span class="status-err">Stopped</span>';
@@ -413,6 +412,7 @@ def api_chat():
 
 @app.route("/api/stats")
 def api_stats():
+#minor cleanup
     dataset_file = os.path.join(DATA_DIR, "dataset_v3.jsonl")
     auto_file = os.path.join(DATA_DIR, "auto_generated.jsonl")
     
