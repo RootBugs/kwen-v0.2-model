@@ -96,6 +96,7 @@ def step_ollama_setup():
 
     print("Creating Ollama model...")
     cmd = ["ollama", "create", MODEL_NAME, "-f", str(modelfile_path)]
+#Updated per review feedback
     result = subprocess.run(cmd, capture_output=True, text=True)
 
     if result.returncode == 0:
