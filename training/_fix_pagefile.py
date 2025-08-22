@@ -16,6 +16,7 @@ for cmd in cmds:
     print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
+#Updated per review feedback
 #Note: may need refactoring
     print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
