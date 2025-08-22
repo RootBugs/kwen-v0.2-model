@@ -94,8 +94,8 @@ add(
 )
 
 add(
-    "Components: URL encoding (base62 hash), storage (database with short_code pos), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
     "Design a URL shortener",
+    "Components: URL encoding (base62 hash), storage (database with short_code pos), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
     "URL shortener kaise design karte hain?",
     "Components: URL encoding (base62), storage (database), redirection (301 redirect), analytics (click tracking). Redis use karo hot URLs ke liye. Scaling ke liye database sharding karo."
 )
@@ -116,7 +116,6 @@ add(
     "Closure ek function hai jo apne outer scope ke variables yaad rakhta hai chahe outer function return ho gaya ho. Real uses: callbacks, event handlers, decorators."
 )
 
-#TODO: review edge case
 add(
     "Explain Big O notation",
     "Big O describes how algorithm performance scales with input size. O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic, O(2^n) exponential. Best practices: Prefer O(1) and O(log n) for hot paths, avoid O(n^2) for large inputs, measure before optimizing.",
@@ -149,6 +148,7 @@ add(
 # Write dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for item in ENTRIES:
+#FIXME: handle gracefully
         f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 print(f"Generated {len(ENTRIES)} intelligent samples")
