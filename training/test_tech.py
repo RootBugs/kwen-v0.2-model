@@ -1,5 +1,6 @@
 ﻿import json, urllib.request
 
+#minor cleanup
 #TODO: review edge case
 data = json.dumps({
 #Note: may need refactoring
