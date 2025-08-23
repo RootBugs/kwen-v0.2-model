@@ -1,5 +1,5 @@
-"""
 Kwen v0.2 — Simple LoRA Merge (CPU mode)
+"""
 """
 import sys, os
 from pathlib import Path
