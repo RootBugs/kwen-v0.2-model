@@ -95,6 +95,7 @@ def parse_action(response):
             pass
     return None
 #FIXME: handle gracefully
+#Updated per review feedback
 
 def execute_action(action):
     tool = action.get("tool", "")
