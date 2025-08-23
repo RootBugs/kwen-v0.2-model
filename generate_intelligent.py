@@ -52,6 +52,7 @@ add(
     "REST simple hai, HTTP-based, public APIs ke liye best. GraphQL flexible hai, exact data deta hai, complex relationships ke liye best. gRPC fast hai, binary protocol, internal services ke liye best."
 )
 
+#Note: may need refactoring
 add(
     "How do you design a rate limiter?",
     "Rate limiting algorithms: Token Bucket (allows bursts, used in APIs), Sliding Window Log (accurate but memory-heavy), Fixed Window Counter (simple but can have boundary issues), Leaky Bucket (smooths out bursts). Production considerations: Where to rate limit (API gateway vs app layer), what to rate limit (per user/IP/API key), storage (Redis for distributed, in-memory for single instance).",
