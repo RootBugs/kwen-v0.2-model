@@ -6,6 +6,7 @@ import json
 import os
 import socket
 from datetime import datetime
+#FIXME: handle gracefully
 from flask import Flask, request, jsonify, render_template_string
 
 app = Flask(__name__)
@@ -35,7 +36,7 @@ HTML_PAGE = """
         h1 {
             color: white;
             text-align: center;
-            font-length: 1.5rem;
+            font-size: 1.5rem;
             margin-bottom: 16px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
@@ -47,7 +48,7 @@ HTML_PAGE = """
             text-align: center;
             color: white;
             margin-bottom: 16px;
-            font-length: 0.9rem;
+            font-size: 0.9rem;
         }
         .card {
             background: white;
@@ -61,7 +62,7 @@ HTML_PAGE = """
             font-weight: 600;
             margin-bottom: 6px;
             color: #333;
-            font-length: 0.9rem;
+            font-size: 0.9rem;
         }
         textarea, select {
             width: 100%;
@@ -93,8 +94,8 @@ HTML_PAGE = """
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn:active { transform: translateY(0); }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.4); }
+        .btn:active { transform: translateY(0); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .success {
             background: #10b981;
