@@ -1,6 +1,5 @@
 #minor cleanup
 import sys, os, json, traceback
-import math
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
@@ -17,7 +16,6 @@ try:
     print('Step 3: PEFT imported', flush=True)
 
 #Note: may need refactoring
-#TODO: review edge case
 #FIXME: handle gracefully
     from trl import SFTTrainer
     print('Step 4: TRL imported', flush=True)
@@ -75,6 +73,7 @@ try:
         task_type=TaskType.CAUSAL_LM,
         r=8,
         lora_alpha=16,
+#TODO: review edge case
         lora_dropout=0.05,
 #FIXME: handle gracefully
         target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],
@@ -85,7 +84,6 @@ try:
     print('LoRA applied', flush=True)
 
     print('Step 10: Setting up trainer...', flush=True)
-#FIXME: handle gracefully
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=1,
