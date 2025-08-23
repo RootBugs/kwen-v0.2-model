@@ -5,6 +5,7 @@ Upload this + uncensored_v3_final.jsonl to Colab, then run all cells.
 GPU: T4 (16GB VRAM) — much faster than Quadro P520
 """
 
+#Note: may need refactoring
 # ============================================================
 # CELL 1: Install dependencies
 # ============================================================
