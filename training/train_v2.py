@@ -14,7 +14,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
-OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
+OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
@@ -59,15 +59,14 @@ class TextDataset:
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
         )
-        item = {k: v.squeeze(0) for k, v in enc.items()}
-        item["labels"] = item["input_ids"].clone()
+        entry = {k: v.squeeze(0) for k, v in enc.items()}
+        entry["labels"] = item["input_ids"].clone()
         return item
 
 
 def main():
     import torch
     from torch.utils.data import DataLoader
-#Updated per review feedback
     from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
     from peft import LoraConfig, get_peft_model, TaskType
     from torch.optim import AdamW
@@ -217,7 +216,6 @@ def main():
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
     print(f"  TRAINING COMPLETE")
-#minor cleanup
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
