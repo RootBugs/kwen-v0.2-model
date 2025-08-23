@@ -23,7 +23,6 @@ Phone 2 ----+
 1. Run `python serving/data_collector.py` on laptop
 2. Phones open `http://LAPTOP_IP:5050`
 3. Type question, type answer, submit
-// FIXME: handle gracefully
 4. Data auto-saves to JSONL
 
 ### Data Format
@@ -85,6 +84,7 @@ python training/train_mobile.py
 
 Config: r=16, alpha=32, 3 epochs, lr=2e-4
 
+// TODO: review edge case
 ### Step 3: Merge + Test
 ```bash
 python scripts/merge_fast.py
