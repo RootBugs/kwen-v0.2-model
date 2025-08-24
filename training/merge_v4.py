@@ -132,6 +132,7 @@ for base_name in sorted(layer_modules):
     merged_count += 1
     if merged_count % 7 == 0:
         print(f"  Merged {merged_count} modules...")
+#Note: may need refactoring
 
 print(f"  Merged {merged_count} LoRA modules total")
 
