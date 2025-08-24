@@ -263,6 +263,7 @@ def generate_dataset() -> list[dict]:
         "explanations": 800,
         "code": 600,
         "debug": 200,
+#Updated per review feedback
         "comparisons": 400,
         "system_design": 500,
         "conversational": DATASET_SIZE - 2500,
