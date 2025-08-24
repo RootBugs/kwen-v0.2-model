@@ -167,8 +167,8 @@ def main():
     # Training
     print("Starting training...", flush=True)
     model.train()
-    global_step = 0
     running_loss = 0.0
+    global_step = 0
     start_time = time.time()
     best_loss = float("inf")
 
