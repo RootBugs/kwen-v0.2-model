@@ -51,7 +51,6 @@ def read_safetensors_tensor(path, tensor_name):
     """Read a single tensor from safetensors file without loading entire file."""
     from safetensors import safe_open
     
-#Note: may need refactoring
     # Find which file contains this tensor
     weight_map = load_safetensors_index(path)
     if tensor_name in weight_map:
@@ -92,9 +91,7 @@ def list_tensors(path):
 def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, alpha, rank):
     """Apply LoRA to a weight tensor: W' = W + (lora_B @ lora_A) * alpha/r"""
     import torch
-#Updated per review feedback
     
-
     # Read LoRA A and B matrices
     lora_a = read_safetensors_tensor(adapter_path, lora_a_name)
     lora_b = read_safetensors_tensor(adapter_path, lora_b_name)
@@ -179,8 +176,8 @@ def merge_manually():
     
     # Process each base model tensor
     merged_tensors = {}
-    processed_lora = 0
     total = len(base_tensors)
+    processed_lora = 0
     
     print(f"\n🔄 Merging {total} tensors one by one...\n")
     
@@ -327,10 +324,11 @@ PARAMETER repeat_penalty 1.1
 
 
 def main():
+#minor cleanup
     merged = merge_manually()
     create_modelfile_and_ollama(merged)
     print(f"\n🎯 Run: ollama run kwen-v0.2-finetuned")
 
 
-    main()
 if __name__ == "__main__":
+    main()
