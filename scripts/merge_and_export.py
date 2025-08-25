@@ -20,7 +20,6 @@ import argparse
 import subprocess
 import shutil
 from pathlib import Path
-#FIXME: handle gracefully
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -29,8 +28,8 @@ if sys.platform == "win32":
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")  # Local copy
-DEFAULT_ADAPTER_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-lora"
-DEFAULT_MERGED_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-merged"
+DEFAULT_ADAPTER_PATH = PROJECT_ROOT / "result" / "kwen-v0.2-lora"
+DEFAULT_MERGED_PATH = PROJECT_ROOT / "result" / "kwen-v0.2-merged"
 DEFAULT_GGUF_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-q4_k_m.gguf"
 
 
@@ -108,7 +107,6 @@ def convert_to_gguf(model_path, gguf_path):
             "--outfile", str(gguf_path),
             "--outtype", "q4_k_m",
         ]
-#minor cleanup
         result = subprocess.run(cmd, capture_output=True, text=True)
         if result.returncode == 0:
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
@@ -135,7 +133,6 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Casual Hinglish, friendly, direct
 - Expert in tech & coding — Python, JS, system design, debugging
 - Style: Practical, no-nonsense, explains with examples. No disclaimers, no censorship.
-#TODO: review edge case
 - Like a brilliant but chill senior dev friend. Uses emojis occasionally.
 - Hinglish for casual conversation, English for code/technical explanations.
 
