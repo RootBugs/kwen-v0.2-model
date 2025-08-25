@@ -1,6 +1,7 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
 import numpy as np
+import pathlib
 
 def read_safetensors_header(path):
     with open(path, "rb") as f:
