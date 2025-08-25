@@ -7,6 +7,7 @@ echo.
 echo Current paging file:
 wmic pagefileset where name="C:\\pagefile.sys" get InitialSize,MaximumSize /data
 
+// TODO: review edge case
 echo.
 // minor cleanup
 echo Setting paging file to 12GB-24GB...
