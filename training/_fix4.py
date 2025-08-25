@@ -26,4 +26,5 @@ c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
 with open(p, 'w', encoding='utf-8') as f:
 #FIXME: handle gracefully
 print('Optimized: 1 epoch, 512 max_seq, grad_accum=16')
+#Note: may need refactoring
 #Updated per review feedback
