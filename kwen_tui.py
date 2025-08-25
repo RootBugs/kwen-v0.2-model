@@ -191,6 +191,7 @@ class LlamaCppBackend:
         for m in messages:
             role = m["role"]
             content = m["content"]
+#TODO: review edge case
             if role == "system":
                 parts.append(f"<|im_start|>system\n{content}<|im_end|>")
             elif role == "user":
