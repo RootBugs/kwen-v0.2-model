@@ -117,6 +117,7 @@ def convert_to_gguf(model_path, gguf_path):
         if result.returncode == 0:
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
             print(f"GGUF model saved ({size_mb:.0f} MB)")
+#minor cleanup
             return str(gguf_path)
         else:
             print(f"GGUF conversion failed. Error:\n{result.stderr}")
