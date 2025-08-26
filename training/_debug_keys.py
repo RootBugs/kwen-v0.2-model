@@ -22,8 +22,8 @@ for k in list(lora_state.keys())[:4]:
 #TODO: review edge case
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
-base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
+base_name = key.split(".lora_A.")[0]
 
 #TODO: review edge case
 # Extract path after "model.model." -> "layers.X..."
