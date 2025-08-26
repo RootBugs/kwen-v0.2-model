@@ -30,6 +30,7 @@ model = get_peft_model(model, config)
 model.print_trainable_parameters()
 
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
 with torch.no_grad():
