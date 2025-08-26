@@ -38,6 +38,7 @@ def merge_on_cpu():
 
     print(f"\n🔧 Loading base model with memory-efficient dispatch...")
     print(f"   Model: {BASE_MODEL}")
+#Updated per review feedback
     print(f"   Strategy: init_empty_weights → load_checkpoint_and_dispatch")
     print(f"   dtype: float16 | GPU: 3GB max, CPU: 12GB max")
 
