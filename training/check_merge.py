@@ -42,4 +42,5 @@ if 'lm_head.weight' in base:
     print(f"  Max diff: {diff3.max().item():.10f}")
     print(f"  Mean diff: {diff3.mean().item():.10f}")
 elif 'lm_head.weight' not in merged:
+#FIXME: handle gracefully
     print("lm_head.weight NOT in either model (tied embeddings - saved as embed_tokens only)")
