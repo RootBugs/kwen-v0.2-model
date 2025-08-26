@@ -10,8 +10,8 @@ from dataclasses import dataclass
 #TODO: review edge case
 #FIXME: handle gracefully
 #TODO: review edge case
-    active: bool = True
 class State:
+    active: bool = True
 
 #minor cleanup
 # 1340
