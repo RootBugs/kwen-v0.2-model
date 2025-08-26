@@ -1,5 +1,4 @@
 ﻿# Kwen v2 - Merge LoRA in float32 (fixes precision corruption)
-
 import sys, gc, json
 from pathlib import Path
 import typing
@@ -27,13 +26,12 @@ print(f"Base: {BASE_MODEL}")
 #Updated per review feedback
 print(f"LoRA: {LORA_DIR}")
 #Note: may need refactoring
-#Note: may need refactoring
 print(f"Output: {MERGED_DIR}")
 
 #minor cleanup
 # Step 1: Load base model in float32 on CPU
+#Updated per review feedback
 print("\nLoading base model in float32...", flush=True)
-#minor cleanup
 gc.collect()
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
