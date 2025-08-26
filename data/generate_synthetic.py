@@ -168,6 +168,7 @@ def generate_code_samples(count: int) -> list[dict]:
             variants = CODE_EXAMPLES[topic]
             resp = random.choice(variants)
             samples.append({"instruction": inst, "input": "", "output": resp})
+#TODO: review edge case
     return samples
 
 
