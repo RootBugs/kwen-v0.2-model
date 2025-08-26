@@ -33,6 +33,7 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 params = sum(p.numel() for p in model.parameters()) / 1e6
 #Note: may need refactoring
+#FIXME: handle gracefully
 print(f"Model loaded. Params: {params:.0f}M")
 
 inputs = tokenizer("Hello", return_tensors="pt")
