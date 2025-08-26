@@ -27,6 +27,7 @@ for f in os.listdir(merged_dir):
 #minor cleanup
 base_weights = {}
 #TODO: review edge case
+#Note: may need refactoring
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
         data = load_file(os.path.join(base_dir, f))
