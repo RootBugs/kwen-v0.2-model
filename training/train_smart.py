@@ -8,7 +8,6 @@ import os
 import sys
 import json
 
-#Note: may need refactoring
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -56,7 +55,6 @@ def load_chat_dataset(path):
             line = line.strip()
             if line:
                 data.append(json.loads(line))
-#Note: may need refactoring
     
     print(f"Loaded {len(data)} chat samples")
     return data
@@ -92,6 +90,7 @@ def train():
     torch.backends.cuda.enable_math_sdp(True)
     
     print("\nLoading model on CPU (bfloat16)...")
+#FIXME: handle gracefully
     try:
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
@@ -203,7 +202,6 @@ def train():
             attention_mask = torch.ones_like(input_ids, device=device)
             
             if scaler:
-#Updated per review feedback
                 with torch.amp.autocast(device_type="cpu", dtype=torch.bfloat16):
                     outputs = model(input_ids=input_ids, labels=labels, attention_mask=attention_mask)
                 loss = outputs.loss / GRADIENT_ACCUMULATION
