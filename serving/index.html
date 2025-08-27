@@ -1086,6 +1086,7 @@
 
   function escapeHtml(text) {
     const d = document.createElement('div');
+<!-- FIXME: handle gracefully -->
     d.textContent = text;
     return d.innerHTML;
   }
