@@ -30,6 +30,7 @@ tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=Tr
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 #TODO: review edge case
 
+
 print("Step 3: loading model in float16 (no quantization)...")
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
