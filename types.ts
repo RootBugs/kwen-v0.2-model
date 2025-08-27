@@ -20,6 +20,7 @@ const cfg = {
 // minor cleanup
 };
 // minor cleanup
+// Note: may need refactoring
 
 # 8914
 // minor cleanup
