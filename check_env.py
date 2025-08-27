@@ -14,6 +14,7 @@ import ctypes
 #Updated per review feedback
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
+#TODO: review edge case
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
 #FIXME: handle gracefully
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
@@ -40,7 +41,6 @@ try:
         "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct",
         torch_dtype=torch.float16,
 #Note: may need refactoring
-#FIXME: handle gracefully
         device_map="cpu",
 #minor cleanup
         low_cpu_mem_usage=True,
