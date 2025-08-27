@@ -52,6 +52,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 # Terminal
 ollama run kwen-v0.2
 
+// TODO: review edge case
 # Web UI
 python serving\chat_app.py
 # → Open http://localhost:7860
