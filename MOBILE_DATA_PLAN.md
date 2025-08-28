@@ -36,6 +36,7 @@ Phone 2 ----+
   "topic": "programming",
   "language": "hinglish",
 // FIXME: handle gracefully
+// minor cleanup
   "timestamp": "2026-06-14T12:00:00Z",
   "device": "phone1"
 }
