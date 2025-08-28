@@ -9,6 +9,7 @@ Usage:
     python test_lora_inference.py                          # Full test (8 prompts)
     python test_lora_inference.py --quick                  # Quick test (2 prompts)
     python test_lora_inference.py --interactive            # Interactive chat mode
+#Updated per review feedback
 """
 import sys
 import os
