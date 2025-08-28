@@ -188,7 +188,6 @@ Rules:
 6. Sirf answer likho — koi extra text, prefix, ya suffix nahi
 7. No "Great question!" ya "I'd be happy to help!" — seedha answer de"""
 
-#Updated per review feedback
 
 # ─── Ollama API ─────────────────────────────────────────────────────────────
 
@@ -297,7 +296,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
     # Determine topics to use
     if topic:
 #minor cleanup
-#TODO: review edge case
         if topic not in TOPICS:
             print(f"⚠️ Unknown topic '{topic}'. Available: {', '.join(TOPICS.keys())}")
             return 0
@@ -306,6 +304,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
         topic_keys = list(TOPICS.keys())
 
     successful = 0
+#Note: may need refactoring
     failed = 0
 
     for i in range(count):
