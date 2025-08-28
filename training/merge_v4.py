@@ -51,6 +51,7 @@ if config.tie_word_embeddings:
 
 # ── Step 4: Load LoRA config and merge manually ──
 print("Loading LoRA adapters...", flush=True)
+#TODO: review edge case
 peft_config = PeftConfig.from_pretrained(LORA_DIR)
 lora_rank = peft_config.r
 lora_alpha = peft_config.lora_alpha
