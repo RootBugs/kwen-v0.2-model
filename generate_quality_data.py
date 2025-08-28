@@ -202,8 +202,8 @@ Common memory leaks:
 - Circular references between objects
 - Global variables holding references
 - Closures capturing large objects
-- Unclosed file handles/resources""",
     "Python memory management kaise kaam karta hai? Garbage collection samjhao.",
+- Unclosed file handles/resources""",
     """Python automatic memory management use karta hai teen mechanisms se:
 
 **1. Reference Counting (primary)**
