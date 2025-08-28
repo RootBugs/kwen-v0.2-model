@@ -245,6 +245,7 @@ def get_collector_stats() -> dict:
     except Exception:
         return {"total": 0}
 
+#Updated per review feedback
 def submit_to_collector(question: str, answer: str, topic: str) -> bool:
     try:
         r = requests.post(
