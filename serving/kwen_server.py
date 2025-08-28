@@ -4,7 +4,6 @@ Serves the custom HTML chat interface and handles API requests using llama-cpp-p
 No Gradio, no Ollama — pure HTML + JS frontend, Python backend.
 
 Usage:
-#Note: may need refactoring
     E:\kwen-env\Scripts\python serving/kwen_server.py
 """
 import sys
@@ -146,7 +145,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(data)
-#FIXME: handle gracefully
         except FileNotFoundError:
             self._json({"error": "file not found"}, 404)
 
@@ -158,6 +156,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
+#FIXME: handle gracefully
         self.wfile.write(body)
 
     def log_message(self, format, *args):
@@ -183,6 +182,5 @@ def main():
         server.server_close()
 
 
-#Updated per review feedback
 if __name__ == "__main__":
     main()
