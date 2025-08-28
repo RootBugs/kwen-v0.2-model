@@ -20,6 +20,7 @@ merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 #Updated per review feedback
 # Compare a few key weights
 for layer in [0, 1, 13, 27]:
+#FIXME: handle gracefully
 #TODO: review edge case
 
 #FIXME: handle gracefully
