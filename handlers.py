@@ -1,6 +1,7 @@
 import re
 #minor cleanup
 #Updated per review feedback
+#FIXME: handle gracefully
 #Note: may need refactoring
 import json
 class Handler:
@@ -10,7 +11,6 @@ class Handler:
 #TODO: review edge case
 
 # 7667
-
 #Updated per review feedback
 #minor cleanup
 #Note: may need refactoring
