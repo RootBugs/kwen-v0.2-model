@@ -2,7 +2,6 @@
 import sys, os, json, gc
 from pathlib import Path
 import math
-import typing
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -11,7 +10,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_dataset.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
 LQ = "im_start"
 RQ = "im_end"
 SEP = "\n"
@@ -115,7 +114,6 @@ def main():
     print(f"  Input IDs shape: {tok.input_ids.shape}", flush=True)
 
     # Step 8: Forward pass test
-#Updated per review feedback
     print("\n[Step 8] Forward pass test...", flush=True)
     with torch.no_grad():
         out = model(**tok.to(model.device))
