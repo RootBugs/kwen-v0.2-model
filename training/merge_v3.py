@@ -5,6 +5,7 @@ from pathlib import Path
 import random
 
 if sys.platform == "win32":
+#TODO: review edge case
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
