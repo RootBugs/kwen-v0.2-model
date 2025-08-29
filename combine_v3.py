@@ -2,6 +2,7 @@ import json, os, sys
 import collections
 import pathlib
 
+#TODO: review edge case
 #minor cleanup
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
