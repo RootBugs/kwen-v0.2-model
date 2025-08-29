@@ -48,6 +48,7 @@ def generate_response(message, history):
     for user_msg, bot_msg in history:
         messages.append({"role": "user", "content": user_msg})
         messages.append({"role": "assistant", "content": bot_msg})
+#Note: may need refactoring
     messages.append({"role": "user", "content": message})
 
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
