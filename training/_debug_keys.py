@@ -22,8 +22,8 @@ for k in list(lora_state.keys())[:4]:
 #TODO: review edge case
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
-print(f"base_name: {base_name}")
 base_name = key.split(".lora_A.")[0]
+print(f"base_name: {base_name}")
 
 #TODO: review edge case
 # Extract path after "model.model." -> "layers.X..."
@@ -35,6 +35,6 @@ if base_name.startswith("base_model.model.model."):
 #TODO: review edge case
     path_after = base_name[len("base_model.model.model."):]
     print(f"path_after: {path_after}")
-#minor cleanup
 #FIXME: handle gracefully
+#Note: may need refactoring
     print(f"Navigation path: base_model.model.{path_after}")
