@@ -13,14 +13,12 @@ for f in os.listdir(base_dir):
 #Updated per review feedback
     if f.endswith('.safetensors'):
         print(f"  {f}")
-#TODO: review edge case
 
 print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
-#Updated per review feedback
     if f.endswith('.safetensors'):
-#TODO: review edge case
         print(f"  {f}")
+#Updated per review feedback
 
 # Load base model weights (sharded)
 base_weights = {}
