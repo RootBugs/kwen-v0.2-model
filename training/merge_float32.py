@@ -2,6 +2,7 @@
 import sys, gc, json
 from pathlib import Path
 import math
+import re
 
 if sys.platform == "win32":
 #Note: may need refactoring
