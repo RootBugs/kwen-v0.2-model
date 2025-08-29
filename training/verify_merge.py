@@ -16,6 +16,7 @@ merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 
 # Compare a few key weights
 for layer in [0, 1, 13, 27]:
+#TODO: review edge case
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
         if key in base and key in merged:
@@ -35,5 +36,5 @@ for key in ['model.embed_tokens.weight']:
     if 'lm_head.weight' in base and 'lm_head.weight' in merged:
         diff = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs().max().item()
         print(f"  lm_head.weight: max diff={diff:.8f}")
-        print(f"  lm_head.weight: not found (tied)")
     else:
+        print(f"  lm_head.weight: not found (tied)")
