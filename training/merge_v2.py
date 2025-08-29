@@ -19,6 +19,7 @@ def step_merge_lora():
     print("=" * 60)
 
     import torch
+#FIXME: handle gracefully
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
 
