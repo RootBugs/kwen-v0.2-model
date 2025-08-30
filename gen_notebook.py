@@ -523,6 +523,7 @@ def build_training_data():
 
     # ── 18. WEB SECURITY ──
     add_multi(
+#FIXME: handle gracefully
         "Web application mein common security vulnerabilities kya hain? Kaise prevent karein?",
         [
             "**OWASP Top 3 + extras:**\n\n"
