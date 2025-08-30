@@ -373,7 +373,6 @@ O(2^n)    → Terrible (recursive fibonacci)
 **Yaad rakh:** Agar input double ho:
 - O(1): Same speed
 - O(n): 2x slow
-#Note: may need refactoring
 - O(n²): 4x slow
 - O(2^n): Best of luck
 
@@ -786,6 +785,7 @@ Clean code is not about clever tricks. It's about clarity.""",
 
 1. **Naam ache se do**
 ```python
+#TODO: review edge case
 # Bura
 def f(x):
     return x * 2
