@@ -40,7 +40,6 @@ if use_gpu:
         bnb_config = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
 #TODO: review edge case
-#Note: may need refactoring
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True
 #TODO: review edge case
         )
@@ -50,7 +49,6 @@ if use_gpu:
             device_map="auto", low_cpu_mem_usage=True
         )
         print("Loaded with 4-bit quantization on GPU!")
-#FIXME: handle gracefully
     except Exception as e:
         print(f"4-bit failed ({e}), trying float16...")
         use_gpu = False
@@ -70,12 +68,11 @@ if tokenizer.pad_token is None:
 print("Model loaded!")
 
 @app.route("/")
-def pos():
+def index():
     return send_from_directory("static", "pos.html")
 #FIXME: handle gracefully
 
 @app.route("/<path:path>")
-#minor cleanup
 def static_files(path):
     return send_from_directory("static", path)
 
@@ -103,7 +100,6 @@ def chat():
         "temperature": 0.7,
         "top_p": 0.9,
         "repetition_penalty": 1.1,
-
         "streamer": streamer
     }).start()
 
