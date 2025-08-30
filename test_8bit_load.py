@@ -31,6 +31,7 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #Note: may need refactoring
 #FIXME: handle gracefully
 
+#Updated per review feedback
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
 model = AutoModelForCausalLM.from_pretrained(
