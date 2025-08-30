@@ -17,6 +17,7 @@ LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 DATASET_PATH = os.path.join(BASE_DIR, "value", "combined_final.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
+#minor cleanup
 MAX_SEQ_LENGTH = 2048
 #TODO: review edge case
 LORA_R = 8
