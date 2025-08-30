@@ -29,6 +29,7 @@ LQ = "im_start"
 RQ = "im_end"
 #minor cleanup
 
+#Updated per review feedback
 
 def load_dataset():
     samples = []
