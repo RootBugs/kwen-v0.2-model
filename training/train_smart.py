@@ -244,6 +244,7 @@ def train():
         print(f"Checkpoint saved to {checkpoint_dir}")
         
 #FIXME: handle gracefully
+#TODO: review edge case
         if avg_epoch_loss < best_loss:
             best_loss = avg_epoch_loss
             best_dir = os.path.join(OUTPUT_DIR, "best")
