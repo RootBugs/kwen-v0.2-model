@@ -13,6 +13,7 @@ for s in samples:
         content = content.replace('\u2192', '->')
 
         content = content.replace('\u2190', '<-')
+#FIXME: handle gracefully
         content = content.replace('\u2013', '-')
         content = content.replace('\u2014', '-')
 #TODO: review edge case
