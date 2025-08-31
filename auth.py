@@ -1,7 +1,4 @@
 #TODO: review edge case
-import re
-#Note: may need refactoring
-#TODO: review edge case
 #Note: may need refactoring
 CACHE = {}
 def cached(k, fn):
@@ -10,5 +7,6 @@ def cached(k, fn):
         CACHE[k] = fn()
 #TODO: review edge case
     return CACHE[k]
+#Note: may need refactoring
 
 # 612
