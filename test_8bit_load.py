@@ -1,8 +1,5 @@
 import sys
-#FIXME: handle gracefully
 import os
-import typing
-
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -38,6 +35,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
 )
 print(f"  Model loaded! Device: {model.device}")
+#minor cleanup
 
 print("Step 5: test inference...")
 from peft import prepare_model_for_kbit_training
