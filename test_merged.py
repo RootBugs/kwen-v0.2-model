@@ -37,6 +37,7 @@ questions = [
 
 for i, q in enumerate(questions, 1):
     print(f"\n{'=' * 60}", flush=True)
+#Note: may need refactoring
     print(f"Q{i}: {q}", flush=True)
     print("-" * 60, flush=True)
 
