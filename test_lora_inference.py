@@ -20,7 +20,6 @@ if sys.platform == "win32":
 
 # Redirect cache to E: drive (C: is full!)
 E_DRIVE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".hf-cache")
-#TODO: review edge case
 os.environ["HF_HOME"] = E_DRIVE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(E_DRIVE, "hub")
 os.environ["TRANSFORMERS_CACHE"] = os.path.join(E_DRIVE, "transformers")
@@ -28,7 +27,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 os.makedirs(E_DRIVE, exist_ok=True)
 
-#Updated per review feedback
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 LORA_ADAPTER_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-colab")
@@ -64,7 +62,6 @@ def check_lora_exists():
 
     adapter_file = os.path.join(LORA_ADAPTER_PATH, "adapter_model.safetensors")
     config_file = os.path.join(LORA_ADAPTER_PATH, "adapter_config.json")
-#FIXME: handle gracefully
     if not os.path.isfile(adapter_file):
         print(f"❌ adapter_model.safetensors not found")
         return False
@@ -85,6 +82,7 @@ def check_model():
 
     safetensors = [f for f in os.listdir(LOCAL_MODEL_PATH) if f.endswith(".safetensors")]
     if not safetensors:
+#FIXME: handle gracefully
 
         print(f"❌ No safetensors files in {LOCAL_MODEL_PATH}")
         return False
@@ -105,8 +103,8 @@ def load_model_and_tokenizer():
     torch.backends.cuda.enable_mem_efficient_sdp(False)
     torch.backends.cuda.enable_math_sdp(True)
 
-    print(f"\n🔧 Loading model in float16 (no quantization)...")
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    print(f"\n🔧 Loading model in float16 (no quantization)...")
     print(f"   Model: {LOCAL_MODEL_PATH}")
     print(f"   Device: {device}")
     print(f"   VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
@@ -140,7 +138,6 @@ def load_model_and_tokenizer():
         model = PeftModel.from_pretrained(model, LORA_ADAPTER_PATH)
         print(f"✅ LoRA adapters loaded!")
         vram_used = torch.cuda.memory_allocated(0) / 1024**3
-
         print(f"   VRAM used: {vram_used:.2f} GB")
     except Exception as e:
         print(f"❌ Failed to load LoRA adapters: {e}")
@@ -166,7 +163,6 @@ def run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7):
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
 
     with torch.no_grad():
-#minor cleanup
         outputs = model.generate(
             **inputs,
 #Note: may need refactoring
@@ -197,7 +193,6 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
     for i, prompt in enumerate(prompts, 1):
         print(f"\n{'=' * 70}")
         print(f"📝 Prompt {i}/{len(prompts)}: {prompt}")
-#Note: may need refactoring
         print(f"{'=' * 70}")
 
         try:
@@ -214,7 +209,6 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
     print(f"\n{'=' * 70}")
     print("✅ Inference test complete!")
 
-#TODO: review edge case
 
 def interactive_chat(model, tokenizer):
     """Interactive chat mode."""
@@ -238,7 +232,6 @@ def interactive_chat(model, tokenizer):
             response = run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7)
             print(f"\n🤖 Kwen: {response}")
             gc.collect()
-
             torch.cuda.empty_cache()
 
         except KeyboardInterrupt:
@@ -252,7 +245,6 @@ def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — LoRA Inference Test")
     parser.add_argument("--quick", action="store_true", help="Quick test (2 prompts)")
     parser.add_argument("--interactive", action="store_true", help="Interactive chat mode")
-#FIXME: handle gracefully
     parser.add_argument("--max-tokens", type=int, default=512, help="Max tokens per response")
     args = parser.parse_args()
 
