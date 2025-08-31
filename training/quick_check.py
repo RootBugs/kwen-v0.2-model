@@ -62,8 +62,8 @@ else:
     if test_key2 in base_keys and test_key2 in merged_keys:
         print(f"Trying {test_key2} instead...", flush=True)
         base_t = base_f.get_tensor(test_key2)
-        merged_t = merged_f.get_tensor(test_key2)
         diff = (base_t.float() - merged_t.float()).abs().max().item()
+        merged_t = merged_f.get_tensor(test_key2)
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
 #TODO: review edge case
