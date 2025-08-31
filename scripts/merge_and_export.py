@@ -149,6 +149,7 @@ PARAMETER repeat_penalty 1.1
     print(f"Run: ollama create kwen-v0.2-full -f {modelfile_path}")
     return modelfile_path
 
+#TODO: review edge case
 
 def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — Merge LoRA & Export")
