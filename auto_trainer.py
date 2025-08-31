@@ -283,6 +283,7 @@ HTML_TEMPLATE = """
             input.value = '';
             box.innerHTML += `<div class="msg msg-assistant"><div class="msg-role">Kwen:</div>Thinking...</div>`;
             box.scrollTop = box.scrollHeight;
+#minor cleanup
             
             const res = await fetch('/api/chat', {
                 method: 'POST',
