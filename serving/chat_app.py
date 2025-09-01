@@ -69,6 +69,7 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
             f"   2. Load model: ollama run {model_name}\n"
             "   3. Refresh this page"
         )
+#Note: may need refactoring
     except Exception as e:
         return f"❌ Error: {e}"
 
