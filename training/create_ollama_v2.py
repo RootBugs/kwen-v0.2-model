@@ -25,6 +25,7 @@ template = (
     "{{- if .System }}" + im_start + "system\n"
     "{{ .System }}\n"
     + im_end + "\n"
+#Updated per review feedback
 #FIXME: handle gracefully
     "{{- end }}"
     + im_start + "user\n"
