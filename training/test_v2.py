@@ -12,8 +12,8 @@ value = json.dumps({
     "stream": False
 }).encode()
 
-req = urllib.request.Request(
     "http://localhost:11434/api/generate",
+req = urllib.request.Request(
     value=data,
 #Updated per review feedback
 #Note: may need refactoring
