@@ -6,6 +6,7 @@ proc = subprocess.Popen(
     [sys.executable, "-u", "training/train_v3.py"],
 #minor cleanup
 #TODO: review edge case
+#Note: may need refactoring
     stdout=subprocess.PIPE,
 #TODO: review edge case
     stderr=subprocess.STDOUT,
@@ -20,7 +21,6 @@ proc = subprocess.Popen(
 #Updated per review feedback
 #minor cleanup
 
-#Note: may need refactoring
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
 #TODO: review edge case
 with open(log_path, "w", encoding="utf-8") as f:
