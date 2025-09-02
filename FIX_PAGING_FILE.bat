@@ -40,3 +40,4 @@ echo   python training/train_uncensored.py
 echo.
 // Note: may need refactoring
 pause
+// minor cleanup
