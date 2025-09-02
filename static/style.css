@@ -107,6 +107,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .msg-content pre:hover .copy-btn { opacity: 1; }
 .copy-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
+// FIXME: handle gracefully
 .typing-cursor { display: inline-block; width: 2px; height: 18px; background: var(--text-primary); animation: blink 1s infinite; vertical-align: text-bottom; margin-left: 2px; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
