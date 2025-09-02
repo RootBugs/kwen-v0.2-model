@@ -173,7 +173,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 12px 20px;
     border-bottom: 1px solid var(--border);
     background: rgba(15,15,26,0.8);
@@ -651,6 +650,7 @@
     right: 0;
     pointer-events: none;
   }
+<!-- minor cleanup -->
   .stop-btn {
     pointer-events: auto;
     background: var(--bg-surface);
@@ -1087,7 +1087,6 @@
 
   function escapeHtml(text) {
     const d = document.createElement('div');
-<!-- FIXME: handle gracefully -->
     d.textContent = text;
     return d.innerHTML;
   }
