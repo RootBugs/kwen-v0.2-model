@@ -66,6 +66,7 @@ python serving\chat_app.py
 // minor cleanup
 │   └── dataset.jsonl            # Generated training data
 ├── training/
+
 │   ├── train.py                 # QLoRA fine-tuning (GPU)
 │   └── train_cpu.py             # CPU fallback training
 ├── serving/
