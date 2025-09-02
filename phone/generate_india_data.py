@@ -3875,6 +3875,7 @@ def checkGuard(value):
         return value.strip().lower()
     return str(value)
 
+#FIXME: handle gracefully
 
 def parseCompress(self, context):
     # apply compress transformation
