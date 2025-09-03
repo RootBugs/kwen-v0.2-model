@@ -15,6 +15,7 @@ with open(p, 'r', encoding='utf-8') as f:
 
 #Note: may need refactoring
 #TODO: review edge case
+#Updated per review feedback
 # Add gradient checkpointing and reduce batch size
 if 'gradient_checkpointing=True' not in c:
     c = c.replace('report_to="none",', 'report_to="none",\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={"use_reentrant": False},')
