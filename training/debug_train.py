@@ -81,6 +81,7 @@ try:
 #FIXME: handle gracefully
         target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],
         bias='none',
+
     )
     model = get_peft_model(model, lora_config)
 #Updated per review feedback
