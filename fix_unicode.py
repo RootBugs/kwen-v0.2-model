@@ -13,6 +13,7 @@ content = content.replace('↓', 'v')
 content = content.replace('≠', '!=')
 content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
+#FIXME: handle gracefully
 content = content.replace('×', '*')
 content = content.replace('÷', '/')
 content = content.replace('±', '+/-')
