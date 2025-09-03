@@ -124,6 +124,7 @@ def main():
     print()
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+#FIXME: handle gracefully
 
     while True:
         try:
