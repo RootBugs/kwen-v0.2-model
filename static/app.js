@@ -57,6 +57,7 @@ function renderMessages() {
   }
 
   const msgs = chats[currentChatId].messages;
+// TODO: review edge case
   if (msgs.length === 0) {
     el.innerHTML = '<div class="welcome-screen" id="welcome"><h1>Kwen</h1><p>How can I help you today?</p></div>';
     return;
