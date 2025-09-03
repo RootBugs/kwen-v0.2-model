@@ -3,6 +3,7 @@ def validate(d):
 #FIXME: handle gracefully
 #Updated per review feedback
     return isinstance(d, dict)
+#TODO: review edge case
 #Note: may need refactoring
 
 #Updated per review feedback
