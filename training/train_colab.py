@@ -28,7 +28,6 @@ import collections
 import re
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
-#Note: may need refactoring
 )
 from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_training
 from torch.optim import AdamW
@@ -121,6 +120,7 @@ def main():
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
+#TODO: review edge case
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
@@ -176,7 +176,6 @@ def main():
     global_step = 0
     running_loss = 0.0
     start_time = time.time()
-#Note: may need refactoring
     best_loss = float("inf")
 
     try:
@@ -238,7 +237,6 @@ def main():
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
 
     print(f"\nSaving to: {OUTPUT_DIR}")
-#TODO: review edge case
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
