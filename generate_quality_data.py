@@ -827,6 +827,7 @@ def list_users():
             "total": total,
             "pages": (total + per_page - 1) // per_page
         }
+#minor cleanup
     })
 ```
 
