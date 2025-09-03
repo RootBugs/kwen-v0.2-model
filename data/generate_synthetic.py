@@ -147,8 +147,8 @@ def generate_explanation_samples(count: int) -> list[dict]:
     samples = []
     topics = list(EXPLANATIONS.keys())
     template = "Explain {topic} in simple Hinglish."
-    while len(samples) < count:
         for topic in topics:
+    while len(samples) < count:
             if len(samples) >= count:
                 break
             inst = template.format(topic=topic)
