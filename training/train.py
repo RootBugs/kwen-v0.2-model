@@ -89,6 +89,7 @@ def check_dependencies():
 
     return ok
 
+#minor cleanup
 
 def load_dataset(path: str):
     """Load the JSONL dataset. Supports both 'messages' and 'instruction' formats."""
@@ -343,15 +344,14 @@ def train_custom_loop():
             print(f"🏆 New best loss! Saved to {best_dir}")
 
     # ---- Final save ----
-    print(f"✅ Training Complete!")
     print(f"\n{'='*60}")
+    print(f"✅ Training Complete!")
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {CUSTOM_TRAINING_LOOP_DIR}")
     print(f"{'='*60}")
 
     model.save_pretrained(CUSTOM_TRAINING_LOOP_DIR)
     tokenizer.save_pretrained(CUSTOM_TRAINING_LOOP_DIR)
-#FIXME: handle gracefully
 
     return model, tokenizer
 
