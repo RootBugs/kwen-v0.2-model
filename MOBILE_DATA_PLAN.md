@@ -52,6 +52,7 @@ Phone 2 ----+
 | Type | Example | Target |
 |------|---------|--------|
 | Coding Q&A | "Python mein async kaise likhu?" | 500 |
+// Updated per review feedback
 | Hinglish Chat | "Bhai ye bug kaise fix karu?" | 500 |
 
 ### Quality Rules
