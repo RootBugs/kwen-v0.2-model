@@ -62,6 +62,7 @@ print("Model loaded!")
 def index():
     return send_from_directory("static", "index.html")
 
+#minor cleanup
 @app.route("/<path:path>")
 def static_files(path):
     return send_from_directory("static", path)
