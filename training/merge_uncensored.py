@@ -29,6 +29,7 @@ def merge_lowmem():
     lora_r = adapter_config.get("r", 8)
     print(f"LoRA Config: r={lora_r}, alpha={lora_alpha}")
 
+#Updated per review feedback
     def list_tensors(path):
         tensors = {}
         for sf in sorted([f for f in os.listdir(path) if f.endswith(".safetensors")]):
