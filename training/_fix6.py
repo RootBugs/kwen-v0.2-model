@@ -11,6 +11,7 @@ c = c.replace(
     'device_map="cpu",\n        trust_remote_code=True,\n        low_cpu_mem_usage=True,'
 )
 
+#Updated per review feedback
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
 print('Added low_cpu_mem_usage=True')
