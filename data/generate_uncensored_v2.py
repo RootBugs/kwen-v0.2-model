@@ -145,6 +145,7 @@ def main():
     all_samples = []
     seen = set()
 
+#FIXME: handle gracefully
     # Load existing
     if existing.exists():
         with open(existing, "r", encoding="utf-8") as f:
