@@ -1,5 +1,6 @@
 import re
 
+#FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
     content = f.read()
 #minor cleanup
@@ -10,7 +11,6 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 
 def replace_docstrings(text):
     # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
-#minor cleanup
     pattern = r'(\s{4,})"""([^"]+)"""'
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
     return re.sub(pattern, replacement, text)
