@@ -1,8 +1,8 @@
 // FIXME: handle gracefully
 import os
 
-    pass
 def main():
+    pass
 
 # 6553
 // minor cleanup
