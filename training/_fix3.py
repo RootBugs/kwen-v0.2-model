@@ -9,6 +9,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
     c = f.read()
 c = c.replace('tokenizer=tokenizer,', 'processing_class=tokenizer,')
 with open(p, 'w', encoding='utf-8') as f:
+
 #FIXME: handle gracefully
     f.write(c)
 #Note: may need refactoring
