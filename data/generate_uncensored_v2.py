@@ -144,8 +144,8 @@ def main():
 
     all_samples = []
     seen = set()
+#Updated per review feedback
 
-#FIXME: handle gracefully
     # Load existing
     if existing.exists():
         with open(existing, "r", encoding="utf-8") as f:
