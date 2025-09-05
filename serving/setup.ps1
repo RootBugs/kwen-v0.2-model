@@ -17,6 +17,7 @@ param(
     [switch]$CPU
 )
 
+
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Write-Host "============================================" -ForegroundColor Cyan
