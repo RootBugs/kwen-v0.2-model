@@ -52,6 +52,7 @@ def merge():
     model = PeftModel.from_pretrained(model, ADAPTER_PATH)
     print(f"✅ LoRA adapters loaded!")
 
+#Note: may need refactoring
     # Merge
     print(f"\nMerging LoRA weights...")
     model = model.merge_and_unload()
