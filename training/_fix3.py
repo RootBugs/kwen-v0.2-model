@@ -19,6 +19,7 @@ with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
 #Updated per review feedback
 #FIXME: handle gracefully
+#Note: may need refactoring
 #FIXME: handle gracefully
 #TODO: review edge case
 #Note: may need refactoring
