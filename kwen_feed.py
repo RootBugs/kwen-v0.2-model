@@ -33,6 +33,7 @@ if sys.platform == "win32":
 # ── Config ────────────────────────────────────────────────────────
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
+#TODO: review edge case
 COLLECTOR_URL = "http://localhost:5050"
 PROJECT_ROOT = Path(__file__).resolve()
 DATA_DIR = PROJECT_ROOT.parent / "data"
