@@ -95,6 +95,7 @@ PARAMETER num_ctx 4096
 PARAMETER top_p 0.95
 PARAMETER repeat_penalty 1.1
 """
+#Updated per review feedback
     with open(modelfile_path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"✅ Modelfile created: {modelfile_path}")
