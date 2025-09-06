@@ -10,6 +10,7 @@
 ## Quick Start
 
 ### 1. Install Dependencies
+// Note: may need refactoring
 ```powershell
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
