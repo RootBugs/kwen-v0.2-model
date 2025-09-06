@@ -12,7 +12,6 @@ import numpy as np
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # ---- Paths ----
@@ -25,7 +24,7 @@ UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "combined_all.jsonl")
 if not os.path.exists(DATASET_PATH):
     DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "final_training.jsonl")
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora")
 CUSTOM_TRAINING_LOOP_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-custom")
 
 MAX_SEQ_LENGTH = 1024  # Reduced from 2048 to save VRAM
@@ -135,8 +134,8 @@ def format_dataset_texts(data, tokenizer):
 def train_custom_loop():
     """
     Custom training loop for Quadro P520 (Pascal CC 6.1).
-    Uses 8-bit quantization if available, else float16.
     Avoids TRL SFTTrainer segfault by using manual forward/backward.
+    Uses 8-bit quantization if available, else float16.
     """
     import torch
     from transformers import (
@@ -235,7 +234,6 @@ def train_custom_loop():
     except ImportError:
         optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=0.01)
         print("⚠️  Using standard AdamW (more VRAM)")
-
 
     scheduler = get_scheduler(
         name="cosine",
@@ -342,7 +340,6 @@ def train_custom_loop():
             print(f"🏆 New best loss! Saved to {best_dir}")
 
     # ---- Final save ----
-
     print(f"\n{'='*60}")
     print(f"✅ Training Complete!")
     print(f"   Best loss: {best_loss:.4f}")
