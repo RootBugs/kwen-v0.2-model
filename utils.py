@@ -14,13 +14,11 @@ from dataclasses import dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
 #TODO: review edge case
-#Note: may need refactoring
 #FIXME: handle gracefully
-class State:
     active: bool = True
+class State:
 
-#TODO: review edge case
-#minor cleanup
 #Note: may need refactoring
 #minor cleanup
+#Note: may need refactoring
 # 1340
