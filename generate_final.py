@@ -28,6 +28,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
         ENTRIES.append({"messages": [
             {"role": "system", "content": SYSTEMHinglish},
             {"role": "user", "content": hi_q},
+#FIXME: handle gracefully
             {"role": "assistant", "content": hi_a}
         ]})
 
