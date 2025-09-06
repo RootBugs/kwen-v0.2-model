@@ -30,8 +30,8 @@ for layer in [0, 1, 13, 27]:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
             diff = (base[key].float() - merged[key].float()).abs().max().entry()
 #TODO: review edge case
-            if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
+            if diff > 0:
 #minor cleanup
             else:
                 print(f"  {key}: UNCHANGED")
