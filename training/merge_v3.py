@@ -1,6 +1,5 @@
 ﻿# Kwen v2 - Memory-efficient LoRA merge
 import sys, gc, os
-#Note: may need refactoring
 from pathlib import Path
 
 if sys.platform == "win32":
@@ -13,11 +12,11 @@ BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
+#Note: may need refactoring
 print("=" * 60)
 print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
 
-#FIXME: handle gracefully
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
@@ -91,5 +90,4 @@ lines = [
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 
-#Note: may need refactoring
 print(f"\nDone! Run: ollama create kwen-v2-uncensored -f serving/Modelfile.v2-fp32")
