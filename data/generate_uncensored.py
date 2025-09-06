@@ -8,7 +8,6 @@ import json
 import random
 import os
 from pathlib import Path
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -61,7 +60,6 @@ def gen_coding_samples():
     
     for lang, lang_topics in topics.items():
         for q, a in lang_topics:
-#minor cleanup
             for _ in range(3):
                 samples.append({
                     "conversations": [
@@ -192,7 +190,6 @@ def gen_deep_tech():
     deep_tech = [
         ("Machine Learning kaise sikhu?", "Bhai ML seekhne ka roadmap:\n\n**Step 1: Math Basics** (1 month)\n- Linear Algebra\n- Calculus\n- Probability & Statistics\n\n**Step 2: Python + Libraries** (1 month)\n- NumPy, Pandas, Matplotlib\n- Scikit-learn basics\n\n**Step 3: Core ML** (2 months)\n- Supervised Learning (Regression, Classification)\n- Unsupervised Learning (Clustering, PCA)\n- Model Evaluation\n\n**Step 4: Deep Learning** (2 months)\n- Neural Networks basics\n- CNNs (Images)\n- RNNs/LSTMs (Text)\n- Transformers\n\n**Step 5: Specialize** (ongoing)\n- NLP (Hugging Face)\n- Computer Vision (OpenCV)\n- MLOps (deployment)\n\nResources: Andrew Ng's course, fast.ai, Papers With Code"),
         ("Blockchain samjhao simple mein", "Bhai blockchain = distributed ledger jo sabke paas copy hai.\n\n**Simple example:**\n- Tu aur 4 dost milkar ek notebook rakhte ho\n- Jab bhi koi transaction hota hai, sab note karte ho\n- Ek baar note ho gaya to change nahi ho sakta\n- Majority agree kare tabhi naya entry add hota hai\n\n**Real uses:**\n1. Cryptocurrency (Bitcoin, Ethereum)\n2. Smart Contracts (automated agreements)\n3. Supply Chain (tracking products)\n4. Digital Identity (KYC)\n\n**Limitations:**\n- Slow hai (Bitcoin: 7 TPS vs Visa: 24,000 TPS)\n- Energy intensive\n- Scalability issues\n\nBhai blockchain har cheez ke liye solution nahi hai — specific use cases mein useful hai."),
-#minor cleanup
         ("Cloud Computing kya hai? AWS vs GCP vs Azure?", "Bhai cloud = internet pe servers rent karna.\n\n**AWS (Amazon)** — sabse bada\n- EC2 (servers), S3 (storage), Lambda (serverless)\n- Best for: Startups, enterprises\n\n**Azure (Microsoft)** — enterprise favorite\n- Virtual Machines, Blob Storage, Functions\n- Best for: .NET shops, hybrid cloud\n\n**GCP (Google)** — data/AI focus\n- Compute Engine, Cloud Storage, BigQuery\n- Best for: Data engineering, ML projects\n\n**Mera recommendation:**\n- **AWS seekh** pehle — sabse zyada jobs hain\n- **GCP** agar data/ML mein interest hai\n- **Azure** agar Microsoft ecosystem mein kaam karna hai\n\nFree tier available hai sab mein — hands-on kar."),
         ("DevOps kya hai? Kaise shuru karu?", "Bhai DevOps = Development + Operations. Code banana + deploy karna + maintain karna.\n\n**DevOps tools:**\n1. **Git** — version control\n2. **Docker** — containerization\n3. **Kubernetes** — container orchestration\n4. **Jenkins/GitHub Actions** — CI/CD\n5. **Terraform** — infrastructure as code\n6. **Ansible** — configuration management\n7. **Prometheus/Grafana** — monitoring\n8. **ELK Stack** — logging\n\n**Roadmap:**\n1. Linux basics seekh (2 weeks)\n2. Git master kar (1 week)\n3. Docker seekh (2 weeks)\n4. CI/CD pipeline bana (2 weeks)\n5. Kubernetes basics (1 month)\n6. Cloud platform pe deploy kar (ongoing)\n\n**Salary:** 8-35 LPA depending on experience"),
         ("Microservices vs Monolith — konsa use karu?", "Bhai depend karta hai project pe:\n\n**Monolith** (start here):\n```python\n# Sab ek jagah\napp = Flask(__name__)\n\n@app.route('/users')\ndef users():\n    # DB query + logic + response\n    pass\n```\n- Simple hai\n- Easy to develop/debug\n- Deploy karna easy\n- Jab 2-3 logon ki team ho\n\n**Microservices** (scale ke liye):\n```\nauth-service    → /login, /register\nuser-service    → /users\norder-service   → /orders\npayment-service → /payments\n```\n- Independent deploy kar sakte ho\n- Different tech stacks use kar sakte ho\n- Scaling alag alag kar sakte ho\n- Jab team badi ho (10+ devs)\n\n**Rule of thumb:** Start monolith, microservices tab ja jab真正 zaroorat ho."),
@@ -236,6 +233,7 @@ def gen_personality():
                     {"role": "assistant", "content": a}
                 ],
                 "category": "personality",
+#TODO: review edge case
                 "language": "hinglish"
             })
     
@@ -254,7 +252,6 @@ def gen_advanced_coding():
     ]
 #TODO: review edge case
     
-#FIXME: handle gracefully
     for q, a in advanced:
         for _ in range(30):
             samples.append({
