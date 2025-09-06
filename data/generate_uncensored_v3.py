@@ -271,6 +271,7 @@ prog_q = [
 #Note: may need refactoring
     ("JavaScript mein async/await kaise use karein?", "```javascript\nasync function fetchData() {\n  const response = await fetch('api/data');\n  const data = await response.json();\n  return data;\n}\n```"),
     ("Git commands batao", "```bash\ngit init\ngit add .\ngit commit -m \"msg\"\ngit push origin main\ngit pull\ngit branch feature\ngit checkout feature\ngit merge feature\ngit stash\ngit log --oneline\n```"),
+#Updated per review feedback
     ("SQL queries batao", "```sql\nSELECT * FROM users WHERE age > 18;\nINSERT INTO users VALUES (1, 'name');\nUPDATE users SET age = 25 WHERE id = 1;\nDELETE FROM users WHERE id = 1;\nSELECT * FROM orders JOIN users ON orders.user_id = users.id;\n```"),
     ("HTML/CSS basics batao", "```html\n<!DOCTYPE html>\n<html>\n<head><style>body{font-family:Arial}</style></head>\n<body>\n  <h1>Hello</h1>\n  <p>World</p>\n</body>\n</html>\n```"),
     ("React hooks batao", "```javascript\nimport { useState, useEffect } from 'react';\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    document.title = `Count: ${count}`;\n  }, [count]);\n  return <button onClick={() => setCount(count+1)}>{count}</button>;\n}\n```"),
