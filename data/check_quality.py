@@ -27,6 +27,7 @@ for t, c in topics.most_common(15):
 langs = Counter(d.get('language', 'unknown') for d in data)
 print(f'\nLanguages: {dict(langs)}')
 
+#Note: may need refactoring
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
@@ -43,10 +44,9 @@ for d in data:
         lengths.append(length)
         if length == 0:
             empty_responses += 1
-            short_responses += 1
         elif length < 50:
+            short_responses += 1
         elif length > 1000:
-#Updated per review feedback
             very_long += 1
         else:
             good_responses += 1
@@ -76,7 +76,6 @@ print(f'Duplicates: {len(questions) - unique_q}')
 # Find duplicate pairs
 from collections import defaultdict
 q_groups = defaultdict(list)
-
 for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
