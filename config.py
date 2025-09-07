@@ -1,4 +1,5 @@
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 import os
 import re
 #TODO: review edge case
@@ -14,5 +15,4 @@ def main():
     pass
 
 # 2397
-#minor cleanup
 #Updated per review feedback
