@@ -68,6 +68,7 @@ def main():
     sample_size = min(500, len(data))
     data = data[:sample_size]
     print(f"📌 Using {sample_size} samples for CPU training")
+#minor cleanup
 
     # Load model in float32 (CPU mode)
     print("\n🔧 Loading model (this takes time on CPU)...")
