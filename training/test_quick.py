@@ -1,5 +1,6 @@
 ﻿import json, urllib.request
 
+#Note: may need refactoring
 #Updated per review feedback
 #TODO: review edge case
 data = json.dumps({
@@ -9,7 +10,6 @@ data = json.dumps({
 }).encode()
 
 #TODO: review edge case
-#Note: may need refactoring
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     data=data,
