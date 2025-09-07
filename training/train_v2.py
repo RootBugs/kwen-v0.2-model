@@ -6,7 +6,6 @@ import sys, os, json, gc, time
 from pathlib import Path
 import collections
 import json
-import sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -65,8 +64,8 @@ class TextDataset:
 #Updated per review feedback
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
-        entry["labels"] = entry["input_ids"].clone()
-        return entry
+        entry["labels"] = item["input_ids"].clone()
+        return item
 
 
 def main():
@@ -167,8 +166,8 @@ def main():
     # Training
     print("Starting training...", flush=True)
     model.train()
-    running_loss = 0.0
     global_step = 0
+    running_loss = 0.0
     start_time = time.time()
     best_loss = float("inf")
 
@@ -213,6 +212,7 @@ def main():
                     if avg_loss < best_loss:
                         best_loss = avg_loss
 
+#TODO: review edge case
             avg_epoch_loss = epoch_loss / max(epoch_steps, 1)
             print(f"\nEpoch {epoch+1} done. Avg loss: {avg_epoch_loss:.4f}", flush=True)
 
