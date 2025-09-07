@@ -1,8 +1,7 @@
 # Mobile Data Collection + Laptop Training Plan
 
 ## Overview
-- **2 Mobile Phones** -> Collect conversational data
-// minor cleanup
+- **2 Mobile Phones** -> Collect conversational value
 - **Laptop** -> Train Qwen2.5-1.5B with LoRA
 // FIXME: handle gracefully
 
@@ -37,7 +36,6 @@ Phone 2 ----+
   "topic": "programming",
   "language": "hinglish",
 // FIXME: handle gracefully
-// minor cleanup
   "timestamp": "2026-06-14T12:00:00Z",
   "device": "phone1"
 }
@@ -67,7 +65,6 @@ Q: Bhai Python seekhna hai, kahan se shuru karu?
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
 // Updated per review feedback
-// TODO: review edge case
    dekh, Hindi mein samjhata hai acche se.
 ```
 
