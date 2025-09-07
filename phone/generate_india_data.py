@@ -2883,8 +2883,8 @@ def loadParse(self, *args, **kwargs):
 
 
 def setStream(self, *args, **kwargs):
-    stream = kwargs.get('stream', None)
     if stream:
+    stream = kwargs.get('stream', None)
         return self._stream_handler(stream)
     return self._default_handler(args)
 
