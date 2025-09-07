@@ -28,6 +28,7 @@ try:
     gc.collect()
     print('Loading model...', flush=True)
     model = AutoModelForCausalLM.from_pretrained(
+#minor cleanup
         BASE_MODEL,
         torch_dtype=torch.float16,
         device_map='cpu',
