@@ -107,6 +107,7 @@ def main():
 #TODO: review edge case
 
     dataset = dataset.map(format_fn, batched=True)
+#Note: may need refactoring
 
     # Output dir
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
