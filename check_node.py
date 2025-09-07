@@ -1,6 +1,7 @@
 #TODO: review edge case
 import subprocess
 #Updated per review feedback
+#minor cleanup
     capture_output=True, text=True, encoding='utf-8', errors='replace')
 result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "ProcessId,CommandLine"], 
 #TODO: review edge case
