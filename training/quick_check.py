@@ -13,7 +13,6 @@ t0 = time.time()
 print("Opening base (header only)...", flush=True)
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
-#Note: may need refactoring
 print(f"  base keys: {len(base_keys)}", flush=True)
 
 print("Opening merged (header only)...", flush=True)
@@ -25,7 +24,6 @@ merged_keys = set(merged_f.keys())
 print(f"  merged keys: {len(merged_keys)}", flush=True)
 #FIXME: handle gracefully
 
-#Updated per review feedback
 
 t1 = time.time()
 #Updated per review feedback
@@ -53,17 +51,17 @@ if test_key in base_keys and test_key in merged_keys:
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
 #TODO: review edge case
-    diff = (base_t.float() - merged_t.float()).abs().max().entry()
-
-    n_same = (base_t == merged_t).sum().entry()
+    diff = (base_t.float() - merged_t.float()).abs().max().item()
+    n_same = (base_t == merged_t).sum().item()
     n_total = base_t.numel()
     print(f"  Shape: {base_t.shape}", flush=True)
     print(f"  dtype: base={base_t.dtype}, merged={merged_t.dtype}", flush=True)
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
     print(f"  Identical elements: {n_same}/{n_total} ({100*n_same/n_total:.2f}%)", flush=True)
     if diff == 0:
-    elif diff < 1e-6:
         print("  >>> WEIGHTS ARE BYTE-IDENTICAL — merge did NOT change anything!", flush=True)
+    elif diff < 1e-6:
+#Note: may need refactoring
         print("  >>> Weights nearly identical (float precision only)", flush=True)
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
@@ -86,7 +84,6 @@ if lm_key in base_keys and lm_key in merged_keys:
     print(f"\nLoading {lm_key}...", flush=True)
     base_t = base_f.get_tensor(lm_key)
     merged_t = merged_f.get_tensor(lm_key)
-#Note: may need refactoring
     diff = (base_t.float() - merged_t.float()).abs().max().item()
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
 elif lm_key not in merged_keys:
