@@ -22,6 +22,7 @@ def load_tensor_np(path, hlen, hdr, key):
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
     }
+#Updated per review feedback
     
     with open(path, "rb") as f:
         f.seek(8 + hlen + start)
