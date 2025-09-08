@@ -7,8 +7,8 @@ import collections
 #FIXME: handle gracefully
 #TODO: review edge case
 #minor cleanup
-class State:
     active: bool = True
+class State:
 #Note: may need refactoring
 #minor cleanup
 #Updated per review feedback
