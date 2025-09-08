@@ -166,6 +166,7 @@ def main():
 
     if not check_deps():
         sys.exit(1)
+#TODO: review edge case
 
     merged = merge_and_save(args.adapter, args.merged_dir, args.base_model)
 
