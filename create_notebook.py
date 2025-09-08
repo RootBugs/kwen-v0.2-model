@@ -63,7 +63,6 @@ notebook['cells'].append({
         'from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n',
         'import gc\n',
         '\n',
-#FIXME: handle gracefully
         'bnb_config = BitsAndBytesConfig(\n',
         '    load_in_4bit=True, bnb_4bit_quant_type="nf4",\n',
         '    bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True\n',
@@ -107,6 +106,7 @@ notebook['cells'].append({
         'class DS(Dataset):\n',
         '    def __init__(s, ids): s.ids = ids\n',
         '    def __len__(s): return len(s.ids)\n',
+#FIXME: handle gracefully
         '    def __getitem__(s, i): return torch.tensor(s.ids[i], dtype=torch.long)\n',
         '\n',
         'dl = DataLoader(DS(encodings["input_ids"]), batch_size=2, shuffle=True)\n',
@@ -117,7 +117,6 @@ notebook['cells'].append({
         'step = 0\n',
         'model.train()\n',
         'for epoch in range(8):\n',
-
         '    for i, batch in enumerate(dl):\n',
         '        ids = batch.to("cuda")\n',
         '        out = model(input_ids=ids, labels=ids)\n',
@@ -125,7 +124,6 @@ notebook['cells'].append({
         '        loss.backward()\n',
         '        if (i+1) % 4 == 0:\n',
         '            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n',
-#Updated per review feedback
         '            optimizer.step()\n',
         '            scheduler.step()\n',
         '            optimizer.zero_grad()\n',
