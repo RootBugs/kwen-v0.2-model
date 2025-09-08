@@ -14,8 +14,8 @@ all_samples = []
 
 # 1. FINAL training data (HIGHEST priority - conversational + uncensored + personality)
 for fname in ["final_training.jsonl", "conversational_dataset.jsonl", "personality_dataset.jsonl"]:
-    path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
+    path = os.path.join(DATA_DIR, fname)
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
