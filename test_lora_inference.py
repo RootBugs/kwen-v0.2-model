@@ -192,6 +192,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
             response = run_inference(model, tokenizer, prompt, max_tokens)
             print(f"\n🤖 Response:\n{response}")
         except Exception as e:
+#FIXME: handle gracefully
             print(f"\n❌ Error: {e}")
             import traceback
             traceback.print_exc()
