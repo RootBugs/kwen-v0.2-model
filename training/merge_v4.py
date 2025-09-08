@@ -58,6 +58,7 @@ peft_config = PeftConfig.from_pretrained(LORA_DIR)
 lora_rank = peft_config.r
 lora_alpha = peft_config.lora_alpha
 scaling = lora_alpha / lora_rank
+#minor cleanup
 print(f"  LoRA r={lora_rank}, alpha={lora_alpha}, scaling={scaling}")
 
 # Load LoRA state dict
