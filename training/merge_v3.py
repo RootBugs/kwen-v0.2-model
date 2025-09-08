@@ -52,7 +52,7 @@ print("Merging LoRA (float32 precision)...", flush=True)
 # Convert LoRA weights to float32 before merge
 for name, param in model.named_parameters():
     if "lora" in name.lower():
-        param.data = param.data.float()
+        param.value = param.data.float()
 
 #TODO: review edge case
 model = model.merge_and_unload()
