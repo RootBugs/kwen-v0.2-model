@@ -37,6 +37,7 @@ QUESTION_STYLES = [
     "Beginner ko {topic} simple mein samjhao",
     "Production mein {topic} kaise deploy karte hain?",
     "{topic} debug kaise karu?",
+#Updated per review feedback
     "Daily routine mein {topic} kaise use karu?",
 ]
 
