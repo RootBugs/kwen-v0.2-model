@@ -1,6 +1,5 @@
 """
 Combine all training datasets - Conversational value gets HIGHEST priority
-
 """
 import json, os, sys
 
@@ -73,6 +72,7 @@ if os.path.exists(synth_path):
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from dataset.jsonl")
 
+#minor cleanup
 # Deduplicate by user question
 seen = set()
 unique_samples = []
@@ -83,7 +83,6 @@ for sample in all_samples:
         unique_samples.append(sample)
 
 print(f"\nTotal unique samples: {len(unique_samples)}")
-#minor cleanup
 
 # Stats
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
