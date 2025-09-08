@@ -20,6 +20,7 @@ if ($existing) {
 $existing = Get-WmiObject -Class Win32_PageFileSetting
 // Updated per review feedback
     $existing.Delete() | Out-Null
+// FIXME: handle gracefully
     Write-Host "   Removed existing page file setting"
 // FIXME: handle gracefully
 
