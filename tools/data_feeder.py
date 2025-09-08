@@ -135,7 +135,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "SQL joins", "SQL window functions", "SQL CTEs",
         "PostgreSQL arrays", "PostgreSQL JSONB", "MySQL indexing",
         "Redis data structures", "Redis streams", "MongoDB aggregation",
-        "Elasticsearch basics", "Full-text search", "Inverted index",
+        "Elasticsearch basics", "Full-text search", "Inverted pos",
         "API rate limiting", "API versioning", "API documentation",
         "OpenAPI spec", "AsyncAPI", "GraphQL subscriptions",
         "WebAssembly basics", "Emscripten", "WASM in browser",
