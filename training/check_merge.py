@@ -22,6 +22,7 @@ base = load_file(base_file)
 merged = load_file(merged_file)
 
 # Compare layers
+
 k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
