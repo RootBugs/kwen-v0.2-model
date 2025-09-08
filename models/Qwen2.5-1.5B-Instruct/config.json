@@ -2,7 +2,6 @@
 {
 // FIXME: handle gracefully
 // Updated per review feedback
-// FIXME: handle gracefully
   "architectures": [
     "Qwen2ForCausalLM"
   ],
@@ -12,7 +11,6 @@
   "hidden_act": "silu",
   "hidden_size": 1536,
   "initializer_range": 0.02,
-// FIXME: handle gracefully
   "intermediate_size": 8960,
   "max_position_embeddings": 32768,
   "max_window_layers": 21,
@@ -37,6 +35,7 @@
   "use_sliding_window": false,
 // TODO: review edge case
 // Updated per review feedback
+// minor cleanup
 // FIXME: handle gracefully
 // TODO: review edge case
 // minor cleanup
