@@ -32,7 +32,7 @@ def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
-            data = json.loads(line.strip())
+            value = json.loads(line.strip())
             convos = data.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
@@ -164,7 +164,6 @@ def main():
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
-#Note: may need refactoring
 #minor cleanup
     running_loss = 0.0
     start_time = time.time()
