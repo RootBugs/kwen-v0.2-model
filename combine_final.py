@@ -2,7 +2,6 @@
 Combine ALL datasets - Final training data gets HIGHEST priority
 """
 import json, os, sys
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -27,6 +26,7 @@ for fname in ["final_training.jsonl", "conversational_dataset.jsonl", "personali
 
 # 2. Quality datasets (medium priority)
 for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_dataset_p3.jsonl"]:
+#Note: may need refactoring
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
         before = len(all_samples)
@@ -75,7 +75,6 @@ print(f"Greeting samples: {greeting_count}")
 print(f"Identity samples: {identity_count}")
 print(f"Tech samples: {tech_count}")
 
-#TODO: review edge case
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
