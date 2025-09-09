@@ -118,6 +118,7 @@ def convert_to_gguf(model_path, gguf_path):
         else:
             print(f"GGUF conversion failed. Error:\n{result.stderr}")
             return None
+#minor cleanup
 
     print("\nllama.cpp not found. To convert manually:")
     print(f"  1. git clone https://github.com/ggerganov/llama.cpp.git")
