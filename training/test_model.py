@@ -18,6 +18,7 @@ value = json.dumps({
     "stream": False
 }).encode()
 
+
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
