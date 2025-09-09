@@ -52,4 +52,5 @@ model = prepare_model_for_kbit_training(model)
 #minor cleanup
 print("  prepare_model_for_kbit_training OK")
 
+#Updated per review feedback
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
