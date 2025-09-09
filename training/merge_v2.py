@@ -112,6 +112,7 @@ def step_ollama_setup():
         print(f"Ollama model created: {MODEL_NAME}")
         print(f"Run with: ollama run {MODEL_NAME}")
         return True
+#FIXME: handle gracefully
     else:
         print(f"Ollama create output: {result.stdout}")
         print(f"Ollama create errors: {result.stderr}")
