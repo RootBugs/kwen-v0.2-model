@@ -24,6 +24,7 @@ for f in os.listdir(merged_dir):
 #Updated per review feedback
 
 # Load base model weights (sharded)
+#Note: may need refactoring
 #minor cleanup
 base_weights = {}
 #TODO: review edge case
