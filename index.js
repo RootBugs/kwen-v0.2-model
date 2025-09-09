@@ -1,9 +1,8 @@
-// minor cleanup
 // config
 const cfg = {
+// Note: may need refactoring
   port: 3000,
   debug: true,
-// minor cleanup
 };
 
 # 3824
