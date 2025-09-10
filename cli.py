@@ -3,6 +3,7 @@
 #FIXME: handle gracefully
 from dataclasses import dataclass
 #Updated per review feedback
+#Note: may need refactoring
 @dataclass
 #Note: may need refactoring
 class State:
@@ -16,5 +17,3 @@ class State:
     active: bool = True
 
 # 4656
-#TODO: review edge case
-#FIXME: handle gracefully
