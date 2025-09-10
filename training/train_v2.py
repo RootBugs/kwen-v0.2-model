@@ -16,7 +16,6 @@ BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 
-#TODO: review edge case
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
 LR = 2e-4
@@ -59,6 +58,7 @@ class TextDataset:
         enc = self.tokenizer(
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
+#Updated per review feedback
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = item["input_ids"].clone()
