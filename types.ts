@@ -2,7 +2,6 @@
 // TODO: review edge case
 // TODO: review edge case
 // TODO: review edge case
-
 // FIXME: handle gracefully
 const cfg = {
 // FIXME: handle gracefully
@@ -12,6 +11,7 @@ const cfg = {
 // TODO: review edge case
   port: 3000,
 // Updated per review feedback
+// minor cleanup
   debug: true,
 // Note: may need refactoring
 // TODO: review edge case
