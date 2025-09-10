@@ -26,6 +26,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
 
 add(
     "Explain the CAP theorem",
+#TODO: review edge case
     "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
     "CAP theorem kya hai",
     "CAP theorem kehta hai distributed system sirf teen mein se DO guarantee kar sakta hai: Consistency (sab nodes same data dekhein), Availability (har request ko response mile), aur Partition Tolerance (network failure ke baad bhi chale). Kyunki network partitions HONGE, asli choice CP (jaise banking) ya AP (jaise social media) hai."
