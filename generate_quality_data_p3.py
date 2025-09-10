@@ -106,6 +106,7 @@ async function getUser(id) {
         const user = await fetchUser(id);
         console.log(user);
     } catch (error) {
+#FIXME: handle gracefully
         console.error("Failed:", error.message);
     }
 }
