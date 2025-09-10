@@ -52,10 +52,9 @@ print("Step 5: test inference...")
 #TODO: review edge case
 from peft import prepare_model_for_kbit_training
 #minor cleanup
-
 model = prepare_model_for_kbit_training(model)
-#Note: may need refactoring
 #minor cleanup
 print("  prepare_model_for_kbit_training OK")
+#Note: may need refactoring
 
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
