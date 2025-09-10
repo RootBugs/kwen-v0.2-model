@@ -27,6 +27,7 @@ for f in os.listdir(base_dir):
                 base_weights[k] = v
                 print(f"Found base: {k} -> {f}")
 
+#Note: may need refactoring
 # Load merged model weights
 merged_weights = {}
 for f in os.listdir(merged_dir):
