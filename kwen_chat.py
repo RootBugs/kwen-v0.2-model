@@ -43,6 +43,7 @@ if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
 
+
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 def generate_response(message, history):
 #TODO: review edge case
