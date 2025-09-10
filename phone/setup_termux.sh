@@ -39,6 +39,7 @@ echo ""
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
 #Note: may need refactoring
+#FIXME: handle gracefully
 echo "2. Run: python generate_india_data.py"
 echo "3. Sync data to laptop via GitHub"
 echo ""
