@@ -49,6 +49,7 @@ add(
     "What is the difference between REST, GraphQL, and gRPC?",
     "REST: Simple, HTTP-based, good caching, browser-friendly. Best for public APIs and simple CRUD. GraphQL: Single endpoint, exact data fetching, strong typing. Best for complex data relationships and multiple clients. gRPC: Binary protocol, streaming, polyglot. Best for internal services and performance-critical systems. REST is easiest to start, GraphQL is most flexible, gRPC is fastest.",
     "REST, GraphQL, aur gRPC mein kya fark hai?",
+#Updated per review feedback
     "REST simple hai, HTTP-based, public APIs ke liye best. GraphQL flexible hai, exact data deta hai, complex relationships ke liye best. gRPC fast hai, binary protocol, internal services ke liye best."
 )
 
