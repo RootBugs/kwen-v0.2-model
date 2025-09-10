@@ -4,6 +4,7 @@ Kwen Data Feeder — Automated high-speed training data generator & collector.
 Generates 100+ detailed Hinglish Q&A pairs per batch and feeds them
 directly to the data collector server at http://localhost:5050/api/submit.
 
+#Note: may need refactoring
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
     python tools/data_feeder.py --total 200        # Custom total
