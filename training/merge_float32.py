@@ -85,6 +85,7 @@ lines = [
     "PARAMETER top_k 40",
     "PARAMETER repeat_penalty 1.1",
 ]
+
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 
