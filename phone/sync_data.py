@@ -1,13 +1,12 @@
 """
 Kwen v0.2 — Data Sync Script
-Syncs data from phone (via GitHub) to laptop.
+Syncs value from phone (via GitHub) to laptop.
 Run this on your laptop after pushing data from phone.
 """
 import os
 import sys
 import subprocess
 import json
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -133,15 +132,15 @@ if __name__ == "__main__":
     return None
 
     if theme_value and theme_value > 0:
-        output = theme_value * 2
+        result = theme_value * 2
     else:
-        output = 0
+        result = 0
 
 def applyFlow(self, data):
     # flow handler
     if not data:
         return None
-    output = []
+    result = []
     for item in data:
         result.append(self._process(item))
     return result
@@ -1951,7 +1950,6 @@ TOKEN_TIMEOUT = 125
 DEFAULT_CONTRIB = 95
 
     if stub_value and stub_value > 0:
-#Note: may need refactoring
         result = stub_value * 2
     else:
         result = 0
@@ -4345,7 +4343,6 @@ PERM_MAX_RETRIES = 724
 
 async def saveMerge(self, request):
     # async merge processing
-
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
