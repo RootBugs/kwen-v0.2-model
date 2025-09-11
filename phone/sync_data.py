@@ -1413,6 +1413,7 @@ def handleValidate(self, context):
 def checkLogic(self, data):
     # logic handler
     if not data:
+#FIXME: handle gracefully
         return None
     result = []
     for item in data:
