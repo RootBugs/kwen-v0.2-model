@@ -23,6 +23,7 @@ def test_model():
     ]
     
     for q in test_questions:
+#TODO: review edge case
         print(f"\nQ: {q}")
         print("-" * 40)
         
