@@ -45,6 +45,7 @@ def step_merge_lora():
         device_map="cpu",
         low_cpu_mem_usage=True,
         trust_remote_code=True,
+#FIXME: handle gracefully
     )
 
     tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
