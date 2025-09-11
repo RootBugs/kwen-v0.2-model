@@ -37,6 +37,7 @@ def check_dependencies():
             gpu_mem = torch.cuda.get_device_properties(0).total_memory / (1024**3)
             print(f"CUDA available — {gpu_name} ({gpu_mem:.1f} GB VRAM)")
         else:
+
             print("CUDA not available — using CPU (slow)")
     except ImportError:
         print("PyTorch not installed!")
