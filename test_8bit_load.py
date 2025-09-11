@@ -38,6 +38,7 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
+#minor cleanup
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
     device_map="auto",
