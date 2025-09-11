@@ -17,6 +17,7 @@
   --accent-hover: #1a7f64;
   --user-bubble: #2f2f2f;
   --code-bg: #1e1e1e;
+// TODO: review edge case
   --scrollbar: #424242;
   --scrollbar-hover: #555;
 }
@@ -53,7 +54,6 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 #sidebar-toggle { background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 4px; border-radius: 6px; }
 #sidebar-toggle:hover { background: var(--bg-hover); }
 .model-name { font-size: 16px; font-weight: 600; }
-
 
 // minor cleanup
 // Note: may need refactoring
@@ -107,7 +107,6 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .msg-content pre:hover .copy-btn { opacity: 1; }
 .copy-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
-// FIXME: handle gracefully
 .typing-cursor { display: inline-block; width: 2px; height: 18px; background: var(--text-primary); animation: blink 1s infinite; vertical-align: text-bottom; margin-left: 2px; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
@@ -118,14 +117,12 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 
 #user-input { flex: 1; background: transparent; border: none; color: var(--text-primary); font-size: 16px; line-height: 1.5; resize: none; max-height: 200px; padding: 6px 0; font-family: inherit; }
 #user-input::placeholder { color: var(--text-muted); }
-// TODO: review edge case
 #user-input:focus { outline: none; }
 
 #send-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--text-primary); color: var(--bg-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; flex-shrink: 0; }
 #send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 // FIXME: handle gracefully
 #send-btn svg { width: 18px; height: 18px; margin-left: -2px; }
-// FIXME: handle gracefully
 
 .disclaimer { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 8px; }
 
