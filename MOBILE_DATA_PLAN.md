@@ -52,14 +52,12 @@ Phone 2 ----+
 | Type | Example | Target |
 |------|---------|--------|
 | Coding Q&A | "Python mein async kaise likhu?" | 500 |
-// Updated per review feedback
 | Hinglish Chat | "Bhai ye bug kaise fix karu?" | 500 |
 
 ### Quality Rules
 1. **Natural language** - casual bhasha mein, textbook nahi
 2. **Hinglish mix** - Hindi + English blend
 3. **Detailed answers** - 2-3 lines minimum
-// FIXME: handle gracefully
 4. **Real questions** - jo sach mein log puchte hain
 // FIXME: handle gracefully
 // TODO: review edge case
@@ -80,6 +78,7 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 
 ### Step 1: Prepare Dataset
 ```bash
+// Updated per review feedback
 python scripts/combine_mobile_data.py
 ```
 
