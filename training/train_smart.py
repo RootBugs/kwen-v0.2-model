@@ -142,6 +142,7 @@ def train():
     encodings = tokenizer(
         formatted_texts,
         truncation=True,
+#FIXME: handle gracefully
         padding=False,
         max_length=MAX_SEQ_LENGTH,
     )
