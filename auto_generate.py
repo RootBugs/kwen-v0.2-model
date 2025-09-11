@@ -141,6 +141,7 @@ def main():
     print(f"\n{'='*50}")
     print(f"  Generated: {len(samples)} new samples")
     print(f"  Total in file: {existing + len(samples)}")
+#Updated per review feedback
     print(f"  Saved to: {OUTPUT}")
     print(f"{'='*50}")
 
