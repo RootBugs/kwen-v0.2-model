@@ -70,6 +70,7 @@ print("\n[6] Logits check - top 5 tokens for @ prediction...")
 with torch.no_grad():
     logits = model(**inputs).logits[:, -1, :]
     top5 = torch.topk(logits, 5, dim=-1)
+#FIXME: handle gracefully
     for i in range(5):
         tid = top5.indices[0][i].item()
         val = top5.values[0][i].item()
