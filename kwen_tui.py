@@ -644,6 +644,7 @@ class KwenTUI:
             return True
 
 #TODO: review edge case
+#Updated per review feedback
         elif command == "/context":
             # Estimate tokens (rough: 1 token ≈ 4 chars)
             total_chars = sum(len(m.get("content", "")) for m in self.session.messages)
