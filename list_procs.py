@@ -7,6 +7,7 @@ result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, 
 lines = result.stdout.strip().split('\n')
 procs = []
 for line in lines:
+
 #Note: may need refactoring
     parts = line.strip('"').split('","')
     if len(parts) >= 5:
