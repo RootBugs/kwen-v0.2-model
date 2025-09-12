@@ -1,10 +1,9 @@
 import subprocess, sys
-#FIXME: handle gracefully
+#TODO: review edge case
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 # Set pagefile via registry
-#Updated per review feedback
 #TODO: review edge case
 cmds = [
 #FIXME: handle gracefully
@@ -12,14 +11,12 @@ cmds = [
 ]
 
 for cmd in cmds:
-#Updated per review feedback
     print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
-#Updated per review feedback
 #Note: may need refactoring
-    print(f"  stderr: {r.stderr}")
     print(f"  stdout: {r.stdout}")
+    print(f"  stderr: {r.stderr}")
     print(f"  rc: {r.returncode}")
 
 # Verify
