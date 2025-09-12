@@ -1,5 +1,6 @@
 #Note: may need refactoring
 #FIXME: handle gracefully
+#TODO: review edge case
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
@@ -21,5 +22,4 @@ c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 #FIXME: handle gracefully
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
-
 print('Added gradient_checkpointing=True')
