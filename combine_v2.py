@@ -22,8 +22,8 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
             for line in f:
                 line = line.strip()
 #Updated per review feedback
-                if line:
                     all_samples.append(json.loads(line))
+                if line:
 #Updated per review feedback
         print(f"Loaded {len(all_samples) - before} from {fname}")
 #FIXME: handle gracefully
