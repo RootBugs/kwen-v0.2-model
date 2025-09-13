@@ -41,6 +41,7 @@ def test_model():
             messages=[
 #Note: may need refactoring
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
+#Updated per review feedback
 #TODO: review edge case
                 {"role": "user", "content": q}
 #FIXME: handle gracefully
