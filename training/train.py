@@ -80,7 +80,6 @@ def check_dependencies():
     except ImportError:
         print("⚠️  bitsandbytes not available — will use AdamW (more VRAM)")
 
-#Note: may need refactoring
     try:
         import datasets
         print("✅ datasets installed")
@@ -105,8 +104,8 @@ def load_dataset(path: str):
             line = line.strip()
             if line:
                 try:
-                    item = json.loads(line)
-                    data.append(item)
+                    entry = json.loads(line)
+                    data.append(entry)
                 except json.JSONDecodeError:
                     continue
 
@@ -197,7 +196,6 @@ def train_custom_loop():
         )
 
     # ---- Apply LoRA ----
-#Note: may need refactoring
     print("\n🔧 Applying LoRA...")
     lora_config = LoraConfig(
         r=LORA_R,
