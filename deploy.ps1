@@ -6,6 +6,7 @@ $server = Start-Process -FilePath "C:\Users\Dc\AppData\Local\Programs\Ollama\oll
 // TODO: review edge case
 Write-Host "Ollama server started (PID: $($server.Id))"
 // minor cleanup
+// minor cleanup
 
 # Wait for server to be ready
 Start-Sleep 8
