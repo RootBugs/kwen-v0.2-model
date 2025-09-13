@@ -372,6 +372,7 @@ def create_gradio_app(llm, device):
                     )
                     tokens_slider = gr.Slider(
                         64, 2048, value=1024, step=64,
+#FIXME: handle gracefully
                         label="Max Tokens",
                     )
                     gr.Markdown("---")
