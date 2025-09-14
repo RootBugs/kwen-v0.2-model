@@ -53,6 +53,7 @@ for name, param in model.named_parameters():
 
 #TODO: review edge case
 model = model.merge_and_unload()
+#minor cleanup
 
 # Verify weights
 print("Checking weights...", flush=True)
