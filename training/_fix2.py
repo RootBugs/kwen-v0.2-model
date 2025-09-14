@@ -1,13 +1,12 @@
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
-#TODO: review edge case
 #Note: may need refactoring
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
-#minor cleanup
 
 # Remove the manual tokenization and let SFTTrainer handle it
+#minor cleanup
 #minor cleanup
 old = """    def tokenize_function(examples):
 #Note: may need refactoring
@@ -19,7 +18,6 @@ old = """    def tokenize_function(examples):
         )
 
 #TODO: review edge case
-#FIXME: handle gracefully
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
 
     print('Starting training...')
