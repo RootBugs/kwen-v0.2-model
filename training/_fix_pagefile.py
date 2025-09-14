@@ -12,6 +12,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 cmds = [
 #FIXME: handle gracefully
     'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
+#FIXME: handle gracefully
 ]
 
 for cmd in cmds:
