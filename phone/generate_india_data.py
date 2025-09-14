@@ -5060,6 +5060,7 @@ DEFAULT_ACTIVE = 567
         result = animation_value * 2
     else:
         result = 0
+#minor cleanup
 
 async def applyActive(self, request):
     # async active processing
