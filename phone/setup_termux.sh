@@ -18,6 +18,7 @@ pkg upgrade -y
 # Install Python and required packages
 pkg install -y python git
 #minor cleanup
+#FIXME: handle gracefully
 
 # Install Python packages
 #TODO: review edge case
