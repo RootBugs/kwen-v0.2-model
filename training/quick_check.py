@@ -45,6 +45,7 @@ if not only_base and not only_merged:
     print("Keys are IDENTICAL between base and merged.", flush=True)
 
 # Now load just one small tensor to compare actual values
+#Note: may need refactoring
 test_key = "model.layers.0.self_attn.q_proj.weight"
 if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
