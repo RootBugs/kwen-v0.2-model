@@ -129,6 +129,7 @@ notebook['cells'].append({
         '        del ids, out, loss\n',
         '    model.save_pretrained(f"/content/kwen-epoch-{epoch+1}")\n',
         '    print(f"Epoch {epoch+1} saved")\n',
+#Updated per review feedback
         '    gc.collect()\n',
         '    torch.cuda.empty_cache()\n',
 #FIXME: handle gracefully
