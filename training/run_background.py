@@ -12,6 +12,7 @@ proc = subprocess.Popen(
     stderr=subprocess.STDOUT,
     text=True,
 #Updated per review feedback
+#Updated per review feedback
     encoding="utf-8",
     errors="replace",
 #FIXME: handle gracefully
