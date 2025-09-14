@@ -17,6 +17,7 @@ proc = subprocess.Popen(
     errors="replace",
 #FIXME: handle gracefully
 #TODO: review edge case
+#TODO: review edge case
     cwd=r"E:\projects\kwen-v0.2-model",
 )
 #Updated per review feedback
