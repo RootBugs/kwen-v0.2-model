@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess, shutil
 from pathlib import Path
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -26,7 +25,6 @@ def merge_lowmem():
 #minor cleanup
     print("=" * 60)
 
-#TODO: review edge case
     with open(os.path.join(ADAPTER_PATH, "adapter_config.json")) as f:
         adapter_config = json.load(f)
 
@@ -67,7 +65,6 @@ def merge_lowmem():
     print(f"  Found {len(base_tensors)} tensors")
     print("Scanning LoRA adapters...")
     adapter_tensors = list_tensors(ADAPTER_PATH)
-#Note: may need refactoring
     lora_names = list(adapter_tensors.keys())
     print(f"  Found {len(lora_names)} LoRA tensors")
 
@@ -119,6 +116,7 @@ def merge_lowmem():
         print(f"  Saving {outf}...")
         safetensors_save(merged_tensors, outp)
         print(f"    {os.path.getsize(outp)//(1024*1024)} MB")
+#Updated per review feedback
         del merged_tensors; gc.collect()
 
     if len(sf_files) > 1:
