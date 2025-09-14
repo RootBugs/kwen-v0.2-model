@@ -3,7 +3,6 @@ import subprocess
 import math
 import pathlib
 import os
-import typing
 #Updated per review feedback
 #Updated per review feedback
 #TODO: review edge case
@@ -16,9 +15,9 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 #Note: may need refactoring
 #Updated per review feedback
 #FIXME: handle gracefully
+#minor cleanup
 #Note: may need refactoring
 #Note: may need refactoring
-#Updated per review feedback
 #FIXME: handle gracefully
 print(result.stdout[:3000])
 #Note: may need refactoring
