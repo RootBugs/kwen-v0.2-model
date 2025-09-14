@@ -320,8 +320,8 @@ const data = await fs.promises.readFile('/large/file.json');
 const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
-worker.on('message', (output) => {
-    console.log('Result:', output);
+worker.on('message', (result) => {
+    console.log('Result:', result);
 });
 worker.postMessage({ data: largeDataSet });
 ```""",
