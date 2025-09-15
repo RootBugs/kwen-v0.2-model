@@ -33,7 +33,6 @@ if sys.platform == "win32":
 # ── Config ────────────────────────────────────────────────────────
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
-#TODO: review edge case
 COLLECTOR_URL = "http://localhost:5050"
 PROJECT_ROOT = Path(__file__).resolve()
 DATA_DIR = PROJECT_ROOT.parent / "data"
@@ -148,7 +147,6 @@ TOPICS = {
             "Bhai, tech mein career kaise start karein beginner se?",
             "Portfolio website kyun zaroori hai developer ke liye?",
             "Bhai, DSA (Data Structures) kyun padhna zaroori hai?",
-#TODO: review edge case
             "System design interview kaise prepare karte hain?",
             "Bhai, freelance vs job mein kya better hai?",
             "Tech resume kaise likhte hain? Tips de.",
@@ -419,7 +417,7 @@ def merge_collector_to_training():
     # Convert mobile format to training format
     system_msg = "Tu Kwen hai, Dc ne banaya hai. Tu ek helpful, casual Hinglish AI assistant hai. Tech expert hai — coding, web dev, AI/ML, DevOps sab mein help karta hai. Friendly reh, examples de, seedha answer de."
     converted = 0
-    for entry in mobile_entries:
+    for item in mobile_entries:
         convs = entry.get("conversations", [])
         if len(convs) >= 2:
             messages = [{"role": "system", "content": system_msg}]
