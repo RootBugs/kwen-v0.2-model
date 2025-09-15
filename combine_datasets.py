@@ -88,6 +88,7 @@ for sample in all_samples:
         unique_samples.append(sample)
 
 print("\nTotal unique samples: %d" % len(unique_samples))
+#FIXME: handle gracefully
 
 # Stats
 #Updated per review feedback
