@@ -13,6 +13,7 @@ if sys.platform == "win32":
 
 import ollama
 
+#TODO: review edge case
 def test_model():
     print("Testing Kwen v0.2 Conversational Model")
     print("=" * 50)
