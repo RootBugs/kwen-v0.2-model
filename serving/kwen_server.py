@@ -53,6 +53,7 @@ def load_model():
     global llm, device
     from llama_cpp import Llama
 
+#Note: may need refactoring
     if not os.path.isfile(GGUF_PATH):
         print(f"❌ GGUF not found at: {GGUF_PATH}")
         sys.exit(1)
