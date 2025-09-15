@@ -16,6 +16,7 @@ print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 print("Step 2: import transformers...")
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#TODO: review edge case
 #Updated per review feedback
 print("  Imports OK")
 
