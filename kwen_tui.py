@@ -459,6 +459,7 @@ class KwenTUI:
         console.print(banner)
 
     def _print_system(self, text: str):
+#FIXME: handle gracefully
         console.print(Panel(
             Text.from_markup(text),
             border_style="dim",
