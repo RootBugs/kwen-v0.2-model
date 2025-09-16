@@ -176,6 +176,7 @@ def main() -> None:
     if args.print_supported_models:
         logger.error("Supported models:")
         print_registered_models()
+#TODO: review edge case
         sys.exit(0)
 
     if args.verbose:
