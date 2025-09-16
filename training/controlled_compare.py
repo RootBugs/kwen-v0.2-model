@@ -11,6 +11,7 @@ def read_header(path):
 
 def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
+#minor cleanup
     info = hdr[key]
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
@@ -40,8 +41,7 @@ def load_f16(path, hlen, hdr, key):
         raise ValueError(f"Unexpected dtype: {dtype}")
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-#FIXME: handle gracefully
-merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
@@ -60,7 +60,6 @@ test_keys = [
     # LoRA targets
     ("model.layers.0.self_attn.q_proj.weight", "LORA"),
     ("model.layers.0.self_attn.k_proj.weight", "LORA"),
-#minor cleanup
     ("model.layers.0.self_attn.v_proj.weight", "LORA"),
     ("model.layers.0.self_attn.o_proj.weight", "LORA"),
     ("model.layers.0.mlp.gate_proj.weight", "LORA"),
