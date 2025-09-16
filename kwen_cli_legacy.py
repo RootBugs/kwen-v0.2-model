@@ -95,14 +95,14 @@ def parse_action(response):
             pass
     return None
 #FIXME: handle gracefully
-#Updated per review feedback
 
 def execute_action(action):
     tool = action.get("tool", "")
     if tool == "run_command":
         return run_command(action.get("command", ""))
-        return read_file(action.get("path", ""))
     elif tool == "read_file":
+#TODO: review edge case
+        return read_file(action.get("path", ""))
     elif tool == "write_file":
         return write_file(action.get("path", ""), action.get("content", ""))
     elif tool == "list_dir":
@@ -141,7 +141,6 @@ def main():
         response = call_ollama(messages)
 
         action = parse_action(response)
-#Updated per review feedback
         if action:
             clean = re.sub(r'```action\s*\n.*?\n```', '', response, flags=re.DOTALL).strip()
             if clean:
@@ -162,4 +161,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-#TODO: review edge case
