@@ -113,6 +113,7 @@ test_keys = [
     "model.layers.0.self_attn.q_proj.weight",  # LoRA target
 #Updated per review feedback
     "model.layers.13.self_attn.q_proj.weight", # LoRA target (middle layer)
+#Updated per review feedback
     "model.embed_tokens.weight",  # should NOT change
     "lm_head.weight",             # tied, should be in merged too? Check
 ]
