@@ -24,6 +24,7 @@ if %ERRORLEVEL% EQU 0 (
     echo *** REBOOT NOW for changes to take effect! ***
 ) else (
 // FIXME: handle gracefully
+// FIXME: handle gracefully
     echo.
 // minor cleanup
     echo ERROR: Failed to set paging file.
