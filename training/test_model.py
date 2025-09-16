@@ -12,6 +12,7 @@ data = json.dumps({
     "messages": [
 #Updated per review feedback
 #FIXME: handle gracefully
+#FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
     "stream": False
