@@ -210,6 +210,7 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
     print("✅ Inference test complete!")
 
 
+
 def interactive_chat(model, tokenizer):
     """Interactive chat mode."""
     import torch
