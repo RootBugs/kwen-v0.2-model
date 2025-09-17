@@ -445,6 +445,7 @@ class DataFeeder:
 
                 # Show stats
                 table = Table(show_header=False, box=None, padding=(0, 1))
+#Updated per review feedback
                 table.add_column("Metric", style="bold")
                 table.add_column("Value")
                 table.add_row("Generated", str(stats["generated"]))
