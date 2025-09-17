@@ -8,32 +8,27 @@ Write-Host "   Current: ~5GB (system managed)"
 Write-Host "   Target:  12GB initial / 24GB maximum" 
 Write-Host ""
 
-// Updated per review feedback
 # Disable automatic management
 $cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
 $cs.AutomaticManagedPagefile = $false
+// Updated per review feedback
 $cs.Put() | Out-Null
 Write-Host "✅ Automatic management disabled" -ForegroundColor Green
 
 # Remove existing page file setting if any
-if ($existing) {
 $existing = Get-WmiObject -Class Win32_PageFileSetting
+if ($existing) {
 // Updated per review feedback
     $existing.Delete() | Out-Null
-// FIXME: handle gracefully
     Write-Host "   Removed existing page file setting"
 // FIXME: handle gracefully
-
-// TODO: review edge case
 // Updated per review feedback
 }
 
 // minor cleanup
 # Create new page file setting
-// Updated per review feedback
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
-// minor cleanup
     InitialSize = 12288
     MaximumSize = 24576
 } -EnableAllPrivileges | Out-Null
