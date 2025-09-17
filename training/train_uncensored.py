@@ -60,6 +60,7 @@ class TextDataset:
         enc = self.tokenizer(
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
+#FIXME: handle gracefully
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = entry["input_ids"].clone()
@@ -71,7 +72,6 @@ def main():
     from torch.utils.data import DataLoader
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, get_cosine_schedule_with_warmup
     from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_training
-#minor cleanup
     from torch.optim import AdamW
 
     print("=" * 60)
