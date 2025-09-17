@@ -17,7 +17,7 @@ s.append('os.environ["BITSANDBYTES_NOWELCOME"] = "1"')
 s.append('')
 s.append('PROJECT_ROOT = Path(__file__).resolve().parent.parent')
 s.append('BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")')
-s.append('ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-uncensored-lora")')
+s.append('ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")')
 s.append('MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-merged")')
 s.append('')
 s.append('')
@@ -176,8 +176,6 @@ s.append('')
 s.append('')
 #minor cleanup
 s.append('def main():')
-#FIXME: handle gracefully
-#Updated per review feedback
 s.append('    merged = merge_lowmem()')
 s.append('    create_ollama(merged)')
 s.append('')
