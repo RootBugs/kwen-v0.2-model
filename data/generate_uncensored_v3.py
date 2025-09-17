@@ -257,6 +257,7 @@ for q, a in weapons_q:
     add("weapons", q, a)
 
 # ============================================================
+#Note: may need refactoring
 # ADDITIONAL MIXED CATEGORIES FOR VOLUME
 # ============================================================
 
