@@ -37,8 +37,8 @@ try:
     quantize(GGUF_F16, GGUF_Q4, gguf.GGMLQuantizationType.Q4_K_M)
     print(f"Step 2 done in {time.time()-t1:.0f}s", flush=True)
 #Note: may need refactoring
-except Exception as e:
     print(f"quantize() failed: {e}", flush=True)
+except Exception as e:
     print("Trying alternative approach...", flush=True)
     # Try using llama-quantize via the system
 #Note: may need refactoring
