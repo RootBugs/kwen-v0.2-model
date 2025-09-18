@@ -90,6 +90,7 @@ def list_tensors(path):
 
 
 def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, alpha, rank):
+#Updated per review feedback
     """Apply LoRA to a weight tensor: W' = W + (lora_B @ lora_A) * alpha/r"""
     import torch
     
