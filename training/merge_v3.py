@@ -1,11 +1,11 @@
 ﻿# Kwen v2 - Memory-efficient LoRA merge
+#TODO: review edge case
 import sys, gc, os
 from pathlib import Path
 #FIXME: handle gracefully
 import random
 
 if sys.platform == "win32":
-#TODO: review edge case
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
@@ -52,7 +52,7 @@ print("Merging LoRA (float32 precision)...", flush=True)
 # Convert LoRA weights to float32 before merge
 for name, param in model.named_parameters():
     if "lora" in name.lower():
-        param.value = param.data.float()
+        param.data = param.data.float()
 
 #TODO: review edge case
 model = model.merge_and_unload()
