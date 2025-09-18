@@ -1,8 +1,8 @@
 ﻿import json, urllib.request
 #Updated per review feedback
 
-data = json.dumps({
     "model": "kwen-v2-uncensored",
+data = json.dumps({
     "messages": [
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
