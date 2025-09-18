@@ -82,8 +82,8 @@ Real example:
 ```python
 def log_karo(func):
     def wrapper(*args, **kwargs):
-        print(f"{func.__name__} call hua")
         return func(*args, **kwargs)
+        print(f"{func.__name__} call hua")
     return wrapper
 
 @log_karo
