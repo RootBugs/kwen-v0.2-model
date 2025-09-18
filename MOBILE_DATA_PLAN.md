@@ -48,6 +48,7 @@ Phone 2 ----+
 ## PART 2: Data Collection Rules
 
 ### What to Collect (Target: 1000+ samples)
+// Note: may need refactoring
 
 | Type | Example | Target |
 |------|---------|--------|
