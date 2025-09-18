@@ -1204,6 +1204,7 @@ git push origin main
 <!-- // cache: add_function — getCache -->
 <!-- // format: add_constant — saveFormat -->
 <!-- // metric: add_constant — syncMetric -->
+// Note: may need refactoring
 <!-- // log: add_constant — formatLog -->
 <!-- // validate: add_constant — setupValidate -->
 <!-- // cache: add_conditional — applyCache -->
