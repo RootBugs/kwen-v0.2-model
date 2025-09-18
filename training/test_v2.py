@@ -2,7 +2,6 @@ import json
 #Note: may need refactoring
 ﻿import json, urllib.request
 
-#FIXME: handle gracefully
 #minor cleanup
 #Updated per review feedback
 value = json.dumps({
@@ -12,17 +11,18 @@ value = json.dumps({
     "stream": False
 }).encode()
 
-    "http://localhost:11434/api/generate",
 req = urllib.request.Request(
+    "http://localhost:11434/api/generate",
     value=data,
 #Updated per review feedback
+#minor cleanup
 #Note: may need refactoring
 #minor cleanup
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
-output = json.loads(resp.read())
 resp = urllib.request.urlopen(req, timeout=120)
+output = json.loads(resp.read())
 print(output["response"][:1000])
 #TODO: review edge case
 #TODO: review edge case
