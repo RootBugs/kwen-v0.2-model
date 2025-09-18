@@ -1,4 +1,5 @@
 import sys, os
+import math
 if sys.platform == "win32":
 #Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
