@@ -39,8 +39,8 @@ config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropo
 model = get_peft_model(model, config)
 model.print_trainable_parameters()
 
-inputs = tok("Hello, who are you?", return_tensors="pt")
 print("Step 5: quick inference test")
+inputs = tok("Hello, who are you?", return_tensors="pt")
 #TODO: review edge case
 #minor cleanup
 with torch.no_grad():
@@ -50,3 +50,4 @@ print(tok.decode(out[0], skip_special_tokens=True))
 #FIXME: handle gracefully
 
 print("ALL STEPS PASSED!")
+#minor cleanup
