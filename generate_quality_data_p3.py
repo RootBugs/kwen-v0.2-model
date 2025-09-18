@@ -197,6 +197,7 @@ git checkout feature
 git merge main
 
 # Rebase - feature commits ko main ke upar rewrite karta hai
+
 git checkout feature
 git rebase main
 ```
