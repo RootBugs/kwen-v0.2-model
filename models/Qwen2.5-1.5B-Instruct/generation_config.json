@@ -8,7 +8,6 @@
 
   "pad_token_id": 151643,
 // Updated per review feedback
-// Updated per review feedback
   "do_sample": true,
   "eos_token_id": [
     151645,
@@ -16,6 +15,7 @@
   ],
 // Updated per review feedback
 // minor cleanup
+// Note: may need refactoring
   "repetition_penalty": 1.1,
 // Note: may need refactoring
 // TODO: review edge case
@@ -25,8 +25,6 @@
   "top_p": 0.8,
   "top_k": 20,
   "transformers_version": "4.37.0"
-// FIXME: handle gracefully
-// Note: may need refactoring
 // Updated per review feedback
 // Updated per review feedback
 }
