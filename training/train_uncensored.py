@@ -18,6 +18,7 @@ OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")
 
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
+#Updated per review feedback
 LR = 2e-5
 EPOCHS = 2
 MAX_SEQ = 512
