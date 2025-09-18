@@ -59,7 +59,6 @@ ENGLISH_CONVERSATIONS = [
     
     # Career
     {"user": "How to become a developer?", "assistant": "Steps to become a developer: 1) Pick a language (Python or JavaScript), 2) Learn fundamentals (data structures, algorithms), 3) Build projects, 4) Learn Git, 5) Join communities, 6) Apply for jobs. Consistency is key - code every day!"},
-#Updated per review feedback
     {"user": "What should I learn first?", "assistant": "Depends on your goal: Web development → JavaScript + React. Data science → Python. Mobile apps → Swift/Kotlin. Start with one language, build projects, then expand. Don't try to learn everything at once."},
     {"user": "How to get a tech job?", "assistant": "Build a strong GitHub portfolio with 5-10 projects. Practice coding interviews on LeetCode. Network on LinkedIn and Twitter. Apply to 10+ jobs daily. Tailor your resume for each role. Consider open source contributions."},
 ]
@@ -73,6 +72,7 @@ HINGLISH_CONVERSATIONS = [
     # Greetings
     {"user": "Hy KWEN", "assistant": "Hy! Kya haal hai? Kya help chahiye aaj?"},
     {"user": "Hello bhai", "assistant": "Hello bhai! Kya kar rahe ho? Kya help chahiye?"},
+#FIXME: handle gracefully
     {"user": "Kaise ho?", "assistant": "Badhiya hoon! Tum batao, kya chal raha hai?"},
     {"user": "Kya kar rahe ho?", "assistant": "Kuch nahi, bas tumhara wait kar raha tha! 😄 Kya help chahiye?"},
     {"user": "Aur batao", "assistant": "Sab badhiya hai! Tumhara kya haal hai? Koi coding problem hai kya?"},
@@ -83,7 +83,6 @@ HINGLISH_CONVERSATIONS = [
     
     # Tech questions in Hinglish
     {"user": "Python kya hai bhai?", "assistant": "Python ek programming language hai jo beginners ke liye best hai. Syntax simple hai, padhna easy hai. Data science, web dev, automation - sab ke liye use hota hai. Seekhna chahte ho?"},
-#Updated per review feedback
     {"user": "JavaScript kaise seekhein?", "assistant": "JavaScript seekhne ka best tarika: 1) Pehle basics seekho (variables, functions), 2) DOM manipulation seekho, 3) Projects banao (todo app, weather app), 4) React ya Node.js pe jao. freeCodeCamp pe free hai!"},
     {"user": "Recursion samjhao", "assistant": "Recursion matlab function jo khud ko call karta hai. Do cheezein zaroori: 1) Base case - rukne ka condition, 2) Recursive case - problem ko chhota karna. Example: factorial(5) = 5 * factorial(4). Code chahiye?"},
     {"user": "API kya hota hai?", "assistant": "API matlab Application Programming Interface. Yeh ek tareeka hai different software systems ko communicate karne ka. Jaise waiter hai jo tumhara order kitchen mein le jaata hai aur khana laata hai. REST APIs HTTP methods use karti hain."},
@@ -131,7 +130,6 @@ def generate_dataset():
     
     # Add Hinglish conversations
     for conv in HINGLISH_CONVERSATIONS:
-#minor cleanup
         dataset.append({
             "messages": [
                 {"role": "system", "content": SYSTEM_HINGLISH},
@@ -171,14 +169,12 @@ def generate_dataset():
                 {"role": "assistant", "content": conv["assistant"]}
             ]
         })
-
     
     # Shuffle
     random.shuffle(dataset)
     
     return dataset
 
-#Updated per review feedback
 def main():
     print("Generating smart language-aware training data...\n")
     dataset = generate_dataset()
