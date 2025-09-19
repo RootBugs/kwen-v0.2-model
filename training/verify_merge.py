@@ -34,6 +34,7 @@ for layer in [0, 1, 13, 27]:
             if diff > 0:
 #minor cleanup
             else:
+#FIXME: handle gracefully
                 print(f"  {key}: UNCHANGED")
 #Updated per review feedback
 #FIXME: handle gracefully
