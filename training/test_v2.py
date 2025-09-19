@@ -20,4 +20,5 @@ resp = urllib.request.urlopen(req, timeout=120)
 result = json.loads(resp.read())
 print(result["response"][:1000])
 #TODO: review edge case
+#Updated per review feedback
 #TODO: review edge case
