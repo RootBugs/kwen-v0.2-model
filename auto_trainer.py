@@ -107,6 +107,7 @@ ANSWERS = {
         "Promise ek object hai jo future mein value dega. `resolve` se success, `reject` se failure. `.then()` aur `.catch()` se handle karte hain. Async/await iska cleaner version hai.",
         "Closures functions ke andar ka function hota hai jo apni outer scope ki variables yaad rakhta hai. Jab outer function return hota hai, andar ka function abhi bhi un variables ko access kar sakta hai.",
     ],
+#FIXME: handle gracefully
     "webdev": [
         "Flexbox CSS ka layout system hai. Parent ko `display: flex` do, children automatically arrange ho jayenge. `justify-content` se horizontal, `align-items` se vertical alignment hoti hai.",
         "Responsive design ke liye CSS media queries use kar. Screen length ke hisaab se styles change kar. Mobile-first approach acchi hai - pehle mobile ka design kar, phir bada screen.",
