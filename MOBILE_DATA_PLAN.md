@@ -61,6 +61,7 @@ Phone 2 ----+
 ### Good Example
 ```
 Q: Bhai Python seekhna hai, kahan se shuru karu?
+// TODO: review edge case
 // Updated per review feedback
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
