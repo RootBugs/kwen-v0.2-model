@@ -13,6 +13,7 @@
 // Note: may need refactoring
 ```powershell
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
+// Note: may need refactoring
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
 pip install gradio requests
 ```
