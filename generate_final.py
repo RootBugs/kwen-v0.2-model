@@ -4,6 +4,7 @@ Generate conversational + uncensored + personality training data
 """
 import json, os, sys
 import itertools
+import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
