@@ -450,6 +450,7 @@ class DataFeeder:
                 stats = self.feed(count)
 
                 # Show stats
+
                 table = Table(show_header=False, box=None, padding=(0, 1))
                 table.add_column("Metric", style="bold")
                 table.add_column("Value")
