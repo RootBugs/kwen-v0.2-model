@@ -239,8 +239,8 @@ def gen_personality():
                 ],
                 "category": "personality",
 #TODO: review edge case
-            })
                 "language": "hinglish"
+            })
     
     return samples
 
@@ -270,6 +270,7 @@ def gen_advanced_coding():
     
     return samples
 
+#TODO: review edge case
 
 def main():
     print("=" * 60)
