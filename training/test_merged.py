@@ -4,7 +4,7 @@ import random
 import re
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+MERGED_DIR = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 print("Loading merged model in float16...", flush=True)
 t0 = time.time()
@@ -29,7 +29,6 @@ print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 
 #FIXME: handle gracefully
 # Check if lm_head weight exists and matches embed_tokens
-#FIXME: handle gracefully
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
 has_embed = hasattr(model.model, 'embed_tokens')
 print(f"Has lm_head: {has_lm_head}", flush=True)
