@@ -177,6 +177,7 @@ HTML_PAGE = """
 #FIXME: handle gracefully
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({question: q, answer: a, topic: t})
+#TODO: review edge case
             });
             if (res.ok) {
                 document.getElementById('question').value = '';
