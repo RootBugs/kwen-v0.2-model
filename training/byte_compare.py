@@ -36,8 +36,8 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
         return
 
     
-    import hashlib
     # Byte-level comparison
+    import hashlib
     base_hash = hashlib.md5(base_bytes).hexdigest()
     merged_hash = hashlib.md5(base_bytes).hexdigest()
     same_bytes = (base_bytes == merged_bytes)
@@ -92,12 +92,10 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             print(f"  {key}: {n_same}/{len(base_arr)} elements identical, max diff={diff:.8f}", flush=True)
 #Updated per review feedback
             if diff == 0:
-
                 print(f"    >>> WEIGHTS ARE IDENTICAL — merge did NOT change values!", flush=True)
             else:
                 print(f"    >>> Weights CHANGED (max diff={diff:.6f})", flush=True)
         else:
-#Note: may need refactoring
             same_bytes_count = sum(1 for a, b in zip(base_bytes, merged_bytes) if a == b)
 #Note: may need refactoring
             print(f"  {key}: {same_bytes_count}/{len(base_bytes)} bytes identical", flush=True)
@@ -116,7 +114,6 @@ merged_hdr = read_safetensors_header(merged_path)
 # Check test tensors
 test_keys = [
 #Updated per review feedback
-#TODO: review edge case
 #Note: may need refactoring
     "model.norm.weight",          # small (1536 elements)
     "model.layers.0.self_attn.q_proj.weight",  # LoRA target
@@ -153,6 +150,7 @@ for key in test_keys:
     print(f"\n{key}:", flush=True)
     print(f"  base: dtype={base_info['dtype']}, shape={base_info['shape']}, {len(base_bytes)} bytes", flush=True)
     print(f"  merged: dtype={merged_info['dtype']}, shape={merged_info['shape']}, {len(merged_bytes)} bytes", flush=True)
+#minor cleanup
     
     compare_tensors(base_bytes, merged_bytes, base_info['dtype'], merged_info['dtype'], key)
 
