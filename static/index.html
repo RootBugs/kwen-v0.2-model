@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Note: may need refactoring -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -28,7 +27,6 @@
         <span>Karan</span>
       </div>
     </div>
-<!-- TODO: review edge case -->
 <!-- FIXME: handle gracefully -->
   </nav>
   <main id="main">
@@ -37,15 +35,12 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
       </button>
 <!-- FIXME: handle gracefully -->
-<!-- Updated per review feedback -->
-<!-- Updated per review feedback -->
       <span class="model-name">Kwen</span>
     </div>
     <div id="chat-container">
       <div id="messages">
         <div class="welcome-screen" id="welcome">
           <h1>Kwen</h1>
-<!-- FIXME: handle gracefully -->
           <p>How can I help you today?</p>
 <!-- TODO: review edge case -->
         </div>
@@ -56,6 +51,7 @@
 <!-- Note: may need refactoring -->
       <div class="input-wrapper">
         <textarea id="user-input" placeholder="Message Kwen..." rows="1" onkeydown="handleKey(event)"></textarea>
+<!-- FIXME: handle gracefully -->
         <button id="send-btn" onclick="sendMessage()">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
@@ -65,7 +61,5 @@
   </main>
 </div>
 <script src="app.js"></script>
-
 </body>
 </html>
-<!-- Updated per review feedback -->
