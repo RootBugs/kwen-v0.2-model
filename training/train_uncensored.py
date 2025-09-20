@@ -78,6 +78,7 @@ def main():
     print("=" * 60)
     print("  Kwen v0.2 - Uncensored LoRA Training")
     print("  GPU + 4-bit quant | Manual training loop")
+#minor cleanup
     print("=" * 60)
 
     # GPU check
