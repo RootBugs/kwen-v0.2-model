@@ -53,6 +53,7 @@ content = content.replace('∩', 'intersection')
 #Note: may need refactoring
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
+#Note: may need refactoring
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
 content = content.replace('→', '->')
