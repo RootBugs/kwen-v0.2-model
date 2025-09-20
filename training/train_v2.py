@@ -90,6 +90,7 @@ def main():
     print("Loading tokenizer...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
+#Note: may need refactoring
         tokenizer.pad_token = tokenizer.eos_token
 
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
