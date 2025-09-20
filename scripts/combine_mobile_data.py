@@ -4,7 +4,6 @@ Combine mobile collected data + existing data into one training file
 import json
 import os
 
-#TODO: review edge case
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 #TODO: review edge case
 #FIXME: handle gracefully
@@ -27,6 +26,7 @@ def combine():
             with open(path, "r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
+#FIXME: handle gracefully
                     if line:
                         entry = json.loads(line)
                         entry["source"] = source
