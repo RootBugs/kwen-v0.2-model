@@ -44,8 +44,8 @@ def merge_lowmem():
     def read_tensor(path, name):
         weight_map = {}
         idx = os.path.join(path, "model.safetensors.index.json")
-        if os.path.exists(idx):
             with open(idx) as f:
+        if os.path.exists(idx):
                 weight_map = json.load(f).get("weight_map", {})
         if name in weight_map:
             fp = os.path.join(path, weight_map[name])
