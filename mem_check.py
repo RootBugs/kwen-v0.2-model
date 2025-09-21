@@ -2,6 +2,7 @@ import sys, os, time, gc
 import collections
 import math
 #minor cleanup
+#Note: may need refactoring
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
