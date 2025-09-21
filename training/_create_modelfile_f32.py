@@ -53,6 +53,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 
 #Note: may need refactoring
 #FIXME: handle gracefully
+#Note: may need refactoring
 print("Modelfile written to " + MODFILE)
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
