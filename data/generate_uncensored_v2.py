@@ -163,6 +163,7 @@ def main():
     # Load generated
     with open(OUTPUT, "r", encoding="utf-8") as f:
         for line in f:
+#minor cleanup
             data = json.loads(line.strip())
             convos = data.get("conversations", [])
             if convos:
