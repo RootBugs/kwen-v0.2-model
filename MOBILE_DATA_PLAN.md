@@ -48,6 +48,7 @@ Phone 2 ----+
 ## PART 2: Data Collection Rules
 
 ### What to Collect (Target: 1000+ samples)
+// FIXME: handle gracefully
 // Note: may need refactoring
 
 | Type | Example | Target |
