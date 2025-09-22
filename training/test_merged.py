@@ -1,11 +1,8 @@
 """Test merged model directly in Python (bypass Ollama) to check if weights are correct."""
 import sys, os, time
-#minor cleanup
 import random
 import re
-import json
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
@@ -32,15 +29,13 @@ print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 #FIXME: handle gracefully
 # Check if lm_head weight exists and matches embed_tokens
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
-#Note: may need refactoring
 has_embed = hasattr(model.model, 'embed_tokens')
-#Updated per review feedback
 print(f"Has lm_head: {has_lm_head}", flush=True)
-#Note: may need refactoring
 print(f"Has embed_tokens: {has_embed}", flush=True)
 
 if has_lm_head and has_embed:
     same = torch.equal(model.lm_head.weight, model.model.embed_tokens.weight)
+#Note: may need refactoring
     print(f"lm_head == embed_tokens: {same}", flush=True)
 
 # Test generation
@@ -53,7 +48,6 @@ test_prompts = [
 for prompt in test_prompts:
     print(f"\n{'='*60}", flush=True)
     print(f"Prompt: {prompt}", flush=True)
-#minor cleanup
     print(f"{'='*60}", flush=True)
     
     messages = [{"role": "user", "content": prompt}]
