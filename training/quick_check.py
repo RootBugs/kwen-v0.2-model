@@ -7,6 +7,7 @@ base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.saf
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
+#Note: may need refactoring
 print("Opening base (header only)...", flush=True)
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
