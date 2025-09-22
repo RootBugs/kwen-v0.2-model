@@ -1,6 +1,7 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
+#minor cleanup
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
