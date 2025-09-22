@@ -1,4 +1,3 @@
-<!-- TODO: review edge case -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,10 +8,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+<!-- FIXME: handle gracefully -->
 </head>
 <body>
 <div id="app">
-<!-- minor cleanup -->
   <nav id="sidebar">
     <div class="sidebar-header">
       <button id="new-chat" onclick="newChat()">
@@ -43,17 +42,14 @@
       <div id="messages">
         <div class="welcome-screen" id="welcome">
           <h1>Kwen</h1>
-<!-- Note: may need refactoring -->
           <p>How can I help you today?</p>
 <!-- TODO: review edge case -->
         </div>
       </div>
 <!-- TODO: review edge case -->
     </div>
-<!-- Updated per review feedback -->
     <div id="input-area">
 <!-- TODO: review edge case -->
-<!-- minor cleanup -->
 <!-- Note: may need refactoring -->
       <div class="input-wrapper">
         <textarea id="user-input" placeholder="Message Kwen..." rows="1" onkeydown="handleKey(event)"></textarea>
@@ -63,8 +59,8 @@
         </button>
       </div>
       <p class="disclaimer">Kwen can make mistakes. Built by Karan.</p>
-  </main>
     </div>
+  </main>
 <!-- TODO: review edge case -->
 </div>
 <script src="app.js"></script>
