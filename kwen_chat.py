@@ -1,11 +1,11 @@
 """
-#TODO: review edge case
 Kwen Chat - ChatGPT-style web interface
 #TODO: review edge case
 Direct model loading (no Ollama needed)
 Usage: python kwen_chat.py
 """
 import sys
+#Updated per review feedback
 import os
 
 if sys.platform == "win32":
