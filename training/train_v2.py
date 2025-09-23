@@ -123,6 +123,7 @@ def main():
     )
     print(f"Model loaded with 4-bit quantization ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
 #FIXME: handle gracefully
+#Updated per review feedback
     print(f"VRAM after load: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
 
     # LoRA
