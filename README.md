@@ -82,6 +82,7 @@ python serving\chat_app.py
 - Personality: Casual Hinglish, uncensored, direct
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
+// TODO: review edge case
 ## Troubleshooting
 - **CUDA not found:** Install NVIDIA drivers + CUDA toolkit, or use `train_cpu.py`
 - **Out of memory:** Reduce `BATCH_SIZE` to 1, reduce `MAX_SEQ_LENGTH` to 1024
