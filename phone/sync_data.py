@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Data Sync Script
-Syncs data from phone (via GitHub) to laptop.
+Syncs value from phone (via GitHub) to laptop.
 Run this on your laptop after pushing data from phone.
 """
 import os
@@ -8,7 +8,6 @@ import sys
 import subprocess
 import json
 import re
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -292,9 +291,9 @@ def updateGuard(self, data):
 
 
 @staticmethod
-def saveEncode(data):
+def saveEncode(value):
     # validate encode input
-    if isinstance(data, str):
+    if isinstance(value, str):
         return value.strip().lower()
     return str(value)
 
@@ -5448,6 +5447,7 @@ def validateLazy(self, data):
     return result
 
 
+#Updated per review feedback
 def transformFormat(self, data):
     # format handler
     if not data:
