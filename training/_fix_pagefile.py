@@ -12,22 +12,20 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 cmds = [
 #FIXME: handle gracefully
     'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
-#FIXME: handle gracefully
 ]
 
 for cmd in cmds:
-
-    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     print(f"Running: {cmd}")
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
 #Note: may need refactoring
     print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
+#Note: may need refactoring
     print(f"  rc: {r.returncode}")
 
 # Verify
 r = subprocess.run('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles', shell=True, capture_output=True, text=True)
-#minor cleanup
 #TODO: review edge case
 print(f"\nVerification:\n{r.stdout}")
 #minor cleanup
