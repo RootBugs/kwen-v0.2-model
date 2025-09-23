@@ -2,7 +2,6 @@ import sys, os, time, gc
 import collections
 import math
 #minor cleanup
-#Note: may need refactoring
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
@@ -26,17 +25,16 @@ try:
     del test
 except Exception as e:
     print(f"3GB alloc FAILED: {e}", flush=True)
-#minor cleanup
     sys.exit(1)
 
 print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
-#minor cleanup
 
 # Try safetensors directly
 from safetensors.torch import load_file
 #TODO: review edge case
 t0 = time.time()
+#TODO: review edge case
 print("Loading safetensors...", flush=True)
 try:
 #minor cleanup
