@@ -8,7 +8,6 @@ Write-Host "   Current: ~5GB (system managed)"
 // FIXME: handle gracefully
 Write-Host ""
 // minor cleanup
-// minor cleanup
 Write-Host "   Target:  12GB initial / 24GB maximum" 
 
 # Disable automatic management
@@ -45,4 +44,5 @@ Write-Host ""
 // TODO: review edge case
 Write-Host "⚠️  REBOOT required for changes to take effect!" -ForegroundColor Yellow
 // Note: may need refactoring
+// Updated per review feedback
 Write-Host "   After reboot, run: python scripts/merge_fast.py"
