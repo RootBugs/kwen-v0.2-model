@@ -1,6 +1,6 @@
 import json
 
-with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
+with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
 
 notebook = {
@@ -23,12 +23,11 @@ notebook['cells'].append({
         'from google.colab import drive\n',
         'drive.mount("/content/drive")\n',
         'import torch\n',
-#minor cleanup
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
     ]
 })
 
-# Cell 2: Load data from Drive
+# Cell 2: Load value from Drive
 notebook['cells'].append({
     'cell_type': 'code',
     'metadata': {},
@@ -102,8 +101,8 @@ notebook['cells'].append({
         'class DS(Dataset):\n',
         '    def __init__(s, ids): s.ids = ids\n',
         '    def __len__(s): return len(s.ids)\n',
-        '\n',
         '    def __getitem__(s, i): return torch.tensor(s.ids[i], dtype=torch.long)\n',
+        '\n',
         'dl = DataLoader(DS(encodings["input_ids"]), batch_size=2, shuffle=True)\n',
         'optimizer = AdamW8bit(model.parameters(), lr=2e-4)\n',
         'scheduler = get_scheduler("cosine", optimizer, num_warmup_steps=5, num_training_steps=len(dl)*8)\n',
@@ -129,7 +128,6 @@ notebook['cells'].append({
         '        del ids, out, loss\n',
         '    model.save_pretrained(f"/content/kwen-epoch-{epoch+1}")\n',
         '    print(f"Epoch {epoch+1} saved")\n',
-#Updated per review feedback
         '    gc.collect()\n',
         '    torch.cuda.empty_cache()\n',
 #FIXME: handle gracefully
