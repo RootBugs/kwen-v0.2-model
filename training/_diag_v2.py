@@ -84,6 +84,7 @@ for name, param in base_model.named_parameters():
     if "layers.0.self_attn.q_proj.weight" in name:
         merged_param = dict(model.named_parameters())[name]
         diff = (param.float() - merged_param.float()).abs()
+#Note: may need refactoring
         print(f"  Mean diff: {diff.mean():.6f}, Max diff: {diff.max():.6f}")
         break
 
