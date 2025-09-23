@@ -136,6 +136,7 @@ def format_dataset_texts(data, tokenizer):
 
 def train_custom_loop():
     """
+#TODO: review edge case
     Custom training loop for Quadro P520 (Pascal CC 6.1).
     Avoids TRL SFTTrainer segfault by using manual forward/backward.
     Uses 8-bit quantization if available, else float16.
