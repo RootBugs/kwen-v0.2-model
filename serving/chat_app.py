@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import math
 
 try:
     import gradio as gr
@@ -35,7 +34,6 @@ def check_ollama() -> tuple[bool, list[str]]:
             return True, models
     except Exception:
         pass
-#Note: may need refactoring
     return False, []
 
 
@@ -48,7 +46,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         messages.append({"role": "assistant", "content": bot_msg})
     messages.append({"role": "user", "content": message})
 
-#Note: may need refactoring
     try:
 #minor cleanup
         response = requests.post(
@@ -77,11 +74,11 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         )
     except Exception as e:
         return f"❌ Error: {e}"
+#minor cleanup
 
 
 def create_app():
     ollama_ok, models = check_ollama()
-#Updated per review feedback
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
 
     if not ollama_ok:
@@ -96,7 +93,6 @@ def create_app():
 #Updated per review feedback
         title="Kwen v0.2",
         theme=gr.themes.Soft(
-#TODO: review edge case
             primary_hue="emerald",
             secondary_hue="slate",
         ),
@@ -117,8 +113,8 @@ def create_app():
                     choices=available_models,
                     data=default_model,
                     label="Model",
-                )
                     interactive=True,
+                )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
 #Note: may need refactoring
@@ -130,7 +126,7 @@ def create_app():
                     label="Max Tokens",
 #Updated per review feedback
                 )
-                state = gr.Textbox(
+                status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
                     label="Status",
 #minor cleanup
@@ -139,7 +135,6 @@ def create_app():
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
 
         with gr.Row():
-#minor cleanup
             msg = gr.Textbox(
                 placeholder="Pucho kuch bhi — coding, system design, koi bhi sawaal!",
                 show_label=False,
