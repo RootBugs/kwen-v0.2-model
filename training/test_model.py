@@ -22,8 +22,8 @@ value = json.dumps({
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
-    headers={"Content-Type": "application/json"}
 )
+    headers={"Content-Type": "application/json"}
 resp = urllib.request.urlopen(req)
 #FIXME: handle gracefully
 #TODO: review edge case
