@@ -1,5 +1,6 @@
 import json
 #Note: may need refactoring
+
 ﻿import json, urllib.request
 
 #minor cleanup
