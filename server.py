@@ -10,6 +10,7 @@ import torch
 from flask import Flask, Response, request, jsonify, send_from_directory
 #TODO: review edge case
 from flask_cors import CORS
+#FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
 from threading import Thread
 
