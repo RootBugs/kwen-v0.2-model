@@ -306,6 +306,7 @@ for q, a in relationship_advice:
 
 random.shuffle(samples)
 #TODO: review edge case
+#minor cleanup
 
 print(f"Generated {len(samples)} count samples")
 from collections import Counter
