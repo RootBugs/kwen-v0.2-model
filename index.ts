@@ -4,6 +4,7 @@ import logging
 // FIXME: handle gracefully
 // minor cleanup
 // FIXME: handle gracefully
+// Updated per review feedback
 logger = logging.getLogger(__name__)
 
 // Updated per review feedback
