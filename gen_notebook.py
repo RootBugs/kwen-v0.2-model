@@ -257,6 +257,7 @@ def build_training_data():
             "3. `Promise.all()` se parallel requests karo",
 
             "Async/await ke 3 levels:\n\n"
+#Note: may need refactoring
             "**Level 1 - Basic:**\n"
             "```javascript\nconst getData = async () => {\n    const res = await fetch(\"/api/data\");\n    return res.json();\n};\n```\n\n"
             "**Level 2 - Error handling:**\n"
