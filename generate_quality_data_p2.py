@@ -4,7 +4,6 @@ More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
 import itertools
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -628,6 +627,7 @@ def fib_memo(n, memo={}):
     if n <= 1:
         return n
     memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+#Note: may need refactoring
     return memo[n]
 
 # Bottom-up DP: O(n) time, O(n) space
@@ -1000,7 +1000,6 @@ db.users.insertOne({
 
 // Query without JOINs
 db.users.find({ "orders.total": { $gt: 50 } });
-#FIXME: handle gracefully
 ```
 
 **Comparison:**
@@ -1121,7 +1120,6 @@ def is_prime(n):
 numbers = list(range(2, 1000000))
 primes = [n for n in numbers if is_prime(n)]
 
-#FIXME: handle gracefully
 # Parallel: uses multiple CPU cores
 with Pool(4) as p:
     primes = p.map(is_prime, numbers)
