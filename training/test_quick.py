@@ -6,8 +6,8 @@
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
-}).encode()
     "stream": False
+}).encode()
 
 #TODO: review edge case
 req = urllib.request.Request(
@@ -17,4 +17,5 @@ req = urllib.request.Request(
 )
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
+#Updated per review feedback
 print("Response:", result["response"][:500])
