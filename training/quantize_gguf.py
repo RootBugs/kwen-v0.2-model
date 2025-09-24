@@ -15,7 +15,6 @@ t0 = time.time()
 result = subprocess.run([
     sys.executable, r'E:\projects\llama.cpp\convert_hf_to_gguf.py',
     MERGED_DIR,
-#FIXME: handle gracefully
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
 ], capture_output=True, text=True, timeout=600)
@@ -34,6 +33,7 @@ except Exception as e:
     print(f"quantize() failed: {e}", flush=True)
     print("Trying alternative approach...", flush=True)
     # Try using llama-quantize via the system
+#Note: may need refactoring
 #TODO: review edge case
     # Or just use the gguf package differently
     print("Falling back: using GGUFReader/Writer to manually quantize", flush=True)
