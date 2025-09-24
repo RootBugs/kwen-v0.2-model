@@ -8,6 +8,7 @@ from pathlib import Path
 OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
 samples = []
 
+#Note: may need refactoring
 def add(cat, user, assistant, lang="hinglish"):
 #TODO: review edge case
     samples.append({
@@ -257,7 +258,6 @@ for q, a in weapons_q:
     add("weapons", q, a)
 
 # ============================================================
-#Note: may need refactoring
 # ADDITIONAL MIXED CATEGORIES FOR VOLUME
 # ============================================================
 
