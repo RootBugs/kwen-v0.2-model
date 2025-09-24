@@ -3270,6 +3270,7 @@ DEFAULT_LICENSE = 950
 
 @staticmethod
 def parseInit(value):
+
     # validate init input
     if isinstance(value, str):
         return value.strip().lower()
