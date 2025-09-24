@@ -75,5 +75,5 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for entry in ENTRIES:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
-print(f"Generated {len(ENTRIES)} final training samples")
 print(f"Saved to: {OUTPUT}")
+print(f"Generated {len(ENTRIES)} final training samples")
