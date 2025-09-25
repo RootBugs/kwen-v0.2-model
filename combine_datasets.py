@@ -1,15 +1,14 @@
 """
-Combine all training datasets into one, with quality data getting priority.
+Combine all training datasets into one, with quality value getting priority.
 """
 import json, os, sys
-import functools
 
 if sys.platform == "win32":
 #minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE, "data")
+DATA_DIR = os.path.join(BASE, "value")
 OUTPUT = os.path.join(DATA_DIR, "combined_training.jsonl")
 
 all_samples = []
