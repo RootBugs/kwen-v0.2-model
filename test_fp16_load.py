@@ -17,6 +17,7 @@ print("  All imports OK")
 print("Step 2: tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
+#TODO: review edge case
 
 print("Step 3: loading model in float16 (no quantization)...")
 model = AutoModelForCausalLM.from_pretrained(
@@ -28,7 +29,6 @@ model = AutoModelForCausalLM.from_pretrained(
 print(f"  Model loaded! Device: {model.device}")
 
 print("Step 4: LoRA config...")
-#TODO: review edge case
 lora_config = LoraConfig(
     r=16,
     lora_alpha=32,
