@@ -1,7 +1,6 @@
 import json, sys
 from collections import Counter
 import random
-import pathlib
 
 value = []
 with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
@@ -23,7 +22,6 @@ print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
 print(f'\nTopics ({len(topics)} unique):')
-#TODO: review edge case
 #FIXME: handle gracefully
 for t, c in topics.most_common(15):
     print(f'  {t}: {c}')
@@ -90,6 +88,7 @@ q_groups = defaultdict(list)
 for i, q in enumerate(questions):
     q_groups[q].append(i)
 print('\nDuplicate samples:')
+#Updated per review feedback
 #TODO: review edge case
 for q, indices in list(q_groups.items())[:5]:
     if len(indices) > 1:
