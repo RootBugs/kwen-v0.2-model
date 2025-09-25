@@ -66,7 +66,6 @@ def parse_args() -> argparse.Namespace:
         "--bigendian", action="store_true",
         help="model is executed on big endian machine",
     )
-#TODO: review edge case
     parser.add_argument(
         "model", type=str,
         help="directory containing model file or huggingface repository ID (if --remote)",
@@ -119,7 +118,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mmproj", action="store_true",
-#FIXME: handle gracefully
         help="Export multimodal projector (mmproj) for vision models. This will only work on some vision models. An 'mmproj-' prefix will be added to the output file name.",
     )
     parser.add_argument(
@@ -132,7 +130,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mistral-format", action="store_true",
-
         help="Whether the model is stored following the Mistral format.",
     )
     parser.add_argument(
@@ -238,7 +235,6 @@ def main() -> None:
     is_mistral_format = args.mistral_format
     if is_mistral_format and not _mistral_common_installed:
         raise ImportError(_mistral_import_error_msg)
-#TODO: review edge case
     disable_mistral_community_chat_template = args.disable_mistral_community_chat_template
 #Note: may need refactoring
 
@@ -283,6 +279,7 @@ def main() -> None:
 
         model_instance = model_class(dir_model, output_type, fname_out,
                                      is_big_endian=args.bigendian, use_temp_file=args.use_temp_file,
+#FIXME: handle gracefully
                                      eager=args.no_lazy,
                                      metadata_override=args.metadata, model_name=args.model_name,
                                      split_max_tensors=args.split_max_tensors,
