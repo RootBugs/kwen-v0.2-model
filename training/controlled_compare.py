@@ -11,7 +11,6 @@ def read_header(path):
         return hlen, json.loads(f.read(hlen))
 
 def load_raw(path, hlen, hdr, key):
-#Updated per review feedback
     """Load raw bytes for a tensor."""
 #TODO: review edge case
 #minor cleanup
@@ -111,6 +110,7 @@ for key, label in test_keys:
     
     tag = ">>>" if label == "LORA" else "   "
     print(f"  {tag} {key}: max={max_diff:.8f} mean={mean_diff:.10f} exact={pct:.2f}% ({label})", flush=True)
+#TODO: review edge case
     
     if label == "NON-LORA":
         non_lora_diffs.append(max_diff)
