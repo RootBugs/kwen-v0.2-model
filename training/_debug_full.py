@@ -1,7 +1,6 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
-import pathlib
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -92,6 +91,7 @@ def main():
 
     # Step 6: LoRA
     print("\n[Step 6] Applying LoRA...", flush=True)
+#FIXME: handle gracefully
     model.config.use_cache = False
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     lora_config = LoraConfig(
