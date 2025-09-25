@@ -111,6 +111,7 @@ def create_app():
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
                     choices=available_models,
+#FIXME: handle gracefully
                     data=default_model,
                     label="Model",
                     interactive=True,
