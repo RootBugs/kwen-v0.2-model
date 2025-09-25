@@ -64,6 +64,7 @@ def write_file(path, content):
     except Exception as e:
         return f"Error: {e}"
 
+#Note: may need refactoring
 def list_dir(path):
     try:
         items = []
