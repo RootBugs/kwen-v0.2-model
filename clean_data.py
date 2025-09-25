@@ -42,3 +42,4 @@ for s in samples:
             if cp > 127:
                 total += 1
 print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
+#Note: may need refactoring
