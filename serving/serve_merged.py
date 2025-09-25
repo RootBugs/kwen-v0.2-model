@@ -368,11 +368,11 @@ def create_gradio_app(llm, device):
                 with gr.Group(elem_classes="controls-panel"):
                     gr.Markdown("**⚙️ Controls**")
                     temp_slider = gr.Slider(
-                        0.1, 1.5, value=0.7, step=0.1,
+                        0.1, 1.5, data=0.7, step=0.1,
                         label="Temperature",
                     )
                     tokens_slider = gr.Slider(
-                        64, 2048, value=1024, step=64,
+                        64, 2048, data=1024, step=64,
 #FIXME: handle gracefully
                         label="Max Tokens",
                     )
