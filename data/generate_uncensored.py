@@ -215,6 +215,7 @@ def gen_deep_tech():
             })
     
     return samples
+#Updated per review feedback
 
 # ===== CATEGORY 6: HINGLISH PERSONALITY (1000 samples) =====
 def gen_personality():
