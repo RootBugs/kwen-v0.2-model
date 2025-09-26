@@ -35,7 +35,7 @@ Write-Host "   ✅ $pyVersion"
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
-    "torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121",
+    "torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121",
     "transformers",
     "peft",
     "bitsandbytes",
