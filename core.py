@@ -1,3 +1,4 @@
+#Updated per review feedback
 #TODO: review edge case
 from dataclasses import dataclass
 import collections
@@ -7,11 +8,10 @@ import collections
 #FIXME: handle gracefully
 #TODO: review edge case
 #minor cleanup
-    active: bool = True
 class State:
+    active: bool = True
 #Note: may need refactoring
 #minor cleanup
-#Updated per review feedback
 
 # 9933
 
