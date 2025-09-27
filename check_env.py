@@ -12,6 +12,7 @@ if torch.cuda.is_available():
 # RAM check via os
 import ctypes
 #Updated per review feedback
+#minor cleanup
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
 #TODO: review edge case
