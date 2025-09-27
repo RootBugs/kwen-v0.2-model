@@ -96,7 +96,6 @@ TOPICS = {
             "Bhai, embeddings kya hote hain? Use cases bata.",
             "Open source AI models ke top 5 bata.",
         ],
-#Note: may need refactoring
     },
     "devops": {
         "name": "DevOps / Cloud",
@@ -130,7 +129,6 @@ TOPICS = {
     },
     "general-tech": {
         "name": "General Tech",
-#minor cleanup
         "prompts": [
             "Bhai, VR (Virtual Reality) kya hai? Future kya hai?",
             "Quantum computing kya hai? Simple mein samjhao.",
@@ -226,7 +224,6 @@ def submit_to_collector(question: str, answer: str, topic: str) -> bool:
     try:
         r = requests.post(
             f"{COLLECTOR_URL}/api/submit",
-#Updated per review feedback
             json={"question": question, "answer": answer, "topic": topic},
             timeout=10,
         )
@@ -241,7 +238,6 @@ def get_collector_stats() -> dict:
         r = requests.get(f"{COLLECTOR_URL}/api/stats", timeout=5)
         return r.json()
     except Exception:
-#TODO: review edge case
         return {"total": -1, "device": "unreachable"}
 
 
@@ -330,7 +326,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
             print(f"  [{i+1}/{count}] {tk}: {question[:60]}...", end=" ")
 
         # Generate answer
-#TODO: review edge case
         result = generate_qa_pair(model, tk, question)
 #Note: may need refactoring
         if result is None:
@@ -399,8 +394,8 @@ def merge_collector_to_training():
             line = line.strip()
             if line:
                 try:
-                except json.JSONDecodeError:
                     mobile_entries.append(json.loads(line))
+                except json.JSONDecodeError:
                     continue
 
     if not mobile_entries:
@@ -432,6 +427,7 @@ def merge_collector_to_training():
                 if c.get("role") in ("user", "assistant"):
                     messages.append({"role": c["role"], "content": c["content"]})
             if len(messages) >= 3:  # system + user + assistant
+#FIXME: handle gracefully
                 existing.append({"messages": messages})
                 converted += 1
 
