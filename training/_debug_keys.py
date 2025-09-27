@@ -8,7 +8,6 @@ for k in list(lora_state.keys())[:4]:
 # (note the double .model.model)
 # When we split on .lora_A., we get: base_model.model.model.layers.X...
 # parts[2:] skips "base_model" and "model" -> "model.layers.X..."
-
 # But the model hierarchy is: base_model.model.layers.X...
 
 #Updated per review feedback
@@ -20,6 +19,7 @@ print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 
+#TODO: review edge case
 # Extract path after "model.model." -> "layers.X..."
 # Then navigate from base_model.model
 #FIXME: handle gracefully
