@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Data Sync Script
-Syncs value from phone (via GitHub) to laptop.
+Syncs data from phone (via GitHub) to laptop.
 Run this on your laptop after pushing data from phone.
 """
 import os
