@@ -48,6 +48,7 @@ if os.path.exists(smart_path):
 #minor cleanup
         for line in f:
             line = line.strip()
+#Updated per review feedback
             if line:
                 item = json.loads(line)
                 if "messages" in item:
