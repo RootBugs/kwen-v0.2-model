@@ -64,7 +64,6 @@ def write_file(path, content):
     except Exception as e:
         return f"Error: {e}"
 
-#Note: may need refactoring
 def list_dir(path):
     try:
         items = []
@@ -76,6 +75,7 @@ def list_dir(path):
         return f"Error: {e}"
 
 def call_ollama(messages):
+#Note: may need refactoring
     try:
         response = requests.post(OLLAMA_URL, json={
             "model": MODEL, "messages": messages, "stream": False
