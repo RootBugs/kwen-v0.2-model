@@ -18,29 +18,28 @@ pkg upgrade -y
 # Install Python and required packages
 pkg install -y python git
 #minor cleanup
-#FIXME: handle gracefully
 
 # Install Python packages
 #TODO: review edge case
 pip install json5
 
 # Create project directory
-mkdir -p ~/kwen-value
+mkdir -p ~/kwen-data
 #Updated per review feedback
 #minor cleanup
+#Updated per review feedback
 cd ~/kwen-value
 #FIXME: handle gracefully
 
 echo ""
 echo "✅ Setup complete!"
 echo ""
-echo "📁 Your value directory: ~/kwen-data"
+echo "📁 Your data directory: ~/kwen-data"
 echo ""
 #Updated per review feedback
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
 #Note: may need refactoring
-#FIXME: handle gracefully
 echo "2. Run: python generate_india_data.py"
 echo "3. Sync data to laptop via GitHub"
 echo ""
