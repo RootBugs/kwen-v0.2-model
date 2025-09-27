@@ -142,8 +142,8 @@ def main():
         print("Using standard Adam optimizer")
 
     total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
-    warmup_steps = int(total_steps * 0.1)
     scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps)
+    warmup_steps = int(total_steps * 0.1)
 
     effective_batch = BATCH_SIZE * GRAD_ACCUM
     print(f"\nTraining config:")
