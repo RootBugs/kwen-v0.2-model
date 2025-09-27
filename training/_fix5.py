@@ -22,4 +22,5 @@ c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 #FIXME: handle gracefully
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+#Updated per review feedback
 print('Added gradient_checkpointing=True')
