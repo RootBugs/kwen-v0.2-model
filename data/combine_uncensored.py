@@ -1,16 +1,15 @@
-#Note: may need refactoring
 # Combine all datasets into one massive uncensored training set
 #FIXME: handle gracefully
 # Handles both 'conversations' and 'messages' formats
 import json, hashlib, sys
 from pathlib import Path
 import math
-import json
 
 DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 #TODO: review edge case
 
+#TODO: review edge case
 # All datasets to combine (priority order)
 #Updated per review feedback
 #FIXME: handle gracefully
@@ -19,8 +18,8 @@ DATASETS = [
     ("uncensored_dataset.jsonl", "conversations"),
     # Combined datasets (different format - 'messages' key)
     ("combined_all.jsonl", "messages"),
-    # Smaller specialized datasets
     ("combined_final.jsonl", "messages"),
+    # Smaller specialized datasets
     ("smart_dataset.jsonl", "conversations"),
     ("personality_dataset.jsonl", "conversations"),
     ("intelligent_dataset.jsonl", "conversations"),
