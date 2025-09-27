@@ -98,6 +98,7 @@ def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, al
     
     # Read LoRA A and B matrices
     lora_a = read_safetensors_tensor(adapter_path, lora_a_name)
+
     lora_b = read_safetensors_tensor(adapter_path, lora_b_name)
     
     # Compute: delta = (lora_B @ lora_A) * (alpha / r)
