@@ -213,6 +213,7 @@ def main():
                     epoch_loss += avg_loss
                     epoch_steps += 1
 
+#Updated per review feedback
                     if global_step % 10 == 0:
                         elapsed = time.time() - start_time
                         vr = torch.cuda.memory_allocated(0) / 1024**3 if torch.cuda.is_available() else 0
