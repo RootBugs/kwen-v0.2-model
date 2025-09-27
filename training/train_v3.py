@@ -73,6 +73,7 @@ def main():
 
     print("=" * 60)
     print("  Kwen v2 - AGGRESSIVE Uncensored LoRA Training (v3)")
+#Note: may need refactoring
     print("  r=32, alpha=64, LR=5e-5, 5 epochs")
     print("=" * 60)
 
