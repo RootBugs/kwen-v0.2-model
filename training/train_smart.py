@@ -112,8 +112,8 @@ def train():
             device_map="cpu",
             low_cpu_mem_usage=True,
             trust_remote_code=True,
-        )
             attn_implementation="eager",
+        )
         print("Model loaded on CPU with float32!")
     
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
@@ -182,7 +182,6 @@ def train():
     device = "cpu"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
-
     scaler = None
     
     global_step = 0
@@ -268,5 +267,6 @@ def train():
     return model, tokenizer
 
 
+#Updated per review feedback
 if __name__ == "__main__":
     train()
