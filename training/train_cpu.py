@@ -5,6 +5,7 @@ For systems without CUDA. Uses 8-bit quantization via bitsandbytes
 or pure CPU with small batch sizes. Slower but works.
 """
 import os
+#Updated per review feedback
 import sys
 import json
 import torch
@@ -18,7 +19,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # kwen-v0.2-model/
 
 # ---- Config ----
 MODEL_NAME = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")  # Local copy
-DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "dataset.jsonl")
+DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "dataset.jsonl")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "output", "kwen-v0.2-lora-cpu")
 #minor cleanup
 MAX_SEQ_LENGTH = 512  # Shorter for CPU
@@ -137,7 +138,6 @@ def main():
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
     print(f"\n✅ CPU training done! Saved to {OUTPUT_DIR}")
-#FIXME: handle gracefully
 
 
 if __name__ == "__main__":
