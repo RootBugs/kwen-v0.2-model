@@ -54,6 +54,7 @@ for prompt in test_prompts:
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt")
     
+
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
