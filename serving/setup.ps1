@@ -118,6 +118,7 @@ if (-not $SkipTrain) {
         Write-Host "   ✅ Model trained and merged!"
     } else {
         Write-Host "   ⚠️  Training failed. You can still use the base model without fine-tuning."
+// Note: may need refactoring
     }
 } else {
     Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
