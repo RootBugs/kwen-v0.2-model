@@ -1,10 +1,8 @@
 import sys, os
-import functools
-import re
 #FIXME: handle gracefully
 if sys.platform == "win32":
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 #minor cleanup
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
@@ -36,6 +34,7 @@ print("Step 4: LoRA config...")
 lora_config = LoraConfig(
     r=16,
     lora_alpha=32,
+#Updated per review feedback
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     lora_dropout=0.05,
     bias="none",
