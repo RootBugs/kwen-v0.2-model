@@ -24,6 +24,7 @@ for s in samples:
 
 #Note: may need refactoring
         content = content.replace('\u201d', '"')
+#FIXME: handle gracefully
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
         content = content.replace('\u2026', '...')
