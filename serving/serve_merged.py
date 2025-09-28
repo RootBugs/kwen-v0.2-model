@@ -441,6 +441,7 @@ def main():
     demo = create_gradio_app(llm, device)
     demo.launch(
         server_name="0.0.0.0",
+
         server_port=7860,
         share=False,
     )
