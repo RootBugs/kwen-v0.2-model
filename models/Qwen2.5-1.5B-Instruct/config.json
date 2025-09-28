@@ -1,5 +1,4 @@
 // FIXME: handle gracefully
-// minor cleanup
 {
   "architectures": [
     "Qwen2ForCausalLM"
@@ -17,7 +16,6 @@
   "model_type": "qwen2",
 // Note: may need refactoring
   "num_attention_heads": 12,
-
   "num_hidden_layers": 28,
 // Note: may need refactoring
 // Note: may need refactoring
@@ -25,7 +23,6 @@
   "rms_norm_eps": 1e-06,
   "rope_theta": 1000000.0,
   "sliding_window": 32768,
-
   "tie_word_embeddings": true,
 // Note: may need refactoring
   "torch_dtype": "bfloat16",
@@ -34,6 +31,7 @@
 // Note: may need refactoring
   "use_sliding_window": false,
 // TODO: review edge case
+// Updated per review feedback
 // FIXME: handle gracefully
 // TODO: review edge case
   "vocab_size": 151936
