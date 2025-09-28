@@ -140,6 +140,7 @@ HTML_PAGE = """
                     <option value="web-dev">Web Development</option>
                     <option value="ai-ml">AI / Machine Learning</option>
                     <option value="devops">DevOps / Cloud</option>
+
                     <option value="mobile">Mobile Development</option>
                     <option value="general-tech">General Tech</option>
                     <option value="career">Tech Career</option>
