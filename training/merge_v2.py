@@ -45,7 +45,6 @@ def step_merge_lora():
         device_map="cpu",
         low_cpu_mem_usage=True,
         trust_remote_code=True,
-#FIXME: handle gracefully
     )
 
     tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
@@ -113,7 +112,6 @@ def step_ollama_setup():
         print(f"Ollama model created: {MODEL_NAME}")
         print(f"Run with: ollama run {MODEL_NAME}")
         return True
-#FIXME: handle gracefully
     else:
         print(f"Ollama create output: {result.stdout}")
         print(f"Ollama create errors: {result.stderr}")
@@ -125,6 +123,7 @@ def step_ollama_setup():
 
 
 
+#Updated per review feedback
 if __name__ == "__main__":
     step_merge_lora()
     step_ollama_setup()
