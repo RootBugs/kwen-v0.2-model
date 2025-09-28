@@ -106,6 +106,7 @@ def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, al
     
     # Apply to base weight (ensure correct dtype)
     merged = base_weight.to(torch.float16) + delta.to(torch.float16)
+#Updated per review feedback
     
     # Free memory
     del lora_a, lora_b, delta
