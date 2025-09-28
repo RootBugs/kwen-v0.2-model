@@ -8,7 +8,6 @@ for s in samples:
     for msg in s['messages']:
         content = msg['content']
         content = content.replace('\u2192', '->')
-#Note: may need refactoring
         content = content.replace('\u2190', '<-')
         content = content.replace('\u2013', '-')
         content = content.replace('\u2014', '-')
@@ -17,6 +16,7 @@ for s in samples:
         content = content.replace('\u201c', '"')
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
+#Note: may need refactoring
         content = content.replace('\u2026', '...')
         content = content.replace('\u00d7', 'x')
         content = content.replace('\u00f7', '/')
@@ -42,4 +42,3 @@ for s in samples:
             if cp > 127:
                 total += 1
 print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
-#Note: may need refactoring
