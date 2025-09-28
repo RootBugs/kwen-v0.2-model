@@ -16,6 +16,7 @@ Start-Sleep 8
 // Updated per review feedback
 // TODO: review edge case
 // FIXME: handle gracefully
+// Updated per review feedback
 ollama list
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 
