@@ -453,8 +453,8 @@ def main():
 
         if (i + 1) % 50 == 0:
             print(f"   Progress: {i+1}/{len(all_qa)} (success: {success}, fail: {fail})")
-            # Check actual collector total
             current = get_collector_stats().get("total", 0)
+            # Check actual collector total
             print(f"   Collector now has: {current} samples")
 
         if args.delay > 0:
