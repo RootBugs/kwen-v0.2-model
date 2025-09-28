@@ -39,7 +39,7 @@ EXPLANATIONS = {
     "SQL JOIN": [
         "SQL JOIN — do tables ka data combine karna. 4 main types:\n\n```sql\n-- INNER JOIN: Sirf matching rows\nSELECT u.name, o.amount FROM users u\nINNER JOIN orders o ON u.id = o.user_id;\n\n-- LEFT JOIN: Left table ke saare rows\nSELECT u.name, o.amount FROM users u\nLEFT JOIN orders o ON u.id = o.user_id;\n```\n\nYaad rakhne ka trick: Venn diagram socho. Performance tip: JOIN se pehle indexes check karo!",
         "JOIN types explained simply:\n- INNER: Dono tables mein matching data chahiye\n- LEFT: Left table ka saara data + matching right\n- RIGHT: Right table ka saara data + matching left\n- FULL: Sab kuch, chahe match ho ya na ho\n\n```sql\n-- Self JOIN bhi hota hai — ek table ko khud se join karna\nSELECT e1.name, e2.name AS manager\nFROM employees e1\nLEFT JOIN employees e2 ON e1.manager_id = e2.id;\n```\n\nN+1 query problem: avoid by using JOIN instead of separate queries in loops.",
-        "JOIN performance tips:\n1. Index on foreign key columns is MUST\n2. Be careful with SELECT * — sirf needed columns lo\n3. Use EXPLAIN to check query plan\n4. For large datasets, consider materialized views\n\n```sql\n-- Bad: full table scan\nEXPLAIN ANALYZE\nSELECT * FROM orders JOIN users ON orders.user_id = users.id;\n\n-- Better: index on user_id\nCREATE INDEX idx_orders_user_id ON orders(user_id);\n```\n\nBina index ke JOIN par full table scan = dard!"
+        "JOIN performance tips:\n1. Index on foreign key columns is MUST\n2. Be careful with SELECT * — sirf needed columns lo\n3. Use EXPLAIN to check query plan\n4. For large datasets, consider materialized views\n\n```sql\n-- Bad: full table scan\nEXPLAIN ANALYZE\nSELECT * FROM orders JOIN users ON orders.user_id = users.id;\n\n-- Better: pos on user_id\nCREATE INDEX idx_orders_user_id ON orders(user_id);\n```\n\nBina pos ke JOIN par full table scan = dard!"
     ],
     "binary search": [
         "Binary search — sorted array mein O(log n) search.\n\n```python\ndef binary_search(arr, target):\n    left, right = 0, len(arr)-1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n```\n\nImportant: Array SORTED hona chahiye! 1000 elements mein max 10 steps — powerful hai.",
@@ -147,8 +147,8 @@ def generate_explanation_samples(count: int) -> list[dict]:
     samples = []
     topics = list(EXPLANATIONS.keys())
     template = "Explain {topic} in simple Hinglish."
-        for topic in topics:
     while len(samples) < count:
+        for topic in topics:
             if len(samples) >= count:
                 break
             inst = template.format(topic=topic)
@@ -177,7 +177,6 @@ def generate_debug_samples(count: int) -> list[dict]:
     samples = []
     template = "Debug this code: {code_snippet}. Kya galat hai aur kaise fix karein?"
     while len(samples) < count:
-#Updated per review feedback
         for db in DEBUG_PAIRS:
             if len(samples) >= count:
                 break
@@ -265,7 +264,6 @@ def generate_dataset() -> list[dict]:
     dataset = []
 
     targets = {
-#minor cleanup
         "explanations": 800,
         "code": 600,
         "debug": 200,
@@ -273,7 +271,6 @@ def generate_dataset() -> list[dict]:
         "system_design": 500,
         "conversational": DATASET_SIZE - 2500,
     }
-#FIXME: handle gracefully
     targets["conversational"] = DATASET_SIZE - sum(targets.values())
 
     print("Target distribution:")
