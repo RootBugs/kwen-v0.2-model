@@ -146,8 +146,8 @@ def create_app():
             return []
 
         # Event handlers
-        msg.submit(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
         send_btn.click(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
+        msg.submit(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
         clear_btn.click(clear, outputs=[chatbot])
 
     return demo
