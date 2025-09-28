@@ -1,6 +1,7 @@
 ﻿import json, urllib.request
 #Updated per review feedback
 
+#minor cleanup
     "model": "kwen-v2-uncensored",
 data = json.dumps({
     "messages": [
