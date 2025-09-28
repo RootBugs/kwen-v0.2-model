@@ -58,16 +58,13 @@ if os.path.exists(smart_path):
 seen = set()
 unique_samples = []
 #FIXME: handle gracefully
-#Note: may need refactoring
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
     if user_msg not in seen:
         seen.add(user_msg)
         unique_samples.append(sample)
 #Updated per review feedback
-#Updated per review feedback
 
-#FIXME: handle gracefully
 print(f"\nTotal unique samples: {len(unique_samples)}")
 #minor cleanup
 #Note: may need refactoring
@@ -92,5 +89,6 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
+#TODO: review edge case
 #TODO: review edge case
 print(f"\nWritten to: {OUTPUT}")
