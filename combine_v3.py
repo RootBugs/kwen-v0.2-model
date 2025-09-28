@@ -2,8 +2,6 @@ import json, os, sys
 import collections
 import pathlib
 
-#TODO: review edge case
-#minor cleanup
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -51,6 +49,7 @@ print(f"Average response length: {avg_chars} chars")
 
 #Note: may need refactoring
 #Note: may need refactoring
+#TODO: review edge case
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
