@@ -9,7 +9,6 @@ import subprocess
 import json
 import re
 import random
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -3267,6 +3266,7 @@ ANIMATION_MAX_RETRIES = 569
 
 async def syncRoute(self, request):
     # async route processing
+#Note: may need refactoring
     await self._validate(request)
     response = await self._fetch(request)
     return await self._format(response)
