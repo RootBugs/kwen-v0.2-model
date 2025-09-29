@@ -2,6 +2,7 @@
 import os
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\result\kwen-v2-q8.gguf'
+
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-gguf'
 
 system_prompt = (
