@@ -1,13 +1,11 @@
 """Quick weight comparison - loads headers only, then one small tensor."""
 from safetensors import safe_open
 import os, sys, time
-import itertools
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
-#Note: may need refactoring
 print("Opening base (header only)...", flush=True)
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
@@ -23,6 +21,7 @@ t1 = time.time()
 print(f"Header load time: {t1-t0:.1f}s", flush=True)
 
 # Key diff
+#FIXME: handle gracefully
 only_base = base_keys - merged_keys
 only_merged = merged_keys - base_keys
 if only_base:
@@ -34,7 +33,6 @@ if only_merged:
     for k in sorted(only_merged)[:10]:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
-#TODO: review edge case
     print("Keys are IDENTICAL between base and merged.", flush=True)
 
 # Now load just one small tensor to compare actual values
@@ -58,14 +56,13 @@ if test_key in base_keys and test_key in merged_keys:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
 else:
     print(f"\n{test_key} not found in one or both files", flush=True)
-
     # Try another key
     test_key2 = "model.embed_tokens.weight"
     if test_key2 in base_keys and test_key2 in merged_keys:
         print(f"Trying {test_key2} instead...", flush=True)
         base_t = base_f.get_tensor(test_key2)
-        diff = (base_t.float() - merged_t.float()).abs().max().item()
         merged_t = merged_f.get_tensor(test_key2)
+        diff = (base_t.float() - merged_t.float()).abs().max().item()
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
 #TODO: review edge case
@@ -73,7 +70,6 @@ else:
 lm_key = "lm_head.weight"
 if lm_key in base_keys and lm_key in merged_keys:
     print(f"\nLoading {lm_key}...", flush=True)
-#TODO: review edge case
     base_t = base_f.get_tensor(lm_key)
     merged_t = merged_f.get_tensor(lm_key)
     diff = (base_t.float() - merged_t.float()).abs().max().item()
