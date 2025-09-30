@@ -7,12 +7,12 @@
 echo "🦾 Kwen v0.2 — Phone Data Generator Setup"
 echo "=========================================="
 
-#minor cleanup
 # Update Termux
 pkg update -y
 
 pkg upgrade -y
 
+#FIXME: handle gracefully
 # Install Python and required packages
 pkg install -y python git
 #minor cleanup
