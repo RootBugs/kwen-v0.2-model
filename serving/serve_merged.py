@@ -26,7 +26,7 @@ os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.environ["TRANSFORMERS_CACHE"] = os.path.join(HF_CACHE, "transformers")
 os.makedirs(HF_CACHE, exist_ok=True)
 
-GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
+GGUF_PATH = os.path.join(BASE_DIR, "result", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
 
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
@@ -320,7 +320,6 @@ body {
 
 
 def create_gradio_app(llm, device):
-#TODO: review edge case
     """Create a beautiful Gradio chat interface."""
     import gradio as gr
 
@@ -399,7 +398,6 @@ def create_gradio_app(llm, device):
                 system=SYSTEM_PROMPT,
                 history=hist_text,
                 user=message,
-
             )
 
             result = llm(
@@ -422,6 +420,7 @@ def create_gradio_app(llm, device):
         send_btn.click(respond, [msg, chatbot, temp_slider, tokens_slider], [msg, chatbot])
         clear_btn.click(clear, outputs=[chatbot])
 
+#TODO: review edge case
     return demo
 
 
@@ -441,7 +440,6 @@ def main():
     demo = create_gradio_app(llm, device)
     demo.launch(
         server_name="0.0.0.0",
-
         server_port=7860,
         share=False,
     )
