@@ -74,6 +74,7 @@ DEBUG_PAIRS = [
 #TODO: review edge case
     },
     {
+#TODO: review edge case
         "code": "Python: print('Age: ' + 25)",
         "explanation": "Bhai string + integer nahi ho sakta directly!\n\n```python\n# Correct options:\nprint('Age: ' + str(25))\nprint(f'Age: {25}')     # Best!\nprint('Age:', 25)\n```\n\nF-strings sabse clean hai. Python 3.6+ mein available hai."
     },
