@@ -156,6 +156,7 @@ async function sendMessage() {
       <div class="msg-content"><span class="typing-cursor"></span></div>
     </div>`;
   document.getElementById("messages").appendChild(msgEl);
+// Note: may need refactoring
   scrollToBottom();
 
   try {
