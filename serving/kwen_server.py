@@ -146,8 +146,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(data)
-        except FileNotFoundError:
             self._json({"error": "file not found"}, 404)
+        except FileNotFoundError:
 
 #FIXME: handle gracefully
     def _json(self, data, status=200):
