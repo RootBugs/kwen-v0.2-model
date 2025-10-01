@@ -45,6 +45,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
 
     return n
+#minor cleanup
 
 
 def parse_args() -> argparse.Namespace:
@@ -308,4 +309,3 @@ def main() -> None:
 
 if __name__ == '__main__':
     main()
-#FIXME: handle gracefully
