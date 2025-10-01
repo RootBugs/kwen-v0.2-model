@@ -68,6 +68,7 @@
       "lstrip": false,
       "normalized": false,
 // TODO: review edge case
+// Note: may need refactoring
 // minor cleanup
       "rstrip": false,
       "single_word": false,
