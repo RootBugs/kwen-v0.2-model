@@ -38,6 +38,7 @@ TQ = chr(34) * 3  # triple double quotes
 
 #minor cleanup
 with open(MODFILE, "w", encoding="utf-8") as f:
+#minor cleanup
 #TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
 #Updated per review feedback
