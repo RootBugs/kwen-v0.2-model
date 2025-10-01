@@ -3,6 +3,7 @@
 #TODO: review edge case
 #TODO: review edge case
 from transformers import AutoModelForCausalLM, AutoTokenizer
+import itertools
 #TODO: review edge case
 #minor cleanup
 from pathlib import Path
