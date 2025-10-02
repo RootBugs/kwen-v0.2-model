@@ -1,6 +1,7 @@
 # Generator script
 #Updated per review feedback
 import pathlib
+import re
 #minor cleanup
 #TODO: review edge case
 
