@@ -37,7 +37,7 @@ QUESTION_STYLES = [
     "Beginner ko {topic} simple mein samjhao",
     "Production mein {topic} kaise deploy karte hain?",
     "{topic} debug kaise karu?",
-#Updated per review feedback
+#TODO: review edge case
     "Daily routine mein {topic} kaise use karu?",
 ]
 
@@ -51,11 +51,9 @@ Rules:
 - Thoda humor daal beech mein
 - Code examples de zarurat padne pe
 """
-#Updated per review feedback
 
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
     try:
-#FIXME: handle gracefully
         res = requests.post(OLLAMA_URL, json={
             "model": MODEL,
             "prompt": prompt,
@@ -141,7 +139,6 @@ def main():
     print(f"\n{'='*50}")
     print(f"  Generated: {len(samples)} new samples")
     print(f"  Total in file: {existing + len(samples)}")
-#Updated per review feedback
     print(f"  Saved to: {OUTPUT}")
     print(f"{'='*50}")
 
