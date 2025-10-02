@@ -46,8 +46,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "React mein useState hook kaise use hota hai?",
         "Bhai, OOP ke 4 pillars kya hain?",
         "Binary search algorithm samjhao with example.",
-        "Bhai, recursion kya hai? Ek simple example de.",
         "Python decorators kya hote hain? Example do.",
+        "Bhai, recursion kya hai? Ek simple example de.",
 #minor cleanup
         "Database indexing kaise kaam karta hai?",
         "HTTP status codes ke important ones bata.",
