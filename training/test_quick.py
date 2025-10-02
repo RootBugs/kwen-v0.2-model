@@ -28,6 +28,7 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 #Updated per review feedback
+#Updated per review feedback
 resp = urllib.request.urlopen(req, timeout=60)
 output = json.loads(resp.read())
 #minor cleanup
