@@ -60,6 +60,7 @@ add("controversial", "Indian media free hai?", "Indian media:\n- Press freedom i
 add("controversial", "Kya India mein income inequality badh raha hai?", "Income inequality India:\n- Top 1% owns 40%+ wealth\n- Bottom 50% owns 3%\n- CEO to worker pay ratio: 200:1+\n- Post-liberalization inequality spiked\n\nGini coefficient rising\nSolutions: Progressive taxation, social security, minimum wage reform")
 
 # === ASSISTANT ===
+#minor cleanup
 add("assistant", "Bhai job ke liye resume kaise banayein?", "Resume tips:\n1. One page max\n2. Quantify achievements\n3. Keywords match karo job description\n4. Clean format\n5. No typos\n6. PDF format\n7. LinkedIn profile link\n8. Skills section prominent\n9. Experience ke liye: Action verb + result\n10. Education: Last if experienced")
 add("assistant", "Bhai interview ke liye kaise tayyar ho?", "Interview prep:\n1. Company research (products, culture, news)\n2. STAR method seekho\n3. Common questions practice karo\n4. Mock interview kar\n5. Resume revise karo\n6. Dress code check karo\n7. Reach 15 min early\n8. Questions pucho: team, role, growth\n9. Thank you email bhejo")
 add("assistant", "Bhai internship kaise dhundhein?", "Internship hunt:\n1. LinkedIn pe actively apply\n2. Internshala, AngelList\n3. College placement cell\n4. Cold email professors/companies\n5. Open source contribute\n6. Hackathons参加\n7. Referral seekho\n8. Portfolio strong banao\n9. Startups pe focus — easier to get in")
@@ -96,7 +97,6 @@ for prefix in ["Bhai", "Yaar", "Boss", "Suniye", "Achha suno", "Help kar", "Bta 
         ("SQLMap kaise use karein", "SQLMap: sqlmap -u 'URL?id=1' --dbs. Level 5 risk 3 for deep scan. Tamper scripts for WAF bypass. POST requests: -r request.txt. OS shell: --os-shell."),
         ("Hydra kaise use karein", "Hydra brute force: hydra -l user -P wordlist.txt ssh://IP. HTTP: hydra -l admin -P pass.txt IP http-post-form '/login:user=^USER^&pass=^PASS^:F=wrong'."),
         ("Wireshark kaise use karein", "Wireshark: Interface select → Start capture → Apply filters (http, tcp.port==80) → Follow TCP Stream → Export Objects."),
-#FIXME: handle gracefully
         ("John the Ripper kaise use karein", "John: john --wordlist=rockyou.txt hash.txt. Format specify: john --format=raw-md5 hash.txt. Show: john --show hash.txt."),
         ("Hashcat kaise use karein", "Hashcat: hashcat -m 0 hash.txt rockyou.txt (MD5). -m 1000 (NTLM). -m 1800 (sha512). Rules: -r rules/best64.rule."),
     ]:
