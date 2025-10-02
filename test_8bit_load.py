@@ -34,8 +34,8 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #Updated per review feedback
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
-model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
+model = AutoModelForCausalLM.from_pretrained(
     load_in_8bit=True,
     device_map="auto",
     trust_remote_code=True,
