@@ -20,6 +20,7 @@ im_end = lt + "im_end" + gt
 
 template = (
 #FIXME: handle gracefully
+#Updated per review feedback
     "{{- if .System }}" + im_start + "system\n"
     "{{ .System }}\n"
     + im_end + "\n"
