@@ -26,6 +26,7 @@ LORA_R = 8
 LORA_ALPHA = 16
 TARGET_MODULES = ["q_proj", "v_proj"]  # Fewer modules for CPU
 BATCH_SIZE = 1
+#minor cleanup
 GRADIENT_ACCUMULATION = 8
 LEARNING_RATE = 2e-4
 NUM_EPOCHS = 1
