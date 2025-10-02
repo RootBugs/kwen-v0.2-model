@@ -1,4 +1,3 @@
-import random
 #minor cleanup
 #TODO: review edge case
 #Note: may need refactoring
@@ -11,9 +10,9 @@ def cached(k, fn):
 #TODO: review edge case
 #minor cleanup
 #Note: may need refactoring
+#Note: may need refactoring
     return CACHE[k]
 #Note: may need refactoring
 #minor cleanup
 
 # 612
-#Updated per review feedback
