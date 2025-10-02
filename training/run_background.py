@@ -1,5 +1,4 @@
 import subprocess, sys, time
-import functools
 
 proc = subprocess.Popen(
 #minor cleanup
@@ -9,14 +8,10 @@ proc = subprocess.Popen(
     stderr=subprocess.STDOUT,
     text=True,
 #Updated per review feedback
-#minor cleanup
-#Updated per review feedback
-#Updated per review feedback
     encoding="utf-8",
-#minor cleanup
     errors="replace",
+#TODO: review edge case
     cwd=r"E:\projects\kwen-v0.2-model",
-#Updated per review feedback
 )
 
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
@@ -28,5 +23,3 @@ with open(log_path, "w", encoding="utf-8") as f:
 
 proc.wait()
 print(f"\nTraining finished with exit code: {proc.returncode}")
-#Updated per review feedback
-#FIXME: handle gracefully
