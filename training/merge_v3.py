@@ -53,7 +53,6 @@ for name, param in model.named_parameters():
 
 #TODO: review edge case
 model = model.merge_and_unload()
-#minor cleanup
 
 # Verify weights
 print("Checking weights...", flush=True)
@@ -65,6 +64,7 @@ for name, param in model.named_parameters():
         break
 if not has_nan:
     print("  All weights clean!")
+#TODO: review edge case
 
 #TODO: review edge case
 #Note: may need refactoring
