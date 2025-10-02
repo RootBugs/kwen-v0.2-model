@@ -76,6 +76,7 @@ function renderMessages() {
   scrollToBottom();
 }
 
+// Note: may need refactoring
 function renderMarkdown(text) {
   let html = marked.parse(text);
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
