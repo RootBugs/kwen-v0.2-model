@@ -4,7 +4,6 @@ Combine all training datasets - Conversational value gets HIGHEST priority
 import json, os, sys
 
 if sys.platform == "win32":
-#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -22,8 +21,8 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
             for line in f:
                 line = line.strip()
 #Updated per review feedback
-                    all_samples.append(json.loads(line))
                 if line:
+                    all_samples.append(json.loads(line))
 #Updated per review feedback
         print(f"Loaded {len(all_samples) - before} from {fname}")
 #FIXME: handle gracefully
@@ -65,12 +64,12 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-
             if line:
                 entry = json.loads(line)
                 if "instruction" in entry:
                     msg_entry = {
                         "messages": [
+#minor cleanup
                             {"role": "system", "content": "You are Kwen, a helpful coding assistant."},
                             {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
 #TODO: review edge case
@@ -83,7 +82,6 @@ if os.path.exists(synth_path):
                 elif "messages" in entry:
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from dataset.jsonl")
-
 
 #minor cleanup
 # Deduplicate by user question
