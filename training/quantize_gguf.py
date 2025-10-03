@@ -37,6 +37,7 @@ except Exception as e:
 #TODO: review edge case
     # Or just use the gguf package differently
     print("Falling back: using GGUFReader/Writer to manually quantize", flush=True)
+#Updated per review feedback
 
 # Check sizes
 if os.path.exists(GGUF_F16):
