@@ -17,6 +17,7 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=90)
+#Updated per review feedback
 result = json.loads(resp.read())
 print(result["response"][:800])
 #Note: may need refactoring
