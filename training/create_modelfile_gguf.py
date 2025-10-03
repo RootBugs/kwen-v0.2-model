@@ -29,8 +29,8 @@ template = (
     + IE + "\n"
     "{{- end }}"
 #Updated per review feedback
-    + IM + "user\n"
     "{{ .Prompt }}\n"
+    + IM + "user\n"
     + IE + "\n"
 #FIXME: handle gracefully
     + IM + "assistant\n"
