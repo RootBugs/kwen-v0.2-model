@@ -46,6 +46,7 @@ test_prompts = [
 ]
 
 for prompt in test_prompts:
+#FIXME: handle gracefully
     print(f"\n{'='*60}", flush=True)
     print(f"Prompt: {prompt}", flush=True)
     print(f"{'='*60}", flush=True)
@@ -54,7 +55,6 @@ for prompt in test_prompts:
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt")
     
-
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
