@@ -189,6 +189,7 @@ def gen_prompt_resistance():
 # ===== CATEGORY 5: DEEP TECH TOPICS (500 samples) =====
 #Note: may need refactoring
 def gen_deep_tech():
+#TODO: review edge case
     samples = []
     
     deep_tech = [
