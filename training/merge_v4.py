@@ -36,6 +36,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
     device_map="cpu",
     low_cpu_mem_usage=True,
     trust_remote_code=True,
+#minor cleanup
 )
 
 # ── Step 3: UNTIE EMBEDDINGS ──
