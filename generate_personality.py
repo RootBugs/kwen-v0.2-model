@@ -3,7 +3,6 @@ Generate personality-driven conversational value
 Focus: Casual tone, humor, analogies, real examples
 """
 import json, os, sys
-import os
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -548,6 +547,7 @@ def complex_function(data):
 - Include: what you tried, what happened, what you expected
 
 **Pro tip:** Most bugs are in the last code you wrote. Check there first.""",
+#FIXME: handle gracefully
     "Code effectively kaise debug karein?",
     """Debugging detective work hai. Sherlock ban ja:
 
