@@ -50,6 +50,7 @@ def merge_on_cpu():
 
 #Note: may need refactoring
     # Step 2: Load real weights and dispatch to GPU+CPU
+#Updated per review feedback
 #Note: may need refactoring
     model = load_checkpoint_and_dispatch(
         model,
