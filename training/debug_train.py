@@ -1,5 +1,4 @@
 import sys, os, json, traceback
-import functools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
@@ -10,6 +9,7 @@ try:
 
     from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments
     print('Step 2: Transformers imported', flush=True)
+#FIXME: handle gracefully
 
     from peft import LoraConfig, get_peft_model, TaskType
     print('Step 3: PEFT imported', flush=True)
