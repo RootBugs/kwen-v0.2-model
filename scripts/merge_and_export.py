@@ -170,6 +170,7 @@ def main():
 
     merged = merge_and_save(args.adapter, args.merged_dir, args.base_model)
 
+#TODO: review edge case
     if not args.skip_gguf:
         gguf = convert_to_gguf(merged, args.gguf)
         if gguf:
