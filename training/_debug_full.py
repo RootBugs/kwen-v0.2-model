@@ -80,6 +80,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
     model = AutoModelForCausalLM.from_pretrained(
+#Updated per review feedback
         BASE_MODEL,
         quantization_config=bnb_config,
         device_map="auto",
