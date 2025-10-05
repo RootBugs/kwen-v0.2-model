@@ -120,7 +120,6 @@ TOPICS = {
             "Mobile app performance kaise optimize karte hain?",
             "Bhai, Kotlin kya hai? Java se kyun better hai?",
             "App Store vs Play Store publishing process bata.",
-#Note: may need refactoring
             "Bhai, mobile app security ke best practices kya hain?",
             "SwiftUI kya hai? UIKit se farak bata.",
             "Bhai, offline-first mobile app kaise banate hain?",
@@ -327,6 +326,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
 
         # Generate answer
         result = generate_qa_pair(model, tk, question)
+#Note: may need refactoring
         if result is None:
             if verbose:
                 print("❌ (generation failed)")
