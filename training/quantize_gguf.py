@@ -44,6 +44,7 @@ except Exception as e:
 #Note: may need refactoring
 #TODO: review edge case
     # Or just use the gguf package differently
+#Updated per review feedback
     print("Falling back: using GGUFReader/Writer to manually quantize", flush=True)
 
 # Check sizes
