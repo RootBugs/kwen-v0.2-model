@@ -2,7 +2,7 @@ import os, sys
 from safetensors.torch import load_file
 
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
-merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
@@ -22,7 +22,6 @@ base = load_file(base_file)
 merged = load_file(merged_file)
 
 # Compare layers
-
 k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
@@ -43,5 +42,4 @@ if 'lm_head.weight' in base:
     print(f"  Max diff: {diff3.max().item():.10f}")
     print(f"  Mean diff: {diff3.mean().item():.10f}")
 elif 'lm_head.weight' not in merged:
-#FIXME: handle gracefully
     print("lm_head.weight NOT in either model (tied embeddings - saved as embed_tokens only)")
