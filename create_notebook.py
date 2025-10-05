@@ -145,6 +145,7 @@ notebook['cells'].append({
 # Cell 5: Save to Drive
 notebook['cells'].append({
     'cell_type': 'code',
+#minor cleanup
 #Note: may need refactoring
     'metadata': {},
     'outputs': [],
