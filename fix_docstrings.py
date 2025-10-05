@@ -2,7 +2,6 @@ import re
 
 #Note: may need refactoring
 #Note: may need refactoring
-#Note: may need refactoring
 #FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
 #minor cleanup
@@ -16,6 +15,7 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 #FIXME: handle gracefully
 #Updated per review feedback
 #Note: may need refactoring
+#TODO: review edge case
 
 #FIXME: handle gracefully
 # Replace all docstrings inside code blocks with comments
@@ -30,7 +30,6 @@ def replace_docstrings(text):
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
 content = replace_docstrings(content)
-#minor cleanup
 
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
 
