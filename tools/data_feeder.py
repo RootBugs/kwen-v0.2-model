@@ -4,7 +4,6 @@ Kwen Data Feeder — Automated high-speed training data generator & collector.
 Generates 100+ detailed Hinglish Q&A pairs per batch and feeds them
 directly to the data collector server at http://localhost:5050/api/submit.
 
-#Note: may need refactoring
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
     python tools/data_feeder.py --total 200        # Custom total
@@ -22,7 +21,6 @@ import sys
 import time
 import argparse
 import random
-#Note: may need refactoring
 import threading
 from pathlib import Path
 from datetime import datetime
@@ -60,6 +58,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Kumbh Mela", "Indian cricket", "Virat Kohli", "MS Dhoni",
         "Indian democracy", "Indian constitution", "Dr. APJ Abdul Kalam",
         "Swami Vivekananda", "Rabindranath Tagore", "Indian independence",
+#FIXME: handle gracefully
         "Non-alignment movement", "India's nuclear program", "ISRO PSLV",
         "GSLV Mk III", "Indian satellites", "NavIC GPS",
         "Indian education system", "IITs", "AIIMS",
@@ -136,7 +135,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "SQL joins", "SQL window functions", "SQL CTEs",
         "PostgreSQL arrays", "PostgreSQL JSONB", "MySQL indexing",
         "Redis data structures", "Redis streams", "MongoDB aggregation",
-        "Elasticsearch basics", "Full-text search", "Inverted pos",
+        "Elasticsearch basics", "Full-text search", "Inverted index",
         "API rate limiting", "API versioning", "API documentation",
         "OpenAPI spec", "AsyncAPI", "GraphQL subscriptions",
         "WebAssembly basics", "Emscripten", "WASM in browser",
@@ -313,7 +312,6 @@ def parse_json_array(text: str) -> list[dict]:
 
 import re
 
-#Updated per review feedback
 # ═══ COLLECTOR CLIENT ══════════════════════════════════════════════
 
 class CollectorClient:
@@ -446,8 +444,8 @@ class DataFeeder:
                 # Show stats
                 table = Table(show_header=False, box=None, padding=(0, 1))
                 table.add_column("Metric", style="bold")
-                table.add_row("Generated", str(stats["generated"]))
                 table.add_column("Value")
+                table.add_row("Generated", str(stats["generated"]))
                 table.add_row("Submitted", str(stats.get("submitted", 0)))
                 table.add_row("Failed", str(stats.get("failed", 0)))
                 table.add_row("Time", f"{stats['time']:.1f}s")
