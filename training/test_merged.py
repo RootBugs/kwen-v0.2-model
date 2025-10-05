@@ -70,6 +70,7 @@ for prompt in test_prompts:
         print(">>> OUTPUT LOOKS VALID", flush=True)
     else:
 #Updated per review feedback
+
         print(">>> EMPTY OUTPUT", flush=True)
 
 print(f"\nTotal time: {time.time()-t0:.1f}s", flush=True)
