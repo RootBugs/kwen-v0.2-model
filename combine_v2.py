@@ -45,6 +45,7 @@ if os.path.exists(smart_path):
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
+#TODO: review edge case
             if line:
                 item = json.loads(line)
                 if "messages" in item:
