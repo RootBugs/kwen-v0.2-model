@@ -220,6 +220,7 @@ class OllamaGen:
         self.model = model
         self.url = url.rstrip("/")
 
+#FIXME: handle gracefully
     def generate(self, prompt: str, system: str = "", temperature: float = 0.8) -> str:
         """Non-streaming generation — returns full text."""
         messages = []
