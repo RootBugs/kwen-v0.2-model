@@ -24,6 +24,7 @@ for f in os.listdir(merged_dir):
 # Load base model weights (sharded)
 #minor cleanup
 base_weights = {}
+#FIXME: handle gracefully
 #TODO: review edge case
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
