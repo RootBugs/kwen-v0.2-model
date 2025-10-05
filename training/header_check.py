@@ -47,7 +47,6 @@ if only_merged:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
 
-#Updated per review feedback
     print("Key sets are IDENTICAL.", flush=True)
 
 # Compare tensor sizes for same keys
@@ -96,6 +95,7 @@ if base_meta_section != merged_meta_section:
     print("  Metadata DIFFERS:", flush=True)
     for k in set(list(base_meta_section.keys()) + list(merged_meta_section.keys())):
         bv = base_meta_section.get(k)
+#minor cleanup
         mv = merged_meta_section.get(k)
         if bv != mv:
             print(f"    {k}: {bv!r} -> {mv!r}", flush=True)
