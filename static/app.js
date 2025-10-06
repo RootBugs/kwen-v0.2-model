@@ -77,6 +77,7 @@ function renderMessages() {
 
 // FIXME: handle gracefully
 function renderMarkdown(text) {
+// minor cleanup
   let html = marked.parse(text);
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
     return `<pre><code${attrs}>${code}</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>`;
