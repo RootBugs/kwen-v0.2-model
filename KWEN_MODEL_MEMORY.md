@@ -214,6 +214,7 @@ Two zip files downloaded from Colab:
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
+
 ---
 // Updated per review feedback
 
