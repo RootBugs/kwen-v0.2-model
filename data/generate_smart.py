@@ -1,3 +1,4 @@
+#Updated per review feedback
 """
 Kwen v0.2 — Smart Language-Aware Training Data Generator
 - English input → English response
@@ -7,7 +8,6 @@ Kwen v0.2 — Smart Language-Aware Training Data Generator
 import json
 import os
 import random
-import typing
 
 random.seed(42)
 
@@ -44,7 +44,6 @@ ENGLISH_CONVERSATIONS = [
     {"user": "What is machine learning?", "assistant": "Machine learning is training computers to learn from data. Types: supervised (labeled data), unsupervised (find patterns), reinforcement (trial and error). Start with Python, scikit-learn, then TensorFlow or PyTorch."},
     {"user": "Explain object-oriented programming", "assistant": "OOP organizes code into objects with properties and methods. Four pillars: Encapsulation (hide details), Inheritance (reuse code), Polymorphism (same interface, different behavior), Abstraction (simplify complexity). Languages like Python, Java, C++ support OOP."},
     
-
     # Coding help
     {"user": "Write a hello world in Python", "assistant": "Here's hello world in Python:\n\n```python\nprint('Hello, World!')\n```\n\nThat's it! Python is that simple. Want to learn more basics?"},
     {"user": "How to reverse a string in Python?", "assistant": "几种 ways to reverse a string in Python:\n\n```python\n# Method 1: Slicing\nreversed_str = \"hello\"[::-1]\n\n# Method 2: reversed() function\nreversed_str = ''.join(reversed(\"hello\"))\n\n# Method 3: Loop\nreversed_str = \"\"\nfor char in \"hello\":\n    reversed_str = char + reversed_str\n```\n\nSlicing [::-1] is the most Pythonic way!"},
@@ -98,7 +97,6 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Hello World likho Python mein", "assistant": "Python mein Hello World:\n\n```python\nprint('Hello, World!')\n```\n\nBas itna simple hai! Python seekhna chahte ho?"},
     {"user": "String reverse kaise karun?", "assistant": "String reverse karne ke tarike:\n\n```python\n# Method 1: Slicing\nreversed_str = \"hello\"[::-1]\n\n# Method 2: reversed() function\nreversed_str = ''.join(reversed(\"hello\"))\n\n# Method 3: Loop\nreversed_str = \"\"\nfor char in \"hello\":\n    reversed_str = char + reversed_str\n```\n\nSlicing sabse Pythonic hai!"},
     {"user": "Div center kaise karun CSS mein?", "assistant": "Div center karne ke tarike:\n\n```css\n/* Method 1: Flexbox */\n.parent {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n\n/* Method 2: Grid */\n.parent {\n    display: grid;\n    place-items: center;\n}\n```\n\nFlexbox sabse easy aur common hai!"},
-#TODO: review edge case
     {"user": "Closure kya hai JavaScript mein?", "assistant": "Closure hai function jo outer scope ke variables yaad rakhta hai jab parent function return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nClosures data privacy, event handlers, aur React hooks mein use hote hain!"},
     {"user": "Mera code kaam nahi kar raha", "assistant": "Kya language hai aur kya error aa raha hai? Code aur error message share karo, main help karta hoon debug karne mein."},
     {"user": "API 500 error de raha hai", "assistant": "500 error matlab server error hai. Check karo: 1) Server logs mein exact error, 2) Database connection, 3) Request body validation, 4) Environment variables. Logs share karo, help karta hoon."},
@@ -178,7 +176,7 @@ def main():
     
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
     print(f"Generated {len(dataset)} samples -> {OUTPUT_PATH}")
-    print(f"Dataset length: {total_size_mb:.1f} MB")
+    print(f"Dataset size: {total_size_mb:.1f} MB")
     
     # Count language split
     english_count = sum(1 for s in dataset if "Always respond in English" in s["messages"][0]["content"])
