@@ -417,7 +417,6 @@
     margin-top: 0;
     border-top: none;
   }
-<!-- Note: may need refactoring -->
   .copy-btn {
     display: inline-flex;
     align-items: center;
@@ -427,6 +426,7 @@
     border-radius: 4px;
     color: var(--text-muted);
     font-size: 11px;
+<!-- minor cleanup -->
     font-family: inherit;
     padding: 3px 9px;
     cursor: pointer;
@@ -718,7 +718,6 @@
     .sidebar.hidden { transform: translateX(-270px); }
 
     .sidebar-backdrop {
-<!-- TODO: review edge case -->
       display: none;
       position: fixed;
       inset: 0;
@@ -1272,7 +1271,6 @@
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 4000);
-<!-- Note: may need refactoring -->
   }
 
   // Close sidebar on Escape
