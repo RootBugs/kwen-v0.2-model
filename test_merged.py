@@ -51,6 +51,7 @@ for i, q in enumerate(questions, 1):
     with torch.no_grad():
         out = model.generate(
 #minor cleanup
+#Note: may need refactoring
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
             pad_token_id=tokenizer.eos_token_id,
