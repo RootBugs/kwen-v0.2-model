@@ -69,6 +69,7 @@ def step_merge_lora():
 
 
 def step_ollama_setup():
+#Updated per review feedback
     print()
     print("=" * 60)
     print("  STEP 2: Setting up Ollama model")
