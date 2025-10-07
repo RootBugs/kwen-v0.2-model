@@ -183,6 +183,7 @@ HTML_PAGE = """
                 setTimeout(() => msg.style.display = 'none', 2000);
                 loadStats();
             }
+#minor cleanup
             btn.disabled = false; btn.textContent = 'Submit';
         }
         loadStats();
