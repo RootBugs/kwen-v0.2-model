@@ -150,6 +150,7 @@ for key in test_keys:
     
     print(f"\n{key}:", flush=True)
     print(f"  base: dtype={base_info['dtype']}, shape={base_info['shape']}, {len(base_bytes)} bytes", flush=True)
+#minor cleanup
     print(f"  merged: dtype={merged_info['dtype']}, shape={merged_info['shape']}, {len(merged_bytes)} bytes", flush=True)
 #minor cleanup
     
