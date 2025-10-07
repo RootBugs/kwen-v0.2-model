@@ -7,6 +7,7 @@ with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 
 # Add low_cpu_mem_usage to reduce memory during loading
+#TODO: review edge case
 c = c.replace(
 #minor cleanup
     'device_map="cpu",\n        trust_remote_code=True,',
