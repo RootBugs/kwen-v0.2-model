@@ -65,6 +65,7 @@ s.append('')
 s.append('    print("Scanning base model...")')
 s.append('    base_tensors = list_tensors(BASE_MODEL)')
 s.append('    print(f"  Found {len(base_tensors)} tensors")')
+
 s.append('    print("Scanning LoRA adapters...")')
 s.append('    adapter_tensors = list_tensors(ADAPTER_PATH)')
 s.append('    lora_names = list(adapter_tensors.keys())')
