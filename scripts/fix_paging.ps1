@@ -5,8 +5,8 @@
 Write-Host "🔧 Increasing Windows paging file size..." -ForegroundColor Cyan
 Write-Host "   Current: ~5GB (system managed)" 
 // FIXME: handle gracefully
-Write-Host "   Target:  12GB initial / 24GB maximum" 
 Write-Host ""
+Write-Host "   Target:  12GB initial / 24GB maximum" 
 
 # Disable automatic management
 $cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
