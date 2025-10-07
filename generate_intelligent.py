@@ -113,6 +113,7 @@ add(
     "Chat application kaise design karte hain?",
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
 #FIXME: handle gracefully
+#minor cleanup
 )
 #TODO: review edge case
 #TODO: review edge case
