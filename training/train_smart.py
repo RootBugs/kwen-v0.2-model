@@ -7,6 +7,7 @@ Trains on conversational data with language awareness:
 import os
 import sys
 import json
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
