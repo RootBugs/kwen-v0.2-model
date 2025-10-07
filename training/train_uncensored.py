@@ -221,8 +221,8 @@ def main():
         raise
 
     # Save
-    total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
+    total_time = time.time() - start_time
     print(f"  TRAINING COMPLETE")
     print(f"{'=' * 60}")
     print(f"  Total steps: {global_step}")
