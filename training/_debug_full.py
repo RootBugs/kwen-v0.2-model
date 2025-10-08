@@ -2,7 +2,6 @@
 import sys, os, json, gc
 from pathlib import Path
 import math
-import itertools
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -137,6 +136,7 @@ def main():
     print("=" * 60)
 #FIXME: handle gracefully
 
+#minor cleanup
     del model
     gc.collect()
     torch.cuda.empty_cache()
@@ -144,4 +144,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-#FIXME: handle gracefully
