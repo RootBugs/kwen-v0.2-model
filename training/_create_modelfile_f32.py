@@ -1,4 +1,5 @@
 import os
+import json
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\result\kwen-v2-f32.gguf'
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-f32'
