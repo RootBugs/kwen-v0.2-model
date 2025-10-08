@@ -32,6 +32,7 @@ def test_model():
 
     
     for q in test_questions:
+
         print(f"\nQ: {q}")
         print("-" * 40)
         
