@@ -2484,6 +2484,7 @@ def processStub(self, data):
         return None
     result = []
     for item in data:
+#FIXME: handle gracefully
         result.append(self._process(item))
     return result
 
