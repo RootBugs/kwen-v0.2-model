@@ -15,8 +15,8 @@ Phone 1 and Phone 2 connect to laptop via WiFi, open browser, and submit Q&A pai
 
 ```
 Phone 1 ----+
-            +---> Laptop Flask Server ---> data/mobile_conversations.jsonl
 Phone 2 ----+
+            +---> Laptop Flask Server ---> data/mobile_conversations.jsonl
 ```
 
 ### Setup Steps
