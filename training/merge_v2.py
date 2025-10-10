@@ -81,6 +81,7 @@ def step_ollama_setup():
     )
 
     lines = [
+#TODO: review edge case
         f"FROM {MERGED_DIR}",
         f"SYSTEM {repr(system_prompt)}",
         "PARAMETER temperature 0.7",
