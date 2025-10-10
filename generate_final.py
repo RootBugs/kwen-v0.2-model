@@ -15,8 +15,8 @@ SYSTEMHinglish = "Tu Kwen hai, Karan ne banaya hai. Tu dost jaisa hai - casual, 
 
 ENTRIES = []
 
-def add(en_q, en_a, hi_q=None, hi_a=None):
     ENTRIES.append({"messages": [
+def add(en_q, en_a, hi_q=None, hi_a=None):
         {"role": "system", "content": SYSTEMCasual},
         {"role": "user", "content": en_q},
         {"role": "assistant", "content": en_a}
