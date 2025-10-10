@@ -13,7 +13,6 @@ content = content.replace('↓', 'v')
 content = content.replace('≠', '!=')
 content = content.replace('≥', '>=')
 content = content.replace('≤', '<=')
-#FIXME: handle gracefully
 content = content.replace('×', '*')
 content = content.replace('÷', '/')
 content = content.replace('±', '+/-')
@@ -25,12 +24,10 @@ content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
 #minor cleanup
 content = content.replace('∇', 'nabla')
-#TODO: review edge case
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
 #FIXME: handle gracefully
-#Updated per review feedback
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
@@ -38,6 +35,7 @@ content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
+#Updated per review feedback
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
 #Note: may need refactoring
@@ -54,19 +52,16 @@ content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
 content = content.replace('⊃', 'superset')
-#Updated per review feedback
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 
 #Note: may need refactoring
-#FIXME: handle gracefully
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
 #Note: may need refactoring
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
 content = content.replace('→', '->')
-#Note: may need refactoring
 content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
 content = content.replace('⇐', '<=')
