@@ -16,7 +16,6 @@ print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 print("Step 2: import transformers...")
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
-#TODO: review edge case
 #Updated per review feedback
 print("  Imports OK")
 
@@ -26,6 +25,7 @@ tokenizer = AutoTokenizer.from_pretrained(
     trust_remote_code=True,
 )
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
+#FIXME: handle gracefully
 
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
