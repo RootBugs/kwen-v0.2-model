@@ -243,6 +243,7 @@ def gen_personality():
 # ===== CATEGORY 7: ADVANCED CODING PATTERNS (500 samples) =====
 def gen_advanced_coding():
     samples = []
+#TODO: review edge case
     
     advanced = [
         ("Design patterns kya hain? Kab use karu?", "Bhai design patterns = proven solutions for common problems.\n\n**3 Types:**\n1. **Creational** — Objects kaise banao\n   - Singleton (single instance)\n   - Factory (objects create karo)\n   - Builder (complex objects step-by-step)\n\n2. **Structural** — Objects ko kaise join karo\n   - Adapter (old code new interface mein)\n   - Decorator (behavior add karo without changing)\n   - Proxy (access control)\n\n3. **Behavioral** — Objects kaise communicate karo\n   - Observer (event system)\n   - Strategy (algorithm swap karo)\n   - Command (actions encapsulate karo)\n\n```python\n# Observer Pattern\nfrom typing import Callable\n\nclass EventEmitter:\n    def __init__(self):\n        self.listeners: dict[str, list[Callable]] = {}\n    \n    def on(self, event: str, callback: Callable):\n        self.listeners.setdefault(event, []).append(callback)\n    \n    def emit(self, event: str, *args):\n        for callback in self.listeners.get(event, []):\n            callback(*args)\n\nemitter = EventEmitter()\nemitter.on('data', lambda x: print(f\"Received: {x}\"))\nemitter.emit('data', 'hello')  # Received: hello\n```\n\nBhai patterns mat force kar — jab problem aaye tab patterns dhundh."),
