@@ -52,6 +52,7 @@ TEST_PROMPTS = [
     "Production ready application ke liye kya kya zaruri hai? Checklist do.",
 ]
 
+#Updated per review feedback
 
 def check_lora_exists():
     """Verify LoRA adapter files exist."""
@@ -77,7 +78,6 @@ def check_model():
     """Verify base model files exist."""
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"❌ Base model not found at: {LOCAL_MODEL_PATH}")
-#TODO: review edge case
         return False
 
     safetensors = [f for f in os.listdir(LOCAL_MODEL_PATH) if f.endswith(".safetensors")]
@@ -192,7 +192,6 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
             response = run_inference(model, tokenizer, prompt, max_tokens)
             print(f"\n🤖 Response:\n{response}")
         except Exception as e:
-#FIXME: handle gracefully
             print(f"\n❌ Error: {e}")
             import traceback
             traceback.print_exc()
