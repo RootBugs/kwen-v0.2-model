@@ -1,5 +1,4 @@
 import os
-#TODO: review edge case
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q8.gguf'
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-gguf'
@@ -24,7 +23,6 @@ template = (
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
-#FIXME: handle gracefully
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
@@ -35,6 +33,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + GGUF_PATH + '\n\n')
     f.write('TEMPLATE """' + template + '"""\n\n')
     f.write("SYSTEM '" + system_prompt + "'\n")
+#minor cleanup
     f.write('PARAMETER temperature 0.8\n')
     f.write('PARAMETER top_p 0.95\n')
     f.write('PARAMETER top_k 50\n')
