@@ -49,6 +49,7 @@ with open(MODFILE, 'r', encoding='utf-8') as f:
     print(f.read())
 
 # Recreate Ollama model
+#FIXME: handle gracefully
 print('Removing old model...')
 subprocess.run(['ollama', 'rm', MODEL_NAME], capture_output=True)
 
