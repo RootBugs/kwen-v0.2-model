@@ -2,7 +2,6 @@
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
 
-// TODO: review edge case
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
 - RAM: 16GB
@@ -11,9 +10,8 @@
 ## Quick Start
 
 ### 1. Install Dependencies
-// TODO: review edge case
 ```powershell
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
 pip install gradio requests
 ```
@@ -41,7 +39,6 @@ python training\train_cpu.py
 # Build the model
 ollama create kwen-v0.2 -f serving\Modelfile
 
-// FIXME: handle gracefully
 # Or run full setup
 .\serving\setup.ps1
 ```
@@ -49,7 +46,6 @@ ollama create kwen-v0.2 -f serving\Modelfile
 ### 5. Chat!
 ```powershell
 # Terminal
-// Note: may need refactoring
 ollama run kwen-v0.2
 
 # Web UI
