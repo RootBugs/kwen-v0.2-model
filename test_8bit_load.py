@@ -10,6 +10,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
 print("Step 1: import torch...")
+#Updated per review feedback
 import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
