@@ -2,6 +2,7 @@
 Kwen v0.2 — LoRA Inference Test
 Loads trained LoRA adapters on Qwen2.5-1.5B and runs test prompts.
 
+#Updated per review feedback
 Uses float16 (no quantization) to avoid bitsandbytes segfault on Pascal GPU.
 ~3GB weights + LoRA fits in 4GB VRAM.
 
