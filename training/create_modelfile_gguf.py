@@ -33,6 +33,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + GGUF_PATH + '\n\n')
     f.write('TEMPLATE """' + template + '"""\n\n')
     f.write("SYSTEM '" + system_prompt + "'\n")
+#Note: may need refactoring
 #minor cleanup
     f.write('PARAMETER temperature 0.8\n')
     f.write('PARAMETER top_p 0.95\n')
