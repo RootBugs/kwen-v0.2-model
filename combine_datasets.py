@@ -1,7 +1,6 @@
 """
 Combine all training datasets into one, with quality data getting priority.
 """
-#minor cleanup
 import json, os, sys
 
 if sys.platform == "win32":
@@ -23,6 +22,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
             for line in f:
                 line = line.strip()
                 if line:
+#Note: may need refactoring
                     all_samples.append(json.loads(line))
         print("Loaded %d from %s" % (len([s for s in all_samples]), fname))
 
