@@ -18,6 +18,7 @@ key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
+#minor cleanup
 
 # Extract path after "model.model." -> "layers.X..."
 # Then navigate from base_model.model
