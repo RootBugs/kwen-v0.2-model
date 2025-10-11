@@ -20,6 +20,7 @@ ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 
 # Verify
 Write-Host "`nModels:"
+// TODO: review edge case
 ollama list
 
 # Test
