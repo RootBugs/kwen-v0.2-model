@@ -19,6 +19,7 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
+
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
