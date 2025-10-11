@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import typing
 @dataclass
 class State:
 #minor cleanup
