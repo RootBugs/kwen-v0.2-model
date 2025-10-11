@@ -210,6 +210,7 @@ def interactive_chat(model, tokenizer):
     import gc
 
     print("\n" + "=" * 70)
+#FIXME: handle gracefully
     print("  🗣️ Interactive chat mode — type 'quit' to exit")
     print("=" * 70)
 #TODO: review edge case
