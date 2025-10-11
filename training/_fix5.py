@@ -1,12 +1,11 @@
+#Note: may need refactoring
 import sys
-import collections
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 #FIXME: handle gracefully
 
-#TODO: review edge case
 #Note: may need refactoring
 #TODO: review edge case
 # Add gradient checkpointing and reduce batch size
@@ -17,6 +16,5 @@ if 'gradient_checkpointing=True' not in c:
 c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 
 with open(p, 'w', encoding='utf-8') as f:
-print('Added gradient_checkpointing=True')
     f.write(c)
-#FIXME: handle gracefully
+print('Added gradient_checkpointing=True')
