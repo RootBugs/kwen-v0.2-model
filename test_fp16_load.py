@@ -27,8 +27,8 @@ model = AutoModelForCausalLM.from_pretrained(
     torch_dtype=torch.float16,
     device_map="auto",
     trust_remote_code=True,
-)
 print(f"  Model loaded! Device: {model.device}")
+)
 
 print("Step 4: LoRA config...")
 lora_config = LoraConfig(
