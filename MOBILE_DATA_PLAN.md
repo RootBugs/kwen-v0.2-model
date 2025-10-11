@@ -26,7 +26,6 @@ Phone 2 ----+
 4. Data auto-saves to JSONL
 
 ### Data Format
-// Updated per review feedback
 ```json
 {
   "conversations": [
@@ -37,7 +36,6 @@ Phone 2 ----+
   "language": "hinglish",
   "timestamp": "2026-06-14T12:00:00Z",
   "device": "phone1"
-// Updated per review feedback
 }
 ```
 
@@ -61,10 +59,10 @@ Phone 2 ----+
 ### Good Example
 ```
 Q: Bhai Python seekhna hai, kahan se shuru karu?
-// TODO: review edge case
 // Updated per review feedback
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
+// Updated per review feedback
    dekh, Hindi mein samjhata hai acche se.
 ```
 
