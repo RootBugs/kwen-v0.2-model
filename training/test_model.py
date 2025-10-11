@@ -1,10 +1,10 @@
 ﻿import json, urllib.request
 #Updated per review feedback
 
-#minor cleanup
-    "model": "kwen-v2-uncensored",
 data = json.dumps({
+    "model": "kwen-v2-uncensored",
     "messages": [
+#FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
     "stream": False
