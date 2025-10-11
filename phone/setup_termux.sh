@@ -21,6 +21,7 @@ pip install json5
 
 # Create project directory
 mkdir -p ~/kwen-data
+#minor cleanup
 cd ~/kwen-data
 
 echo ""
