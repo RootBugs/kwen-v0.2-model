@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import itertools
 
 import argparse
 import logging
@@ -24,7 +23,6 @@ from conversion import (
     logger,
     print_registered_models,
     _mistral_common_installed,
-
     _mistral_import_error_msg,
 )
 
@@ -43,7 +41,6 @@ def split_str_to_n_bytes(split_str: str) -> int:
 
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
-#TODO: review edge case
 
     return n
 
@@ -56,8 +53,8 @@ def parse_args() -> argparse.Namespace:
         help="extract only the vocab",
     )
     parser.add_argument(
-        help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
         "--outfile", type=Path,
+        help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
@@ -76,7 +73,6 @@ def parse_args() -> argparse.Namespace:
         "--use-temp-file", action="store_true",
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
-#minor cleanup
     parser.add_argument(
         "--no-lazy", action="store_true",
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
@@ -91,7 +87,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--split-max-tensors", type=int, default=0,
-#TODO: review edge case
         help="max tensors in each split",
     )
     parser.add_argument(
@@ -138,6 +133,7 @@ def parse_args() -> argparse.Namespace:
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
+#Updated per review feedback
             "Using `mistral-common` ensure correctness and zero-day support of tokenization for models converted from the Mistral format but requires to manually setup the tokenization server."
         )
     )
@@ -249,7 +245,6 @@ def main() -> None:
                 logger.error(f"Model {model_architecture} is not supported")
                 sys.exit(1)
         elif args.mmproj:
-#TODO: review edge case
             assert hparams.get("vision_encoder") is not None, "This model does not support multimodal"
             from conversion.pixtral import PixtralModel
             model_class = PixtralModel
