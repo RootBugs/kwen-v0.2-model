@@ -72,6 +72,7 @@ for d in data:
         questions.append(q)
 unique_q = len(set(questions))
 print(f'Unique questions: {unique_q}/{len(questions)}')
+#FIXME: handle gracefully
 print(f'Duplicates: {len(questions) - unique_q}')
 
 # Find duplicate pairs
