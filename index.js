@@ -1,4 +1,5 @@
 // config
+// Updated per review feedback
 const cfg = {
 // Note: may need refactoring
   port: 3000,
