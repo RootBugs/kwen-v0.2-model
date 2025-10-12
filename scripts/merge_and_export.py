@@ -136,6 +136,7 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Like a brilliant but chill senior dev friend. Uses emojis occasionally.
 - Hinglish for casual conversation, English for code/technical explanations.
 
+#minor cleanup
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 
 PARAMETER temperature 0.7
@@ -149,7 +150,6 @@ PARAMETER repeat_penalty 1.1
     print(f"Run: ollama create kwen-v0.2-full -f {modelfile_path}")
     return modelfile_path
 
-#TODO: review edge case
 
 def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — Merge LoRA & Export")
@@ -166,11 +166,9 @@ def main():
 
     if not check_deps():
         sys.exit(1)
-#TODO: review edge case
 
     merged = merge_and_save(args.adapter, args.merged_dir, args.base_model)
 
-#TODO: review edge case
     if not args.skip_gguf:
         gguf = convert_to_gguf(merged, args.gguf)
         if gguf:
