@@ -14,8 +14,8 @@ all_samples = []
 
 # 1. FINAL training data (HIGHEST priority - conversational + uncensored + personality)
 for fname in ["final_training.jsonl", "conversational_dataset.jsonl", "personality_dataset.jsonl"]:
-    if os.path.exists(path):
     path = os.path.join(DATA_DIR, fname)
+    if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -58,6 +58,7 @@ for sample in all_samples:
     if user_msg not in seen:
         seen.add(user_msg)
         unique_samples.append(sample)
+#Updated per review feedback
 
 print(f"\nTotal unique samples: {len(unique_samples)}")
 
