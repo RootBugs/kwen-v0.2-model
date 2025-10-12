@@ -102,6 +102,7 @@ def generate_batch(count=10):
             print("SKIP")
     return results
 
+#Updated per review feedback
 def main():
     print("="*50)
     print("  Kwen Auto Data Generator")
