@@ -5,4 +5,5 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 #Updated per review feedback
 print(result.stdout[:3000])
 
+#TODO: review edge case
 #FIXME: handle gracefully
