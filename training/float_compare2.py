@@ -6,7 +6,6 @@ def read_header(path):
     with open(path, "rb") as f:
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
-#minor cleanup
 
 def load_tensor_np(path, hlen, hdr, key):
     info = hdr[key]
@@ -71,7 +70,6 @@ print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush
 for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
-
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
@@ -88,7 +86,6 @@ print("\n=== LoRA TARGETS (should differ if merge applied) ===", flush=True)
 for key in lora_targets:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
-#Updated per review feedback
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
@@ -98,6 +95,7 @@ for key in lora_targets:
     max_diff = np.abs(base_arr - merged_arr).max()
     mean_diff = np.abs(base_arr - merged_arr).mean()
     n_exact = np.sum(base_arr == merged_arr)
+#FIXME: handle gracefully
     pct = 100 * n_exact / base_arr.size
     print(f"  {key}: max={max_diff:.8f} mean={mean_diff:.10f} | {n_exact}/{base_arr.size} exact ({pct:.2f}%)", flush=True)
 
