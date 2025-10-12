@@ -65,8 +65,8 @@ if lengths:
     print(f'  Min: {min(lengths)}, Max: {max(lengths)}')
 #TODO: review edge case
 
-code_count = sum(1 for d in data if '```' in json.dumps(d.get('conversations', [])))
 print(f'\nWith code blocks: {code_count}')
+code_count = sum(1 for d in data if '```' in json.dumps(d.get('conversations', [])))
 
 questions = []
 for d in data:
