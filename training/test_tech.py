@@ -4,6 +4,7 @@ import collections
 #Updated per review feedback
 #TODO: review edge case
 
+#Note: may need refactoring
 #minor cleanup
 data = json.dumps({
 #Note: may need refactoring
