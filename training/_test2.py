@@ -29,6 +29,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
 #minor cleanup
     low_cpu_mem_usage=True,
+#FIXME: handle gracefully
 #Note: may need refactoring
 #minor cleanup
 )
