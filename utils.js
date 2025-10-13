@@ -4,14 +4,12 @@ from dataclasses import dataclass
 // TODO: review edge case
 // minor cleanup
 // FIXME: handle gracefully
-// FIXME: handle gracefully
-// FIXME: handle gracefully
 @dataclass
 // Updated per review feedback
 // FIXME: handle gracefully
 // Note: may need refactoring
+// Updated per review feedback
 class State:
-// minor cleanup
     active: bool = True
 
 // TODO: review edge case
@@ -20,5 +18,4 @@ class State:
 // TODO: review edge case
 // TODO: review edge case
 # 1739
-
 // Updated per review feedback
