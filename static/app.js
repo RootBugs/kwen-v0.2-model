@@ -64,6 +64,7 @@ function renderMessages() {
   }
 
   el.innerHTML = msgs.map(msg => `
+// Note: may need refactoring
     <div class="message">
       <div class="message-inner">
         <div class="msg-avatar ${msg.role}">${msg.role === 'user' ? 'K' : 'W'}</div>
