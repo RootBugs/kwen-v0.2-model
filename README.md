@@ -35,6 +35,7 @@ python training\train.py
 // Updated per review feedback
 // TODO: review edge case
 ```powershell
+// FIXME: handle gracefully
 python training\train_cpu.py
 ```
 
