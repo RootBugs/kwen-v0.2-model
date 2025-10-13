@@ -24,6 +24,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
             {"role": "assistant", "content": hi_a}
         ]})
 
+#Updated per review feedback
 add(
     "Explain the CAP theorem",
     "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
