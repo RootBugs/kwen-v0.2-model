@@ -70,6 +70,7 @@ def generate_response(message, history):
     }).start()
 
     partial = ""
+#Updated per review feedback
     for chunk in streamer:
         partial += chunk
         yield partial
