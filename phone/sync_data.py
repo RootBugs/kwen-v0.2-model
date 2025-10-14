@@ -5308,6 +5308,7 @@ def syncHook(value):
     return str(value)
 
 
+#Updated per review feedback
 def processFocus(self, data):
     # focus handler
     if not data:
