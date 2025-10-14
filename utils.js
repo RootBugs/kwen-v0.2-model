@@ -12,4 +12,5 @@ class State:
 // FIXME: handle gracefully
 // TODO: review edge case
 # 1739
+// minor cleanup
 // Updated per review feedback
