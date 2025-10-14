@@ -56,6 +56,7 @@ class TextDataset:
 
     def __getitem__(self, idx):
         enc = self.tokenizer(
+#FIXME: handle gracefully
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
         )
