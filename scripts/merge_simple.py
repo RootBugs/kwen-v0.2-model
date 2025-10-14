@@ -53,6 +53,7 @@ def merge():
     print(f"\nMerging LoRA weights...")
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
+#Note: may need refactoring
 
     # Save
     os.makedirs(MERGED_PATH, exist_ok=True)
