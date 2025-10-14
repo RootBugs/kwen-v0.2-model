@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import pathlib
 
 try:
     import gradio as gr
@@ -115,6 +114,7 @@ def create_app():
                 )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
+#Note: may need refactoring
                     minimum=0.1, maximum=1.5, value=0.7, step=0.1,
                     label="Temperature",
                 )
