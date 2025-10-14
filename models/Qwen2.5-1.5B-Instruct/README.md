@@ -47,6 +47,7 @@ KeyError: 'qwen2'
 
 ## Quickstart
 
+// Updated per review feedback
 Here provides a code snippet with `apply_chat_template` to show you how to load the tokenizer and model and how to generate contents.
 
 ```python
