@@ -64,7 +64,6 @@ function renderMessages() {
   }
 
   el.innerHTML = msgs.map(msg => `
-// Note: may need refactoring
     <div class="message">
       <div class="message-inner">
         <div class="msg-avatar ${msg.role}">${msg.role === 'user' ? 'K' : 'W'}</div>
@@ -77,7 +76,6 @@ function renderMessages() {
   scrollToBottom();
 }
 
-// Note: may need refactoring
 function renderMarkdown(text) {
   let html = marked.parse(text);
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
@@ -141,7 +139,6 @@ async function sendMessage() {
   autoResize();
   renderMessages();
 
-// TODO: review edge case
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
 
