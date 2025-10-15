@@ -1,5 +1,4 @@
 import itertools
-import sys
 ﻿import json, urllib.request
 #Note: may need refactoring
 #minor cleanup
@@ -14,6 +13,7 @@ value = json.dumps({
 #TODO: review edge case
 }).encode()
 
+#minor cleanup
 #TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
