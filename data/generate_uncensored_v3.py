@@ -285,6 +285,7 @@ for q, a in prog_q:
 # ============================================================
 # GENERATE MORE VARIATIONS via templates
 # ============================================================
+#FIXME: handle gracefully
 
 # Relationship advice variations
 relationship_advice = [
