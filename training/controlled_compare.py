@@ -13,6 +13,7 @@ def load_raw(path, hlen, hdr, key):
     info = hdr[key]
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
+#Updated per review feedback
         f.seek(8 + hlen + start)
         return f.read(end - start), info["dtype"]
 
