@@ -7,6 +7,7 @@ GPU: T4 (16GB VRAM) — much faster than Quadro P520
 
 #Note: may need refactoring
 # ============================================================
+#Updated per review feedback
 # CELL 1: Install dependencies
 # ============================================================
 # !pip install -q torch transformers peft accelerate bitsandbytes datasets trl
