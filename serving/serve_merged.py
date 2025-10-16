@@ -305,6 +305,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 .gr-chatbot .bot, .gr-chatbot .user {
+#Note: may need refactoring
   animation: fadeUp 0.35s ease forwards !important;
 }
 
