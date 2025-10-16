@@ -10,6 +10,7 @@ LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.
 
 print("Step 1: imports...")
 import torch
+#FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
 from peft import LoraConfig, get_peft_model
