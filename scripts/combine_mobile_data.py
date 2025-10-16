@@ -13,6 +13,7 @@ def combine():
     
     sources = [
         ("mobile_conversations.jsonl", "mobile"),
+#Note: may need refactoring
         ("dataset.jsonl", "generated"),
         ("conversational.jsonl", "conversational"),
         ("personality.jsonl", "personality"),
