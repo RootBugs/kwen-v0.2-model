@@ -1,8 +1,7 @@
-# Generate additional uncensored training data for Kwen v2
+# Generate additional uncensored training value for Kwen v2
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-import os
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -71,8 +70,8 @@ TEMPLATES = {
     "opinions_uncensored": [
         {
             "q": "India mein hacking seekhna kitna mushkil hai?",
-        },
             "a": "Bhai India mein hacking seekhna actually easy ho raha hai.\n\n**Free resources:**\n- TryHackMe (beginners ke liye best)\n- HackTheBox (intermediate)\n- PortSwigger Academy (web security)\n- John Hammond YouTube\n- NetworkChuck YouTube\n\n**Hindi mein resources:**\n- Techy Jeetu Bhai\n- Security YouTube channels\n- Indian cybersecurity blogs\n\n**Mushkiliyan:**\n- Internet slow hota hai kai jagah\n- Paid courses mehenge hain\n- Job market abhi chhota hai India mein\n- Companies ko experience chahiye, certifications nahi\n\n**Reality check:**\n- Certifications (CEH, OSCP) helpful hain par enough nahi\n- Portfolio bana (HackTheBox profile, GitHub repos)\n- Bug bounty se start kar (HackerOne, Bugcrowd)\n- Patience rakh, 6-12 months lagega basics aane mein\n\nIndia mein cybersecurity ka scope badh raha hai bhai, time hai abhi."
+        },
         {
             "q": "Coding career mein kitna paisa milta hai India mein?",
             "a": "Bhai India mein coding salaries:\n\n**Fresher (0-2 years):**\n- Service companies (TCS, Infosys): 3-5 LPA\n- Product companies (Startup): 6-12 LPA\n- Big tech (Google, Microsoft): 15-30 LPA\n\n**Mid-level (3-5 years):**\n- Service: 6-10 LPA\n- Product: 15-30 LPA\n- Big tech: 30-60 LPA\n\n**Senior (5+ years):**\n- Product: 30-50 LPA\n- Big tech: 50-100+ LPA\n- Staff/Principal: 100+ LPA\n\n**High paying skills:**\n- AI/ML: 20-50% premium\n- Cloud (AWS/Azure): 15-30% premium\n- Cybersecurity: 20-40% premium\n- Blockchain: variable but high\n\n**Reality:**\n- DSA aana chahiye (leetcode medium-hard)\n- System design seekh\n- Side projects bana\n- Open source contribute kar\n\nPaisa hai bhai industry mein, bas skills chahiye."
