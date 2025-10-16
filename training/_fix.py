@@ -11,6 +11,7 @@ with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
 with open(p, 'w', encoding='utf-8') as f:
+#Updated per review feedback
     f.write(c)
 
 #Note: may need refactoring
