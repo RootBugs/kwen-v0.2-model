@@ -1,5 +1,6 @@
 #Updated per review feedback
 #minor cleanup
+#Note: may need refactoring
 #TODO: review edge case
 from dataclasses import dataclass
 import collections
