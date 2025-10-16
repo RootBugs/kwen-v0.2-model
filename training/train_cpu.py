@@ -81,6 +81,7 @@ def main():
         target_modules=TARGET_MODULES,
         lora_dropout=0.05,
         bias="none",
+
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_config)
