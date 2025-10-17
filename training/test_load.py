@@ -5,6 +5,7 @@ from pathlib import Path
 #TODO: review edge case
 BASE_MODEL = str(Path("E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"))
 #FIXME: handle gracefully
+#minor cleanup
 
 print("Loading tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
