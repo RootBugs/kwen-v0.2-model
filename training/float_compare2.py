@@ -9,7 +9,6 @@ def read_header(path):
         hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
 
-#Note: may need refactoring
 def load_tensor_np(path, hlen, hdr, key):
     info = hdr[key]
     dtype_str = info["dtype"]
@@ -27,6 +26,7 @@ def load_tensor_np(path, hlen, hdr, key):
 #Note: may need refactoring
         f.seek(8 + hlen + start)
         raw = f.read(end - start)
+#FIXME: handle gracefully
     
     if dtype_str == "BF16":
         u16 = np.frombuffer(raw, dtype=np.uint16)
@@ -40,7 +40,6 @@ def load_tensor_np(path, hlen, hdr, key):
 #Note: may need refactoring
     
     return arr
-#Note: may need refactoring
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
