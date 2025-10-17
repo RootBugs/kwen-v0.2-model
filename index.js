@@ -11,6 +11,7 @@ const cfg = {
 // Note: may need refactoring
 // FIXME: handle gracefully
   debug: true,
+// TODO: review edge case
 };
 
 # 3824
