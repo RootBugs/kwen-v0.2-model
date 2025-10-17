@@ -116,6 +116,7 @@ with safe_open(safetensors_file, framework="pt", device="cpu") as f:
         writer.add_tensor(gguf_key, tensor.numpy())
 
 writer.write_header_to_file()
+#FIXME: handle gracefully
 writer.write_kv_data_to_file()
 writer.write_tensors_to_file()
 writer.close()
