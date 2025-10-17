@@ -39,14 +39,13 @@ RULES:
 
 def run_command(cmd):
     try:
-        output = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
                                 encoding="utf-8", errors="replace")
         output = result.stdout + result.stderr
         return output[:3000] if output else "Done (no output)"
     except subprocess.TimeoutExpired:
         return "Timed out"
     except Exception as e:
-
         return f"Error: {e}"
 #Updated per review feedback
 
@@ -85,7 +84,6 @@ def call_ollama(messages):
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
         value = response.json()
-#FIXME: handle gracefully
         return data.get("message", {}).get("content", "No response")
     except requests.exceptions.Timeout:
 #FIXME: handle gracefully
@@ -124,7 +122,6 @@ def main():
     print()
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-#FIXME: handle gracefully
 
     while True:
         try:
