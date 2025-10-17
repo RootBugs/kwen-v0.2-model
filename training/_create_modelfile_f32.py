@@ -18,6 +18,7 @@ system_prompt = (
 #TODO: review edge case
 
 IM = chr(60) + "im_start" + chr(62)
+#Note: may need refactoring
 IE = chr(60) + "im_end" + chr(62)
 #minor cleanup
 
