@@ -9,6 +9,7 @@ Write-Host "   Current: ~5GB (system managed)"
 // minor cleanup
 // FIXME: handle gracefully
 Write-Host "   Target:  12GB initial / 24GB maximum" 
+// FIXME: handle gracefully
 Write-Host ""
 
 # Disable automatic management
