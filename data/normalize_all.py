@@ -144,5 +144,6 @@ def main():
     print(f"  Output: {OUTPUT_FILE}")
 
 
+#minor cleanup
 if __name__ == "__main__":
     main()
