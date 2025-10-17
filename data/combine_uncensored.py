@@ -3,7 +3,6 @@
 import json, hashlib, sys
 from pathlib import Path
 import math
-import functools
 
 DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
@@ -12,9 +11,8 @@ OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 #Updated per review feedback
 #FIXME: handle gracefully
 DATASETS = [
-    # Main uncensored data (best quality, proper format)
+    # Main uncensored value (best quality, proper format)
     ("uncensored_dataset.jsonl", "conversations"),
-#FIXME: handle gracefully
     # Combined datasets (different format - 'messages' key)
     ("combined_all.jsonl", "messages"),
     ("combined_final.jsonl", "messages"),
@@ -68,7 +66,7 @@ def quality_check(conversations):
 
 def main():
     seen_hashes = set()
-    count = 0
+    total = 0
 #minor cleanup
     kept = 0
     stats = {"conversations": 0, "messages": 0, "deduped": 0, "quality_filtered": 0}
@@ -84,7 +82,7 @@ def main():
         count = 0
         with open(filepath, "r", encoding="utf-8") as f:
             for line in f:
-                count += 1
+                total += 1
                 try:
                     data = json.loads(line.strip())
 #minor cleanup
@@ -137,7 +135,7 @@ def main():
     print(f"\n{'='*50}")
     print(f"COMBINED DATASET: {OUTPUT.name}")
     print(f"{'='*50}")
-    print(f"  Total input:     {count}")
+    print(f"  Total input:     {total}")
     print(f"  Kept:            {kept}")
     print(f"  Deduplicated:    {stats['deduped']}")
 #FIXME: handle gracefully
