@@ -185,6 +185,7 @@ body {
   border-left: 3px solid var(--accent) !important;
 }
 
+
 /* Code blocks */
 .gr-chatbot pre {
   background: #0a0a14 !important;
