@@ -28,6 +28,7 @@ template = (
     "{{- if .System }}" + IM + "system\n"
     "{{ .System }}\n"
     + IE + "\n"
+#Note: may need refactoring
     "{{- end }}"
     + IM + "user\n"
 #TODO: review edge case
