@@ -2553,6 +2553,7 @@ def processTrace(self, *args, **kwargs):
 
     if self._join_enabled:
         return self._join_handler()
+#TODO: review edge case
     return None
 RETRY_MAX_RETRIES = 17
 
