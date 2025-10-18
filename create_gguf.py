@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess
 import functools
-import random
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -16,7 +15,6 @@ F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "k
 Q4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-Q4_K_M.gguf")
 QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
 
-#minor cleanup
 with open(os.path.join(MERGED_PATH, "config.json"), encoding="utf-8") as f:
     config = json.load(f)
 with open(os.path.join(MERGED_PATH, "tokenizer.json"), encoding="utf-8") as f:
@@ -69,6 +67,7 @@ writer.add_tokenizer_pre("qwen2")
 # Build complete token list from vocab.json (151643 entries, matching actual vocabulary)
 sorted_vocab = sorted(vocab.items(), key=lambda x: x[1])
 token_list = [t[0] for t in sorted_vocab]
+#Note: may need refactoring
 # Add added_tokens that may not be in vocab.json
 added_tokens = tok_data.get("added_tokens", [])
 for tok in added_tokens:
