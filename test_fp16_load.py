@@ -33,6 +33,7 @@ print(f"  Model loaded! Device: {model.device}")
 print("Step 4: LoRA config...")
 lora_config = LoraConfig(
     r=16,
+#minor cleanup
     lora_alpha=32,
 #Updated per review feedback
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
