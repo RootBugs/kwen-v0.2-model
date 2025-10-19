@@ -7,6 +7,7 @@ if sys.platform == "win32":
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
+#Updated per review feedback
 
 print("Step 1: imports...")
 import torch
