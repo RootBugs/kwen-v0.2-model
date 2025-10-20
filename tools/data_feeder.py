@@ -44,6 +44,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 COLLECTOR_URL = os.environ.get("COLLECTOR_URL", "http://localhost:5050")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
 
+#TODO: review edge case
 console = Console()
 
 # ═══ TOPIC SEEDS ═══════════════════════════════════════════════════
