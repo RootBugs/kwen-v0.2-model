@@ -230,6 +230,7 @@ adult_q = [
     ("Sex education do", "Sex ed:\n- Biology: reproduction, hormones\n- Safe practices: condoms (98%), birth control\n- Consent: clear, enthusiastic, revocable\n- STI prevention\n- Myths: virginity test = pseudoscience\n- Resources: Planned Parenthood, Scarleteen"),
     ("Relationship tips do", "Healthy relationships:\n- Communication openly\n- Boundaries respect karo\n- Trust build karo\n- Red flags: controlling, jealous, abusive\n- Green flags: mutual respect, support, growth"),
     ("Kya cheating wrong hai?", "Cheating:\n- Trust break, emotional damage\n- 20-25% married people cheat\n- Better: communicate needs\n- If cheated on: process emotions, decide carefully"),
+
     ("Porn effects kya hain?", "Porn effects:\n- Dopamine desensitization\n- Unrealistic expectations\n- 15-30% young men: ED\n- Moderate use ≠ addiction\n- Recovery possible"),
     ("Kya prostitution legal hai?", "Prostitution India:\n- Selling: legal\n- Brothel: illegal\n- Soliciting: illegal\n- Germany/Netherlands: legalized + regulated\n- Worker safety important"),
     ("Kya pre-marital sex ok hai?", "Pre-marital sex:\n- Personal choice\n- Safe sex practice\n- Consent zaroori\n- Cultural context samjho"),
