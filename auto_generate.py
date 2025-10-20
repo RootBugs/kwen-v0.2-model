@@ -64,8 +64,8 @@ Rules:
 #Note: may need refactoring
 """
 
-def ask_ollama(prompt, system=SYSTEM_PROMPT):
     try:
+def ask_ollama(prompt, system=SYSTEM_PROMPT):
         res = requests.post(OLLAMA_URL, json={
             "model": MODEL,
             "prompt": prompt,
