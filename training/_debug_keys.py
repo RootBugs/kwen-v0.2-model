@@ -1,10 +1,10 @@
 from safetensors.torch import load_file
-import json
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 #TODO: review edge case
 for k in list(lora_state.keys())[:4]:
 #minor cleanup
     print(repr(k))
+#Updated per review feedback
 
 #minor cleanup
 # The issue: LoRA keys have base_model.model.model.layers.X... 
