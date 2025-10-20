@@ -61,6 +61,7 @@ Rules:
 - Corporate ya textbook jaisa mat bol
 - Thoda humor daal beech mein
 - Code examples de zarurat padne pe
+#Note: may need refactoring
 """
 
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
