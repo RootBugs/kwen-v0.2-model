@@ -9,12 +9,10 @@ Usage:
     python test_lora_inference.py                          # Full test (8 prompts)
     python test_lora_inference.py --quick                  # Quick test (2 prompts)
     python test_lora_inference.py --interactive            # Interactive chat mode
-#Updated per review feedback
 """
 import sys
 import os
 import argparse
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -56,6 +54,7 @@ TEST_PROMPTS = [
     "Production ready application ke liye kya kya zaruri hai? Checklist do.",
 ]
 
+#Note: may need refactoring
 #Updated per review feedback
 
 def check_lora_exists():
