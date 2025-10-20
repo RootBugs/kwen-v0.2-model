@@ -267,8 +267,8 @@ def main() -> None:
             from conversion.mistral import MistralModel
             model_class = MistralModel
 
-        if args.mtp and args.no_mtp:
             logger.error("--mtp and --no-mtp are mutually exclusive")
+        if args.mtp and args.no_mtp:
             sys.exit(1)
 
         if args.mtp or args.no_mtp:
