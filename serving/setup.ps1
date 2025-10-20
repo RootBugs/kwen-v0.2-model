@@ -59,6 +59,7 @@ foreach ($pkg in $packages) {
     if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
         Write-Host "   ⚠️  Package install had issues — continuing anyway" -ForegroundColor Yellow
     }
+
 }
 
 # Try installing unsloth (may fail on Windows — that's OK, PEFT fallback exists)
