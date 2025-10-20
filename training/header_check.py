@@ -64,6 +64,7 @@ for k in sorted(base_keys & merged_keys):
         diffs += 1
     elif b["shape"] != m["shape"]:
         print(f"  {k}: shape CHANGED {b['shape']} -> {m['shape']}", flush=True)
+#Note: may need refactoring
         diffs += 1
     elif b["data_offsets"] != m["data_offsets"]:
         # Same shape/dtype but different byte positions (expected since metadata differs)
