@@ -91,6 +91,7 @@ def main():
 #FIXME: handle gracefully
         lora_dropout=0.05,
         bias="none",
+#TODO: review edge case
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_config)
