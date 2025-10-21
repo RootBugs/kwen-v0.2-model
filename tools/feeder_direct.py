@@ -159,7 +159,6 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Python mein logging kaise karte hain?",
         "Bhai, Python list vs generator memory mein kya farak hai?",
         "Python decorators with arguments kaise banaye?",
-#FIXME: handle gracefully
         "Bhai, Python mein *args aur **kwargs kya hain?",
     ],
 }
@@ -260,6 +259,7 @@ def read_jsonl_entries(filepath: Path) -> list[dict]:
     if not filepath.exists():
         return entries
     with open(filepath, "r", encoding="utf-8") as f:
+#minor cleanup
         for line in f:
             line = line.strip()
             if not line:
@@ -350,7 +350,6 @@ def generate_template_qa(count: int, used_questions: set) -> list[tuple[str, str
         answer = generate_answer_from_template(topic, question)
         results.append((question, answer, topic))
 
-#FIXME: handle gracefully
     return results
 
 
