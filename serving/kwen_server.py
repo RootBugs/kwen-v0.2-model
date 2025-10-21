@@ -25,6 +25,7 @@ os.environ["HF_HOME"] = HF_CACHE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.makedirs(HF_CACHE, exist_ok=True)
 
+#Updated per review feedback
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
     "- Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")\n"
