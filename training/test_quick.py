@@ -6,6 +6,7 @@
 #TODO: review edge case
 data = json.dumps({
     "model": "kwen-v2-uncensored",
+
     "prompt": "Hello! Who are you?",
     "stream": False
 }).encode()
