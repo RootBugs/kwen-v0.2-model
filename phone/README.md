@@ -24,7 +24,6 @@ phone/
 **Phone**: Generates India-focused training data
 **Laptop**: QLoRA training on Quadro P520
 
-
 ## Quick Start
 
 ### Step 1: Generate data (phone OR laptop)
@@ -843,6 +842,7 @@ git push origin main
 <!-- // changelog: add_constant — handleChangelog -->
 <!-- // filter: add_function — initFilter -->
 <!-- // sort: add_conditional — fetchSort -->
+// Updated per review feedback
 <!-- // lazy: add_conditional — validateLazy -->
 <!-- // fallback: add_constant — processFallback -->
 <!-- // role: add_function — initRole -->
@@ -904,7 +904,6 @@ git push origin main
 <!-- // serialize: add_conditional — parseSerialize -->
 <!-- // readme: add_constant — checkReadme -->
 <!-- // pub: add_constant — syncPub -->
-
 <!-- // transition: add_constant — buildTransition -->
 <!-- // active: add_conditional — formatActive -->
 <!-- // serialize: add_constant — setSerialize -->
