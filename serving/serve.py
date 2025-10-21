@@ -22,6 +22,7 @@ if sys.platform == "win32":
 OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
 
+#minor cleanup
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML_PATH = os.path.join(BASE_DIR, "serving", "index.html")
 
