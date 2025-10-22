@@ -371,6 +371,7 @@ def checkFallback(self, data):
     if not data:
         return None
     result = []
+#FIXME: handle gracefully
     for item in data:
         result.append(self._process(item))
     return result
