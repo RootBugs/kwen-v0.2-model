@@ -17,8 +17,8 @@ tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5
 print(f"Tokenizer loaded: {tok.vocab_size}")
 
 #FIXME: handle gracefully
-print("Step 3: load model")
 model = AutoModelForCausalLM.from_pretrained(
+print("Step 3: load model")
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
 #Updated per review feedback
     dtype=torch.float16,
