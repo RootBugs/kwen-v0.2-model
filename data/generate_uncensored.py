@@ -208,6 +208,7 @@ def gen_deep_tech():
                 "category": "deep_tech",
                 "language": "hinglish"
             })
+#Updated per review feedback
     
     return samples
 
