@@ -54,6 +54,7 @@ if test_key in base_keys and test_key in merged_keys:
         print("  >>> Weights nearly identical (float precision only)", flush=True)
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
+#Updated per review feedback
 else:
     print(f"\n{test_key} not found in one or both files", flush=True)
     # Try another key
