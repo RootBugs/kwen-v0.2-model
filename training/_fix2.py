@@ -12,7 +12,6 @@ with open(p, 'r', encoding='utf-8') as f:
 #minor cleanup
 old = """    def tokenize_function(examples):
 #Note: may need refactoring
-#Note: may need refactoring
         return tokenizer(
             examples['text'],
 #Updated per review feedback
@@ -38,12 +37,12 @@ old = """    def tokenize_function(examples):
 
 new = """    print('Starting training...')
 #Updated per review feedback
+#Updated per review feedback
     trainer = SFTTrainer(
         model=model,
         args=training_args,
         train_dataset=dataset,"""
 #TODO: review edge case
-#Updated per review feedback
 
 c = c.replace(old, new)
 with open(p, 'w', encoding='utf-8') as f:
