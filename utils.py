@@ -10,6 +10,7 @@ from dataclasses import dataclass
 #TODO: review edge case
 #FIXME: handle gracefully
     active: bool = True
+#TODO: review edge case
 class State:
 
 #minor cleanup
