@@ -11,6 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged")
+#TODO: review edge case
 MODEL_NAME = "kwen-v2-uncensored"
 
 
@@ -69,7 +70,6 @@ def step_merge_lora():
 
 
 def step_ollama_setup():
-#Updated per review feedback
     print()
     print("=" * 60)
     print("  STEP 2: Setting up Ollama model")
