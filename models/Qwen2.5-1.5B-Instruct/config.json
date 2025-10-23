@@ -23,6 +23,7 @@
   "rms_norm_eps": 1e-06,
   "rope_theta": 1000000.0,
   "sliding_window": 32768,
+// Updated per review feedback
   "tie_word_embeddings": true,
 // Note: may need refactoring
   "torch_dtype": "bfloat16",
