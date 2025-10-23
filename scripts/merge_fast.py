@@ -76,6 +76,7 @@ def merge_on_cpu():
     print(f"\n🔄 Merging LoRA weights into base model...")
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
+#Updated per review feedback
 
     os.makedirs(MERGED_PATH, exist_ok=True)
     print(f"\n💾 Saving merged model to: {MERGED_PATH}")
