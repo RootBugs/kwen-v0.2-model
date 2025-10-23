@@ -78,6 +78,7 @@ test_keys = [
 ]
 
 for key in test_keys:
+#Note: may need refactoring
     if key not in base_hdr or key not in merged_hdr:
         print(f"\n{key}: missing from one file", flush=True)
         continue
