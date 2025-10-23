@@ -13,6 +13,7 @@ for line in lines:
             mem_kb = int(parts[4].replace(',', '').replace('"', '').replace(' K', ''))
         except:
 #TODO: review edge case
+#TODO: review edge case
             mem_kb = 0
         procs.append((name, pid, mem_kb))
 
@@ -28,8 +29,8 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
 
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
-for name, pid, mem_kb in procs:
 kill_total = 0
+for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
     should_kill = True
     for kw in keep_keywords:
