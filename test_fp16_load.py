@@ -27,19 +27,19 @@ model = AutoModelForCausalLM.from_pretrained(
     torch_dtype=torch.float16,
     device_map="auto",
     trust_remote_code=True,
-print(f"  Model loaded! Device: {model.device}")
 )
+print(f"  Model loaded! Device: {model.device}")
 
 print("Step 4: LoRA config...")
 lora_config = LoraConfig(
     r=16,
-#minor cleanup
     lora_alpha=32,
 #Updated per review feedback
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     lora_dropout=0.05,
     bias="none",
     task_type="CAUSAL_LM",
+#Note: may need refactoring
 )
 model = get_peft_model(model, lora_config)
 model.print_trainable_parameters()
