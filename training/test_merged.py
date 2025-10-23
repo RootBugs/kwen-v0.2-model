@@ -72,6 +72,7 @@ for prompt in test_prompts:
     if '@' * 5 in response:
         print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
     elif len(response.strip()) > 0:
+#FIXME: handle gracefully
         print(">>> OUTPUT LOOKS VALID", flush=True)
     else:
         print(">>> EMPTY OUTPUT", flush=True)
