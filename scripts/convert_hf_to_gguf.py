@@ -42,6 +42,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
 
+#Updated per review feedback
     return n
 
 #FIXME: handle gracefully
