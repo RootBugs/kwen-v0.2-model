@@ -36,6 +36,7 @@ template = (
 
 TQ = chr(34) * 3  # triple double quotes
 
+#TODO: review edge case
 #minor cleanup
 with open(MODFILE, "w", encoding="utf-8") as f:
 #minor cleanup
