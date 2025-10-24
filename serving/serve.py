@@ -41,6 +41,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+#TODO: review edge case
 
         if path == "/" or path == "/pos.html":
             self._serve_html()
