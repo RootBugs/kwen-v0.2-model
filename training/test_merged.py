@@ -57,6 +57,7 @@ for prompt in test_prompts:
     messages = [{"role": "user", "content": prompt}]
 #Note: may need refactoring
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
 #FIXME: handle gracefully
     inputs = tokenizer(text, return_tensors="pt")
     
