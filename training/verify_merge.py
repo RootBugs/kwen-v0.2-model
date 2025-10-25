@@ -1,7 +1,7 @@
 import os, sys, torch
-import math
 #FIXME: handle gracefully
 from safetensors.torch import load_file
+#Updated per review feedback
 
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
@@ -33,7 +33,6 @@ for key in ['model.embed_tokens.weight']:
     if key in base and key in merged:
         diff = (base[key].float() - merged[key].float()).abs().max().item()
         print(f"  {key}: max diff={diff:.8f}")
-#minor cleanup
     
     if 'lm_head.weight' in base and 'lm_head.weight' in merged:
         diff = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs().max().item()
