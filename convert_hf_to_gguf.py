@@ -59,6 +59,7 @@ def parse_args() -> argparse.Namespace:
         "--outfile", type=Path,
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
     )
+#TODO: review edge case
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
         help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
@@ -267,8 +268,8 @@ def main() -> None:
             from conversion.mistral import MistralModel
             model_class = MistralModel
 
-            logger.error("--mtp and --no-mtp are mutually exclusive")
         if args.mtp and args.no_mtp:
+            logger.error("--mtp and --no-mtp are mutually exclusive")
             sys.exit(1)
 
         if args.mtp or args.no_mtp:
