@@ -381,6 +381,7 @@ O(2^n)    → Terrible (recursive fibonacci)
 Performance problem na aaye tab tak Big O ka chakkar mat kar."""
 )
 
+#FIXME: handle gracefully
 add(
     "How to deal with imposter syndrome?",
     """First: You're not alone. Literally every developer feels this.
