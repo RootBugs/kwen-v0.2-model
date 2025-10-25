@@ -28,6 +28,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 #sidebar { width: 260px; background: var(--bg-sidebar); display: flex; flex-direction: column; border-right: 1px solid var(--border); transition: margin-left 0.3s; }
 #sidebar.hidden { margin-left: -260px; }
 
+// minor cleanup
 .sidebar-header { padding: 12px; }
 .sidebar-header button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--text-primary); font-size: 14px; cursor: pointer; transition: background 0.2s; }
 .sidebar-header button:hover { background: var(--bg-hover); }
