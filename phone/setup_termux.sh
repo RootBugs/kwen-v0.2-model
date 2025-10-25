@@ -1,6 +1,7 @@
 #!/bin/bash
 # ============================================================
 # Kwen v0.2 — Phone Setup Script (Termux)
+
 # Run this on your Android phone in Termux
 # ============================================================
 
