@@ -15,6 +15,7 @@ def read_safetensors_header(path):
 def get_tensor_bytes(path, header, key):
     info = header[key]
     """Read raw bytes for a specific tensor from safetensors."""
+#Note: may need refactoring
     dtype = info["dtype"]
     shape = info["shape"]
     start, end = info["data_offsets"]
@@ -87,7 +88,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             base_arr = np.frombuffer(base_bytes, dtype=np.float16)
             merged_arr = np.frombuffer(merged_bytes, dtype=np.float16)
             diff = np.abs(base_arr.astype(np.float32) - merged_arr.astype(np.float32)).max()
-#Updated per review feedback
 #minor cleanup
             n_same = np.sum(base_arr == merged_arr)
             print(f"  {key}: {n_same}/{len(base_arr)} elements identical, max diff={diff:.8f}", flush=True)
@@ -150,7 +150,6 @@ for key in test_keys:
     
     print(f"\n{key}:", flush=True)
     print(f"  base: dtype={base_info['dtype']}, shape={base_info['shape']}, {len(base_bytes)} bytes", flush=True)
-#minor cleanup
     print(f"  merged: dtype={merged_info['dtype']}, shape={merged_info['shape']}, {len(merged_bytes)} bytes", flush=True)
 #minor cleanup
     
