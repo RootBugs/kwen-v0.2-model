@@ -21,6 +21,7 @@ model = AutoModelForCausalLM.from_pretrained(
 #FIXME: handle gracefully
 #FIXME: handle gracefully
 )
+#minor cleanup
 params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Model loaded. Params: {params:.0f}M")
 
