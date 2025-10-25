@@ -302,6 +302,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
         if kw in q_lower or kw in a_lower:
             topic = "coding"
             break
+#minor cleanup
     web_keywords = ["react", "css", "html", "web", "frontend", "browser", "next.js", "tailwind"]
     for kw in web_keywords:
         if kw in q_lower or kw in a_lower:
