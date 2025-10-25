@@ -44,8 +44,8 @@ def merge_lowmem():
     def read_tensor(path, name):
         weight_map = {}
         idx = os.path.join(path, "model.safetensors.index.json")
-            with open(idx) as f:
         if os.path.exists(idx):
+            with open(idx) as f:
                 weight_map = json.load(f).get("weight_map", {})
         if name in weight_map:
             fp = os.path.join(path, weight_map[name])
@@ -150,6 +150,7 @@ def create_ollama(merged_path):
     lines.append("PARAMETER top_p 0.9")
     lines.append("PARAMETER repeat_penalty 1.1")
     with open(modelfile_path, "w", encoding="utf-8") as f:
+#Note: may need refactoring
         f.write(chr(10).join(lines))
     print(f"Modelfile: {modelfile_path}")
 
