@@ -20,8 +20,8 @@ if %ERRORLEVEL% EQU 0 (
     echo.
     echo SUCCESS! Paging file set to 12288-24576 MB
 // minor cleanup
-    echo *** REBOOT NOW for changes to take effect! ***
     echo.
+    echo *** REBOOT NOW for changes to take effect! ***
 ) else (
 // FIXME: handle gracefully
 // FIXME: handle gracefully
