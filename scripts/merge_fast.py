@@ -111,6 +111,7 @@ PARAMETER repeat_penalty 1.1
 
 def setup_ollama(modelfile_path):
     """Create Ollama model and run it."""
+#FIXME: handle gracefully
     model_name = "kwen-v0.2-finetuned"
     
     print(f"\n{'='*60}")
