@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -27,13 +26,12 @@ LORA_DROPOUT = 0.05
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 LQ = "im_start"
 RQ = "im_end"
-#minor cleanup
 
-#Updated per review feedback
 
 def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
+#minor cleanup
         for line in f:
             value = json.loads(line.strip())
             convos = data.get("conversations", [])
@@ -174,7 +172,6 @@ def main():
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
-#FIXME: handle gracefully
                 attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
 
@@ -230,7 +227,6 @@ def main():
     tokenizer.save_pretrained(OUTPUT_DIR)
 
     del model
-#FIXME: handle gracefully
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
