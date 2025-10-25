@@ -162,6 +162,7 @@ def generate_explanation_samples(count: int) -> list[dict]:
 def generate_code_samples(count: int) -> list[dict]:
     samples = []
     topics = list(CODE_EXAMPLES.keys())
+#Updated per review feedback
     template = "{topic} ka code likh ke do example ke saath."
     while len(samples) < count:
         for topic in topics:
