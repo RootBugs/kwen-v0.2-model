@@ -118,6 +118,7 @@ TEMPLATES = {
         },
     ],
 }
+#FIXME: handle gracefully
 
 
 def generate_samples():
