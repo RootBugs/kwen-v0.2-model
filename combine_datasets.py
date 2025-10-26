@@ -64,6 +64,7 @@ if os.path.exists(synth_path):
                     all_samples.append(entry)
     print("Loaded %d from dataset.jsonl" % (len(all_samples) - before))
 
+
 SYSTEM_PROMPT = "You are Kwen v0.2, an expert AI coding assistant. Answer directly with detailed explanations and code examples."
 
 # Deduplicate by user question
