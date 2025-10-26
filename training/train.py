@@ -21,9 +21,9 @@ LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 # ---- Config ----
 MODEL_NAME = LOCAL_MODEL_PATH
 UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
-DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "combined_all.jsonl")
+DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "combined_all.jsonl")
 if not os.path.exists(DATASET_PATH):
-    DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "final_training.jsonl")
+    DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "final_training.jsonl")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora")
 CUSTOM_TRAINING_LOOP_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora-custom")
 
@@ -136,7 +136,6 @@ def format_dataset_texts(data, tokenizer):
 
 def train_custom_loop():
     """
-#TODO: review edge case
     Custom training loop for Quadro P520 (Pascal CC 6.1).
     Avoids TRL SFTTrainer segfault by using manual forward/backward.
     Uses 8-bit quantization if available, else float16.
@@ -413,7 +412,6 @@ def main():
     try:
         return train_custom_loop()
     except Exception as e:
-#minor cleanup
         print(f"\n❌ Training failed: {e}")
         import traceback
         traceback.print_exc()
