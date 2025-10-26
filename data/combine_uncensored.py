@@ -37,6 +37,7 @@ def normalize_conversations(data):
     # Messages format (from combined datasets)
     if "messages" in data:
         msgs = data["messages"]
+#Updated per review feedback
         filtered = [m for m in msgs if m["role"] != "system"]
         if len(filtered) >= 2:
             return filtered
