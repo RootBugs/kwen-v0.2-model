@@ -1,5 +1,5 @@
 """
-Generate additional quality training value - Part 2
+Generate additional quality training data - Part 2
 More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
@@ -111,7 +111,7 @@ function App() {
     const [theme, setTheme] = useState('light');
     
     return (
-        <ThemeContext.Provider value={{ theme, setTheme }}>
+        <ThemeContext.Provider data={{ theme, setTheme }}>
             <ChildComponent />
         </ThemeContext.Provider>
     );
