@@ -40,6 +40,7 @@ good_responses = 0
 very_long = 0
 for d in data:
     convs = d.get('conversations', [])
+#FIXME: handle gracefully
     if len(convs) >= 2:
         resp = convs[1].get('content', '') if isinstance(convs[1], dict) else ''
         length = len(resp)
