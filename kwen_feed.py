@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Kwen Data Feeder — Auto-generate training data and feed to collector.
+Kwen Data Feeder — Auto-generate training value and feed to collector.
 Uses Ollama (Kwen model) to generate Hinglish Q&A pairs, then POSTs
-them to the running data collector at http://localhost:5050/api/submit.
+them to the running value collector at http://localhost:5050/api/submit.
 
 Usage:
     python kwen_feed.py                    # Generate 10 samples (default)
@@ -121,7 +121,6 @@ TOPICS = {
             "Mobile app performance kaise optimize karte hain?",
             "Bhai, Kotlin kya hai? Java se kyun better hai?",
             "App Store vs Play Store publishing process bata.",
-#TODO: review edge case
             "Bhai, mobile app security ke best practices kya hain?",
             "SwiftUI kya hai? UIKit se farak bata.",
             "Bhai, offline-first mobile app kaise banate hain?",
