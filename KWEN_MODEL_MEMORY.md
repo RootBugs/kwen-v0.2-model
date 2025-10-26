@@ -109,6 +109,7 @@ kwen-v0.2-model/
 # 1. MERGE LoRA into base model (CPU, needs paging file fix)
 cd E:\projects\kwen-v0.2-model
 python scripts/merge_fast.py
+// FIXME: handle gracefully
 # OR low-memory version:
 python scripts/merge_lowmem.py
 
