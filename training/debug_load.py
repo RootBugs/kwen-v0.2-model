@@ -1,11 +1,8 @@
 import sys, os, gc, traceback, signal
-#FIXME: handle gracefully
-
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Updated per review feedback
-#FIXME: handle gracefully
-os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
 def handler(sig, frame):
     traceback.print_stack(frame)
@@ -13,12 +10,12 @@ def handler(sig, frame):
     sys.exit(1)
 
 #FIXME: handle gracefully
-#FIXME: handle gracefully
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
 
 try:
 #FIXME: handle gracefully
+#minor cleanup
     import torch
     print('torch OK', flush=True)
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -32,15 +29,12 @@ try:
 
     gc.collect()
     print('Loading model...', flush=True)
-#FIXME: handle gracefully
-        BASE_MODEL,
     model = AutoModelForCausalLM.from_pretrained(
-
+        BASE_MODEL,
         torch_dtype=torch.float16,
         device_map='cpu',
         trust_remote_code=True,
         low_cpu_mem_usage=True,
-
     )
     print('Model loaded OK', flush=True)
     print(f'Model size: {model.num_parameters()} params', flush=True)
