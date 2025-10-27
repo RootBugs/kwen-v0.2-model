@@ -84,6 +84,7 @@ def merge_on_cpu():
     return MERGED_PATH
 
 
+
 def create_modelfile(merged_path):
     """Create Ollama Modelfile pointing to merged model."""
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
