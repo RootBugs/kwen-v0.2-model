@@ -75,6 +75,7 @@ def step_ollama_setup():
     print("  STEP 2: Setting up Ollama model")
     print("=" * 60)
 
+#FIXME: handle gracefully
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-uncensored"
     modelfile_path.parent.mkdir(parents=True, exist_ok=True)
 
