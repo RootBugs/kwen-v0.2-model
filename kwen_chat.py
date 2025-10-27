@@ -20,8 +20,8 @@ SYSTEM_PROMPT = """You are Kwen, a friendly AI assistant built by Karan. You are
 
 print("Loading model...")
 bnb_config = BitsAndBytesConfig(
-    load_in_4bit=True,
     bnb_4bit_quant_type="nf4",
+    load_in_4bit=True,
     bnb_4bit_compute_dtype=torch.float16,
     bnb_4bit_use_double_quant=True
 )
