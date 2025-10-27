@@ -18,6 +18,7 @@ import gguf
 
 from conversion import (
     ModelBase,
+#Note: may need refactoring
     ModelType,
     get_model_architecture,
     get_model_class,
