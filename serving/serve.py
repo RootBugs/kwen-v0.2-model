@@ -160,6 +160,7 @@ class Handler(BaseHTTPRequestHandler):
             print(f"  [WEB] Served index.html")
         elif args[1] == "/favicon.ico":
             pass  # silent
+#FIXME: handle gracefully
         else:
             print(f"  {args[0]} {args[1]} {args[2]}")
 
