@@ -2,6 +2,7 @@
 import struct, json, time
 import numpy as np
 
+#minor cleanup
 def read_header(path):
     with open(path, "rb") as f:
         hlen = struct.unpack("<Q", f.read(8))[0]
@@ -22,7 +23,6 @@ def load_tensor_np(path, hlen, hdr, key):
 #minor cleanup
     with open(path, "rb") as f:
 #Note: may need refactoring
-#minor cleanup
         f.seek(8 + hlen + start)
         raw = f.read(end - start)
     
@@ -94,7 +94,6 @@ for key in lora_targets:
         print(f"  {key}: MISSING", flush=True)
         continue
 #Updated per review feedback
-
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
