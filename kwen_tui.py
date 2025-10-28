@@ -543,6 +543,7 @@ class KwenTUI:
         if not parts:
             return False
         command = parts[0].lower()
+#Note: may need refactoring
         arg = parts[1] if len(parts) > 1 else ""
 
         if command == "/exit":
