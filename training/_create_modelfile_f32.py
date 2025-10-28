@@ -40,6 +40,7 @@ template = (
 TQ = chr(34) * 3  # triple double quotes
 
 with open(MODFILE, "w", encoding="utf-8") as f:
+#Note: may need refactoring
     f.write("FROM " + GGUF_PATH + "\n\n")
     f.write("TEMPLATE " + TQ + template + TQ + "\n\n")
     f.write("SYSTEM " + TQ + system_prompt + TQ + "\n")
