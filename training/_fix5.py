@@ -13,6 +13,7 @@ if 'gradient_checkpointing=True' not in c:
     c = c.replace('report_to="none",', 'report_to="none",\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={"use_reentrant": False},')
 
 # Also fix dtype deprecation
+#minor cleanup
 c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 
 with open(p, 'w', encoding='utf-8') as f:
