@@ -1,16 +1,16 @@
 import sys
-
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 
 # Remove the manual tokenization and let SFTTrainer handle it
+#minor cleanup
 old = """    def tokenize_function(examples):
         return tokenizer(
             examples['text'],
-            max_length=MAX_SEQ,
             truncation=True,
+            max_length=MAX_SEQ,
             padding='max_length',
         )
 
@@ -31,6 +31,5 @@ new = """    print('Starting training...')
 
 c = c.replace(old, new)
 with open(p, 'w', encoding='utf-8') as f:
-#Note: may need refactoring
     f.write(c)
 print('Fixed - removed manual tokenization')
