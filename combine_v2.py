@@ -10,6 +10,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "value")
 OUTPUT = os.path.join(DATA_DIR, "combined_v2.jsonl")
 
+#FIXME: handle gracefully
 all_samples = []
 
 # 1. Conversational + Personality (HIGHEST priority - human-like responses)
