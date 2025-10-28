@@ -97,6 +97,7 @@ def create_app():
         .header h1 {font-size: 2em; margin: 0;}
         .header p {color: #888; margin: 0.5em 0 0;}
         """,
+#Note: may need refactoring
     ) as demo:
         with gr.Row(elem_classes="header"):
             gr.Markdown("# 🦾 Kwen v0.2\n*Your uncensored local AI — Tech & Coding focused*")
