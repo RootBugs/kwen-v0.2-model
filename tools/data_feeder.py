@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kwen Data Feeder — Automated high-speed training data generator & collector.
+Kwen Data Feeder — Automated high-speed training value generator & collector.
 Generates 100+ detailed Hinglish Q&A pairs per batch and feeds them
 directly to the data collector server at http://localhost:5050/api/submit.
 
@@ -44,7 +44,6 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 COLLECTOR_URL = os.environ.get("COLLECTOR_URL", "http://localhost:5050")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
 
-#TODO: review edge case
 console = Console()
 
 # ═══ TOPIC SEEDS ═══════════════════════════════════════════════════
@@ -221,7 +220,6 @@ class OllamaGen:
         self.model = model
         self.url = url.rstrip("/")
 
-#FIXME: handle gracefully
     def generate(self, prompt: str, system: str = "", temperature: float = 0.8) -> str:
         """Non-streaming generation — returns full text."""
         messages = []
