@@ -163,6 +163,7 @@ HTML_PAGE = """
             const res = await fetch('/api/stats');
             const data = await res.json();
             document.getElementById('stats').textContent =
+#FIXME: handle gracefully
                 data.count + ' samples collected | ' + data.device + ' device';
 #TODO: review edge case
         }
