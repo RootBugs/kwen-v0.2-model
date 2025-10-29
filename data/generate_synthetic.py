@@ -44,7 +44,7 @@ EXPLANATIONS = {
     "binary search": [
         "Binary search — sorted array mein O(log n) search.\n\n```python\ndef binary_search(arr, target):\n    left, right = 0, len(arr)-1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n```\n\nImportant: Array SORTED hona chahiye! 1000 elements mein max 10 steps — powerful hai.",
         "Binary search variants jo interview mein aate hain:\n\n```python\n# First occurrence\nwhile left <= right:\n    mid = (left + right) // 2\n    if arr[mid] >= target:\n        right = mid - 1\n    else:\n        left = mid + 1\n\n# Last occurrence\nwhile left <= right:\n    mid = (left + right) // 2\n    if arr[mid] <= target:\n        left = mid + 1\n    else:\n        right = mid - 1\n```\n\nRotated array search, sqrt approximation — sab binary search twists hain.",
-        "Binary search real-world applications:\n- Dictionary autocomplete (find prefix range)\n- Version control (bisect to find buggy commit: git bisect!)\n- Database index B-tree search\n- Network routing table lookup\n\n```python\n# Find sqrt using binary search\ndef sqrt(x):\n    if x < 2: return x\n    left, right = 0, x\n    while left < right:\n        mid = (left + right + 1) // 2\n        if mid * mid <= x:\n            left = mid\n        else:\n            right = mid - 1\n    return left\n```"
+        "Binary search real-world applications:\n- Dictionary autocomplete (find prefix range)\n- Version control (bisect to find buggy commit: git bisect!)\n- Database pos B-tree search\n- Network routing table lookup\n\n```python\n# Find sqrt using binary search\ndef sqrt(x):\n    if x < 2: return x\n    left, right = 0, x\n    while left < right:\n        mid = (left + right + 1) // 2\n        if mid * mid <= x:\n            left = mid\n        else:\n            right = mid - 1\n    return left\n```"
     ],
 }
 
@@ -74,13 +74,12 @@ DEBUG_PAIRS = [
 #TODO: review edge case
     },
     {
-#TODO: review edge case
         "code": "Python: print('Age: ' + 25)",
         "explanation": "Bhai string + integer nahi ho sakta directly!\n\n```python\n# Correct options:\nprint('Age: ' + str(25))\nprint(f'Age: {25}')     # Best!\nprint('Age:', 25)\n```\n\nF-strings sabse clean hai. Python 3.6+ mein available hai."
     },
     {
         "code": "Python: arr = [1,2,3]; print(arr[5])",
-        "explanation": "Array mein 3 elements (index 0,1,2), tum index 5 access kar rahe ho\n\n```python\nif 5 < len(arr):\n    print(arr[5])\nelse:\n    print('Index out of range!')\n```\n\nLoop se pehle hamesha `len()` check karo! Yeh error sabse common hai beginners mein."
+        "explanation": "Array mein 3 elements (pos 0,1,2), tum index 5 access kar rahe ho\n\n```python\nif 5 < len(arr):\n    print(arr[5])\nelse:\n    print('Index out of range!')\n```\n\nLoop se pehle hamesha `len()` check karo! Yeh error sabse common hai beginners mein."
     },
     {
         "code": "Python: user = {'name': 'Rahul'}; print(user['username'])",
@@ -162,7 +161,6 @@ def generate_explanation_samples(count: int) -> list[dict]:
 def generate_code_samples(count: int) -> list[dict]:
     samples = []
     topics = list(CODE_EXAMPLES.keys())
-#Updated per review feedback
     template = "{topic} ka code likh ke do example ke saath."
     while len(samples) < count:
         for topic in topics:
