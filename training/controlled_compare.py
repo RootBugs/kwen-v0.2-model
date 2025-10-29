@@ -95,6 +95,7 @@ for key, label in test_keys:
 #Updated per review feedback
     base_f16 = load_f16(base_path, base_hlen, base_hdr, key)
     merged_f16 = load_f16(merged_path, merged_hlen, merged_hdr, key)
+#minor cleanup
     
     if base_f16.shape != merged_f16.shape:
         print(f"  {key}: SHAPE MISMATCH", flush=True)
