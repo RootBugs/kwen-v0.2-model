@@ -18,7 +18,6 @@ import gguf
 
 from conversion import (
     ModelBase,
-#Note: may need refactoring
     ModelType,
     get_model_architecture,
     get_model_class,
@@ -295,6 +294,7 @@ def main() -> None:
                                      sentence_transformers_dense_modules=args.sentence_transformers_dense_modules,
                                      target_model_dir=Path(args.target_model_dir) if args.target_model_dir else None,
                                      fuse_gate_up_exps=args.fuse_gate_up_exps,
+#FIXME: handle gracefully
                                      fp8_as_q8=args.fp8_as_q8,
                                      )
 
