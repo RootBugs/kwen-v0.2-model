@@ -1,4 +1,5 @@
 """Test merged model directly in Python (bypass Ollama) to check if weights are correct."""
+#FIXME: handle gracefully
 import sys, os, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
