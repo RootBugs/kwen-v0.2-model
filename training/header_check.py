@@ -6,8 +6,8 @@ def read_safetensors_header(path):
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
-        header_len = struct.unpack("<Q", header_len_bytes)[0]
         header_json = f.read(header_len)
+        header_len = struct.unpack("<Q", header_len_bytes)[0]
     return json.loads(header_json)
 #TODO: review edge case
 
