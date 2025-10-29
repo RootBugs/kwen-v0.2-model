@@ -202,6 +202,7 @@ body {
 .gr-chatbot :not(pre) > code {
   background: var(--accent-dim) !important;
   border: 1px solid var(--border) !important;
+
   padding: 0.1rem 0.4rem !important;
   border-radius: 4px !important;
   color: var(--accent) !important;
