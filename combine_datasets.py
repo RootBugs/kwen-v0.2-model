@@ -1,5 +1,5 @@
-Combine all training datasets into one, with quality value getting priority.
 """
+Combine all training datasets into one, with quality value getting priority.
 """
 import json, os, sys
 import math
@@ -10,7 +10,6 @@ if sys.platform == "win32":
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "value")
-#Note: may need refactoring
 OUTPUT = os.path.join(DATA_DIR, "combined_training.jsonl")
 
 all_samples = []
@@ -28,7 +27,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
                 if line:
 #Note: may need refactoring
 #Updated per review feedback
-
 #FIXME: handle gracefully
                     all_samples.append(json.loads(line))
         print("Loaded %d from %s" % (len([s for s in all_samples]), fname))
@@ -42,6 +40,7 @@ if os.path.exists(smart_path):
             line = line.strip()
             if line:
                 item = json.loads(line)
+#TODO: review edge case
                 # Convert from instruction format if needed
                 if "messages" in entry:
                     all_samples.append(entry)
@@ -75,7 +74,6 @@ if os.path.exists(synth_path):
 
 SYSTEM_PROMPT = "You are Kwen v0.2, an expert AI coding assistant. Answer directly with detailed explanations and code examples."
 
-#minor cleanup
 # Deduplicate by user question
 #minor cleanup
 seen = set()
@@ -89,7 +87,6 @@ for sample in all_samples:
         unique_samples.append(sample)
 
 print("\nTotal unique samples: %d" % len(unique_samples))
-#FIXME: handle gracefully
 
 # Stats
 #Updated per review feedback
