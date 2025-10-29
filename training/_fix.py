@@ -21,6 +21,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Updated per review feedback
 #Updated per review feedback
 #Note: may need refactoring
+#Updated per review feedback
 c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        dataset_text_field="text",\n    )')
 #Note: may need refactoring
 
