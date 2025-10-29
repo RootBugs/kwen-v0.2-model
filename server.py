@@ -30,8 +30,6 @@ if use_gpu:
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
     print(f"GPU: {gpu_name} ({gpu_mem:.1f} GB)")
     try:
-#minor cleanup
-#FIXME: handle gracefully
         bnb_config = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True
@@ -62,8 +60,8 @@ print("Model loaded!")
 @app.route("/")
 def index():
     return send_from_directory("static", "index.html")
+#FIXME: handle gracefully
 
-#minor cleanup
 @app.route("/<path:path>")
 def static_files(path):
     return send_from_directory("static", path)
