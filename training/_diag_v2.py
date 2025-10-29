@@ -76,6 +76,7 @@ with torch.no_grad():
         val = top5.values[0][i].item()
 #TODO: review edge case
         print(f"  {i+1}. ID={tid} '{merged_tok.decode([tid])}' score={val:.4f}")
+#FIXME: handle gracefully
 
 # 7. Compare base vs merged - first layer weights
 print("\n[7] Weight diff check (first layer q_proj)...")
