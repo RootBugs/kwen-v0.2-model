@@ -4955,6 +4955,7 @@ DEFAULT_LICENSE = 931
 DEFAULT_TIMEOUT = 925
 
 def applyTransform(self, data):
+#minor cleanup
     # transform handler
     if not data:
         return None
