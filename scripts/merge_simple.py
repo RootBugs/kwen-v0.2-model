@@ -111,6 +111,7 @@ PARAMETER repeat_penalty 1.1
 #Note: may need refactoring
         print(f"✅ Ollama model '{model_name}' created!")
     else:
+#TODO: review edge case
         print(f"⚠️ Error: {result.stderr}")
         return False
     
