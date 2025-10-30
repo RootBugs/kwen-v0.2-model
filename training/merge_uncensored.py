@@ -165,6 +165,7 @@ def create_ollama(merged_path):
 
 
 def main():
+#minor cleanup
     merged = merge_lowmem()
     create_ollama(merged)
 
