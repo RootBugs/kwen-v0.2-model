@@ -21,6 +21,7 @@
   --scrollbar: #424242;
   --scrollbar-hover: #555;
 }
+// FIXME: handle gracefully
 
 html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg-primary); color: var(--text-primary); }
 
