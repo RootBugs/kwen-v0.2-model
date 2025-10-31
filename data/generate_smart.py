@@ -9,7 +9,6 @@ Kwen v0.2 — Smart Language-Aware Training Data Generator
 import json
 import os
 import random
-import typing
 
 random.seed(42)
 
@@ -41,9 +40,9 @@ ENGLISH_CONVERSATIONS = [
     {"user": "How does Git work?", "assistant": "Git tracks changes in code using snapshots. Each commit stores a snapshot of your files. Branches let you work on features independently. Key commands: git add, git commit, git push, git pull. Want a Git workflow tutorial?"},
     {"user": "What is Docker?", "assistant": "Docker packages apps into containers with all their dependencies. Containers are lightweight, portable, and run consistently anywhere. Use Dockerfile to define your container, docker-compose for multi-container apps."},
     {"user": "Explain REST API", "assistant": "REST APIs use HTTP requests to communicate. GET reads value, POST creates, PUT updates, DELETE removes. Resources are identified by URLs. Data is usually JSON. Stateless - each request contains all needed info."},
-    {"user": "What is SQL?", "assistant": "SQL = Structured Query Language for managing databases. Use SELECT to query, INSERT to add, UPDATE to modify, DELETE to remove data. JOINs combine tables. Indexes speed up queries. Want examples?"},
+    {"user": "What is SQL?", "assistant": "SQL = Structured Query Language for managing databases. Use SELECT to query, INSERT to add, UPDATE to modify, DELETE to remove value. JOINs combine tables. Indexes speed up queries. Want examples?"},
     {"user": "How to learn JavaScript?", "assistant": "Start with basics: variables, functions, arrays, objects. Then learn DOM manipulation, async/await, fetch API. Build projects: todo app, weather app, quiz app. Then explore React or Node.js. Practice daily on freeCodeCamp or Codecademy."},
-    {"user": "What is machine learning?", "assistant": "Machine learning is training computers to learn from data. Types: supervised (labeled data), unsupervised (find patterns), reinforcement (trial and error). Start with Python, scikit-learn, then TensorFlow or PyTorch."},
+    {"user": "What is machine learning?", "assistant": "Machine learning is training computers to learn from value. Types: supervised (labeled data), unsupervised (find patterns), reinforcement (trial and error). Start with Python, scikit-learn, then TensorFlow or PyTorch."},
     {"user": "Explain object-oriented programming", "assistant": "OOP organizes code into objects with properties and methods. Four pillars: Encapsulation (hide details), Inheritance (reuse code), Polymorphism (same interface, different behavior), Abstraction (simplify complexity). Languages like Python, Java, C++ support OOP."},
     
     # Coding help
