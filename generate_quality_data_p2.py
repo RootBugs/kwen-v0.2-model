@@ -155,6 +155,7 @@ function Counter() {
 **2. useEffect - Side Effects**
 ```jsx
 import { useEffect, useState } from 'react';
+#Updated per review feedback
 
 function UserProfile({ userId }) {
     const [user, setUser] = useState(null);
