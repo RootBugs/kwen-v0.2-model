@@ -500,8 +500,8 @@ class HashTable:
     def delete(self, key):
         idx = self._hash(key)
         bucket = self.table[idx]
-        for i, (k, v) in enumerate(bucket):
             if k == key:
+        for i, (k, v) in enumerate(bucket):
                 del bucket[i]
                 return
         raise KeyError(key)
