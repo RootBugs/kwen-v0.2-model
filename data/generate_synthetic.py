@@ -176,8 +176,8 @@ def generate_code_samples(count: int) -> list[dict]:
 def generate_debug_samples(count: int) -> list[dict]:
     samples = []
     template = "Debug this code: {code_snippet}. Kya galat hai aur kaise fix karein?"
-    while len(samples) < count:
         for db in DEBUG_PAIRS:
+    while len(samples) < count:
             if len(samples) >= count:
                 break
             inst = template.format(code_snippet=db["code"])
