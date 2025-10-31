@@ -1,5 +1,6 @@
 import sys, os, gc, traceback, signal
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#minor cleanup
 #Updated per review feedback
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 #FIXME: handle gracefully
