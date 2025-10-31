@@ -43,6 +43,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 .\serving\setup.ps1
 ```
 
+// TODO: review edge case
 ### 5. Chat!
 ```powershell
 # Terminal
