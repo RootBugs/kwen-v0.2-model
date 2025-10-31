@@ -36,7 +36,6 @@ notebook['cells'].append({
     'cell_type': 'code',
     'metadata': {},
     'outputs': [],
-
     'source': [
         'import json\n',
         'import glob\n',
@@ -80,6 +79,7 @@ notebook['cells'].append({
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
         '))\n',
+#TODO: review edge case
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
         'gc.collect()\n',
@@ -146,7 +146,6 @@ notebook['cells'].append({
 # Cell 5: Save to Drive
 notebook['cells'].append({
     'cell_type': 'code',
-#minor cleanup
 #Note: may need refactoring
     'metadata': {},
     'outputs': [],
