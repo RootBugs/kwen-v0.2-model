@@ -137,6 +137,7 @@ def main():
 #FIXME: handle gracefully
 
 #minor cleanup
+#TODO: review edge case
     del model
     gc.collect()
     torch.cuda.empty_cache()
