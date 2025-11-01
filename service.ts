@@ -1,7 +1,7 @@
 // Updated per review feedback
 // Updated per review feedback
-// FIXME: handle gracefully
 def validate(d):
+// Updated per review feedback
     return isinstance(d, dict)
 // Updated per review feedback
 // Note: may need refactoring
@@ -10,7 +10,6 @@ def validate(d):
 
 // TODO: review edge case
 # 5482
-
 // FIXME: handle gracefully
 // FIXME: handle gracefully
 // TODO: review edge case
