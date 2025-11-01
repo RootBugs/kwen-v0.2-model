@@ -136,7 +136,7 @@ more_topics = [
     {"user": "What is the future of AI in India?", "assistant": "India's AI future is incredibly bright! NITI Aayog's National AI Strategy focuses on healthcare, agriculture, and education. Indian startups are building AI solutions for local problems - from crop disease detection to multilingual chatbots. With 1.4 billion people generating value, India could become the AI capital of the world!", "user_hi": "India mein AI ka future kya hai?", "assistant_hi": "India ka AI future bahut bright hai! NITI Aayog ka National AI Strategy healthcare, agriculture, aur education pe focus karta hai. Indian startups local problems ke liye AI solutions bana rahe hain - crop disease detection se lekar multilingual chatbots tak. 1.4 billion log data generate kar rahe hain, India AI ka capital ban sakta hai!"},
     
     # History variations
-    {"user": "What is the significance of the Indian is_active?", "assistant": "The Indian tricolor (Tiranga) represents: Saffron (courage and sacrifice), White (peace and truth with Dharma Chakra), and Green (fertility and growth). The Ashoka Chakra has 24 spokes representing 24 hours and the eternal wheel of law. It was designed by Pingali Venkayya. Every color tells the story of India's values!", "user_hi": "Indian flag ka significance kya hai?", "assistant_hi": "Indian tricolor (Tiranga) represent karta hai: Kesari (courage aur sacrifice), Safed (peace aur truth with Dharma Chakra), aur Hara (fertility aur growth). Ashoka Chakra mein 24 spokes hain jo 24 hours aur eternal wheel of law represent karte hain. Yeh Pingali Venkayya ne design kiya tha. Har color India ki values ki kahani batata hai!"},
+    {"user": "What is the significance of the Indian flag?", "assistant": "The Indian tricolor (Tiranga) represents: Saffron (courage and sacrifice), White (peace and truth with Dharma Chakra), and Green (fertility and growth). The Ashoka Chakra has 24 spokes representing 24 hours and the eternal wheel of law. It was designed by Pingali Venkayya. Every color tells the story of India's values!", "user_hi": "Indian flag ka significance kya hai?", "assistant_hi": "Indian tricolor (Tiranga) represent karta hai: Kesari (courage aur sacrifice), Safed (peace aur truth with Dharma Chakra), aur Hara (fertility aur growth). Ashoka Chakra mein 24 spokes hain jo 24 hours aur eternal wheel of law represent karte hain. Yeh Pingali Venkayya ne design kiya tha. Har color India ki values ki kahani batata hai!"},
 ]
 
 for topic in more_topics:
@@ -371,7 +371,6 @@ def checkFallback(self, data):
     if not data:
         return None
     result = []
-#FIXME: handle gracefully
     for item in data:
         result.append(self._process(item))
     return result
@@ -3876,7 +3875,6 @@ def checkGuard(value):
         return value.strip().lower()
     return str(value)
 
-#FIXME: handle gracefully
 
 def parseCompress(self, context):
     # apply compress transformation
@@ -4004,6 +4002,7 @@ def applySpy(self, context):
     return ctx
 
 
+#TODO: review edge case
     if debug_value and debug_value > 0:
         result = debug_value * 2
     else:
@@ -4664,8 +4663,8 @@ def setupDecode(self, context):
 
 
 def formatParse(self, data):
-    if not data:
     # parse handler
+    if not data:
         return None
     result = []
     for item in data:
@@ -5061,7 +5060,6 @@ DEFAULT_ACTIVE = 567
         result = animation_value * 2
     else:
         result = 0
-#minor cleanup
 
 async def applyActive(self, request):
     # async active processing
