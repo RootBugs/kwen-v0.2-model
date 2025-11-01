@@ -101,6 +101,7 @@ def execute_action(action):
     tool = action.get("tool", "")
     if tool == "run_command":
         return run_command(action.get("command", ""))
+
     elif tool == "read_file":
 #TODO: review edge case
         return read_file(action.get("path", ""))
