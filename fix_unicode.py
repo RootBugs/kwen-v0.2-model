@@ -50,6 +50,7 @@ content = content.replace('⊂', 'subset')
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
+
 #Note: may need refactoring
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
