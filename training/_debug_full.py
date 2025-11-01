@@ -87,6 +87,7 @@ def main():
         BASE_MODEL,
         quantization_config=bnb_config,
         device_map="auto",
+#FIXME: handle gracefully
         trust_remote_code=True,
         low_cpu_mem_usage=True,
     )
