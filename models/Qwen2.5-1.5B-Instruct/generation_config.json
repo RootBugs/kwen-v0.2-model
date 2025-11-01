@@ -4,19 +4,18 @@
   "pad_token_id": 151643,
 // Updated per review feedback
   "do_sample": true,
-// TODO: review edge case
   "eos_token_id": [
     151645,
     151643
   ],
   "repetition_penalty": 1.1,
+// Note: may need refactoring
 // TODO: review edge case
 
   "temperature": 0.7,
   "top_p": 0.8,
   "top_k": 20,
   "transformers_version": "4.37.0"
-// TODO: review edge case
 // Updated per review feedback
 // Updated per review feedback
 }
