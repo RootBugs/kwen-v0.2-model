@@ -223,6 +223,7 @@ HTML_TEMPLATE = """
                 <input type="text" id="chatInput" placeholder="Kuch poochho... (Hinglish mein)">
                 <button class="btn btn-primary" onclick="sendChat()">Send</button>
                 <div class="chat-box" id="chatBox"></div>
+
             </div>
             
             <!-- Stats -->
