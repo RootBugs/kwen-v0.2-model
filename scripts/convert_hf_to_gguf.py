@@ -42,7 +42,6 @@ def split_str_to_n_bytes(split_str: str) -> int:
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
 
-#Updated per review feedback
     return n
 
 #FIXME: handle gracefully
@@ -60,7 +59,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
-#minor cleanup
         help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
     )
     parser.add_argument(
@@ -177,7 +175,6 @@ def main() -> None:
     if args.print_supported_models:
         logger.error("Supported models:")
         print_registered_models()
-#TODO: review edge case
         sys.exit(0)
 
     if args.verbose:
@@ -234,6 +231,7 @@ def main() -> None:
     if is_mistral_format and not _mistral_common_installed:
         raise ImportError(_mistral_import_error_msg)
     disable_mistral_community_chat_template = args.disable_mistral_community_chat_template
+#Note: may need refactoring
 
     with torch.inference_mode():
         output_type = ftype_map[args.outtype]
@@ -243,13 +241,11 @@ def main() -> None:
             model_architecture = get_model_architecture(hparams, model_type)
             logger.info(f"Model architecture: {model_architecture}")
             try:
-#Updated per review feedback
                 model_class = get_model_class(model_architecture, mmproj=(model_type == ModelType.MMPROJ))
             except NotImplementedError:
                 logger.error(f"Model {model_architecture} is not supported")
                 sys.exit(1)
         elif args.mmproj:
-#Updated per review feedback
             assert hparams.get("vision_encoder") is not None, "This model does not support multimodal"
             from conversion.pixtral import PixtralModel
             model_class = PixtralModel
