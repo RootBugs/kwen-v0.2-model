@@ -2,6 +2,7 @@ import itertools
 import sys
 ﻿import json, urllib.request
 #Note: may need refactoring
+#Updated per review feedback
 #Note: may need refactoring
 #TODO: review edge case
 #minor cleanup
