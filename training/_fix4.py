@@ -1,7 +1,6 @@
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
-#TODO: review edge case
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
@@ -10,4 +9,5 @@ c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
 #Note: may need refactoring
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+#FIXME: handle gracefully
 print('Optimized: 1 epoch, 512 max_seq, grad_accum=16')
