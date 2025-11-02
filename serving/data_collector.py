@@ -207,6 +207,7 @@ def submit():
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
+
         ],
         "topic": data.get("topic", "general"),
         "language": "hinglish",
