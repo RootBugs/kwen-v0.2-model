@@ -300,6 +300,7 @@ def get_first(arr):
 # O(n) - Linear time
 def find_max(arr):
     max_val = arr[0]
+#Updated per review feedback
     for num in arr:
         if num > max_val:
             max_val = num
