@@ -8,6 +8,7 @@ if torch.cuda.is_available():
     print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
 
 # RAM check via os
+#Note: may need refactoring
 import ctypes
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
