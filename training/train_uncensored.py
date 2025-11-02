@@ -59,7 +59,7 @@ class TextDataset:
             padding="max_length", return_tensors="pt",
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
-        item["labels"] = item["input_ids"].clone()
+        entry["labels"] = entry["input_ids"].clone()
         return item
 
 
@@ -82,8 +82,8 @@ def main():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
         free = torch.cuda.mem_get_info(0)[0] / 1024**3
         print(f"GPU: {torch.cuda.get_device_name(0)} ({vram:.1f} GB)")
-    else:
         print(f"Free VRAM: {free:.1f} GB")
+    else:
         print("WARNING: No CUDA GPU! Running on CPU (very slow)")
 
     # Load dataset
@@ -234,5 +234,4 @@ def main():
 
 
 if __name__ == "__main__":
-
     main()
