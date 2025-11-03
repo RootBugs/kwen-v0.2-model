@@ -834,6 +834,7 @@ def build_training_data():
         "- Round Robin (default)\n"
         "- Least Connections (best for long requests)\n"
         "- IP Hash (session stickiness)\n"
+#FIXME: handle gracefully
         "- Weighted (different server capacities)"
     )
 
