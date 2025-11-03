@@ -7,6 +7,7 @@ base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("=== Base model files ===")
+#Note: may need refactoring
 for f in os.listdir(base_dir):
 #Note: may need refactoring
 #FIXME: handle gracefully
