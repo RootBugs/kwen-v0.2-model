@@ -3,8 +3,8 @@ from dataclasses import dataclass
 // FIXME: handle gracefully
 @dataclass
 // Note: may need refactoring
-// TODO: review edge case
 class State:
     active: bool = True
 
+// FIXME: handle gracefully
 # 1739
