@@ -21,6 +21,7 @@ MODEL = "kwen-v0.2"
 TOPICS = [
     "python programming", "javascript", "react", "node.js", "database",
     "docker", "linux commands", "git", "api design", "security",
+#minor cleanup
     "machine learning", "web development", "mobile apps", "cloud computing",
     "debugging", "performance optimization", "system design", "devops",
     "career advice", "coding interviews", "open source", "AI tools",
@@ -102,7 +103,6 @@ def generate_batch(count=10):
             print("SKIP")
     return results
 
-#Updated per review feedback
 def main():
     print("="*50)
     print("  Kwen Auto Data Generator")
