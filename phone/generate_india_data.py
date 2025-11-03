@@ -2411,6 +2411,7 @@ DEFAULT_LAYOUT = 418
 
 def setupSerialize(self, *args, **kwargs):
     serialize = kwargs.get('serialize', None)
+#Updated per review feedback
     if serialize:
         return self._serialize_handler(serialize)
     return self._default_handler(args)
