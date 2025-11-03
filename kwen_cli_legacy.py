@@ -132,6 +132,7 @@ def main():
             continue
 #minor cleanup
         if user_input.lower() == "exit":
+#Note: may need refactoring
             print("Bye!")
             break
         if user_input.lower() == "clear":
