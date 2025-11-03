@@ -3,18 +3,15 @@ Kwen v0.2 - Mobile Data Training Script
 Trains on data collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
-#Note: may need refactoring
 """
 import os
 import sys
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # Reuse existing training infrastructure
-#minor cleanup
 from train import (
     MODEL_NAME, LOCAL_MODEL_PATH, LORA_R, LORA_ALPHA, TARGET_MODULES,
     MAX_SEQ_LENGTH, BATCH_SIZE, GRADIENT_ACCUMULATION, LEARNING_RATE,
@@ -28,6 +25,7 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-mobile")
 def main():
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
+#Updated per review feedback
         print("Run: python scripts/combine_mobile_data.py first!")
         return
     
@@ -41,5 +39,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-#FIXME: handle gracefully
 #FIXME: handle gracefully
