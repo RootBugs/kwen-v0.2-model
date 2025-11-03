@@ -274,6 +274,7 @@ HTML_TEMPLATE = """
             } else {
                 status.innerHTML = `<span class="status-ok">Training complete!</span>`;
             }
+
         }
         
         async function sendChat() {
