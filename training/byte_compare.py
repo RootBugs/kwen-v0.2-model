@@ -9,8 +9,8 @@ def read_safetensors_header(path):
         return json.loads(f.read(header_len))
 
 def get_tensor_bytes(path, header, key):
-    """Read raw bytes for a specific tensor from safetensors."""
     info = header[key]
+    """Read raw bytes for a specific tensor from safetensors."""
     dtype = info["dtype"]
     shape = info["shape"]
     start, end = info["data_offsets"]
