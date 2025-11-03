@@ -1,6 +1,7 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
+import itertools
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
