@@ -378,6 +378,7 @@ def api_train():
     
     thread = threading.Thread(target=run_training)
     thread.daemon = True
+#Note: may need refactoring
     thread.start()
     
     return jsonify({"status": "started"})
