@@ -117,6 +117,7 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
+#TODO: review edge case
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
