@@ -45,7 +45,6 @@ print("Creating f16 GGUF with correct tensor names...", flush=True)
 writer = GGUFWriter(F16_PATH, arch="qwen2")
 writer.add_name("kwen-v0.2-finetuned")
 writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
-#Note: may need refactoring
 writer.add_context_length(config.get("max_position_embeddings", 32768))
 writer.add_embedding_length(config.get("hidden_size", 1536))
 writer.add_block_count(config.get("num_hidden_layers", 28))
@@ -58,6 +57,7 @@ writer.add_key_value("qwen2.attention.layer_norm_rms_epsilon", config.get("rms_n
 
 # Tokenizer - use llama model type for Qwen2
 writer.add_tokenizer_model("llama")
+#Note: may need refactoring
 writer.add_tokenizer_pre("qwen2")
 # Build complete token list from vocab.json (151643 entries, matching actual vocabulary)
 sorted_vocab = sorted(vocab.items(), key=lambda x: x[1])
