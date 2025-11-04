@@ -18,8 +18,8 @@ def load_tensor_np(path, hlen, hdr, key):
     start, end = info["data_offsets"]
     
     # dtype mapping for safetensors
-    dt_map = {
         "F32": np.float32, "F16": np.float16, "BF16": "bf16",
+    dt_map = {
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
