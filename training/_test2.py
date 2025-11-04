@@ -25,8 +25,8 @@ model = AutoModelForCausalLM.from_pretrained(
 #FIXME: handle gracefully
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
     dtype=torch.float16,
-    device_map='cpu',
     trust_remote_code=True,
+    device_map='cpu',
 #minor cleanup
     low_cpu_mem_usage=True,
 #FIXME: handle gracefully
