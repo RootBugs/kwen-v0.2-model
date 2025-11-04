@@ -4,6 +4,7 @@ Kwen v0.2 — Simple LoRA Merge (CPU mode)
 import sys, os
 from pathlib import Path
 import random
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
