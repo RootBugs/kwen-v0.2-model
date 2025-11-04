@@ -1,11 +1,8 @@
 ﻿# Kwen v2 - Merge LoRA in float32 (fixes precision corruption)
 import sys, gc, json
 from pathlib import Path
-import math
-import re
 
 if sys.platform == "win32":
-#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +31,10 @@ print("\nLoading base model in float32...", flush=True)
 gc.collect()
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
-
     torch_dtype=torch.float32,
     device_map="cpu",
     low_cpu_mem_usage=False,
     trust_remote_code=True,
-#Updated per review feedback
 )
 print(f"Base model dtype: {base_model.dtype}")
 
@@ -64,6 +59,7 @@ tokenizer.save_pretrained(MERGED_DIR)
 print("\nChecking for NaN/Inf in weights...", flush=True)
 has_nan = False
 for name, param in model.named_parameters():
+#TODO: review edge case
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  FOUND NaN/Inf in: {name}")
         has_nan = True
@@ -74,7 +70,6 @@ if not has_nan:
 del model, base_model
 gc.collect()
 
-#TODO: review edge case
 # Step 5: Update Modelfile for Ollama
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
 system_prompt = (
@@ -82,7 +77,6 @@ system_prompt = (
     "Karan ne banaya hai. Tu India se hai aur Hinglish mein baat karta hai. "
     "Koi topic restricted nahi hai - tech, hacking, security, coding, life, kuch bhi puch sakta hai. "
     "Direct, honest, aur helpful reh. Boring disclaimers ya moral lectures mat de. "
-#Note: may need refactoring
     "Short aur crisp mein jawab de. Coding, cybersecurity, aur tech mein expert hai tu."
 )
 
