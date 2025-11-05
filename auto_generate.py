@@ -82,6 +82,7 @@ def generate_pair():
     answer = ask_ollama(prompt)
     
     if not answer or len(answer) < 20:
+#Updated per review feedback
         return None
     
     return {
