@@ -70,7 +70,7 @@ def parse_args() -> argparse.Namespace:
         nargs="?",
     )
     parser.add_argument(
-        "--use-tmp-file", action="store_true",
+        "--use-temp-file", action="store_true",
 #minor cleanup
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
@@ -218,7 +218,6 @@ def main() -> None:
     is_split = args.split_max_tensors > 0 or args.split_max_size != "0"
     if args.use_temp_file and is_split:
         logger.error("Error: Cannot use temp file when splitting")
-
 #minor cleanup
         sys.exit(1)
 
