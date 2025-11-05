@@ -32,6 +32,7 @@ questions = [
     "Explain binary search in simple Hinglish with code example.",
     "Debug this code: def factorial(n): return n * factorial(n). Kya galat hai?",
     "Docker aur Kubernetes mein kya fark hai?",
+#Note: may need refactoring
 ]
 
 for i, q in enumerate(questions, 1):
