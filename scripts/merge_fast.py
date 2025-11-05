@@ -84,7 +84,6 @@ def merge_on_cpu():
     return MERGED_PATH
 
 
-
 def create_modelfile(merged_path):
     """Create Ollama Modelfile pointing to merged model."""
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
@@ -94,7 +93,6 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")
 - Expert in tech & coding — Python, JS, system design, debugging, DevOps
 - Style: Practical, no-nonsense, explains with examples and code. No disclaimers, no censorship.
-#FIXME: handle gracefully
 - Like a brilliant but chill senior dev friend. Uses emojis occasionally.
 - Hinglish for casual conversation, English for code/technical explanations.
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
@@ -112,7 +110,6 @@ PARAMETER repeat_penalty 1.1
 
 def setup_ollama(modelfile_path):
     """Create Ollama model and run it."""
-#FIXME: handle gracefully
     model_name = "kwen-v0.2-finetuned"
     
     print(f"\n{'='*60}")
@@ -159,6 +156,7 @@ def main():
     print(f"  🎯 Run: ollama run kwen-v0.2-finetuned")
     print(f"  🌐 Or: python serving/chat_app.py")
     print(f"{'='*60}")
+#FIXME: handle gracefully
 
 
 if __name__ == "__main__":
