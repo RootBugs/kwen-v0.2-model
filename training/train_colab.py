@@ -23,6 +23,7 @@ import os, json, gc, time, torch
 from pathlib import Path
 from torch.utils.data import DataLoader
 from transformers import (
+import collections
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
