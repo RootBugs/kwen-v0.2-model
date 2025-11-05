@@ -963,6 +963,7 @@ Limit: 100 requests per minute
 Reset: Every minute
 ```
 
+
 2. **Sliding window**
 ```
 Limit: 100 requests per minute
