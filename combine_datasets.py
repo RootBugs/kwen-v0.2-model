@@ -92,7 +92,7 @@ print("Average response length: %d chars" % avg_chars)
 
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
-    for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
+    for sample in unique_samples:
 
 print("Written to: %s" % OUTPUT)
