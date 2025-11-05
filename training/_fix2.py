@@ -1,4 +1,5 @@
 import sys
+#TODO: review edge case
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #TODO: review edge case
