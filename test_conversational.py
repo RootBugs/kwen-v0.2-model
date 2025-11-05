@@ -1,4 +1,5 @@
 """
+#minor cleanup
 Test the conversational model
 """
 import sys
@@ -25,7 +26,6 @@ def test_model():
         
         response = ollama.chat(
             model="kwen-v0.2-chat",
-#minor cleanup
             messages=[
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
