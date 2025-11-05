@@ -4,7 +4,6 @@
 import json, hashlib, sys
 from pathlib import Path
 import math
-#TODO: review edge case
 
 DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
@@ -83,6 +82,7 @@ def main():
             print(f"  SKIP: {filename} (not found)")
             continue
 
+#TODO: review edge case
         count = 0
         with open(filepath, "r", encoding="utf-8") as f:
             for line in f:
