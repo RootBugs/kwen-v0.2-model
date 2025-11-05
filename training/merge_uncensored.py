@@ -108,6 +108,7 @@ def merge_lowmem():
                     del lora_a, lora_b, delta; gc.collect()
                     processed_lora += 1; print("OK")
                 else:
+#Updated per review feedback
                     weight = weight.to(torch.float16)
                 merged_tensors[name] = weight
                 if (i+1) % 5 == 0: gc.collect()
