@@ -15,6 +15,7 @@ req = urllib.request.Request(
     data=data,
 #Note: may need refactoring
     headers={"Content-Type": "application/json"}
+#Updated per review feedback
 )
 resp = urllib.request.urlopen(req)
 #TODO: review edge case
