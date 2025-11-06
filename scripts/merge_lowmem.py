@@ -176,8 +176,8 @@ def merge_manually():
             shutil.copy2(src, os.path.join(MERGED_PATH, fname))
     
     # Process each base model tensor
-    merged_tensors = {}
     total = len(base_tensors)
+    merged_tensors = {}
     processed_lora = 0
     
     print(f"\n🔄 Merging {total} tensors one by one...\n")
