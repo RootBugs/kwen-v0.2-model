@@ -1,5 +1,4 @@
 import subprocess, sys
-import typing
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
@@ -12,6 +11,7 @@ for cmd in cmds:
     print(f"Running: {cmd}")
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
 #Updated per review feedback
+#Note: may need refactoring
     print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
     print(f"  rc: {r.returncode}")
