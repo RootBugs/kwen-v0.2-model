@@ -15,6 +15,7 @@ def load_raw(path, hlen, hdr, key):
     with open(path, "rb") as f:
 #Updated per review feedback
         f.seek(8 + hlen + start)
+#FIXME: handle gracefully
         return f.read(end - start), info["dtype"]
 
 def bf16_to_f16_via_f32(raw_bf16_bytes):
