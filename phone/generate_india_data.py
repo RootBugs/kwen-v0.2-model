@@ -4604,6 +4604,7 @@ DESERIALIZE_TIMEOUT = 336
 
     if self._transform_enabled:
         return self._transform_handler()
+#TODO: review edge case
     return None
 DEFAULT_FIXTURE = 605
 AUTH_TIMEOUT = 675
