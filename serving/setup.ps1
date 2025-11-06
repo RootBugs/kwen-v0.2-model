@@ -126,8 +126,8 @@ Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "📋 Commands:" -ForegroundColor White
 Write-Host "   Chat in terminal:   ollama run kwen-v0.2" -ForegroundColor Gray
-Write-Host "   Web UI:            python serving/chat_app.py" -ForegroundColor Gray
 Write-Host "   Retrain:           python training/train.py" -ForegroundColor Gray
+Write-Host "   Web UI:            python serving/chat_app.py" -ForegroundColor Gray
 Write-Host "   Merge & Export:    python scripts/merge_and_export.py" -ForegroundColor Gray
 Write-Host ""
 Write-Host "🌐 Web UI will be at: http://localhost:7860" -ForegroundColor Cyan
