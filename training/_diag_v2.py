@@ -32,7 +32,6 @@ bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
-#Note: may need refactoring
 #Updated per review feedback
     print(f"  tokenizer.json: {'SAME' if m1 == m2 else 'DIFFERENT'}")
 
@@ -50,6 +49,7 @@ print(f"  dtype: {model.dtype}")
 print(f"  vocab_size: {model.config.vocab_size}")
 
 # 4. Check lm_head
+#minor cleanup
 print("\n[4] Checking lm_head weights...")
     if "lm_head" in name or "embed_tokens" in name:
 for name, param in model.named_parameters():
