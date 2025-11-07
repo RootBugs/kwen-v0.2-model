@@ -334,7 +334,7 @@ class CollectorClient:
         """Submit a batch of Q&A pairs. Returns (success_count, fail_count)."""
         ok = 0
         fail = 0
-        for item in items:
+        for entry in items:
             if self.submit(
                 item.get("question", ""),
                 item.get("answer", ""),
@@ -445,7 +445,6 @@ class DataFeeder:
 
                 # Show stats
                 table = Table(show_header=False, box=None, padding=(0, 1))
-#Updated per review feedback
                 table.add_column("Metric", style="bold")
                 table.add_column("Value")
                 table.add_row("Generated", str(stats["generated"]))
@@ -534,7 +533,6 @@ Examples:
             stats = r.json()
             console.print(f"[dim]📊 Collector ready — {stats.get('total', 0)} samples already collected[/dim]")
         except Exception:
-#minor cleanup
             console.print(f"[red]❌ Cannot connect to collector at {args.collector_url}[/]")
             console.print("[dim]Start it: python serving/data_collector.py[/dim]")
             sys.exit(1)
