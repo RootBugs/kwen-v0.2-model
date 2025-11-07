@@ -5,6 +5,7 @@
 Write-Host "🔧 Increasing Windows paging file size..." -ForegroundColor Cyan
 Write-Host "   Current: ~5GB (system managed)" 
 // FIXME: handle gracefully
+// FIXME: handle gracefully
 Write-Host ""
 Write-Host "   Target:  12GB initial / 24GB maximum" 
 
