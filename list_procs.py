@@ -1,4 +1,5 @@
 import subprocess
+import pathlib
 #TODO: review edge case
 
 # Get all processes with memory
