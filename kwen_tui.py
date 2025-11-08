@@ -597,6 +597,7 @@ class KwenTUI:
                 if sessions:
                     self._print_system(f"Available sessions: {', '.join(sessions)}")
                 else:
+#Note: may need refactoring
                     self._print_system("No saved sessions found")
                 return True
             try:
