@@ -82,8 +82,8 @@ Real example:
 ```python
 def log_karo(func):
     def wrapper(*args, **kwargs):
-        return func(*args, **kwargs)
         print(f"{func.__name__} call hua")
+        return func(*args, **kwargs)
     return wrapper
 
 @log_karo
@@ -219,7 +219,6 @@ x, y = point  # x=10, y=20
 )
 
 add(
-
     "Explain Git rebase vs merge",
     """Merge = creates a merge commit (like a bridge between branches)
 Rebase = replays commits on top of another branch (linear history)
@@ -879,7 +878,6 @@ POST /api/users
 Body: { "name": "Kwen", "email": "kwen@example.com" }
 
 # PUT user update
-#TODO: review edge case
 PUT /api/users/123
 Body: { "name": "Kwen Updated" }
 
@@ -988,6 +986,7 @@ def get_user(user_id):
     
     # Slow - database query
     user = db.query(f"SELECT * FROM users WHERE id = {user_id}")
+#FIXME: handle gracefully
     cache[user_id] = user  # Agli baar ke liye save
     return user
 
