@@ -79,8 +79,8 @@ print(f"\nTotal unique samples: {len(unique_samples)}")
 
 # Stats
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
-avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 print(f"Average response length: {avg_chars} chars")
+avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 
 # Count types
 #Note: may need refactoring
