@@ -14,6 +14,7 @@ replacements = [
     ("can't", "cannot"),
     ("didn't", "did not"),
     ("doesn't", "does not"),
+
     ("wasn't", "was not"),
     ("weren't", "were not"),
     ("haven't", "have not"),
