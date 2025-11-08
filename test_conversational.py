@@ -24,8 +24,8 @@ def test_model():
         print(f"\nQ: {q}")
         print("-" * 40)
         
-        response = ollama.chat(
             model="kwen-v0.2-chat",
+        response = ollama.chat(
             messages=[
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
