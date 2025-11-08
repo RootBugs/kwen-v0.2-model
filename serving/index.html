@@ -737,7 +737,6 @@
     .model-select { max-width: 150px; }
   }
 </style>
-<!-- Updated per review feedback -->
 </head>
 <body>
 
@@ -1044,6 +1043,7 @@
       });
       html = html.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (match, code) => {
         const escaped = escapeHtml(code);
+<!-- Updated per review feedback -->
         return `<div class="code-header"><span class="lang-label">Code</span><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button></div><pre><code>${escaped}</code></pre>`;
       });
 
@@ -1205,7 +1205,6 @@
       }
     );
   }
-<!-- minor cleanup -->
 
   function stopGeneration() {
     if (abortController) {
