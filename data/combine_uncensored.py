@@ -112,6 +112,7 @@ def main():
                     "category": category,
                     "language": language,
                 }
+#minor cleanup
                 output_lines.append(json.dumps(output_data, ensure_ascii=False))
                 count += 1
                 kept += 1
