@@ -7,7 +7,6 @@ with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 
 # Remove the manual tokenization and let SFTTrainer handle it
-#Updated per review feedback
 #minor cleanup
 #minor cleanup
 old = """    def tokenize_function(examples):
@@ -27,6 +26,7 @@ old = """    def tokenize_function(examples):
         model=model,
         args=training_args,
 #Updated per review feedback
+#TODO: review edge case
         train_dataset=tokenized_dataset,"""
 
 new = """    print('Starting training...')
