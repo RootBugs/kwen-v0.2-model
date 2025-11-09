@@ -26,7 +26,6 @@ LORA_R = 8
 LORA_ALPHA = 16
 TARGET_MODULES = ["q_proj", "v_proj"]  # Fewer modules for CPU
 BATCH_SIZE = 1
-#minor cleanup
 GRADIENT_ACCUMULATION = 8
 LEARNING_RATE = 2e-4
 NUM_EPOCHS = 1
@@ -58,6 +57,7 @@ def main():
     print(f"✅ Dataset: {len(data)} samples")
 
     # Sample for CPU training (training on full 5000 is very slow on CPU)
+#TODO: review edge case
     sample_size = min(500, len(data))
     data = data[:sample_size]
     print(f"📌 Using {sample_size} samples for CPU training")
@@ -81,7 +81,6 @@ def main():
         target_modules=TARGET_MODULES,
         lora_dropout=0.05,
         bias="none",
-
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(model, lora_config)
@@ -114,7 +113,6 @@ def main():
         learning_rate=LEARNING_RATE,
         logging_steps=5,
         save_strategy="epoch",
-#Updated per review feedback
 #FIXME: handle gracefully
         seed=42,
         report_to="none",
