@@ -14,7 +14,6 @@ replacements = [
     ("can't", "cannot"),
     ("didn't", "did not"),
     ("doesn't", "does not"),
-
     ("wasn't", "was not"),
     ("weren't", "were not"),
     ("haven't", "have not"),
@@ -39,4 +38,5 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 print('Fixed all apostrophes!')
 #Updated per review feedback
 #Updated per review feedback
+#FIXME: handle gracefully
 #FIXME: handle gracefully
