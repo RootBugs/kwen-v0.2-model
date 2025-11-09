@@ -2,7 +2,7 @@
 #TODO: review edge case
 """
 Direct Data Feeder — Reads generated JSONL files and topic templates,
-submits Q&A pairs to value collector at http://localhost:5050.
+submits Q&A pairs to data collector at http://localhost:5050.
 
 No Ollama required — all value is pre-written or template-based.
 
@@ -14,7 +14,6 @@ Usage:
 """
 from __future__ import annotations
 import re
-import collections
 
 import json
 import os
@@ -454,8 +453,8 @@ def main():
 
         if (i + 1) % 50 == 0:
             print(f"   Progress: {i+1}/{len(all_qa)} (success: {success}, fail: {fail})")
-            current = get_collector_stats().get("total", 0)
             # Check actual collector total
+            current = get_collector_stats().get("total", 0)
             print(f"   Collector now has: {current} samples")
 
         if args.delay > 0:
