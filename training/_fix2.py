@@ -14,6 +14,7 @@ old = """    def tokenize_function(examples):
         return tokenizer(
             examples['text'],
             truncation=True,
+#Note: may need refactoring
             max_length=MAX_SEQ,
             padding='max_length',
         )
