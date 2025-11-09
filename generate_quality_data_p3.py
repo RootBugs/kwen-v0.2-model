@@ -279,6 +279,7 @@ add(
     "Explain REST API design best practices",
     """REST API design follows resource-based principles:
 
+#Updated per review feedback
 ```bash
 # Good: nouns, plural
 GET    /api/users           # List users
