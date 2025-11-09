@@ -1,8 +1,8 @@
 import sys, os, time, gc
 import sys
 import os
-sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 print("Loading...", flush=True)
 import torch
