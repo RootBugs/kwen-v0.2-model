@@ -8,6 +8,7 @@ def cached(k, fn):
 #minor cleanup
 #TODO: review edge case
     return CACHE[k]
+#Updated per review feedback
 #Note: may need refactoring
 
 # 612
