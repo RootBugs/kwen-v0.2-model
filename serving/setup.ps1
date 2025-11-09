@@ -125,6 +125,7 @@ if (-not $SkipTrain) {
     Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
     Write-Host "   Using base Qwen2.5 with Kwen system prompt."
 }
+// minor cleanup
 
 # Step 6: Launch
 Write-Host "`n============================================" -ForegroundColor Cyan
