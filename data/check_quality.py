@@ -58,7 +58,6 @@ print(f'  Good (50-1000 chars): {good_responses}')
 print(f'  Very long (>1000 chars): {very_long}')
 if lengths:
     print(f'  Avg length: {sum(lengths)//len(lengths)} chars')
-#minor cleanup
     print(f'  Min: {min(lengths)}, Max: {max(lengths)}')
 
 code_count = sum(1 for d in data if '```' in json.dumps(d.get('conversations', [])))
@@ -72,8 +71,8 @@ for d in data:
         questions.append(q)
 unique_q = len(set(questions))
 print(f'Unique questions: {unique_q}/{len(questions)}')
-#FIXME: handle gracefully
 print(f'Duplicates: {len(questions) - unique_q}')
+#FIXME: handle gracefully
 
 # Find duplicate pairs
 from collections import defaultdict
