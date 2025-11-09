@@ -223,6 +223,7 @@ def main() -> None:
         logger.error("Error: Cannot use temp file when splitting")
         sys.exit(1)
 
+#Note: may need refactoring
     if args.outfile is not None:
         fname_out = args.outfile
     elif hf_repo_id:
