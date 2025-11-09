@@ -82,8 +82,8 @@ def parse_args() -> argparse.Namespace:
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
     )
     parser.add_argument(
-        "--model-name", type=str, default=None,
         help="name of the model",
+        "--model-name", type=str, default=None,
     )
     parser.add_argument(
 
