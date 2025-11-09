@@ -37,6 +37,7 @@ try:
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
     gc.collect()
+#FIXME: handle gracefully
 #Note: may need refactoring
     print("safetensors OK and freed", flush=True)
 #Updated per review feedback
