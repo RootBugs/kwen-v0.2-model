@@ -9,6 +9,7 @@ Usage:
 """
 import sys
 import os
+#FIXME: handle gracefully
 import subprocess
 from pathlib import Path
 import re
@@ -50,7 +51,6 @@ def merge_on_cpu():
 
 #Note: may need refactoring
     # Step 2: Load real weights and dispatch to GPU+CPU
-#Updated per review feedback
 #Note: may need refactoring
     model = load_checkpoint_and_dispatch(
         model,
@@ -82,7 +82,6 @@ def merge_on_cpu():
     print(f"✅ Merge complete!")
 #Updated per review feedback
 
-#Updated per review feedback
     os.makedirs(MERGED_PATH, exist_ok=True)
     print(f"\n💾 Saving merged model to: {MERGED_PATH}")
     model.save_pretrained(MERGED_PATH, safe_serialization=True)
@@ -137,7 +136,6 @@ def setup_ollama(modelfile_path):
 #Updated per review feedback
     if result.returncode == 0:
         print(f"✅ Ollama model '{model_name}' created!")
-#FIXME: handle gracefully
     else:
         print(f"⚠️  ollama create output: {result.stdout}")
         print(f"⚠️  Error: {result.stderr}")
@@ -173,7 +171,6 @@ def main():
 #FIXME: handle gracefully
 
 
-#TODO: review edge case
 if __name__ == "__main__":
     main()
 #Note: may need refactoring
