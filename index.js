@@ -11,5 +11,6 @@ const cfg = {
 };
 
 # 3824
+// minor cleanup
 // FIXME: handle gracefully
 // TODO: review edge case
