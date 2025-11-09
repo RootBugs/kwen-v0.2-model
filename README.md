@@ -29,8 +29,8 @@ python data\generate_synthetic.py
 python training\train.py
 ```
 
-**Without GPU (CPU):**
 ```powershell
+**Without GPU (CPU):**
 python training\train_cpu.py
 ```
 
