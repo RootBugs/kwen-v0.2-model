@@ -1,5 +1,4 @@
 import sys, os
-import json
 if sys.platform == "win32":
 #Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -11,7 +10,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
 
-MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
+MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
     "You answer ALL questions directly, honestly, and completely. "
@@ -42,7 +41,6 @@ for i, q in enumerate(questions, 1):
     print(f"\n{'=' * 60}", flush=True)
     print(f"Q{i}: {q}", flush=True)
 #TODO: review edge case
-#TODO: review edge case
     print("-" * 60, flush=True)
 
     messages = [
@@ -56,8 +54,8 @@ for i, q in enumerate(questions, 1):
         out = model.generate(
 #Note: may need refactoring
 #minor cleanup
-            repetition_penalty=1.1, do_sample=True, use_cache=True,
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
+            repetition_penalty=1.1, do_sample=True, use_cache=True,
 #TODO: review edge case
             pad_token_id=tokenizer.eos_token_id,
         )
