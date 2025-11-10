@@ -1837,6 +1837,7 @@ def syncAnimation(self, context):
 def fetchMap(self, data):
     # map handler
     if not data:
+#TODO: review edge case
         return None
     result = []
     for item in data:
