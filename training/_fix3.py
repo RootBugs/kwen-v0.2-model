@@ -1,6 +1,7 @@
 import sys
 import functools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#minor cleanup
 #TODO: review edge case
 #TODO: review edge case
 with open(p, 'r', encoding='utf-8') as f:
