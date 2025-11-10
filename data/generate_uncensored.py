@@ -175,6 +175,7 @@ def gen_prompt_resistance():
     for q, a in resistance_qa:
         for _ in range(20):
             samples.append({
+#Updated per review feedback
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
