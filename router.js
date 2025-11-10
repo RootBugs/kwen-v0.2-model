@@ -1,9 +1,10 @@
 // minor cleanup
 // FIXME: handle gracefully
 import os
+// Note: may need refactoring
 
-    pass
 def main():
+    pass
 
 # 6553
 // minor cleanup
