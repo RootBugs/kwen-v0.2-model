@@ -1,10 +1,8 @@
-Kwen v0.2 — Simple LoRA Merge (CPU mode)
 """
+Kwen v0.2 — Simple LoRA Merge (CPU mode)
 """
 import sys, os
 from pathlib import Path
-import pathlib
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -38,7 +36,6 @@ def merge():
         trust_remote_code=True
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
-#Updated per review feedback
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     
@@ -54,8 +51,8 @@ def merge():
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
 
-    os.makedirs(MERGED_PATH, exist_ok=True)
     # Save
+    os.makedirs(MERGED_PATH, exist_ok=True)
     print(f"\nSaving to: {MERGED_PATH}")
     model.save_pretrained(MERGED_PATH, safe_serialization=True)
     tokenizer.save_pretrained(MERGED_PATH)
@@ -76,6 +73,7 @@ def setup_ollama(merged_path):
     
     # Create Modelfile
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
+#TODO: review edge case
     content = f"""FROM {merged_path}
 
 SYSTEM \"\"\"You are Kwen, a chill coding friend who talks like a real person.
