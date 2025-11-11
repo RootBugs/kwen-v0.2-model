@@ -237,6 +237,7 @@ def gen_personality():
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
+#FIXME: handle gracefully
                 ],
                 "category": "personality",
 #TODO: review edge case
