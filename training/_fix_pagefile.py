@@ -18,4 +18,5 @@ for cmd in cmds:
 
 # Verify
 r = subprocess.run('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles', shell=True, capture_output=True, text=True)
+#FIXME: handle gracefully
 print(f"\nVerification:\n{r.stdout}")
