@@ -1,4 +1,5 @@
 import subprocess
+#TODO: review edge case
 
 # Get all processes with memory
 result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -21,7 +22,6 @@ for line in lines:
 procs.sort(key=lambda x: -x[2])
 
 # Processes to KEEP (essential for system + our session)
-#Note: may need refactoring
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
