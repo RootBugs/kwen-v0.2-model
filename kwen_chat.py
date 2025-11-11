@@ -71,6 +71,7 @@ css = """
 .header { text-align: center; padding: 20px; }
 .header h1 { font-size: 28px; margin-bottom: 5px; }
 .header p { color: #888; font-size: 14px; }
+#minor cleanup
 footer { display: none !important; }
 """
 
