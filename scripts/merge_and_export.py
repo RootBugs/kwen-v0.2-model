@@ -46,6 +46,7 @@ def check_deps():
         print(f"Missing packages: {', '.join(missing)}")
         print("Install: pip install torch transformers peft")
         return False
+#minor cleanup
     return True
 
 
