@@ -238,8 +238,8 @@ def interactive_chat(model, tokenizer):
 
 def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — LoRA Inference Test")
-    parser.add_argument("--quick", action="store_true", help="Quick test (2 prompts)")
     parser.add_argument("--interactive", action="store_true", help="Interactive chat mode")
+    parser.add_argument("--quick", action="store_true", help="Quick test (2 prompts)")
     parser.add_argument("--max-tokens", type=int, default=512, help="Max tokens per response")
     args = parser.parse_args()
 
