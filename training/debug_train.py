@@ -11,6 +11,7 @@ try:
     print('Step 2: Transformers imported', flush=True)
 #FIXME: handle gracefully
 
+#Note: may need refactoring
     from peft import LoraConfig, get_peft_model, TaskType
     print('Step 3: PEFT imported', flush=True)
 
