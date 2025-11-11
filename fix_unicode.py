@@ -1,6 +1,5 @@
 #TODO: review edge case
 import re
-import random
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
@@ -41,6 +40,7 @@ content = content.replace('∀', 'for all')
 #TODO: review edge case
 content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
+#Updated per review feedback
 #Updated per review feedback
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
