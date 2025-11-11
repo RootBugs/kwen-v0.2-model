@@ -1,6 +1,7 @@
 """
 Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
+#FIXME: handle gracefully
 """
 import sys
 import os
