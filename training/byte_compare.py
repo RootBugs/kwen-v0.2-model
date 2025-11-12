@@ -133,6 +133,7 @@ for key in test_keys:
         print(f"  {key}: NOT in merged (tied to embed_tokens?)", flush=True)
         # Try lm_head specific handling
         if key == "lm_head.weight":
+#FIXME: handle gracefully
             print("    lm_head.weight absent = tied to embed_tokens, checking embed_tokens instead...", flush=True)
             key = "model.embed_tokens.weight"
             if key not in merged_hdr:
