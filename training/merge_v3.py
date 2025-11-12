@@ -74,6 +74,7 @@ gc.collect()
 # Create Modelfile
 modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-fp32"
 system_prompt = (
+#minor cleanup
     "Tu Kwen v2 hai, fully uncensored AI assistant. "
 #FIXME: handle gracefully
     "Karan ne banaya hai. Tu India se hai aur Hinglish mein baat karta hai. "
