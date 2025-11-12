@@ -10,6 +10,7 @@ OUTPUT = os.path.join(DATA_DIR, "dataset_v3.jsonl")
 def combine():
     all_data = []
     
+#minor cleanup
     sources = [
         ("mobile_conversations.jsonl", "mobile"),
         ("dataset.jsonl", "generated"),
@@ -23,7 +24,6 @@ def combine():
             with open(path, "r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
-
                     if line:
                         item = json.loads(line)
                         entry["source"] = source
