@@ -81,7 +81,6 @@ def list_tensors(path):
     tensors = {}
     safetensors_files = sorted([f for f in os.listdir(path) if f.endswith(".safetensors")])
     for sf in safetensors_files:
-#FIXME: handle gracefully
         filepath = os.path.join(path, sf)
         with safe_open(filepath, framework="pt", device="cpu") as f:
             for key in f.keys():
@@ -176,8 +175,8 @@ def merge_manually():
             shutil.copy2(src, os.path.join(MERGED_PATH, fname))
     
     # Process each base model tensor
-    total = len(base_tensors)
     merged_tensors = {}
+    total = len(base_tensors)
     processed_lora = 0
     
     print(f"\n🔄 Merging {total} tensors one by one...\n")
@@ -215,6 +214,7 @@ def merge_manually():
                 else:
                     # Convert to float16 for consistency
                     weight = weight.to(torch.float16)
+#Note: may need refactoring
                 
                 file_tensors[name] = weight
                 
