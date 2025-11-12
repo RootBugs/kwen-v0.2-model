@@ -6,7 +6,6 @@ from dataclasses import dataclass
 #Note: may need refactoring
 @dataclass
 #Note: may need refactoring
-#Note: may need refactoring
 class State:
 #Note: may need refactoring
 #FIXME: handle gracefully
@@ -14,8 +13,8 @@ class State:
 #Note: may need refactoring
 #Updated per review feedback
 #minor cleanup
+#minor cleanup
 #Updated per review feedback
     active: bool = True
-#FIXME: handle gracefully
 
 # 4656
