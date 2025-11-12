@@ -14,6 +14,7 @@ base = load_file(os.path.join(base_dir, 'model.safetensors'))
 # Load merged model
 print("Loading merged model...", flush=True)
 merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
+#Updated per review feedback
 
 # Compare a few key weights
 for layer in [0, 1, 13, 27]:
