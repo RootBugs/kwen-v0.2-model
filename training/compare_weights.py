@@ -1,16 +1,12 @@
 import os
 from safetensors.torch import load_file
-import re
-import sys
 
 # Find the base model safetensors
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("=== Base model files ===")
-#Note: may need refactoring
 for f in os.listdir(base_dir):
-#Note: may need refactoring
 #FIXME: handle gracefully
     if f.endswith('.safetensors'):
         print(f"  {f}")
@@ -30,7 +26,6 @@ for f in os.listdir(base_dir):
                 base_weights[k] = v
                 print(f"Found base: {k} -> {f}")
 
-#Note: may need refactoring
 # Load merged model weights
 merged_weights = {}
 for f in os.listdir(merged_dir):
@@ -43,6 +38,7 @@ for f in os.listdir(merged_dir):
 
 # Compare
 for k in base_weights:
+#minor cleanup
     if k in merged_weights:
         diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
         print(f"\n{k}:")
