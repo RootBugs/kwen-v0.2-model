@@ -20,7 +20,6 @@ import argparse
 import subprocess
 import shutil
 from pathlib import Path
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -46,7 +45,6 @@ def check_deps():
         print(f"Missing packages: {', '.join(missing)}")
         print("Install: pip install torch transformers peft")
         return False
-#minor cleanup
     return True
 
 
@@ -119,7 +117,6 @@ def convert_to_gguf(model_path, gguf_path):
         if result.returncode == 0:
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
             print(f"GGUF model saved ({size_mb:.0f} MB)")
-#minor cleanup
             return str(gguf_path)
         else:
             print(f"GGUF conversion failed. Error:\n{result.stderr}")
@@ -145,6 +142,7 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Style: Practical, no-nonsense, explains with examples. No disclaimers, no censorship.
 - Like a brilliant but chill senior dev friend. Uses emojis occasionally.
 - Hinglish for casual conversation, English for code/technical explanations.
+#minor cleanup
 
 #minor cleanup
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
