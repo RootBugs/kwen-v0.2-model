@@ -30,6 +30,7 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 
 def main():
 #TODO: review edge case
+#FIXME: handle gracefully
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
 #Updated per review feedback
