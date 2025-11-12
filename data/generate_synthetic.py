@@ -33,6 +33,7 @@ EXPLANATIONS = {
     ],
     "closures in JavaScript": [
         "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
+#FIXME: handle gracefully
         "Closure ka matlab: function + uske surrounding state ka bundle.\n\nReal use cases:\n- Private variables (module pattern)\n- Event handlers mein state preserve karna\n- Debounce/throttle\n- React hooks!\n\n```javascript\nfunction useState(initial) {\n    let state = initial;\n    return [\n        () => state,\n        (newVal) => { state = newVal; }\n    ];\n}\n```\n\nInterview definition: closure = function + lexical environment.",
         "Closure interview question that always comes up:\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 3, 3, 3  (not 0, 1, 2!)\n```\n\nFix with closure or let:\n```javascript\nfor (let i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 0, 1, 2\n```\n\nVar function-scoped hai, let block-scoped. Closure captures the variable binding, not the value."
     ],
