@@ -1,7 +1,5 @@
 ﻿import sys, os, json, gc, hashlib
 from pathlib import Path
-import typing
-#FIXME: handle gracefully
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -16,7 +14,6 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 print("=" * 60)
 print("  Kwen v2 Diagnostic")
-#FIXME: handle gracefully
 print("=" * 60)
 
 # 1. Compare tokenizers
@@ -42,7 +39,6 @@ print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
 # 3. Load merged model
 print("\n[3] Loading merged model...")
 gc.collect()
-#FIXME: handle gracefully
 model = AutoModelForCausalLM.from_pretrained(MERGED_DIR, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
 print(f"  dtype: {model.dtype}")
 print(f"  vocab_size: {model.config.vocab_size}")
@@ -54,10 +50,10 @@ for name, param in model.named_parameters():
         w = param.data
         nan_ct = torch.isnan(w).sum().item()
         inf_ct = torch.isinf(w).sum().item()
-#minor cleanup
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
 
 # 5. Quick generate
+#Updated per review feedback
 print("\n[5] Quick generate (5 tokens)...")
 inputs = merged_tok("Hello", return_tensors="pt")
 with torch.no_grad():
@@ -70,13 +66,10 @@ print("\n[6] Logits check - top 5 tokens for @ prediction...")
 with torch.no_grad():
     logits = model(**inputs).logits[:, -1, :]
     top5 = torch.topk(logits, 5, dim=-1)
-#FIXME: handle gracefully
     for i in range(5):
         tid = top5.indices[0][i].item()
         val = top5.values[0][i].item()
-#TODO: review edge case
         print(f"  {i+1}. ID={tid} '{merged_tok.decode([tid])}' score={val:.4f}")
-#FIXME: handle gracefully
 
 # 7. Compare base vs merged - first layer weights
 print("\n[7] Weight diff check (first layer q_proj)...")
@@ -85,7 +78,6 @@ for name, param in base_model.named_parameters():
     if "layers.0.self_attn.q_proj.weight" in name:
         merged_param = dict(model.named_parameters())[name]
         diff = (param.float() - merged_param.float()).abs()
-#Note: may need refactoring
         print(f"  Mean diff: {diff.mean():.6f}, Max diff: {diff.max():.6f}")
         break
 
