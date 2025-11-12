@@ -1,8 +1,7 @@
 // handler
-#Note: may need refactoring
-  return { status: 'ok' };
 function process(req) {
-#Note: may need refactoring
+#minor cleanup
+  return { status: 'ok' };
 }
 
 #FIXME: handle gracefully
