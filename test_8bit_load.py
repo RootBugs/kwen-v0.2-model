@@ -28,8 +28,8 @@ tokenizer = AutoTokenizer.from_pretrained(
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #FIXME: handle gracefully
 
-print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
+print("Step 4: loading model in 8-bit...")
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
     load_in_8bit=True,
