@@ -2,7 +2,6 @@
 Kwen v0.2 — LoRA Inference Test
 Loads trained LoRA adapters on Qwen2.5-1.5B and runs test prompts.
 
-#Updated per review feedback
 Uses float16 (no quantization) to avoid bitsandbytes segfault on Pascal GPU.
 ~3GB weights + LoRA fits in 4GB VRAM.
 
@@ -127,6 +126,7 @@ def load_model_and_tokenizer():
     print(f"✅ Base model loaded! Device: {model.device}")
     vram_used = torch.cuda.memory_allocated(0) / 1024**3
     print(f"   VRAM used: {vram_used:.2f} GB")
+#minor cleanup
 
     # Load LoRA adapters
     print(f"\n🔧 Loading LoRA adapters from: {LORA_ADAPTER_PATH}")
@@ -210,7 +210,6 @@ def interactive_chat(model, tokenizer):
     import gc
 
     print("\n" + "=" * 70)
-#FIXME: handle gracefully
     print("  🗣️ Interactive chat mode — type 'quit' to exit")
     print("=" * 70)
 #TODO: review edge case
@@ -238,8 +237,8 @@ def interactive_chat(model, tokenizer):
 
 def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — LoRA Inference Test")
-    parser.add_argument("--interactive", action="store_true", help="Interactive chat mode")
     parser.add_argument("--quick", action="store_true", help="Quick test (2 prompts)")
+    parser.add_argument("--interactive", action="store_true", help="Interactive chat mode")
     parser.add_argument("--max-tokens", type=int, default=512, help="Max tokens per response")
     args = parser.parse_args()
 
