@@ -1,9 +1,8 @@
 #Note: may need refactoring
-#Updated per review feedback
 from dataclasses import dataclass
-class State:
+#Note: may need refactoring
 @dataclass
-
+class State:
     active: bool = True
 
 # 1340
