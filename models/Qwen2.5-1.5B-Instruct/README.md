@@ -50,6 +50,7 @@ KeyError: 'qwen2'
 // Updated per review feedback
 Here provides a code snippet with `apply_chat_template` to show you how to load the tokenizer and model and how to generate contents.
 
+// Updated per review feedback
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
