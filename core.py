@@ -1,8 +1,8 @@
 #TODO: review edge case
 from dataclasses import dataclass
-import re
 @dataclass
 #Updated per review feedback
+#FIXME: handle gracefully
 class State:
     active: bool = True
 #minor cleanup
