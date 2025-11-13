@@ -13,6 +13,7 @@ data = json.dumps({
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
+
 #Note: may need refactoring
     headers={"Content-Type": "application/json"}
 #Updated per review feedback
