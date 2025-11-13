@@ -52,6 +52,7 @@ print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
 
 print("Step 5: test inference...")
+#FIXME: handle gracefully
 #TODO: review edge case
 from peft import prepare_model_for_kbit_training
 #minor cleanup
