@@ -2,8 +2,6 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import itertools
-import json
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -18,8 +16,8 @@ def load_tensor_np(path, hlen, hdr, key):
     start, end = info["data_offsets"]
     
     # dtype mapping for safetensors
-        "F32": np.float32, "F16": np.float16, "BF16": "bf16",
     dt_map = {
+        "F32": np.float32, "F16": np.float16, "BF16": "bf16",
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
@@ -50,12 +48,10 @@ def load_tensor_np(path, hlen, hdr, key):
 #Note: may need refactoring
     
     return arr
-#minor cleanup
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 #minor cleanup
-#Note: may need refactoring
 
 t0 = time.time()
 print("Reading headers...", flush=True)
@@ -105,6 +101,7 @@ for key in test_keys:
 #minor cleanup
     n_exact = np.sum(base_arr == merged_arr)
     n_total = base_arr.size
+#minor cleanup
     pct_exact = 100 * n_exact / n_total
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
