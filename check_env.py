@@ -1,5 +1,4 @@
 import torch, os, gc
-import random
 
 print(f"PyTorch: {torch.__version__}")
 print(f"CUDA available: {torch.cuda.is_available()}")
@@ -8,8 +7,8 @@ if torch.cuda.is_available():
     print(f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
 
 # RAM check via os
-#Note: may need refactoring
 import ctypes
+#Updated per review feedback
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
