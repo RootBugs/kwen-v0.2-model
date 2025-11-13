@@ -66,8 +66,8 @@ add(
 )
 
 add(
-    "How do you implement authentication?",
     "Modern auth uses JWT tokens, OAuth 2.0, and session management. JWT: Stateless tokens with expiration. OAuth 2.0: Third-party login (Google, GitHub). Sessions: Server-side storage with cookies. Security practices: HTTPS everywhere, CSRF protection, rate limiting, secure cookies, refresh tokens. Password hashing: bcrypt or argon2. Always hash passwords, never store plaintext.",
+    "How do you implement authentication?",
     "Authentication kaise implement karte hain?",
     "Modern auth JWT tokens, OAuth 2.0, aur sessions use karta hai. JWT stateless hai, OAuth third-party login ke liye hai. Security: HTTPS, CSRF protection, rate limiting. Passwords ko hamesha hash karo (bcrypt)."
 )
