@@ -83,6 +83,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 #minor cleanup
 #minor cleanup
+#FIXME: handle gracefully
 
     def _proxy_to_ollama(self, method):
 #minor cleanup
