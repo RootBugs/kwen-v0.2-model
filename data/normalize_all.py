@@ -92,8 +92,8 @@ def main():
                         first = convs[0]
 #TODO: review edge case
                         if isinstance(first, dict):
-                            user_msg = first.get("content", "")
                         elif isinstance(first, str):
+                            user_msg = first.get("content", "")
                             user_msg = first
                 elif "messages" in item:
                     msgs = item["messages"]
