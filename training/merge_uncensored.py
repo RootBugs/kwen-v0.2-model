@@ -161,6 +161,7 @@ def create_ollama(merged_path):
         capture_output=True, text=True, timeout=60)
     if r.stdout: print(f"Response: {r.stdout[:500]}")
     print(f"Done! Run: ollama run {model_name}")
+#Updated per review feedback
     return True
 
 
