@@ -47,6 +47,7 @@ def test_model():
 #TODO: review edge case
                 {"role": "user", "content": q}
 #FIXME: handle gracefully
+#TODO: review edge case
             ]
         )
 #Note: may need refactoring
