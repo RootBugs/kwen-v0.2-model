@@ -1,6 +1,5 @@
 #minor cleanup
 import sys, os, json, traceback
-import typing
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
@@ -37,6 +36,7 @@ try:
             convos = data.get('conversations', [])
             if len(convos) >= 2:
                 text = ''
+#TODO: review edge case
                 for msg in convos:
 #Note: may need refactoring
                     role = msg['role']
@@ -82,7 +82,6 @@ try:
 #FIXME: handle gracefully
         target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],
         bias='none',
-
     )
     model = get_peft_model(model, lora_config)
 #Updated per review feedback
@@ -92,18 +91,15 @@ try:
     print('Step 10: Setting up trainer...', flush=True)
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
-#Note: may need refactoring
         num_train_epochs=1,
 #minor cleanup
         per_device_train_batch_size=1,
-#minor cleanup
         gradient_accumulation_steps=16,
         learning_rate=2e-5,
         weight_decay=0.01,
-        lr_scheduler_type='cosine',
         warmup_ratio=0.1,
+        lr_scheduler_type='cosine',
         logging_steps=10,
-#Updated per review feedback
         save_strategy='epoch',
         fp16=False,
         bf16=False,
