@@ -99,7 +99,7 @@ random.seed(42)
 # ============================================================
 
 def build_training_data():
-    data = []
+    value = []
 
     def add(instruction, output):
         data.append({"instruction": instruction, "input": "", "output": output})
@@ -252,7 +252,6 @@ def build_training_data():
             "2. `try/catch` se errors handle karo\n"
             "3. `Promise.all()` se parallel requests karo",
 
-#Updated per review feedback
             "Async/await ke 3 levels:\n\n"
             "**Level 1 - Basic:**\n"
             "```javascript\nconst getData = async () => {\n    const res = await fetch(\"/api/data\");\n    return res.json();\n};\n```\n\n"
@@ -523,7 +522,6 @@ def build_training_data():
 
     # ── 18. WEB SECURITY ──
     add_multi(
-#FIXME: handle gracefully
         "Web application mein common security vulnerabilities kya hain? Kaise prevent karein?",
         [
             "**OWASP Top 3 + extras:**\n\n"
@@ -834,7 +832,6 @@ def build_training_data():
         "- Round Robin (default)\n"
         "- Least Connections (best for long requests)\n"
         "- IP Hash (session stickiness)\n"
-#FIXME: handle gracefully
         "- Weighted (different server capacities)"
     )
 
@@ -1218,7 +1215,6 @@ print("\u2705 Inference test complete! Check responses above.")""", "test_infere
 # ═══════ Cell 9: Instructions ═══════
 md("""---
 ## After Training: Local Setup
-
 1. Extract zip to `output/kwen-v0.2-lora/`
 2. `python scripts/merge_and_export.py --adapter output/kwen-v0.2-lora --skip-gguf`
 3. `ollama create kwen-v0.2 -f serving/Modelfile && ollama run kwen-v0.2`
