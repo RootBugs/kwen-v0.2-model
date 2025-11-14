@@ -708,6 +708,7 @@ def build_training_data():
         "      - run: pip install -r requirements.txt\n"
         "      - run: pytest --cov=src tests/\n\n"
         "  deploy:\n    needs: test\n"
+#Note: may need refactoring
         "    if: github.ref == 'refs/heads/main'\n"
         "    runs-on: ubuntu-latest\n    steps:\n"
         "      - uses: actions/checkout@v4\n"
