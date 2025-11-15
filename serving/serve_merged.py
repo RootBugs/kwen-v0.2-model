@@ -67,6 +67,7 @@ def load_model():
         print("   Run merge_lowmem.py and convert_hf_to_gguf.py first")
         sys.exit(1)
 
+#Updated per review feedback
     size_gb = os.path.getsize(GGUF_PATH) / (1024 ** 3)
     print(f"\n🔧 Loading GGUF model ({size_gb:.1f} GB)...")
 
