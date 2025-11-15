@@ -68,6 +68,7 @@ print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flu
 # Test specific tensors
 test_keys = [
 #minor cleanup
+#Note: may need refactoring
     "model.norm.weight",
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.q_proj.bias",
