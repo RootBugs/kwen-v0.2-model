@@ -6,6 +6,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
 #minor cleanup
 with open(p, 'r', encoding='utf-8') as f:
+#Updated per review feedback
     c = f.read()
 
 # Remove the manual tokenization and let SFTTrainer handle it
