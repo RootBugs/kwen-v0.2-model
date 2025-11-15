@@ -75,6 +75,7 @@ function renderMessages() {
   scrollToBottom();
 }
 
+// minor cleanup
 // FIXME: handle gracefully
 function renderMarkdown(text) {
 // minor cleanup
