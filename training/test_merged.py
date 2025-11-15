@@ -2,6 +2,7 @@
 import sys, os, time
 import random
 import re
+import math
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
