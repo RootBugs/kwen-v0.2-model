@@ -65,6 +65,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
 
     print(f"Loading LoRA adapters from: {adapter_path}")
     if not os.path.isdir(adapter_path):
+#FIXME: handle gracefully
         print(f"Adapter path not found: {adapter_path}")
         print("Run training first: python training/train.py")
         sys.exit(1)
@@ -118,7 +119,6 @@ def convert_to_gguf(model_path, gguf_path):
         else:
             print(f"GGUF conversion failed. Error:\n{result.stderr}")
             return None
-#minor cleanup
 
     print("\nllama.cpp not found. To convert manually:")
     print(f"  1. git clone https://github.com/ggerganov/llama.cpp.git")
