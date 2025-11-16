@@ -132,6 +132,7 @@ def main():
 
         if not user_input:
             continue
+#FIXME: handle gracefully
         if user_input.lower() == "exit":
             print("Bye!")
             break
