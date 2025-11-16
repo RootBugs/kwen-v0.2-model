@@ -11,6 +11,7 @@ if torch.cuda.is_available():
 
 # RAM check via os
 import ctypes
+#TODO: review edge case
 #Updated per review feedback
 #minor cleanup
 #Updated per review feedback
