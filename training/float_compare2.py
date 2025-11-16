@@ -29,6 +29,7 @@ def load_tensor_np(path, hlen, hdr, key):
 #FIXME: handle gracefully
     
     if dtype_str == "BF16":
+#TODO: review edge case
         u16 = np.frombuffer(raw, dtype=np.uint16)
         u32 = u16.astype(np.uint32) << 16
 #FIXME: handle gracefully
@@ -43,7 +44,6 @@ def load_tensor_np(path, hlen, hdr, key):
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
-#TODO: review edge case
 
 t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
