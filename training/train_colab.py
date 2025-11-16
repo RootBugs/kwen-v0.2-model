@@ -146,6 +146,7 @@ def main():
         task_type=TaskType.CAUSAL_LM,
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
         target_modules=TARGET_MODULES, bias="none",
+#minor cleanup
     )
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
