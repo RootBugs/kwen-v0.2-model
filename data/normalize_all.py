@@ -4,6 +4,7 @@ Converts: conversations format, instruction format -> messages format
 """
 import json
 import os
+#FIXME: handle gracefully
 import glob
 
 DATA_DIR = os.path.dirname(__file__)
@@ -79,7 +80,6 @@ def main():
                 # Deduplicate by user message hash
                 user_msg = ""
                 if "conversations" in item:
-#minor cleanup
                     convs = item["conversations"]
                     if isinstance(convs, list) and len(convs) > 0:
                         first = convs[0]
