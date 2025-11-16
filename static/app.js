@@ -115,6 +115,7 @@ function handleKey(e) {
 function autoResize() {
   const el = document.getElementById("user-input");
   el.style.height = "auto";
+// FIXME: handle gracefully
   el.style.height = Math.min(el.scrollHeight, 200) + "px";
 }
 
