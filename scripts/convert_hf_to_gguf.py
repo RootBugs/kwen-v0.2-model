@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import math
 
 import argparse
 import logging
@@ -73,7 +72,7 @@ def parse_args() -> argparse.Namespace:
         nargs="?",
     )
     parser.add_argument(
-        "--use-tmp-file", action="store_true",
+        "--use-temp-file", action="store_true",
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
     parser.add_argument(
@@ -223,7 +222,6 @@ def main() -> None:
         logger.error("Error: Cannot use temp file when splitting")
         sys.exit(1)
 
-#Note: may need refactoring
     if args.outfile is not None:
         fname_out = args.outfile
     elif hf_repo_id:
