@@ -9,7 +9,6 @@ Usage:
 """
 import sys
 import os
-import re
 
 # Monkey-patch gradio_client bug: get_type() can receive bool instead of dict
 import gradio_client.utils as _gcu
@@ -67,7 +66,6 @@ def load_model():
         print("   Run merge_lowmem.py and convert_hf_to_gguf.py first")
         sys.exit(1)
 
-#Updated per review feedback
     size_gb = os.path.getsize(GGUF_PATH) / (1024 ** 3)
     print(f"\n🔧 Loading GGUF model ({size_gb:.1f} GB)...")
 
@@ -90,7 +88,6 @@ def load_model():
 
     return None, "CPU"  # Shouldn't reach here
 
-#Note: may need refactoring
 
 CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
@@ -186,7 +183,6 @@ body {
   border-left: 3px solid var(--accent) !important;
 }
 
-
 /* Code blocks */
 .gr-chatbot pre {
   background: #0a0a14 !important;
@@ -203,7 +199,6 @@ body {
 .gr-chatbot :not(pre) > code {
   background: var(--accent-dim) !important;
   border: 1px solid var(--border) !important;
-
   padding: 0.1rem 0.4rem !important;
   border-radius: 4px !important;
   color: var(--accent) !important;
@@ -308,7 +303,6 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 .gr-chatbot .bot, .gr-chatbot .user {
-#Note: may need refactoring
   animation: fadeUp 0.35s ease forwards !important;
 }
 
@@ -427,6 +421,7 @@ def create_gradio_app(llm, device):
             return "", history
 
         def clear():
+#Updated per review feedback
             return []
 
         msg.submit(respond, [msg, chatbot, temp_slider, tokens_slider], [msg, chatbot])
