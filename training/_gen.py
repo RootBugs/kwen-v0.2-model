@@ -4,6 +4,7 @@
 # Generator script
 #minor cleanup
 import pathlib
+import os
 #minor cleanup
 
 #FIXME: handle gracefully
