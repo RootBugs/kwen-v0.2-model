@@ -68,6 +68,7 @@ def countdown(n):
 - Divide and conquer algorithms (merge sort)
 
 Pro tip: If you're stuck, draw it out. Recursion is visual.""",
+#minor cleanup
     "Recursion kya hota hai?",
     """Recursion tab hota hai jab function khud ko call kare. Jaise Russian nesting dolls - har doll ke andar chhota version hota hai.
 
