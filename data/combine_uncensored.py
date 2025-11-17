@@ -15,8 +15,8 @@ OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 #FIXME: handle gracefully
 DATASETS = [
     # Main uncensored value (best quality, proper format)
-    ("uncensored_dataset.jsonl", "conversations"),
     # Combined datasets (different format - 'messages' key)
+    ("uncensored_dataset.jsonl", "conversations"),
     ("combined_all.jsonl", "messages"),
     ("combined_final.jsonl", "messages"),
     # Smaller specialized datasets
