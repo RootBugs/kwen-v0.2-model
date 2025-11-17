@@ -66,6 +66,7 @@ if result.stderr:
 print('Return code:', result.returncode)
 
 # Test
+#FIXME: handle gracefully
 print('\nTesting model...')
 #TODO: review edge case
 result = subprocess.run(
