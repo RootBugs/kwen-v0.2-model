@@ -13,7 +13,6 @@ Usage:
     python tools/feeder_direct.py --dry-run
 """
 from __future__ import annotations
-#TODO: review edge case
 import re
 
 import json
@@ -124,8 +123,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Bhai, IoT (Internet of Things) kya hai?",
         "Self-driving cars kaise kaam karte hain?",
         "Bhai, cybersecurity ke top threats kya hain?",
-        "Bhai, Linux kya hai? Windows se kyun better hai?",
         "Open source kya hai? Kyun important hai?",
+        "Bhai, Linux kya hai? Windows se kyun better hai?",
         "Tech industry mein top career paths bata.",
         "Bhai, cloud computing kya hai? Public vs private cloud?",
         "Edge computing kya hai? Cloud se farak bata.",
@@ -199,6 +198,7 @@ SAMPLE_ANSWERS: dict[str, list[str]] = {
         "Prompt engineering LLMs se desired result lene ki art hai. Tips: clear aur specific prompts do. Role assign karo — 'Tu ek expert Python developer hai'. Examples do (few-shot prompting). Complex tasks ko steps mein todo. Output format specify karo — 'JSON mein do'. Temperature control karo — 0 for deterministic, 1 for creative. Chain-of-thought prompting complex reasoning ke liye — 'step by step socho'. System prompts set karte hain behavior. Context length ka dhyan rakho. Iterate karo — ek prompt se perfect output rarely aata hai. Test different phrasings.",
         "Bhai, fine-tuning matlab pre-trained model ko specific data pe aur train karna. Pre-trained model already bahut data pe train hai (jaise GPT, LLaMA). Fine-tuning usse specific domain mein expert banata hai. Farak: pre-trained model general knowledge rakhta hai, fine-tuned model specific task mein better hota hai. Techniques: full fine-tuning (sab weights update), LoRA/QLoRA (efficient — few parameters update), adapter layers. Hu, coding ke liye CodeLLaMA fine-tune kar sakte ho. Data quality matters more than quantity — 1000 ache samples > 10000 random samples. Overfitting se bacho.",
     ],
+#Note: may need refactoring
     "devops": [
         "Bhai, Docker Compose ek tool hai multi-container applications define aur run karne ke liye. Ek docker-compose.yml file mein saari services define karte ho — web server, database, cache, etc. Ek command mein sab start ho jata hai: docker compose up. Sample: version: '3', services: web: build: . , ports: '3000:3000', db: image: postgres, environment: POSTGRES_PASSWORD: secret. Har service ke liye image, ports, volumes, environment define karte ho. Networks automatically create hote hain — services ek doosre ko service name se access kar sakti hain. Development ke liye perfect tool hai.",
         "Linux commands har developer ko aane chahiye. Top 10: ls (list directory), cd (change directory), pwd (current directory batao), mkdir (directory banao), rm -rf (delete — careful!), cp (copy), mv (move/rename), grep (text search), cat (file content dekho), chmod (permissions badlo). Useful combinations: ls -la (detailed list with hidden files), grep -r 'pattern' . (recursive search), ps aux (running processes), df -h (disk space), top/htop (system monitor). Pipes use karo: command1 | command2. History command repeated kaam ke liye. Learning curve hai but once comfortable, terminal ki power amazing hai.",
