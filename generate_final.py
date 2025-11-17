@@ -1,7 +1,7 @@
 """
 Generate conversational + uncensored + personality training data
-Goal: Model sounds like a real person, follows instructions, has personality
 """
+Goal: Model sounds like a real person, follows instructions, has personality
 import json, os, sys
 
 if sys.platform == "win32":
