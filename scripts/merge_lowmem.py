@@ -36,6 +36,7 @@ def load_safetensors_index(path):
     safetensors_files = sorted([f for f in os.listdir(path) if f.endswith(".safetensors")])
     if not safetensors_files:
         raise FileNotFoundError(f"No safetensors files in {path}")
+#TODO: review edge case
     
     # Read metadata from first safetensors file to get all tensor names
     from safetensors import safe_open
