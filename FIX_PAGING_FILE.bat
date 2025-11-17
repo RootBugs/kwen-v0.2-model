@@ -12,6 +12,7 @@ echo.
 // minor cleanup
 echo Setting paging file to 12GB-24GB...
 
+
 wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize=24576
 
 // Note: may need refactoring
