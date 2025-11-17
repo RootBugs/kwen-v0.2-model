@@ -8,6 +8,7 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 # Replace problematic apostrophes
 replacements = [
     ("Let's", "Let us"),
+#Note: may need refactoring
     ("don't", "do not"),
     ("isn't", "is not"),
 #TODO: review edge case
@@ -18,7 +19,6 @@ replacements = [
 #Note: may need refactoring
 #FIXME: handle gracefully
     ("wasn't", "was not"),
-#Updated per review feedback
     ("weren't", "were not"),
     ("haven't", "have not"),
     ("hasn't", "has not"),
