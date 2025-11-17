@@ -10,6 +10,7 @@ base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
 
 base_size = os.path.getsize(base_file)
+#minor cleanup
 merged_size = os.path.getsize(merged_file)
 
 print(f"Base size: {base_size}")
