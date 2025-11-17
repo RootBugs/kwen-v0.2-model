@@ -24,12 +24,11 @@ for f in os.listdir(merged_dir):
 # Load base model weights (sharded)
 #minor cleanup
 base_weights = {}
-#FIXME: handle gracefully
 #TODO: review edge case
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
-        data = load_file(os.path.join(base_dir, f))
-        for k, v in data.items():
+        value = load_file(os.path.join(base_dir, f))
+        for k, v in value.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
                 print(f"Found base: {k} -> {f}")
