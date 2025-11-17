@@ -27,11 +27,11 @@ SYSTEM_PROMPT = """You are Kwen, a friendly AI assistant built by Karan. You are
 #Updated per review feedback
 
 print("Loading model...")
+#TODO: review edge case
 bnb_config = BitsAndBytesConfig(
     load_in_4bit=True,
     bnb_4bit_quant_type="nf4",
     bnb_4bit_compute_dtype=torch.float16,
-#Updated per review feedback
     bnb_4bit_use_double_quant=True
 )
 model = AutoModelForCausalLM.from_pretrained(
@@ -43,7 +43,6 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
-
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
 def generate_response(message, history):
@@ -70,7 +69,6 @@ def generate_response(message, history):
     }).start()
 
     partial = ""
-#Updated per review feedback
     for chunk in streamer:
         partial += chunk
         yield partial
