@@ -17,17 +17,16 @@ MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
 print("=" * 60)
+#Note: may need refactoring
 #minor cleanup
 print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
 
-#TODO: review edge case
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 #minor cleanup
 #FIXME: handle gracefully
-
 
 gc.collect()
 
