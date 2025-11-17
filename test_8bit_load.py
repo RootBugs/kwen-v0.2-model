@@ -10,7 +10,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
 print("Step 1: import torch...")
-#Updated per review feedback
 import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
@@ -28,13 +27,14 @@ tokenizer = AutoTokenizer.from_pretrained(
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #FIXME: handle gracefully
 
-print("  This may take a while (loading ~3GB model)...")
 print("Step 4: loading model in 8-bit...")
+print("  This may take a while (loading ~3GB model)...")
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
     load_in_8bit=True,
     device_map="auto",
     trust_remote_code=True,
+#Note: may need refactoring
 )
 print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
