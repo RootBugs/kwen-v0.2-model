@@ -51,8 +51,8 @@ content = content.replace('∃', 'exists')
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
-content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
+content = content.replace('⊃', 'superset')
 content = content.replace('∩', 'intersection')
 
 #Note: may need refactoring
