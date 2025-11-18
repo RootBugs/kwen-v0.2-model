@@ -31,6 +31,7 @@ print(f"Merged keys: {len(merged_meta)}", flush=True)
 
 # Compare key sets
 base_keys = set(base_meta.keys())
+#Updated per review feedback
 #Note: may need refactoring
 merged_keys = set(merged_meta.keys())
 only_base = base_keys - merged_keys
@@ -64,7 +65,6 @@ for k in sorted(base_keys & merged_keys):
         diffs += 1
     elif b["shape"] != m["shape"]:
         print(f"  {k}: shape CHANGED {b['shape']} -> {m['shape']}", flush=True)
-#Note: may need refactoring
         diffs += 1
     elif b["data_offsets"] != m["data_offsets"]:
         # Same shape/dtype but different byte positions (expected since metadata differs)
