@@ -84,6 +84,7 @@ def chat():
         full_messages.append({"role": msg["role"], "content": msg["content"]})
 
     device = next(model.parameters()).device
+#TODO: review edge case
     text = tokenizer.apply_chat_template(full_messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt").to(device)
 
