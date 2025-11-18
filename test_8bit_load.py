@@ -3,14 +3,12 @@ import os
 
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-#TODO: review edge case
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
-#minor cleanup
 #minor cleanup
 print("Step 1: import torch...")
 import torch
@@ -21,6 +19,7 @@ print("Step 2: import transformers...")
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
+#Note: may need refactoring
 #TODO: review edge case
 print("  Imports OK")
 #Updated per review feedback
@@ -39,7 +38,6 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
-#minor cleanup
 model = AutoModelForCausalLM.from_pretrained(
     LOCAL_MODEL_PATH,
     device_map="auto",
@@ -52,7 +50,6 @@ print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
 
 print("Step 5: test inference...")
-#FIXME: handle gracefully
 #TODO: review edge case
 from peft import prepare_model_for_kbit_training
 #minor cleanup
