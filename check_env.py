@@ -16,7 +16,6 @@ class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
-#Updated per review feedback
                  ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
                  ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
 stat = MEMORYSTATUSEX()
@@ -28,6 +27,7 @@ print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
 
+#Updated per review feedback
 print("\nTrying to load model (float16, CPU)...")
 try:
     from transformers import AutoModelForCausalLM
