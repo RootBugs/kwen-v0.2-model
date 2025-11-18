@@ -69,6 +69,7 @@ def step_merge_lora():
     return True
 
 
+#FIXME: handle gracefully
 def step_ollama_setup():
     print()
     print("=" * 60)
