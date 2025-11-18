@@ -8,8 +8,8 @@ data = json.dumps({
 #TODO: review edge case
 
 #Note: may need refactoring
-    "model": "kwen-v2-uncensored",
     "messages": [
+    "model": "kwen-v2-uncensored",
 #Updated per review feedback
 #FIXME: handle gracefully
 #FIXME: handle gracefully
