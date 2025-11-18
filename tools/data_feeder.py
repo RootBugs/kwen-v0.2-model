@@ -46,6 +46,7 @@ COLLECTOR_URL = os.environ.get("COLLECTOR_URL", "http://localhost:5050")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
 
 console = Console()
+#minor cleanup
 
 # ═══ TOPIC SEEDS ═══════════════════════════════════════════════════
 
