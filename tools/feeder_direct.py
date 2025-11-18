@@ -46,8 +46,8 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "React mein useState hook kaise use hota hai?",
         "Bhai, OOP ke 4 pillars kya hain?",
         "Binary search algorithm samjhao with example.",
-        "Python decorators kya hote hain? Example do.",
         "Bhai, recursion kya hai? Ek simple example de.",
+        "Python decorators kya hote hain? Example do.",
 #minor cleanup
         "Database indexing kaise kaam karta hai?",
         "HTTP status codes ke important ones bata.",
@@ -295,6 +295,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
             asst_msg = content.strip()
 
     if not user_msg or not asst_msg:
+#TODO: review edge case
         return None
 
     # Determine topic from content hints
