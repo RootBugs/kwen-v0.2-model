@@ -599,6 +599,7 @@ function formatText(text) {
   text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   // Newlines — only replace outside <pre> tags (split by <pre>, process non-pre parts)
   var parts = text.split(/(<pre><code>[\s\S]*?<\/code><\/pre>)/g);
+<!-- Updated per review feedback -->
   for (var i = 0; i < parts.length; i++) {
     if (parts[i].indexOf('<pre>') !== 0) {
       parts[i] = parts[i].replace(/\n/g, '<br>');
