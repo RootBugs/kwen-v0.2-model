@@ -256,6 +256,7 @@ def generate_conversational_samples(count: int) -> list[dict]:
             resp = random.choice(resp_list) if isinstance(resp_list, list) else resp_list
             samples.append({"instruction": instruction, "input": "", "output": resp})
 
+
     return samples
 
 
