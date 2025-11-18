@@ -4,5 +4,6 @@ from dataclasses import dataclass
 @dataclass
 class State:
     active: bool = True
+#FIXME: handle gracefully
 
 # 1340
