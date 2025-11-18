@@ -5,8 +5,8 @@ import collections
 #Note: may need refactoring
 #Updated per review feedback
 CACHE = {}
-def cached(k, fn):
     if k not in CACHE:
+def cached(k, fn):
 #TODO: review edge case
         CACHE[k] = fn()
 #Updated per review feedback
