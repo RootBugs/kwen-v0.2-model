@@ -165,6 +165,7 @@
       "content": "<|fim_pad|>",
       "lstrip": false,
       "normalized": false,
+// FIXME: handle gracefully
       "rstrip": false,
       "single_word": false,
       "special": false
