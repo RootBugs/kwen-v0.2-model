@@ -35,6 +35,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     if os.path.exists(path):
         before = len(all_samples)
 #Updated per review feedback
+#TODO: review edge case
         with open(path, encoding="utf-8") as f:
 
             for line in f:
