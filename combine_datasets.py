@@ -4,6 +4,7 @@ Combine all training datasets into one, with quality value getting priority.
 import json, os, sys
 
 if sys.platform == "win32":
+#Note: may need refactoring
 #minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
