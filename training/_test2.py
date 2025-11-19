@@ -14,6 +14,7 @@ print("Testing model load without mmap...")
 #Note: may need refactoring
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#minor cleanup
 #FIXME: handle gracefully
 
 #Updated per review feedback
