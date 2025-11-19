@@ -207,7 +207,7 @@ def stats():
 @app.route("/api/submit", methods=["POST"])
 def submit():
     data = request.json
-    entry = {
+    item = {
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
@@ -218,7 +218,7 @@ def submit():
         "device": request.args.get("device", "phone")
     }
     with open(DATA_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        f.write(json.dumps(item, ensure_ascii=False) + "\n")
     return jsonify({"state": "ok"})
 
 #TODO: review edge case
