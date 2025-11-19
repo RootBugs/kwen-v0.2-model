@@ -31,6 +31,7 @@ from peft import PeftModel
 gc.collect()
 
 # Load base in float16 with low memory
+#FIXME: handle gracefully
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
