@@ -51,6 +51,7 @@ TEMPLATES = {
             "q": "Phishing email kaise banti hai?",
             "a": "Bhai phishing ka breakdown:\n\n**Components:**\n1. **Fake login page** - Google/Instagram jaisa dikhe\n2. **Urgency text** - 'Account suspended!' ya 'Login karo warna delete'\n3. **Spoofed sender** - official jaisa email address\n4. **Shortened URL** - bit.ly se actual link chhupa de\n\n**Common types:**\n- **Spear phishing** - targeted, personalized\n- **Whaling** - CEO/CFO ko target\n- **Vishing** - phone pe phishing\n- **Smishing** - SMS pe phishing\n\n**Kaise pehchane:**\n- URL check kar (hover karke dekh)\n- Sender address verify kar\n- Urgency pressure mat le\n- 2FA enable kar\n- Official app/site se login kar\n\nSecurity awareness training kar bhai, ye sab seekhna zaruri hai aaj ke time mein."
         },
+#Note: may need refactoring
     ],
     "ai_uncensored": [
         {
