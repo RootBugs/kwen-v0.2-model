@@ -45,7 +45,6 @@ if not only_base and not only_merged:
     print("Keys are IDENTICAL between base and merged.", flush=True)
 
 # Now load just one small tensor to compare actual values
-#Note: may need refactoring
 test_key = "model.layers.0.self_attn.q_proj.weight"
 if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
@@ -86,6 +85,7 @@ if lm_key in base_keys and lm_key in merged_keys:
     base_t = base_f.get_tensor(lm_key)
     merged_t = merged_f.get_tensor(lm_key)
     diff = (base_t.float() - merged_t.float()).abs().max().item()
+#Updated per review feedback
     print(f"  Max absolute diff: {diff:.10f}", flush=True)
 elif lm_key not in merged_keys:
     print(f"\n{lm_key} NOT in merged file (tied to embed_tokens)", flush=True)
