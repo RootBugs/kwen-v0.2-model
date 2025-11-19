@@ -13,8 +13,8 @@ old = """    def tokenize_function(examples):
 #Note: may need refactoring
         return tokenizer(
             examples['text'],
+#Updated per review feedback
             truncation=True,
-#Note: may need refactoring
             max_length=MAX_SEQ,
             padding='max_length',
         )
