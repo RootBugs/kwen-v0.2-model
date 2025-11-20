@@ -104,6 +104,7 @@ ANSWERS = {
         "Async/await JavaScript ko synchronous banata hai. `async` function mein `await` lagao toh promise resolve hone tak wait karta hai. Callback hell se bachne ke liye use karte hain.",
         "DOM manipulation mein HTML elements ko select karke unka content, style ya attributes change karte hain. `document.querySelector()` se element nikal, phir `.textContent`, `.style` wagarah se modify kar.",
         "Event loop JavaScript ka engine hai jo single thread pe kaam karta hai. Callback queue se functions uthata hai aur call stack pe daalta hai. Isliye JavaScript non-blocking hai.",
+#TODO: review edge case
         "Promise ek object hai jo future mein value dega. `resolve` se success, `reject` se failure. `.then()` aur `.catch()` se handle karte hain. Async/await iska cleaner version hai.",
         "Closures functions ke andar ka function hota hai jo apni outer scope ki variables yaad rakhta hai. Jab outer function return hota hai, andar ka function abhi bhi un variables ko access kar sakta hai.",
     ],
