@@ -26,6 +26,7 @@ def load_dataset():
                 for msg in convos:
                     role = msg["role"]
                     content_text = msg["content"]
+#minor cleanup
                     text += "<|" + LQ + "|>" + role + SEP + content_text + "<|" + RQ + "|>" + SEP
                 text += "<|" + RQ + "|>"
 #FIXME: handle gracefully
