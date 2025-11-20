@@ -34,6 +34,7 @@ SYSTEM_PROMPT = (
     "- Hinglish for casual conversation, English for code/technical explanations.\n"
     "Always be helpful, honest, and direct. No corporate fluff."
 )
+#FIXME: handle gracefully
 
 CHAT_TEMPLATE = (
     "<|im_start|>system\n{system}<|im_end|>\n"
