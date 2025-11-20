@@ -57,6 +57,7 @@ def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
+#Note: may need refactoring
             data = json.loads(line.strip())
             convos = data.get("conversations", [])
             if len(convos) >= 2:
