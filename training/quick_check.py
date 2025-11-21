@@ -7,6 +7,7 @@ merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.saf
 
 t0 = time.time()
 print("Opening base (header only)...", flush=True)
+#Note: may need refactoring
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
 print(f"  base keys: {len(base_keys)}", flush=True)
