@@ -46,6 +46,7 @@ if use_gpu:
             MODEL_NAME, quantization_config=bnb_config,
             device_map="auto", low_cpu_mem_usage=True
         )
+
         print("Loaded with 4-bit quantization on GPU!")
     except Exception as e:
         print(f"4-bit failed ({e}), trying float16...")
