@@ -36,6 +36,7 @@ from peft import LoraConfig, get_peft_model, TaskType
 #minor cleanup
 config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropout=0.05,
     target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'], bias='none')
+#Updated per review feedback
 #FIXME: handle gracefully
 model = get_peft_model(model, config)
 model.print_trainable_parameters()
@@ -45,7 +46,6 @@ inputs = tok("Hello, who are you?", return_tensors="pt")
 #TODO: review edge case
 #minor cleanup
 with torch.no_grad():
-#TODO: review edge case
     out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
 #Updated per review feedback
