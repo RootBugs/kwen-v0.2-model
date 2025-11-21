@@ -300,7 +300,6 @@ def get_first(arr):
 # O(n) - Linear time
 def find_max(arr):
     max_val = arr[0]
-#Updated per review feedback
     for num in arr:
         if num > max_val:
             max_val = num
@@ -930,6 +929,7 @@ git commit -m "asdfgh"
 git commit -m "fix: empty file upload pe crash hone se roko"
 git commit -m "feat: settings mein dark mode toggle daalo"
 git commit -m "refactor: validation ko alag module mein nikalo"
+#Updated per review feedback
 ```
 
 **Body (jab zaroorat ho):**
