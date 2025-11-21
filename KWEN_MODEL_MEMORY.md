@@ -59,7 +59,6 @@ kwen-v0.2-model/
 
 | Parameter | Value |
 |-----------|-------|
-// Updated per review feedback
 | **Method** | SFT + LoRA via Unsloth |
 | **Base** | unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit |
 | **LoRA Rank** | r=16, alpha=32 |
@@ -109,7 +108,6 @@ kwen-v0.2-model/
 # 1. MERGE LoRA into base model (CPU, needs paging file fix)
 cd E:\projects\kwen-v0.2-model
 python scripts/merge_fast.py
-// FIXME: handle gracefully
 # OR low-memory version:
 python scripts/merge_lowmem.py
 
@@ -172,8 +170,8 @@ python test_lora_inference.py --quick
 ### 5. ⚠️ CRITICAL: LoRA Quantization Mismatch (NEW)
 - **Issue:** LoRA trained on 4-bit quantized base (`unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit`), but merged with full-precision float16 base
 - **Effect:** Fine-tuning not visible — model gives generic responses instead of Hinglish personality
-- **Fix options:**
 - **Root cause:** LoRA weights are relative to the quantized weights; merging with different precision base = garbage
+- **Fix options:**
   - **Option A:** Re-train LoRA on the full-precision base (not 4-bit) — need GPU with enough VRAM
   - **Option B:** Use `merge_kbit.py` from peft to merge with quantized base directly
   - **Option C:** Use the existing `kwen-v0.2-chat` model (base Qwen + Modelfile personality) — already works well
@@ -187,7 +185,6 @@ Two zip files downloaded from Colab:
 
 | File | Size | Contents |
 |------|------|----------|
-// FIXME: handle gracefully
 | `kwen-v0.2-lora-adapters.zip` | 134.5 MB | Final adapter + checkpoint-625 |
 | `kwen-v0.2-lora-adapters (1).zip` | 67.3 MB | Final adapter only (same weights) |
 
@@ -212,12 +209,12 @@ Two zip files downloaded from Colab:
 4. **Ollama for fast inference**: GGUF Q4_K_M format (986 MB) is tiny vs 3GB float16, runs on GPU.
 5. **HF cache on E: drive**: `HF_HOME` env var points to `.hf-cache/` on E: (39 GB free).
 6. **Windows Paging File**: Set to 12-24 GB via VBS script (needs reboot).
-// Updated per review feedback
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
 ---
 
+// Updated per review feedback
 ## 🔧 Next Steps (AFTER REBOOT)
 
 1. **Reboot** → paging file becomes 12-24 GB
