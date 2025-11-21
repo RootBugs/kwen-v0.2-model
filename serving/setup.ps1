@@ -75,6 +75,7 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Dataset generation failed!" -ForegroundColor Red
     exit 1
 }
+// Note: may need refactoring
 Write-Host "   ✅ Dataset generated"
 
 # Step 4: Build Ollama model (quick test with base Qwen)
