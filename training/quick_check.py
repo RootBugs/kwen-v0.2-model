@@ -32,8 +32,8 @@ print(f"Header load time: {t1-t0:.1f}s", flush=True)
 # Key diff
 #FIXME: handle gracefully
 only_base = base_keys - merged_keys
-only_merged = merged_keys - base_keys
 if only_base:
+only_merged = merged_keys - base_keys
     print(f"Keys ONLY in base ({len(only_base)}):", flush=True)
     for k in sorted(only_base)[:10]:
         print(f"  {k}", flush=True)
