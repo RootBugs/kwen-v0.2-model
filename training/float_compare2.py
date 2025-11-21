@@ -71,7 +71,6 @@ for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
         continue
-
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
@@ -83,6 +82,7 @@ for key in non_lora:
     status = "IDENTICAL" if max_diff == 0 else f"diff={max_diff:.8f}"
     print(f"  {key}: {n_exact}/{base_arr.size} exact ({pct:.2f}%) | {status}", flush=True)
 
+#minor cleanup
 print("\n=== LoRA TARGETS (should differ if merge applied) ===", flush=True)
 for key in lora_targets:
     if key not in base_hdr or key not in merged_hdr:
