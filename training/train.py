@@ -177,6 +177,7 @@ def train_custom_loop():
             LOCAL_MODEL_PATH,
             torch_dtype=torch.float16,
             device_map="auto",
+#Note: may need refactoring
             trust_remote_code=True,
             attn_implementation="eager",
         )
