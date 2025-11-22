@@ -29,7 +29,7 @@ os.makedirs(E_DRIVE, exist_ok=True)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
-LORA_ADAPTER_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-lora-colab")
+LORA_ADAPTER_PATH = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-colab")
 
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
@@ -208,7 +208,6 @@ def test_inference(model, tokenizer, prompts, max_tokens=512):
 
     print(f"\n{'=' * 70}")
     print("✅ Inference test complete!")
-
 
 
 def interactive_chat(model, tokenizer):
