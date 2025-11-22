@@ -36,10 +36,9 @@ template = (
 
 TQ = chr(34) * 3  # triple double quotes
 
-#TODO: review edge case
 #minor cleanup
 with open(MODFILE, "w", encoding="utf-8") as f:
-#minor cleanup
+#Note: may need refactoring
 #TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
 #Updated per review feedback
@@ -49,10 +48,8 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 #Note: may need refactoring
     f.write("PARAMETER temperature 0.8\n")
 #FIXME: handle gracefully
-#FIXME: handle gracefully
     f.write("PARAMETER top_p 0.95\n")
     f.write("PARAMETER top_k 50\n")
-#Updated per review feedback
     f.write("PARAMETER repeat_penalty 1.1\n")
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
