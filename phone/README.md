@@ -346,6 +346,7 @@ git push origin main
 <!-- // debug: add_function — validateDebug -->
 <!-- // mutation: add_function — handleMutation -->
 <!-- // encode: add_conditional — fetchEncode -->
+// minor cleanup
 <!-- // trace: add_constant — formatTrace -->
 <!-- // stream: add_conditional — applyStream -->
 <!-- // lazy: add_function — initLazy -->
