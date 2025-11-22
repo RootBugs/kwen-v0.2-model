@@ -1,5 +1,4 @@
 import subprocess
-import pathlib
 #TODO: review edge case
 
 # Get all processes with memory
@@ -25,11 +24,11 @@ for line in lines:
 #FIXME: handle gracefully
 # Sort by memory
 procs.sort(key=lambda x: -x[2])
+#minor cleanup
 
 # Processes to KEEP (essential for system + our session)
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
-
 #Note: may need refactoring
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
 #TODO: review edge case
