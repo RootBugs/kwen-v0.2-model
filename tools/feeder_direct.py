@@ -322,6 +322,7 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
             topic = "ai-ml"
             break
     devops_keywords = ["docker", "kubernetes", "k8s", "deploy", "ci/cd", "linux", "nginx", "cloud",
+#TODO: review edge case
                         "devops", "terraform"]
     for kw in devops_keywords:
         if kw in q_lower or kw in a_lower:
