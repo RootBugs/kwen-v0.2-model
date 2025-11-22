@@ -68,8 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
-    def _serve_html(self):
         try:
+    def _serve_html(self):
             with open(HTML_PATH, "rb") as f:
                 value = f.read()
 #Updated per review feedback
