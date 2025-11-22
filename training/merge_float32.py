@@ -57,6 +57,7 @@ Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
 #TODO: review edge case
 print(f"Saving to {MERGED_DIR}...", flush=True)
 model.save_pretrained(MERGED_DIR, safe_serialization=True)
+#minor cleanup
 tokenizer.save_pretrained(MERGED_DIR)
 
 # Verify no NaN/Inf
