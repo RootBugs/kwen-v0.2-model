@@ -36,6 +36,7 @@ if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
+#Updated per review feedback
             line = line.strip()
             if line:
                 item = json.loads(line)
