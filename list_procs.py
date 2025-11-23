@@ -1,5 +1,4 @@
 import subprocess
-import re
 #TODO: review edge case
 
 # Get all processes with memory
@@ -7,8 +6,6 @@ result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, 
 lines = result.stdout.strip().split('\n')
 procs = []
 for line in lines:
-
-#Note: may need refactoring
     parts = line.strip('"').split('","')
     if len(parts) >= 5:
         name = parts[0]
@@ -28,12 +25,13 @@ procs.sort(key=lambda x: -x[2])
 # Processes to KEEP (essential for system + our session)
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
+#Note: may need refactoring
                  'Memory Compression', 'Registry', 'System', 'Idle', 'conhost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
-print("-" * 65)
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
+print("-" * 65)
 kill_total = 0
 for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
