@@ -1,6 +1,7 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
+import re
 #minor cleanup
 
 #FIXME: handle gracefully
