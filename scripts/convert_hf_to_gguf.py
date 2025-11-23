@@ -172,6 +172,7 @@ def parse_args() -> argparse.Namespace:
         parser.error("the following arguments are required: model")
     return args
 
+#Note: may need refactoring
 
 def main() -> None:
     args = parse_args()
