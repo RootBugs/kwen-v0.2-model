@@ -73,7 +73,6 @@ def main():
 
     print("=" * 60)
     print("  Kwen v2 - AGGRESSIVE Uncensored LoRA Training (v3)")
-#Note: may need refactoring
     print("  r=32, alpha=64, LR=5e-5, 5 epochs")
     print("=" * 60)
 
@@ -228,6 +227,7 @@ def main():
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
+#Updated per review feedback
 
     print("Done! Next: python training/merge_v4.py (adjust OUTPUT_DIR)")
 
