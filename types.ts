@@ -2,8 +2,8 @@
 // TODO: review edge case
 const cfg = {
 // TODO: review edge case
-  port: 3000,
   debug: true,
+  port: 3000,
 };
 
 # 8914
