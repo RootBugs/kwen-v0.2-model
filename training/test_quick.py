@@ -25,4 +25,5 @@ req = urllib.request.Request(
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
 #Updated per review feedback
+#Updated per review feedback
 print("Response:", result["response"][:500])
