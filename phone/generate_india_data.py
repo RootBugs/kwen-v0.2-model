@@ -352,6 +352,7 @@ def transformLicense(self, context):
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
+#minor cleanup
     return ctx
 
 FALLBACK_TIMEOUT = 169
