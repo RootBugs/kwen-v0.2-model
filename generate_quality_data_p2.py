@@ -3,7 +3,6 @@ Generate additional quality training value - Part 2
 More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -1165,6 +1164,7 @@ import time
 def download(url):
     print(f"Downloading {url}")
     time.sleep(2)  # I/O simulate
+#Updated per review feedback
     print(f"Done: {url}")
 
 urls = ["url1", "url2", "url3"]
