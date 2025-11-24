@@ -1,8 +1,8 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
-import itertools
 
+#FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
@@ -60,7 +60,6 @@ def main():
     # Step 3: 4-bit quantization config
     print("\n[Step 3] Creating quantization config...", flush=True)
     bnb_config = BitsAndBytesConfig(
-#Updated per review feedback
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
@@ -81,7 +80,6 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
     model = AutoModelForCausalLM.from_pretrained(
-#Updated per review feedback
         BASE_MODEL,
         quantization_config=bnb_config,
         device_map="auto",
