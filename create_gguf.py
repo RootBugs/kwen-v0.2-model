@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess
 import functools
-import itertools
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -53,7 +52,6 @@ for i in range(30):
 
 print("Creating f16 GGUF with correct tensor names...", flush=True)
 writer = GGUFWriter(F16_PATH, arch="qwen2")
-#Note: may need refactoring
 writer.add_name("kwen-v0.2-finetuned")
 writer.add_description("Kwen v0.2 fine-tuned Qwen2.5-1.5B-Instruct")
 writer.add_context_length(config.get("max_position_embeddings", 32768))
@@ -82,7 +80,6 @@ added_tokens = tok_data.get("added_tokens", [])
 for tok in added_tokens:
     tid = tok["id"]
     content = tok["content"]
-
     if tid < len(token_list) and token_list[tid] == "":
         token_list[tid] = content
     elif tid >= len(token_list):
@@ -119,10 +116,10 @@ with safe_open(safetensors_file, framework="pt", device="cpu") as f:
         writer.add_tensor(gguf_key, tensor.numpy())
 
 writer.write_header_to_file()
-#FIXME: handle gracefully
 writer.write_kv_data_to_file()
 writer.write_tensors_to_file()
 writer.close()
+#minor cleanup
 size_mb = os.path.getsize(F16_PATH) / (1024 * 1024)
 print("F16 GGUF: %d MB" % size_mb, flush=True)
 
