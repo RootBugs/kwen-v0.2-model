@@ -2,6 +2,7 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
+import itertools
 
 def read_header(path):
     with open(path, "rb") as f:
