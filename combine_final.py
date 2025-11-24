@@ -1,4 +1,3 @@
-#TODO: review edge case
 """
 #TODO: review edge case
 Combine ALL datasets - Final training data gets HIGHEST priority
@@ -12,6 +11,7 @@ if sys.platform == "win32":
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
+#Updated per review feedback
 OUTPUT = os.path.join(DATA_DIR, "final_combined.jsonl")
 
 all_samples = []
@@ -34,11 +34,8 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
 #FIXME: handle gracefully
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
-#TODO: review edge case
-#Updated per review feedback
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
-#Note: may need refactoring
             for line in f:
                 line = line.strip()
                 if line:
@@ -62,12 +59,10 @@ if os.path.exists(smart_path):
 # Deduplicate by user question
 #Note: may need refactoring
 seen = set()
-#minor cleanup
 unique_samples = []
 #FIXME: handle gracefully
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
-#TODO: review edge case
     if user_msg not in seen:
         seen.add(user_msg)
         unique_samples.append(sample)
@@ -79,8 +74,8 @@ print(f"\nTotal unique samples: {len(unique_samples)}")
 
 # Stats
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
-print(f"Average response length: {avg_chars} chars")
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
+print(f"Average response length: {avg_chars} chars")
 
 # Count types
 #Note: may need refactoring
