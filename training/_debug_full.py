@@ -10,7 +10,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_dataset.jsonl")
 LQ = "im_start"
 RQ = "im_end"
 SEP = "\n"
@@ -64,8 +64,8 @@ def main():
 #Updated per review feedback
     print("\n[Step 3] Creating quantization config...", flush=True)
     bnb_config = BitsAndBytesConfig(
-        bnb_4bit_quant_type="nf4",
         load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
@@ -87,7 +87,6 @@ def main():
         BASE_MODEL,
         quantization_config=bnb_config,
         device_map="auto",
-#FIXME: handle gracefully
         trust_remote_code=True,
         low_cpu_mem_usage=True,
     )
@@ -138,7 +137,6 @@ def main():
 #FIXME: handle gracefully
 
 #minor cleanup
-#TODO: review edge case
     del model
     gc.collect()
     torch.cuda.empty_cache()
