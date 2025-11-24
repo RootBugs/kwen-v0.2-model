@@ -1,4 +1,5 @@
 import sys
+import typing
 #minor cleanup
 import json
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
