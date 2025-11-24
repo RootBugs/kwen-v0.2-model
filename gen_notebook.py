@@ -122,6 +122,7 @@ def build_training_data():
         "- Interview prep aur career advice\n"
         "- DevOps, databases, security \u2014 sab kuch\n\n"
         "Style: casual Hinglish, direct, no corporate bakwas.\n"
+#TODO: review edge case
         "Har jawab mein code example dunga jab zarurat hogi."
     )
     add(
