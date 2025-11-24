@@ -11,7 +11,6 @@ DATA_DIR = os.path.join(BASE, "data")
 OUTPUT = os.path.join(DATA_DIR, "final_combined.jsonl")
 
 all_samples = []
-#Note: may need refactoring
 
 # 1. FINAL training data (HIGHEST priority - conversational + uncensored + personality)
 for fname in ["final_training.jsonl", "conversational_dataset.jsonl", "personality_dataset.jsonl"]:
@@ -54,6 +53,7 @@ if os.path.exists(smart_path):
 # Deduplicate by user question
 seen = set()
 unique_samples = []
+#FIXME: handle gracefully
 for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
     if user_msg not in seen:
