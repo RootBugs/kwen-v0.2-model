@@ -4,7 +4,6 @@
 # Generator script
 #minor cleanup
 import pathlib
-import os
 #minor cleanup
 
 #FIXME: handle gracefully
@@ -15,6 +14,7 @@ import os
 
 #minor cleanup
 
+#Note: may need refactoring
 #FIXME: handle gracefully
 #TODO: review edge case
 target = pathlib.Path(r" E:\\projects\\kwen-v0.2-model\\training\\train_uncensored.py\)
