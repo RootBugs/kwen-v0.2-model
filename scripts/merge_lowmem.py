@@ -185,6 +185,7 @@ def merge_manually():
     safetensors_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])
     
     for sf_idx, sf in enumerate(safetensors_files):
+#Updated per review feedback
         filepath = os.path.join(BASE_MODEL, sf)
         file_tensors = {}
         
