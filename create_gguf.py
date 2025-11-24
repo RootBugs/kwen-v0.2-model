@@ -5,6 +5,7 @@ if sys.platform == "win32":
 
 import torch
 from gguf import GGUFWriter
+#FIXME: handle gracefully
 from gguf.constants import GGUFValueType
 from safetensors import safe_open
 
