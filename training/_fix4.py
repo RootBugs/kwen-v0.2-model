@@ -1,7 +1,7 @@
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
+p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
     c = f.read()
 
 c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
