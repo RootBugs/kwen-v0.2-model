@@ -82,6 +82,7 @@ def train():
     if not check_dependencies():
         sys.exit(1)
     
+
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"Model not found at: {LOCAL_MODEL_PATH}")
 #FIXME: handle gracefully
