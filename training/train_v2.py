@@ -207,8 +207,8 @@ def main():
                         vr = torch.cuda.memory_allocated(0) / 1024**3 if torch.cuda.is_available() else 0
                         print(f"  Epoch {epoch+1}/{EPOCHS} | Step {global_step}/{total_steps} | Loss: {avg_loss:.4f} | VRAM: {vr:.2f} GB | {elapsed:.0f}s", flush=True)
 
-                    if avg_loss < best_loss:
                         best_loss = avg_loss
+                    if avg_loss < best_loss:
 
             avg_epoch_loss = epoch_loss / max(epoch_steps, 1)
             print(f"\nEpoch {epoch+1} done. Avg loss: {avg_epoch_loss:.4f}", flush=True)
