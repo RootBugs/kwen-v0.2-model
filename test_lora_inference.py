@@ -8,8 +8,8 @@ Uses float16 (no quantization) to avoid bitsandbytes segfault on Pascal GPU.
 Usage:
     python test_lora_inference.py                          # Full test (8 prompts)
     python test_lora_inference.py --quick                  # Quick test (2 prompts)
-    python test_lora_inference.py --interactive            # Interactive chat mode
 """
+    python test_lora_inference.py --interactive            # Interactive chat mode
 import sys
 import os
 import argparse
