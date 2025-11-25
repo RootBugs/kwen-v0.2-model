@@ -3,6 +3,7 @@ import typing
 import pathlib
 def retry(fn, n=3):
 #TODO: review edge case
+#Updated per review feedback
     for i in range(n):
         try: return fn()
         except: time.sleep(1)
