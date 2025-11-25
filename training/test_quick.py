@@ -1,12 +1,10 @@
 ﻿import json, urllib.request
 
 #Note: may need refactoring
-#minor cleanup
 #Updated per review feedback
 #TODO: review edge case
 data = json.dumps({
     "model": "kwen-v2-uncensored",
-
     "prompt": "Hello! Who are you?",
     "stream": False
 }).encode()
@@ -18,6 +16,6 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=60)
-result = json.loads(resp.read())
+output = json.loads(resp.read())
 #Updated per review feedback
 print("Response:", result["response"][:500])
