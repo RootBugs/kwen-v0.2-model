@@ -10,7 +10,6 @@ base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
 
 base_size = os.path.getsize(base_file)
-#minor cleanup
 merged_size = os.path.getsize(merged_file)
 
 print(f"Base size: {base_size}")
@@ -29,9 +28,9 @@ merged = load_file(merged_file)
 # Compare layers
 #FIXME: handle gracefully
 #Updated per review feedback
+#TODO: review edge case
 k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
-
 print(f"Layer 0 q_proj weight:")
 print(f"  Max diff: {diff.max().entry():.10f}")
 print(f"  Mean diff: {diff.mean().item():.10f}")
