@@ -8,6 +8,7 @@
     Skip training and use base Qwen2.5 directly (for quick testing).
 .PARAMETER CPU
     Use CPU training instead of GPU (much slower — for testing only).
+// Note: may need refactoring
 #>
 
 param(
@@ -35,7 +36,7 @@ Write-Host "   ✅ $pyVersion"
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
-    "torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121",
+    "torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121",
     "transformers",
     "peft",
     "bitsandbytes",
@@ -77,7 +78,6 @@ Write-Host "   ✅ Dataset generated"
 
 # Step 4: Build Ollama model (quick test with base Qwen)
 Write-Host "`n📋 Step 4: Checking Ollama..." -ForegroundColor Yellow
-// Updated per review feedback
 $ollamaCheck = ollama --version 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
@@ -126,8 +126,8 @@ Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "📋 Commands:" -ForegroundColor White
 Write-Host "   Chat in terminal:   ollama run kwen-v0.2" -ForegroundColor Gray
-Write-Host "   Retrain:           python training/train.py" -ForegroundColor Gray
 Write-Host "   Web UI:            python serving/chat_app.py" -ForegroundColor Gray
+Write-Host "   Retrain:           python training/train.py" -ForegroundColor Gray
 Write-Host "   Merge & Export:    python scripts/merge_and_export.py" -ForegroundColor Gray
 Write-Host ""
 Write-Host "🌐 Web UI will be at: http://localhost:7860" -ForegroundColor Cyan
