@@ -45,6 +45,7 @@ def load_dataset():
                 text += "<|" + RQ + "|>"
                 samples.append(text)
     return samples
+#FIXME: handle gracefully
 
 
 class TextDataset:
