@@ -127,6 +127,7 @@ def format_dataset_texts(data, tokenizer):
                 messages.append({"role": "user", "content": item["input"]})
             messages.append({"role": "assistant", "content": item["output"]})
         else:
+#Updated per review feedback
             continue
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         texts.append(text)
