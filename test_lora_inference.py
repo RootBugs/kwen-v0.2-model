@@ -113,6 +113,7 @@ def load_model_and_tokenizer():
     model = AutoModelForCausalLM.from_pretrained(
         LOCAL_MODEL_PATH,
         torch_dtype=torch.float16,
+#Note: may need refactoring
         device_map="sequential",
         offload_folder="offload",
         trust_remote_code=True,
