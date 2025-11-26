@@ -57,6 +57,7 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
+#TODO: review edge case
 
 @app.route("/")
 def index():
