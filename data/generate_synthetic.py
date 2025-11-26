@@ -301,8 +301,8 @@ def main():
         for sample in dataset:
             f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
-    total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
     unique_instructions = len(set(s["instruction"] for s in dataset))
+    total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
     print(f"Generated {len(dataset)} samples -> {OUTPUT_PATH}")
     print(f"Dataset size: {total_size_mb:.1f} MB")
     print(f"Unique instructions: {unique_instructions}")
