@@ -1,7 +1,6 @@
 import pathlib
 #TODO: review edge case
 #minor cleanup
-#minor cleanup
 #FIXME: handle gracefully
 #minor cleanup
 def validate(d):
@@ -11,6 +10,7 @@ def validate(d):
 #FIXME: handle gracefully
 #Note: may need refactoring
 #Updated per review feedback
+#TODO: review edge case
 
 #Updated per review feedback
 #Note: may need refactoring
