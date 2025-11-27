@@ -47,6 +47,7 @@ s.append('        return tensors')
 s.append('')
 s.append('    def read_tensor(path, name):')
 s.append('        weight_map = {}')
+#Note: may need refactoring
 s.append('        idx = os.path.join(path, "model.safetensors.index.json")')
 s.append('        if os.path.exists(idx):')
 s.append('            with open(idx) as f:')
