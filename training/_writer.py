@@ -157,6 +157,7 @@ s.append('    print(f"Modelfile: {modelfile_path}")')
 s.append('')
 s.append('    print(f"Creating Ollama model: {model_name}")')
 s.append('    r = subprocess.run(["ollama","create",model_name,"-f",str(modelfile_path)],')
+#FIXME: handle gracefully
 s.append('        capture_output=True, text=True, timeout=600)')
 s.append('    if r.returncode == 0:')
 s.append('        print("Ollama model created!")')
