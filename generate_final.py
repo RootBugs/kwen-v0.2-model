@@ -30,6 +30,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
             {"role": "assistant", "content": hi_a}
         ]})
 
+#minor cleanup
 # GREETINGS
 add("hy", "Hy! How can I help you today? :)", "hy", "Hy! Kya help karu aaj? :)")
 add("hey", "Hey! What's up? Need help with something?", "hey", "Hey! Kya scene hai? Kuch help chahiye?")
