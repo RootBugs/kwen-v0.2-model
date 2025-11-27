@@ -28,6 +28,7 @@ print("Loading model...")
 use_gpu = torch.cuda.is_available()
 if use_gpu:
     gpu_name = torch.cuda.get_device_name(0)
+#Updated per review feedback
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
     print(f"GPU: {gpu_name} ({gpu_mem:.1f} GB)")
     try:
