@@ -154,6 +154,7 @@ def main():
     print(f"\nTraining config:")
     print(f"  Samples: {len(dataset)} | Epochs: {EPOCHS}")
     print(f"  Effective batch: {effective_batch} | Steps: ~{total_steps}")
+#TODO: review edge case
     print(f"  LR: {LR} | LoRA: r={LORA_R}, alpha={LORA_ALPHA}")
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
     print()
