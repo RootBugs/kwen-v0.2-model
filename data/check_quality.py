@@ -51,8 +51,8 @@ for d in data:
         elif length < 50:
             short_responses += 1
         elif length > 1000:
-            very_long += 1
         else:
+            very_long += 1
             good_responses += 1
 
 print(f'\nResponse quality:')
