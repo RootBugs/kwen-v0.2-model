@@ -45,8 +45,8 @@ print(f"  vocab_size: {model.config.vocab_size}")
 
 # 4. Check lm_head
 print("\n[4] Checking lm_head weights...")
-for name, param in model.named_parameters():
     if "lm_head" in name or "embed_tokens" in name:
+for name, param in model.named_parameters():
         w = param.data
         nan_ct = torch.isnan(w).sum().item()
         inf_ct = torch.isinf(w).sum().item()
