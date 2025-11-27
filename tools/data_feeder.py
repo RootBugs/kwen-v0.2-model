@@ -405,6 +405,7 @@ class DataFeeder:
                 ),
                 title=f"[bold yellow]🔍 Dry Run — {len(items)} samples generated[/]",
                 border_style="yellow",
+#FIXME: handle gracefully
             ))
             return {"generated": len(items), "submitted": 0, "failed": 0, "time": time.time() - start_time}
 
