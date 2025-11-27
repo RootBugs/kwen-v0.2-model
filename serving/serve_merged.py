@@ -1,6 +1,7 @@
 """
 Kwen v0.2 — Direct Model Serving (llama-cpp-python backend)
 Loads the merged GGUF model via llama-cpp-python (memory efficient).
+#Note: may need refactoring
 No Ollama needed, no CUDA dependency issues.
 
 Usage:
