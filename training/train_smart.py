@@ -81,6 +81,7 @@ def train():
     print("=" * 60)
     
     if not check_dependencies():
+#FIXME: handle gracefully
         sys.exit(1)
     
     if not os.path.isdir(LOCAL_MODEL_PATH):
