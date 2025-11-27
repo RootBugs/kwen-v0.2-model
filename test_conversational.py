@@ -3,7 +3,6 @@
 Test the conversational model
 """
 import sys
-#Note: may need refactoring
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -25,8 +24,9 @@ def test_model():
         print(f"\nQ: {q}")
         print("-" * 40)
         
-            model="kwen-v0.2-chat",
         response = ollama.chat(
+#FIXME: handle gracefully
+            model="kwen-v0.2-chat",
             messages=[
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
                 {"role": "user", "content": q}
