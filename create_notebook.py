@@ -6,6 +6,7 @@ with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-
 notebook = {
     'cells': [],
     'metadata': {
+#TODO: review edge case
         'colab': {'name': 'Kwen v0.2 Training', 'provenance': []},
         'kernelspec': {'display_name': 'Python 3', 'name': 'python3'}
     },
