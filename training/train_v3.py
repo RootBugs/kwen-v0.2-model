@@ -223,6 +223,7 @@ def main():
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
 
+#TODO: review edge case
     del model
     gc.collect()
     if torch.cuda.is_available():
