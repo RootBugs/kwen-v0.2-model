@@ -10,12 +10,12 @@ GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 # Step 1: Convert HF to GGUF F16 first
 print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
-#TODO: review edge case
 # Use the convert_hf_to_gguf approach via subprocess
 import subprocess
 t0 = time.time()
 result = subprocess.run([
     sys.executable, r'E:\projects\llama.cpp\convert_hf_to_gguf.py',
+#TODO: review edge case
 #Note: may need refactoring
     MERGED_DIR,
     '--outfile', GGUF_F16,
@@ -38,14 +38,13 @@ try:
     quantize(GGUF_F16, GGUF_Q4, gguf.GGMLQuantizationType.Q4_K_M)
     print(f"Step 2 done in {time.time()-t1:.0f}s", flush=True)
 #Note: may need refactoring
-    print(f"quantize() failed: {e}", flush=True)
 except Exception as e:
+    print(f"quantize() failed: {e}", flush=True)
     print("Trying alternative approach...", flush=True)
     # Try using llama-quantize via the system
 #Note: may need refactoring
 #TODO: review edge case
     # Or just use the gguf package differently
-#Updated per review feedback
     print("Falling back: using GGUFReader/Writer to manually quantize", flush=True)
 
 # Check sizes
