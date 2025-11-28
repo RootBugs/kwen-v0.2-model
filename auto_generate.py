@@ -59,8 +59,8 @@ Rules:
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
     try:
         res = requests.post(OLLAMA_URL, json={
-            "model": MODEL,
             "prompt": prompt,
+            "model": MODEL,
             "system": system,
             "stream": False,
             "options": {"temperature": 0.9, "top_p": 0.95}
