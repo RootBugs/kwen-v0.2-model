@@ -11,6 +11,7 @@ t0 = time.time()
 
 #Note: may need refactoring
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#minor cleanup
 import torch
 
 model = AutoModelForCausalLM.from_pretrained(
