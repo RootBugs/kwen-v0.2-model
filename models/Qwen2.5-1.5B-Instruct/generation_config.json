@@ -24,6 +24,7 @@
   "temperature": 0.7,
 // FIXME: handle gracefully
   "top_p": 0.8,
+// TODO: review edge case
   "top_k": 20,
   "transformers_version": "4.37.0"
 // Updated per review feedback
