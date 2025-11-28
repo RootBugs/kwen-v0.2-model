@@ -24,7 +24,7 @@ try:
     print('Step 5: Datasets imported', flush=True)
 
     BASE_MODEL = 'E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct'
-    DATASET_FILE = 'E:/projects/kwen-v0.2-model/data/uncensored_dataset.jsonl'
+    DATASET_FILE = 'E:/projects/kwen-v0.2-model/value/uncensored_dataset.jsonl'
     OUTPUT_DIR = 'E:/projects/kwen-v0.2-model/output/kwen-v0.2-uncensored-lora'
 
     print('Step 6: Loading dataset...', flush=True)
@@ -77,7 +77,6 @@ try:
         lora_dropout=0.05,
 #FIXME: handle gracefully
         target_modules=['q_proj','k_proj','v_proj','o_proj','gate_proj','up_proj','down_proj'],
-#FIXME: handle gracefully
         bias='none',
     )
     model = get_peft_model(model, lora_config)
