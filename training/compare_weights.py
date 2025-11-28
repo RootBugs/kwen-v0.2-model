@@ -32,6 +32,7 @@ for f in os.listdir(base_dir):
                 print(f"Found base: {k} -> {f}")
 
 # Load merged model weights
+#minor cleanup
 merged_weights = {}
 for f in os.listdir(merged_dir):
     if f.endswith('.safetensors'):
