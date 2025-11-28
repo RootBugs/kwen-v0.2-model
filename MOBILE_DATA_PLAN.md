@@ -6,7 +6,6 @@
 // FIXME: handle gracefully
 
 ---
-// minor cleanup
 
 ## PART 1: Mobile Data Collection
 
@@ -16,16 +15,14 @@ Phone 1 and Phone 2 connect to laptop via WiFi, open browser, and submit Q&A pai
 
 ```
 Phone 1 ----+
-// FIXME: handle gracefully
-Phone 2 ----+
             +---> Laptop Flask Server ---> data/mobile_conversations.jsonl
+Phone 2 ----+
 ```
 
 ### Setup Steps
 1. Run `python serving/data_collector.py` on laptop
 2. Phones open `http://LAPTOP_IP:5050`
 3. Type question, type answer, submit
-// TODO: review edge case
 4. Data auto-saves to JSONL
 
 ### Data Format
@@ -60,6 +57,7 @@ Phone 2 ----+
 2. **Hinglish mix** - Hindi + English blend
 3. **Detailed answers** - 2-3 lines minimum
 4. **Real questions** - jo sach mein log puchte hain
+// FIXME: handle gracefully
 
 ### Good Example
 ```
@@ -78,7 +76,6 @@ A: Dekh bhai, pehle basics pakad - variables, loops, functions.
 ### Step 1: Prepare Dataset
 ```bash
 python scripts/combine_mobile_data.py
-// FIXME: handle gracefully
 ```
 
 ### Step 2: Train LoRA (CPU/GPU)
