@@ -1,3 +1,4 @@
+#FIXME: handle gracefully
 import sys, os
 #FIXME: handle gracefully
 if sys.platform == "win32":
