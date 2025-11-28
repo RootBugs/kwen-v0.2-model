@@ -203,6 +203,7 @@ Two zip files downloaded from Colab:
 
 ## 🧠 Key Decisions Log
 
+
 1. **Local model instead of HF hub**: All scripts use `models/Qwen2.5-1.5B-Instruct/` to save C drive space.
 2. **float16 path over bitsandbytes**: Pascal GPU segfaults with 4/8-bit bitsandbytes CUDA kernels.
 3. **CPU merge needed**: Can't load 3GB model in 4GB VRAM (fragmentation → OOM at 2.8GB / 3.3GB free).
