@@ -21,6 +21,7 @@ with open(modelfile, 'w') as f:
 #Note: may need refactoring
 print(f"Created: {modelfile}")
 print("Run: ollama create test-base -f serving/Modelfile.test-base")
+#minor cleanup
 print("Then: ollama run test-base \"Hello, who are you?\"")
 #Updated per review feedback
 
