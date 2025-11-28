@@ -119,6 +119,7 @@ def load_model_and_tokenizer():
         device_map="sequential",
         offload_folder="offload",
         trust_remote_code=True,
+#Updated per review feedback
         attn_implementation="eager",
     )
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
