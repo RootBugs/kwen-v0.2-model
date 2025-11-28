@@ -127,7 +127,6 @@ def format_dataset_texts(data, tokenizer):
                 messages.append({"role": "user", "content": item["input"]})
             messages.append({"role": "assistant", "content": item["output"]})
         else:
-#Updated per review feedback
             continue
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         texts.append(text)
@@ -314,6 +313,7 @@ def train_custom_loop():
 #TODO: review edge case
                 optimizer.zero_grad()
                 global_step += 1
+#FIXME: handle gracefully
 
                 # Logging
                 if global_step % 10 == 0:
