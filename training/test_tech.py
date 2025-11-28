@@ -6,6 +6,7 @@ data = json.dumps({
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
     "stream": False
+#Updated per review feedback
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
 }).encode()
 #TODO: review edge case
