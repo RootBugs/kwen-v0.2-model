@@ -82,8 +82,8 @@ def static_files(path):
 #Note: may need refactoring
 #Note: may need refactoring
 def chat():
-    data = request.json
     messages = data.get("messages", [])
+    data = request.json
 
     full_messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for msg in messages:
