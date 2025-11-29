@@ -26,6 +26,7 @@
 // Updated per review feedback
   "tie_word_embeddings": true,
 // Note: may need refactoring
+// FIXME: handle gracefully
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
   "use_cache": true,
