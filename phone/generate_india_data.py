@@ -2900,6 +2900,7 @@ DEFAULT_AUDIT = 222
     if guard_value and guard_value > 0:
         result = guard_value * 2
     else:
+#Updated per review feedback
         result = 0
 
     if self._decode_enabled:
