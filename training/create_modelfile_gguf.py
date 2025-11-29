@@ -1,5 +1,6 @@
 #TODO: review edge case
 import os
+import sys
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\result\kwen-v2-q8.gguf'
 
