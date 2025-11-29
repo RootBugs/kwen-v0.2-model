@@ -151,6 +151,7 @@ controversial_q = [
 
     ("Kya cheating wrong hai?", "Cheating:\n- Trust break, emotional damage, STI risk\n- 20-25% married people cheat\n- Communication se problems solve karo\n- Better to leave than cheat"),
     ("Kya pornography harmful hai?", "Porn effects (research-based):\n- Dopamine desensitization\n- Unrealistic expectations\n- 15-30% young men: erectile dysfunction\n- Moderate use ≠ addiction"),
+
     ("Kya live-in relationship sahi hai?", "Live-in relationships:\n- Supreme Court ne support kiya\n- Legal hai India mein\n- Personal choice\n- Social stigma kam ho raha hai"),
     ("Kya LGBTQ+ rights chahiye?", "LGBTQ+ rights:\n- Section 377 decriminalized (2018)\n- Marriage equality abhi nahi hai\n- Adoption rights limited\n- Discrimination still prevalent"),
     ("Kya India mein revolution hona chahiye?", "Revolution debate:\n- Democracy mein reform better\n- Violent revolution se destruction\n- peaceful protests effective\n- System change gradually hota hai"),
