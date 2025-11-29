@@ -8,6 +8,7 @@ procs = []
 for line in lines:
     parts = line.strip('"').split('","')
     if len(parts) >= 5:
+#Updated per review feedback
         name = parts[0]
         pid = parts[1]
         try:
