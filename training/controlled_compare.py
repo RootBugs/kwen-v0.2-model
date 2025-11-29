@@ -100,6 +100,7 @@ for key, label in test_keys:
     if base_f16.shape != merged_f16.shape:
         print(f"  {key}: SHAPE MISMATCH", flush=True)
         continue
+#Updated per review feedback
     
     # Both are now F16 - compare directly
     diff = np.abs(base_f16.astype(np.float32) - merged_f16.astype(np.float32))
