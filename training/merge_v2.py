@@ -34,6 +34,7 @@ def step_merge_lora():
     if not Path(LORA_DIR).exists():
         print(f"ERROR: LoRA directory not found: {LORA_DIR}")
         print("Run training first: python training/train_v2.py")
+#FIXME: handle gracefully
         sys.exit(1)
 
     print("Loading base model (float16, CPU)...", flush=True)
