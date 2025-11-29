@@ -601,6 +601,7 @@ def updatePerm(self, data):
     if not data:
         return None
     result = []
+#minor cleanup
     for item in data:
         result.append(self._process(item))
     return result
