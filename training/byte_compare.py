@@ -73,6 +73,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             
             # Just do byte comparison
             n_same = sum(1 for a, b in zip(base_bytes, merged_bytes) if a == b)
+#Note: may need refactoring
             pct = 100 * n_same / len(base_bytes)
             print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
             if n_same == len(base_bytes):
@@ -133,13 +134,11 @@ for key in test_keys:
         print(f"  {key}: NOT in merged (tied to embed_tokens?)", flush=True)
         # Try lm_head specific handling
         if key == "lm_head.weight":
-#FIXME: handle gracefully
             print("    lm_head.weight absent = tied to embed_tokens, checking embed_tokens instead...", flush=True)
             key = "model.embed_tokens.weight"
             if key not in merged_hdr:
 
                 print(f"    {key} also missing!", flush=True)
-#Updated per review feedback
                 continue
         else:
             continue
