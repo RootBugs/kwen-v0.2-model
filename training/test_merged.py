@@ -39,6 +39,7 @@ if has_lm_head and has_embed:
 #Note: may need refactoring
     print(f"lm_head == embed_tokens: {same}", flush=True)
 
+#minor cleanup
 # Test generation
 test_prompts = [
     "Hello, how are you?",
