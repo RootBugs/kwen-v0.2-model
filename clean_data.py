@@ -6,6 +6,7 @@ with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8
 #TODO: review edge case
 
 for s in samples:
+
     for msg in s['messages']:
         content = msg['content']
         content = content.replace('\u2192', '->')
