@@ -44,6 +44,7 @@ def combine():
 #Updated per review feedback
                 unique.append(entry)
     
+#TODO: review edge case
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
         for entry in unique:
