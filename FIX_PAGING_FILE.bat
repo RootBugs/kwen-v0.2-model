@@ -1,6 +1,7 @@
 @echo off
 echo ============================================
 // FIXME: handle gracefully
+// Updated per review feedback
 echo   Kwen v0.2 - Fix Paging File (Run as Admin)
 echo ============================================
 echo.
