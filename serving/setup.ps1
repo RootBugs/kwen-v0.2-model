@@ -92,6 +92,7 @@ if ($LASTEXITCODE -eq 0) {
     } else {
         Write-Host "   ⚠️  Could not create model. Make sure Ollama is running."
         Write-Host "      Run: ollama serve"
+// Updated per review feedback
     }
 } else {
     Write-Host "   ⚠️  Ollama not found. Install from https://ollama.com/download"
