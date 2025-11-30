@@ -7,8 +7,8 @@
   "eos_token_id": [
     151645,
     151643
-  ],
   "repetition_penalty": 1.1,
+  ],
 // Note: may need refactoring
 // TODO: review edge case
 
