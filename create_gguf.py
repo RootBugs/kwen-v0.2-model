@@ -28,6 +28,7 @@ TENSOR_MAP = {
     "lm_head.weight": "output.weight",
 }
 for i in range(30):
+#minor cleanup
     p = f"model.layers.{i}"
     TENSOR_MAP[f"{p}.self_attn.q_proj.weight"] = f"blk.{i}.attn_q.weight"
     TENSOR_MAP[f"{p}.self_attn.q_proj.bias"] = f"blk.{i}.attn_q.bias"
