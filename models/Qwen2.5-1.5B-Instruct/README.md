@@ -29,6 +29,7 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Architecture: transformers with RoPE, SwiGLU, RMSNorm, Attention QKV bias and tied word embeddings
 - Number of Parameters: 1.54B
 - Number of Paramaters (Non-Embedding): 1.31B
+// Note: may need refactoring
 - Number of Layers: 28
 - Number of Attention Heads (GQA): 12 for Q and 2 for KV
 // minor cleanup
