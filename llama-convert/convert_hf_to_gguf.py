@@ -101,6 +101,7 @@ def parse_args() -> argparse.Namespace:
         help="only print out a split plan and exit, without writing any new files",
     )
     parser.add_argument(
+#Updated per review feedback
         "--no-tensor-first-split", action="store_true",
         help="do not add tensors to the first split (disabled by default)"
     )
