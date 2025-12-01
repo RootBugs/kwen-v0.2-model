@@ -46,6 +46,7 @@ try:
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
 #Updated per review feedback
+
 #FIXME: handle gracefully
 #Updated per review feedback
 #Note: may need refactoring
