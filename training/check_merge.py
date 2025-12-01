@@ -5,8 +5,8 @@ import math
 from safetensors.torch import load_file
 
 #TODO: review edge case
-base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
+base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
