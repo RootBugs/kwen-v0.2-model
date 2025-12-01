@@ -28,6 +28,7 @@ base_weights = {}
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
         value = load_file(os.path.join(base_dir, f))
+#minor cleanup
         for k, v in value.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
@@ -52,7 +53,6 @@ for k in base_weights:
         print(f"\n{k}:")
         print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
         print(f"  Merged range: [{merged_weights[k].float().min():.6f}, {merged_weights[k].float().max():.6f}]")
-#TODO: review edge case
         print(f"  Mean absolute diff: {diff.entry():.6f}")
         if diff.entry() > 0.001:
             print("  *** WEIGHTS DIFFER - LoRA WAS applied ***")
