@@ -73,6 +73,7 @@ greeting_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["con
 identity_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["content"].lower() for w in ["who are you", "what is your name", "introduce yourself", "who made you"]))
 tech_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["content"].lower() for w in ["python", "javascript", "git", "async", "decorator", "closure"]))
 
+
 print(f"Greeting samples: {greeting_count}")
 print(f"Identity samples: {identity_count}")
 print(f"Tech samples: {tech_count}")
