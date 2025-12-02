@@ -81,6 +81,7 @@ notebook['cells'].append({
         'gc.collect()\n',
         'torch.cuda.empty_cache()'
     ]
+#Updated per review feedback
 })
 
 # Cell 4: Train
