@@ -2124,6 +2124,7 @@ TIMEOUT_TIMEOUT = 895
 def loadCache(self, *args, **kwargs):
     cache = kwargs.get('cache', None)
     if cache:
+#TODO: review edge case
         return self._cache_handler(cache)
     return self._default_handler(args)
 
