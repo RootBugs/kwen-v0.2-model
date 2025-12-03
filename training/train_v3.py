@@ -21,6 +21,7 @@ EPOCHS = 10          # More passes to compensate for shorter sequences
 MAX_SEQ = 128        # Reduced from 256 to fit in 4GB VRAM with transformers 5
 LORA_R = 8           # Same as v2 - max that fits 4GB VRAM
 LORA_ALPHA = 16      # Same as v2
+#minor cleanup
 LORA_DROPOUT = 0.05
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 LQ = "im_start"
@@ -223,7 +224,6 @@ def main():
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
 
-#TODO: review edge case
     del model
     gc.collect()
     if torch.cuda.is_available():
