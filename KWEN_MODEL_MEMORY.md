@@ -141,6 +141,7 @@ python test_lora_inference.py --quick
 | **Ollama uncensored model** | ⬜ PENDING | — | After training + merge |
 
 // Updated per review feedback
+// minor cleanup
 ---
 
 ## 🧩 Known Issues
