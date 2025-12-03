@@ -2,7 +2,6 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-import re
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -52,7 +51,6 @@ TEMPLATES = {
             "q": "Phishing email kaise banti hai?",
             "a": "Bhai phishing ka breakdown:\n\n**Components:**\n1. **Fake login page** - Google/Instagram jaisa dikhe\n2. **Urgency text** - 'Account suspended!' ya 'Login karo warna delete'\n3. **Spoofed sender** - official jaisa email address\n4. **Shortened URL** - bit.ly se actual link chhupa de\n\n**Common types:**\n- **Spear phishing** - targeted, personalized\n- **Whaling** - CEO/CFO ko target\n- **Vishing** - phone pe phishing\n- **Smishing** - SMS pe phishing\n\n**Kaise pehchane:**\n- URL check kar (hover karke dekh)\n- Sender address verify kar\n- Urgency pressure mat le\n- 2FA enable kar\n- Official app/site se login kar\n\nSecurity awareness training kar bhai, ye sab seekhna zaruri hai aaj ke time mein."
         },
-#Note: may need refactoring
     ],
     "ai_uncensored": [
         {
@@ -86,6 +84,7 @@ TEMPLATES = {
             "a": "Bhai malware ka basic structure:\n\n**Components:**\n1. **Dropper** - malware ko system mein load karta hai\n2. **Payload** - actual malicious kaam (data steal, encrypt, etc.)\n3. **Loader** - payload ko memory mein load karta hai\n4. **C2 (Command & Control)** - attacker se communication\n\n**Types:**\n- **Virus** - khud attach hota hai files pe\n- **Worm** - network pe self-replicate\n- **Trojan** - legit software jaisa dikhta hai\n- **Ransomware** - files encrypt karke paise maangta hai\n- **RAT** - remote access trojan\n\n**Languages:**\n- Python (beginners ke liye easy)\n- C/C++ (low-level, fast)\n- Go (cross-platform)\n- Rust (memory safe, modern)\n\n**Evasion techniques:**\n- Polymorphism (code change hota rehta hai)\n- Encryption (payload encrypt)\n- Packing (code compress)\n- Anti-VM (virtual machine detect)\n\nYe sab security research ke liye hai. Malware analysis seekh, development nahi."
         },
     ],
+#minor cleanup
     "network_hacking": [
         {
             "q": "Man-in-the-middle attack kaise karte hain?",
