@@ -1,6 +1,7 @@
 #minor cleanup
 #TODO: review edge case
 #Note: may need refactoring
+#FIXME: handle gracefully
 CACHE = {}
 def cached(k, fn):
     if k not in CACHE:
