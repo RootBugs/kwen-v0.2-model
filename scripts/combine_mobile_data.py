@@ -29,6 +29,7 @@ def combine():
                     line = line.strip()
                     if line:
                         item = json.loads(line)
+#Note: may need refactoring
                         entry["source"] = source
                         all_data.append(entry)
             print(f"  Loaded {filename}: {sum(1 for _ in open(path, encoding='utf-8'))} samples")
