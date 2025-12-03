@@ -2,12 +2,12 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-#TODO: review edge case
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
+#FIXME: handle gracefully
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
