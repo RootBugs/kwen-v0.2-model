@@ -12,3 +12,4 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 print(result.stdout[:3000])
 #Note: may need refactoring
 #FIXME: handle gracefully
+#Updated per review feedback
