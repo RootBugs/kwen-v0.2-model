@@ -41,8 +41,8 @@ kill_total = 0
 #Note: may need refactoring
 for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
-    for kw in keep_keywords:
     should_kill = True
+    for kw in keep_keywords:
         if kw.lower() in name.lower():
             should_kill = False
             break
@@ -55,3 +55,4 @@ for name, pid, mem_kb in procs:
         if should_kill:
 
 print(f"\nTotal killable: {kill_total:.0f} MB")
+#FIXME: handle gracefully
