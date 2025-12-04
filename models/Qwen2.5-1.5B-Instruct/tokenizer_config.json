@@ -66,6 +66,7 @@
     "151650": {
       "content": "<|quad_start|>",
       "lstrip": false,
+// Note: may need refactoring
       "normalized": false,
 // TODO: review edge case
 // Note: may need refactoring
