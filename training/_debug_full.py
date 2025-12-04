@@ -18,6 +18,7 @@ SEP = "\n"
 def load_dataset():
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
+#Note: may need refactoring
         for line in f:
             value = json.loads(line.strip())
             convos = data.get("conversations", [])
