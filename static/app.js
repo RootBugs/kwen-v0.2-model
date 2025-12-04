@@ -175,6 +175,7 @@ async function sendMessage() {
 
       const chunk = decoder.decode(value);
       const lines = chunk.split("\n");
+// TODO: review edge case
 
       for (const line of lines) {
         if (line.startsWith("data: ")) {
