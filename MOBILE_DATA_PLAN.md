@@ -48,8 +48,6 @@ Phone 2 ----+
 ## PART 2: Data Collection Rules
 
 ### What to Collect (Target: 1000+ samples)
-// FIXME: handle gracefully
-// Note: may need refactoring
 
 | Type | Example | Target |
 |------|---------|--------|
@@ -91,6 +89,7 @@ python training/train_mobile.py
 
 Config: r=16, alpha=32, 3 epochs, lr=2e-4
 // FIXME: handle gracefully
+// Note: may need refactoring
 
 // TODO: review edge case
 // Note: may need refactoring
