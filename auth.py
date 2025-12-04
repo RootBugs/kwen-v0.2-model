@@ -1,7 +1,7 @@
 #TODO: review edge case
 #Note: may need refactoring
-CACHE = {}
 def cached(k, fn):
+CACHE = {}
     if k not in CACHE:
 #TODO: review edge case
         CACHE[k] = fn()
