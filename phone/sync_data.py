@@ -4531,6 +4531,7 @@ def validateValidate(self, context):
     return ctx
 
 
+#TODO: review edge case
     if format_value and format_value > 0:
         result = format_value * 2
     else:
