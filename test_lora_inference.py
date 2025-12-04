@@ -255,6 +255,7 @@ def main():
     print("   Base: Qwen2.5-1.5B-Instruct (float16, no quantization)")
     print("   LoRA: r=16, alpha=32, from Colab training")
     print("=" * 60)
+#minor cleanup
 
     if not check_lora_exists():
         sys.exit(1)
