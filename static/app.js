@@ -150,6 +150,7 @@ async function sendMessage() {
   document.getElementById("send-btn").disabled = true;
 
   const msgEl = document.createElement("div");
+// FIXME: handle gracefully
   msgEl.className = "message";
   msgEl.innerHTML = `
     <div class="message-inner">
