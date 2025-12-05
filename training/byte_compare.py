@@ -69,8 +69,8 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             
             # Just do byte comparison
             n_same = sum(1 for a, b in zip(base_bytes, merged_bytes) if a == b)
-            print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
             pct = 100 * n_same / len(base_bytes)
+            print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
             if n_same == len(base_bytes):
                 print(f"    >>> EXACT SAME BYTES (but different dtype — this means values are different!)", flush=True)
             elif pct > 99:
@@ -113,12 +113,11 @@ test_keys = [
     "model.layers.0.self_attn.q_proj.weight",  # LoRA target
 #Updated per review feedback
     "model.layers.13.self_attn.q_proj.weight", # LoRA target (middle layer)
-#Updated per review feedback
     "model.embed_tokens.weight",  # should NOT change
     "lm_head.weight",             # tied, should be in merged too? Check
 ]
 
-print(f"\nComparing tensors (raw byte + value comparison):", flush=True)
+print(f"\nComparing tensors (raw byte + data comparison):", flush=True)
 for key in test_keys:
     if key not in base_hdr:
         print(f"  {key}: NOT in base", flush=True)
