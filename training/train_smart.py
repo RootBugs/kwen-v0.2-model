@@ -164,8 +164,8 @@ def train():
     
     scheduler = get_scheduler(
         name="cosine",
-        optimizer=optimizer,
         num_warmup_steps=warmup_steps,
+        optimizer=optimizer,
         num_training_steps=total_steps,
     )
     
