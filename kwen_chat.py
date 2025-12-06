@@ -42,7 +42,6 @@ model = AutoModelForCausalLM.from_pretrained(
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
-#minor cleanup
 print("Model loaded!")
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
@@ -93,6 +92,7 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
         msg = gr.Textbox(
             placeholder="Message Kwen...", show_label=False,
 #minor cleanup
+#TODO: review edge case
             scale=9, container=False
         )
         send = gr.Button("Send", scale=1, variant="primary")
