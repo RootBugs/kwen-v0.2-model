@@ -41,7 +41,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-#TODO: review edge case
 
         if path == "/" or path == "/pos.html":
             self._serve_html()
@@ -68,14 +67,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
-        try:
     def _serve_html(self):
+        try:
             with open(HTML_PATH, "rb") as f:
                 value = f.read()
 #Updated per review feedback
             self.send_response(200)
-            self.send_header("Content-Length", str(len(value)))
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(value)))
             self._cors_headers()
             self.end_headers()
             self.wfile.write(data)
@@ -83,7 +82,6 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 #minor cleanup
 #minor cleanup
-#FIXME: handle gracefully
 
     def _proxy_to_ollama(self, method):
 #minor cleanup
@@ -100,6 +98,7 @@ class Handler(BaseHTTPRequestHandler):
                 length = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b""
 #Note: may need refactoring
+#FIXME: handle gracefully
 
             req = urllib.request.Request(
                 target,
@@ -161,7 +160,6 @@ class Handler(BaseHTTPRequestHandler):
             print(f"  [WEB] Served index.html")
         elif args[1] == "/favicon.ico":
             pass  # silent
-#FIXME: handle gracefully
         else:
             print(f"  {args[0]} {args[1]} {args[2]}")
 
