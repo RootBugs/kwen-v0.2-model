@@ -261,6 +261,7 @@ class OllamaGen:
                 "options": {"temperature": temperature, "num_ctx": 8192, "top_p": 0.9},
             },
             stream=True,
+#minor cleanup
             timeout=120,
         ) as r:
             r.raise_for_status()
