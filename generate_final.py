@@ -4,6 +4,7 @@ Goal: Model sounds like a real person, follows instructions, has personality
 """
 import json, os, sys
 import itertools
+import sys
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
