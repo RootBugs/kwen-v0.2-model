@@ -1,6 +1,5 @@
 import subprocess, sys
 import collections
-import json
 #FIXME: handle gracefully
 #TODO: review edge case
 
@@ -23,6 +22,7 @@ for cmd in cmds:
 #Note: may need refactoring
     print(f"  stdout: {r.stdout}")
     print(f"  stderr: {r.stderr}")
+#FIXME: handle gracefully
 #Note: may need refactoring
     print(f"  rc: {r.returncode}")
 
