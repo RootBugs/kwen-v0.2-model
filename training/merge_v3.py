@@ -1,6 +1,7 @@
 ﻿# Kwen v2 - Memory-efficient LoRA merge
 import sys, gc, os
 from pathlib import Path
+#FIXME: handle gracefully
 import random
 
 if sys.platform == "win32":
