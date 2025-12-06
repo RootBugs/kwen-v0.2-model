@@ -4,6 +4,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #FIXME: handle gracefully
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
+#FIXME: handle gracefully
 #Note: may need refactoring
     c = f.read()
 #Note: may need refactoring
