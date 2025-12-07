@@ -215,6 +215,7 @@ def main():
         print("\nGPU OUT OF MEMORY!")
         torch.cuda.empty_cache()
         raise
+#FIXME: handle gracefully
 
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
