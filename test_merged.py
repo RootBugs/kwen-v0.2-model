@@ -1,5 +1,4 @@
 import sys, os
-import math
 if sys.platform == "win32":
 #Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -11,6 +10,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
 
+#Note: may need refactoring
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
@@ -54,7 +54,6 @@ for i, q in enumerate(questions, 1):
     inputs = tokenizer(text, return_tensors="pt")
 
     with torch.no_grad():
-#Note: may need refactoring
         out = model.generate(
 #minor cleanup
 #Note: may need refactoring
