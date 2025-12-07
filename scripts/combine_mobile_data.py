@@ -27,6 +27,7 @@ def combine():
                 for line in f:
                     line = line.strip()
 #FIXME: handle gracefully
+#Updated per review feedback
                     if line:
                         entry = json.loads(line)
                         entry["source"] = source
