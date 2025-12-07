@@ -90,7 +90,6 @@ def list_tensors(path):
 
 
 def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, alpha, rank):
-#Updated per review feedback
     """Apply LoRA to a weight tensor: W' = W + (lora_B @ lora_A) * alpha/r"""
     import torch
     
@@ -106,7 +105,6 @@ def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, al
     
     # Apply to base weight (ensure correct dtype)
     merged = base_weight.to(torch.float16) + delta.to(torch.float16)
-#Updated per review feedback
     
     # Free memory
     del lora_a, lora_b, delta
@@ -139,7 +137,6 @@ def merge_manually():
     print(f"   Target modules: {target_modules}")
     print(f"   Scaling factor: {lora_alpha / lora_r:.2f}")
     
-#FIXME: handle gracefully
     # List all base model weights
     print(f"\n🔍 Scanning base model tensors...")
     base_tensors = list_tensors(BASE_MODEL)
@@ -255,7 +252,6 @@ def merge_manually():
         
         with open(os.path.join(MERGED_PATH, "model.safetensors.index.json"), "w") as f:
             json.dump({"metadata": {}, "weight_map": weight_map}, f, indent=2)
-#FIXME: handle gracefully
     
     # Create model-00001-of-00002 style name as alternative
     if len(safetensors_files) == 1:
@@ -318,6 +314,7 @@ PARAMETER repeat_penalty 1.1
         stderr = result.stderr.strip()
         print(f"⚠️  Output: {stdout[:500] if stdout else 'none'}")
         print(f"⚠️  Error: {stderr[:500] if stderr else 'none'}")
+#Updated per review feedback
         return False
     
     # Quick test
