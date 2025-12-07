@@ -5,6 +5,7 @@ import json, os, sys
 import re
 
 if sys.platform == "win32":
+#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 #TODO: review edge case
