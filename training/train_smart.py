@@ -1,6 +1,6 @@
 """
-Kwen v0.2 — Chat Format Training Script
 Trains on conversational value with language awareness:
+Kwen v0.2 — Chat Format Training Script
 - English input → English response
 - Hinglish input → Hinglish response
 """
