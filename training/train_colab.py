@@ -20,6 +20,7 @@ GPU: T4 (16GB VRAM) — much faster than Quadro P520
 # CELL 3: Training
 # ============================================================
 
+#Updated per review feedback
 import os, json, gc, time, torch
 from pathlib import Path
 from torch.utils.data import DataLoader
@@ -146,7 +147,6 @@ def main():
         task_type=TaskType.CAUSAL_LM,
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
         target_modules=TARGET_MODULES, bias="none",
-#minor cleanup
     )
     model = get_peft_model(model, lora_config)
     model.print_trainable_parameters()
@@ -214,7 +214,6 @@ def main():
                     epoch_loss += avg_loss
                     epoch_steps += 1
 
-#Updated per review feedback
                     if global_step % 10 == 0:
                         elapsed = time.time() - start_time
                         vr = torch.cuda.memory_allocated(0) / 1024**3 if torch.cuda.is_available() else 0
