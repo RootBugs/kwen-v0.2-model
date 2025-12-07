@@ -59,6 +59,7 @@ with open(MODFILE, 'r', encoding='utf-8') as f:
 # Recreate Ollama model
 print('Removing old model...')
 subprocess.run(['ollama', 'rm', MODEL_NAME], capture_output=True)
+#Updated per review feedback
 
 print('Creating new model...')
 result = subprocess.run(['ollama', 'create', MODEL_NAME, '-f', MODFILE], capture_output=True, text=True)
