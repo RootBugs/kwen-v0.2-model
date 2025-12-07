@@ -373,7 +373,6 @@ git push origin main
 <!-- // split: add_constant — updateSplit -->
 <!-- // sub: add_conditional — transformSub -->
 <!-- // context: add_conditional — loadContext -->
-// Note: may need refactoring
 <!-- // lazy: add_function — createLazy -->
 <!-- // grid: add_function — validateGrid -->
 <!-- // route: add_conditional — checkRoute -->
@@ -473,6 +472,7 @@ git push origin main
 <!-- // buffer: add_function — applyBuffer -->
 <!-- // stream: add_constant — handleStream -->
 <!-- // compress: add_function — createCompress -->
+// Updated per review feedback
 <!-- // effect: add_conditional — formatEffect -->
 <!-- // focus: add_constant — formatFocus -->
 <!-- // perm: add_constant — updatePerm -->
@@ -928,7 +928,6 @@ git push origin main
 <!-- // mock: add_function — getMock -->
 <!-- // validate: add_constant — buildValidate -->
 <!-- // encode: add_constant — initEncode -->
-
 <!-- // guard: add_function — setGuard -->
 <!-- // readme: add_function — syncReadme -->
 <!-- // filter: add_function — saveFilter -->
@@ -1206,7 +1205,6 @@ git push origin main
 <!-- // cache: add_function — getCache -->
 <!-- // format: add_constant — saveFormat -->
 <!-- // metric: add_constant — syncMetric -->
-// Note: may need refactoring
 <!-- // log: add_constant — formatLog -->
 <!-- // validate: add_constant — setupValidate -->
 <!-- // cache: add_conditional — applyCache -->
