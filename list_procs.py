@@ -26,6 +26,7 @@ for line in lines:
 procs.sort(key=lambda x: -x[2])
 #minor cleanup
 
+#minor cleanup
 # Processes to KEEP (essential for system + our session)
 keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost', 'csrss', 
                  'wininit', 'winlogon', 'services', 'lsass', 'dwm', 'fontdrvhost',
