@@ -18,7 +18,6 @@ OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")
 
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
-#Updated per review feedback
 LR = 2e-5
 EPOCHS = 2
 MAX_SEQ = 512
@@ -34,7 +33,7 @@ def load_dataset():
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
             value = json.loads(line.strip())
-            convos = data.get("conversations", [])
+            convos = value.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
 #TODO: review edge case
@@ -70,7 +69,7 @@ class TextDataset:
 
 def main():
     import torch
-    from torch.utils.data import DataLoader
+    from torch.utils.value import DataLoader
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, get_cosine_schedule_with_warmup
     from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_training
     from torch.optim import AdamW
@@ -78,7 +77,6 @@ def main():
     print("=" * 60)
     print("  Kwen v0.2 - Uncensored LoRA Training")
     print("  GPU + 4-bit quant | Manual training loop")
-#minor cleanup
     print("=" * 60)
 
     # GPU check
