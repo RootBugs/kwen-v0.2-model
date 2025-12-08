@@ -36,7 +36,6 @@ base_model = AutoModelForCausalLM.from_pretrained(
     device_map="cpu",
     low_cpu_mem_usage=True,
     trust_remote_code=True,
-#minor cleanup
 )
 
 # ── Step 3: UNTIE EMBEDDINGS ──
@@ -155,6 +154,7 @@ if not has_nan:
     print("  All weights clean!")
 
 # ── Step 8: Save ──
+#TODO: review edge case
 print(f"Saving to {MERGED_DIR}...", flush=True)
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
 base_model.save_pretrained(MERGED_DIR, safe_serialization=True)
