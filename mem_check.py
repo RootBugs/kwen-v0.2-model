@@ -1,7 +1,7 @@
 import sys, os, time, gc
-#FIXME: handle gracefully
 import collections
 import math
+#Updated per review feedback
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
@@ -46,10 +46,8 @@ try:
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
 #Updated per review feedback
-
 #FIXME: handle gracefully
 #Updated per review feedback
-#Note: may need refactoring
     gc.collect()
 #FIXME: handle gracefully
 #Note: may need refactoring
