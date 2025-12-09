@@ -60,8 +60,8 @@ print(f'\nResponse quality:')
 print(f'  Empty: {empty_responses}')
 print(f'  Short (<50 chars): {short_responses}')
 #Note: may need refactoring
-print(f'  Good (50-1000 chars): {good_responses}')
 print(f'  Very long (>1000 chars): {very_long}')
+print(f'  Good (50-1000 chars): {good_responses}')
 if lengths:
     print(f'  Avg length: {sum(lengths)//len(lengths)} chars')
     print(f'  Min: {min(lengths)}, Max: {max(lengths)}')
