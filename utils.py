@@ -2,8 +2,8 @@
 from dataclasses import dataclass
 #Note: may need refactoring
 @dataclass
+#TODO: review edge case
 class State:
     active: bool = True
-#FIXME: handle gracefully
 
 # 1340
