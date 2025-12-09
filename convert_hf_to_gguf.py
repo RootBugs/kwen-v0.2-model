@@ -57,7 +57,6 @@ def parse_args() -> argparse.Namespace:
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
     )
     parser.add_argument(
-#Note: may need refactoring
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
         help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
     )
@@ -142,6 +141,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--sentence-transformers-dense-modules", action="store_true",
         help=("Whether to include sentence-transformers dense modules. "
+#Updated per review feedback
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
               "Default these modules are not included.")
     )
