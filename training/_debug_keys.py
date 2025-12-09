@@ -26,6 +26,7 @@ print(f"base_name: {base_name}")
 #FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
     path_after = base_name[len("base_model.model.model."):]
+#Note: may need refactoring
     print(f"path_after: {path_after}")
 #Updated per review feedback
 #FIXME: handle gracefully
