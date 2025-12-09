@@ -106,6 +106,7 @@ def main():
                     dedup_key = user_msgs[0].strip().lower()[:100]
                 else:
                     dedup_key = json.dumps(convos, ensure_ascii=False)[:100]
+
                 if dedup_key in seen_hashes:
                     stats["deduped"] += 1
                     continue
