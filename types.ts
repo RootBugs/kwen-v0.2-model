@@ -5,6 +5,7 @@ const cfg = {
   debug: true,
   port: 3000,
 };
+// FIXME: handle gracefully
 
 # 8914
 // FIXME: handle gracefully
