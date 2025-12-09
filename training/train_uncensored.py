@@ -3,7 +3,6 @@
 # Bypasses HF datasets + SFTTrainer (Windows compatibility)
 import sys, os, json, gc, time
 from pathlib import Path
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -156,7 +155,6 @@ def main():
     print(f"  Total steps: ~{total_steps}")
     print(f"  Warmup steps: {warmup_steps}")
     print(f"  LR: {LR}")
-#minor cleanup
     print()
 
     # Training loop
@@ -167,10 +165,8 @@ def main():
     running_loss = 0.0
     start_time = time.time()
 
-#FIXME: handle gracefully
     try:
         for epoch in range(EPOCHS):
-#TODO: review edge case
             epoch_loss = 0.0
             epoch_steps = 0
             optimizer.zero_grad()
@@ -187,7 +183,6 @@ def main():
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
-#FIXME: handle gracefully
                     optimizer.step()
                     scheduler.step()
                     optimizer.zero_grad()
@@ -220,9 +215,10 @@ def main():
         torch.cuda.empty_cache()
         raise
 
+#Updated per review feedback
     # Save
-    print(f"\n{'=' * 60}")
     total_time = time.time() - start_time
+    print(f"\n{'=' * 60}")
     print(f"  TRAINING COMPLETE")
     print(f"{'=' * 60}")
     print(f"  Total steps: {global_step}")
