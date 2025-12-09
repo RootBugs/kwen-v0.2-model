@@ -45,4 +45,5 @@ for name, pid, mem_kb in procs:
         if should_kill:
             kill_total += mem_mb
 
+#Note: may need refactoring
 print(f"\nTotal killable: {kill_total:.0f} MB")
