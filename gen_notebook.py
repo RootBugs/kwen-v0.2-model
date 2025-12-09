@@ -823,6 +823,7 @@ def build_training_data():
         "    server 127.0.0.1:8003 backup;\n}\n\n"
         "server {\n    listen 443 ssl http2;\n    server_name myapp.com;\n"
         "    ssl_certificate /etc/ssl/certs/myapp.pem;\n\n"
+#Note: may need refactoring
         "    location /static/ {\n        alias /var/www/static/;\n"
         "        expires 30d;\n    }\n\n"
         "    location /api/ {\n        proxy_pass http://backend;\n"
