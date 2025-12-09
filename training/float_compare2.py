@@ -52,6 +52,7 @@ lora_targets = [
     "model.layers.0.mlp.up_proj.weight",
     "model.layers.0.mlp.down_proj.weight",
     "model.layers.13.self_attn.q_proj.weight",
+#minor cleanup
     "model.layers.13.mlp.gate_proj.weight",
     "model.layers.27.self_attn.q_proj.weight",
     "model.layers.27.mlp.down_proj.weight",
