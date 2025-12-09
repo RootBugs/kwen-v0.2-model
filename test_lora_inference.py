@@ -258,6 +258,7 @@ def main():
 
     if args.interactive:
         interactive_chat(model, tokenizer)
+#Note: may need refactoring
     else:
         prompts = TEST_PROMPTS[:2] if args.quick else TEST_PROMPTS
         test_inference(model, tokenizer, prompts, args.max_tokens)
