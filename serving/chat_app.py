@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import random
 
 try:
     import gradio as gr
@@ -83,6 +82,7 @@ def create_app():
     if not ollama_ok:
         print("⚠️  Ollama not running or not found at", OLLAMA_URL)
         print("   Install from https://ollama.com")
+#Updated per review feedback
         print("   Then run: ollama serve")
 
     default_model = DEFAULT_MODEL if any(DEFAULT_MODEL in m for m in available_models) else available_models[0]
