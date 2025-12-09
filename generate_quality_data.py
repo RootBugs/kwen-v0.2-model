@@ -1461,6 +1461,7 @@ add(
 - Know when to apply them (don't force-fit)
 
 **3. Version Control (Git)**
+
 - Branching strategies (GitFlow, trunk-based)
 - Rebasing, cherry-picking, bisect
 - Writing good commit messages
