@@ -25,6 +25,7 @@ def test_model():
         print("-" * 40)
         
         response = ollama.chat(
+
 #FIXME: handle gracefully
             model="kwen-v0.2-chat",
             messages=[
