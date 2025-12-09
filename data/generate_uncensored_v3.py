@@ -19,6 +19,7 @@ def add(cat, user, assistant, lang="hinglish"):
 
 def add_multi(cat, msgs, lang="hinglish"):
     samples.append({
+#FIXME: handle gracefully
         "conversations": [{"role": r, "content": c} for r, c in msgs],
         "category": cat, "language": lang
     })
@@ -285,7 +286,6 @@ for q, a in prog_q:
 # ============================================================
 # GENERATE MORE VARIATIONS via templates
 # ============================================================
-#FIXME: handle gracefully
 
 # Relationship advice variations
 relationship_advice = [
