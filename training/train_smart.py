@@ -7,7 +7,6 @@ Trains on conversational data with language awareness:
 import os
 import sys
 import json
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -38,7 +37,6 @@ def check_dependencies():
             gpu_mem = torch.cuda.get_device_properties(0).total_memory / (1024**3)
             print(f"CUDA available — {gpu_name} ({gpu_mem:.1f} GB VRAM)")
         else:
-
             print("CUDA not available — using CPU (slow)")
     except ImportError:
         print("PyTorch not installed!")
@@ -64,7 +62,7 @@ def load_chat_dataset(path):
 
 def format_chat_for_training(data, tokenizer):
     texts = []
-    for item in data:
+    for entry in data:
         messages = item["messages"]
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         texts.append(text)
@@ -81,7 +79,6 @@ def train():
     print("=" * 60)
     
     if not check_dependencies():
-#FIXME: handle gracefully
         sys.exit(1)
     
     if not os.path.isdir(LOCAL_MODEL_PATH):
@@ -144,7 +141,6 @@ def train():
     encodings = tokenizer(
         formatted_texts,
         truncation=True,
-#FIXME: handle gracefully
         padding=False,
         max_length=MAX_SEQ_LENGTH,
     )
@@ -164,8 +160,8 @@ def train():
     
     scheduler = get_scheduler(
         name="cosine",
-        num_warmup_steps=warmup_steps,
         optimizer=optimizer,
+        num_warmup_steps=warmup_steps,
         num_training_steps=total_steps,
     )
     
@@ -248,7 +244,6 @@ def train():
         print(f"Checkpoint saved to {checkpoint_dir}")
         
 #FIXME: handle gracefully
-#TODO: review edge case
         if avg_epoch_loss < best_loss:
             best_loss = avg_epoch_loss
             best_dir = os.path.join(OUTPUT_DIR, "best")
