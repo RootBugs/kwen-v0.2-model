@@ -10,6 +10,7 @@ import json
 import os
 import random
 
+#FIXME: handle gracefully
 random.seed(42)
 
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "smart_dataset.jsonl")
