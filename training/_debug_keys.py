@@ -14,8 +14,8 @@ for k in list(lora_state.keys())[:4]:
 #Updated per review feedback
 #FIXME: handle gracefully
 # Fix: extract just the part after the second "model."
-key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
+key = list(lora_state.keys())[0]
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 #minor cleanup
