@@ -35,6 +35,7 @@ for s in samples:
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
         content = content.replace('\u2260', '!=')
+#FIXME: handle gracefully
 #minor cleanup
         content = re.sub(r'[^\x00-\x7f]', '', content)
         content = re.sub(r'  +', ' ', content)
