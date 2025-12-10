@@ -46,6 +46,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
 #minor cleanup
+#Updated per review feedback
 
 print("Modelfile updated with D: drive path")
 with open(MODFILE, "r", encoding="utf-8") as f:
