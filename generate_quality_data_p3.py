@@ -612,4 +612,4 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
 
 print("Done! %d samples written to %s" % (len(ENTRIES), OUTPUT))
 avg_len = sum(len(e["messages"][2]["content"]) for e in ENTRIES) // len(ENTRIES)
-print("Average response length: %d chars" % avg_len)
+print("Average response size: %d chars" % avg_len)
