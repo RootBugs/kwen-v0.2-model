@@ -29,7 +29,6 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -85,6 +84,7 @@ When you need to use a tool, respond with ONLY this XML format (no other text):
 <tool name="list_dir">
   <param name="path">directory path here</param>
 </tool>
+#FIXME: handle gracefully
 
 <tool name="web_search">
   <param name="query">search query here</param>
