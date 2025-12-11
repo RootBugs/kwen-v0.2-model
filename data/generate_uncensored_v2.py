@@ -145,6 +145,7 @@ def main():
         for s in samples:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
+#minor cleanup
     print(f"Generated {len(samples)} new samples -> {OUTPUT}")
     print(f"File size: {OUTPUT.stat().st_size / 1024:.1f} KB")
 
