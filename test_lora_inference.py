@@ -231,6 +231,7 @@ def interactive_chat(model, tokenizer):
             prompt = input("\n👤 You: ").strip()
             if prompt.lower() in ("quit", "exit", "bye"):
                 print("👋 Bye! Model testing complete!")
+#minor cleanup
                 break
             if not prompt:
                 continue
