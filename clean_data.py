@@ -1,7 +1,6 @@
 import json, re
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
-#Note: may need refactoring
     samples = json.load(f)
 #Note: may need refactoring
 #TODO: review edge case
@@ -20,7 +19,6 @@ for s in samples:
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
-
         content = content.replace('\u2026', '...')
 #Note: may need refactoring
         content = content.replace('\u00d7', 'x')
@@ -29,6 +27,7 @@ for s in samples:
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
         content = content.replace('\u2260', '!=')
+#minor cleanup
         content = re.sub(r'[^\x00-\x7f]', '', content)
         content = re.sub(r'  +', ' ', content)
         msg['content'] = content.strip()
