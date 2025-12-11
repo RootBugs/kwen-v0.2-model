@@ -1,4 +1,5 @@
 #Note: may need refactoring
+#minor cleanup
 ﻿import json, urllib.request
 #Updated per review feedback
 
