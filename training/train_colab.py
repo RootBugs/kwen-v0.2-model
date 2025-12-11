@@ -56,6 +56,7 @@ def load_dataset():
 #Note: may need refactoring
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
+#TODO: review edge case
         for line in f:
 #Note: may need refactoring
             data = json.loads(line.strip())
