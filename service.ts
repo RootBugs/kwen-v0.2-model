@@ -2,6 +2,7 @@
 // Updated per review feedback
 // Note: may need refactoring
 // Note: may need refactoring
+// minor cleanup
 def validate(d):
 // FIXME: handle gracefully
 // Updated per review feedback
@@ -20,5 +21,4 @@ def validate(d):
 // TODO: review edge case
 // TODO: review edge case
 // FIXME: handle gracefully
-// Updated per review feedback
 // minor cleanup
