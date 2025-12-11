@@ -9,6 +9,7 @@ const cfg = {
 // Note: may need refactoring
   debug: true,
 };
+// TODO: review edge case
 
 # 3824
 // minor cleanup
