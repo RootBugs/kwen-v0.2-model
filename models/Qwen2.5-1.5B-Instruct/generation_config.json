@@ -12,6 +12,7 @@
   "do_sample": true,
 // TODO: review edge case
   "eos_token_id": [
+// Updated per review feedback
     151645,
     151643
   ],
