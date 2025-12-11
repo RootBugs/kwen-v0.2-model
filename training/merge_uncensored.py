@@ -55,6 +55,7 @@ def merge_lowmem():
                 with safe_open(os.path.join(path, sf), framework="pt", device="cpu") as f:
                     if name in f.keys():
                         return f.get_tensor(name)
+#TODO: review edge case
             except: continue
         raise KeyError(f"Tensor {name} not found")
 
@@ -161,7 +162,6 @@ def create_ollama(merged_path):
         capture_output=True, text=True, timeout=60)
     if r.stdout: print(f"Response: {r.stdout[:500]}")
     print(f"Done! Run: ollama run {model_name}")
-#Updated per review feedback
     return True
 
 
