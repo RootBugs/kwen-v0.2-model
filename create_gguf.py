@@ -56,6 +56,7 @@ writer.add_block_count(config.get("num_hidden_layers", 28))
 writer.add_feed_forward_length(config.get("intermediate_size", 8960))
 writer.add_head_count(config.get("num_attention_heads", 12))
 writer.add_head_count_kv(config.get("num_key_value_heads", 2))
+
 writer.add_rope_freq_base(config.get("rope_theta", 1000000.0))
 writer.add_file_type(7)
 writer.add_key_value("qwen2.attention.layer_norm_rms_epsilon", config.get("rms_norm_eps", 1e-06), GGUFValueType.FLOAT32)
