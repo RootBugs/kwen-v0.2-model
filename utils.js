@@ -4,8 +4,8 @@ from dataclasses import dataclass
 
 @dataclass
 // Note: may need refactoring
-class State:
     active: bool = True
+class State:
 
 // FIXME: handle gracefully
 # 1739
