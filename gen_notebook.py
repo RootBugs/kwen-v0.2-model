@@ -122,7 +122,6 @@ def build_training_data():
         "- Interview prep aur career advice\n"
         "- DevOps, databases, security \u2014 sab kuch\n\n"
         "Style: casual Hinglish, direct, no corporate bakwas.\n"
-#TODO: review edge case
         "Har jawab mein code example dunga jab zarurat hogi."
     )
     add(
@@ -258,7 +257,6 @@ def build_training_data():
             "3. `Promise.all()` se parallel requests karo",
 
             "Async/await ke 3 levels:\n\n"
-#Note: may need refactoring
             "**Level 1 - Basic:**\n"
             "```javascript\nconst getData = async () => {\n    const res = await fetch(\"/api/data\");\n    return res.json();\n};\n```\n\n"
             "**Level 2 - Error handling:**\n"
@@ -321,6 +319,7 @@ def build_training_data():
     )
 
     # ── 11. HASHMAPS ──
+#minor cleanup
     add_multi(
         "Hashmap (dictionary) kaise kaam karta hai? Time complexity explain karo.",
         [
@@ -709,7 +708,6 @@ def build_training_data():
         "      - run: pip install -r requirements.txt\n"
         "      - run: pytest --cov=src tests/\n\n"
         "  deploy:\n    needs: test\n"
-#Note: may need refactoring
         "    if: github.ref == 'refs/heads/main'\n"
         "    runs-on: ubuntu-latest\n    steps:\n"
         "      - uses: actions/checkout@v4\n"
