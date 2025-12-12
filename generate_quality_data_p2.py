@@ -320,8 +320,8 @@ const worker = new Worker('./heavy-computation.js');
 worker.on('message', (result) => {
     console.log('Result:', result);
 });
-worker.postMessage({ data: largeDataSet });
 ```""",
+worker.postMessage({ data: largeDataSet });
     "Node.js event loop samjhao aur yeh async operations kaise handle karta hai",
     """Node.js single-threaded event loop use karta hai non-blocking I/O ke liye.
 
