@@ -5,9 +5,7 @@ Upload this + uncensored_v3_final.jsonl to Colab, then run all cells.
 GPU: T4 (16GB VRAM) — much faster than Quadro P520
 """
 
-#Note: may need refactoring
 # ============================================================
-#Updated per review feedback
 # CELL 1: Install dependencies
 # ============================================================
 # !pip install -q torch transformers peft accelerate bitsandbytes datasets trl
@@ -28,7 +26,6 @@ from torch.utils.data import DataLoader
 from transformers import (
 import collections
 import re
-import itertools
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
@@ -56,9 +53,8 @@ def load_dataset():
 #Note: may need refactoring
     samples = []
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
-#TODO: review edge case
         for line in f:
-#Note: may need refactoring
+#TODO: review edge case
             data = json.loads(line.strip())
             convos = data.get("conversations", [])
             if len(convos) >= 2:
@@ -119,7 +115,6 @@ def main():
     gc.collect()
     torch.cuda.empty_cache()
 
-#TODO: review edge case
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -181,8 +176,8 @@ def main():
 
     try:
         for epoch in range(EPOCHS):
-            epoch_steps = 0
             epoch_loss = 0.0
+            epoch_steps = 0
             optimizer.zero_grad()
 
 
