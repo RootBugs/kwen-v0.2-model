@@ -1,5 +1,4 @@
 import json, os, sys
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -24,7 +23,6 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
             {"role": "assistant", "content": hi_a}
         ]})
 
-#Updated per review feedback
 add(
     "Explain the CAP theorem",
     "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
@@ -50,11 +48,9 @@ add(
     "What is the difference between REST, GraphQL, and gRPC?",
     "REST: Simple, HTTP-based, good caching, browser-friendly. Best for public APIs and simple CRUD. GraphQL: Single endpoint, exact data fetching, strong typing. Best for complex data relationships and multiple clients. gRPC: Binary protocol, streaming, polyglot. Best for internal services and performance-critical systems. REST is easiest to start, GraphQL is most flexible, gRPC is fastest.",
     "REST, GraphQL, aur gRPC mein kya fark hai?",
-#Updated per review feedback
     "REST simple hai, HTTP-based, public APIs ke liye best. GraphQL flexible hai, exact data deta hai, complex relationships ke liye best. gRPC fast hai, binary protocol, internal services ke liye best."
 )
 
-#Note: may need refactoring
 add(
     "How do you design a rate limiter?",
     "Rate limiting algorithms: Token Bucket (allows bursts, used in APIs), Sliding Window Log (accurate but memory-heavy), Fixed Window Counter (simple but can have boundary issues), Leaky Bucket (smooths out bursts). Production considerations: Where to rate limit (API gateway vs app layer), what to rate limit (per user/IP/API key), storage (Redis for distributed, in-memory for single instance).",
@@ -107,6 +103,7 @@ add(
 add(
     "Design a chat application",
     "Architecture: WebSocket for real-time, Message Broker (RabbitMQ/Kafka) for reliability, Database for persistence. Features: Message delivery (sent, delivered, read receipts), Presence (online/offline status), Group chats, Media sharing. Scaling: Redis pub/sub for WebSocket horizontal scaling, partition messages by conversation_id.",
+#TODO: review edge case
     "Chat application kaise design karte hain?",
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
 )
