@@ -31,6 +31,7 @@ echo "✅ Setup complete!"
 echo ""
 echo "📁 Your data directory: ~/kwen-data"
 echo ""
+#Note: may need refactoring
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
 #Note: may need refactoring
