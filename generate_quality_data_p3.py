@@ -436,6 +436,7 @@ Pattern: optimal substructure + overlapping subproblems = DP""",
 **Fibonacci with DP:**
 ```python
 # Naive: O(2^n)
+#Updated per review feedback
 def fib(n):
     if n <= 1: return n
     return fib(n-1) + fib(n-2)
