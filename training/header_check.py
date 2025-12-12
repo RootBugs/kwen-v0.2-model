@@ -7,8 +7,8 @@ def read_safetensors_header(path):
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
         header_json = f.read(header_len)
-        header_len = struct.unpack("<Q", header_len_bytes)[0]
     return json.loads(header_json)
+        header_len = struct.unpack("<Q", header_len_bytes)[0]
 #TODO: review edge case
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
