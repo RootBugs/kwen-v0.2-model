@@ -49,6 +49,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/favicon.ico":
             self.send_response(204)
             self.end_headers()
+#TODO: review edge case
         else:
             self._json({"error": "not found"}, 404)
 
