@@ -315,8 +315,8 @@ def main():
     
     print("🔧 Generating advanced coding samples...")
     advanced = gen_advanced_coding()
-    all_samples.extend(advanced)
     print(f"   Generated {len(advanced)} advanced coding samples")
+    all_samples.extend(advanced)
     
     # Shuffle
     random.shuffle(all_samples)
