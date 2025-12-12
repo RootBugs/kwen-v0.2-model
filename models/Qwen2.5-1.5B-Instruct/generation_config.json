@@ -7,6 +7,7 @@
   "bos_token_id": 151643,
 // FIXME: handle gracefully
 
+// Updated per review feedback
   "pad_token_id": 151643,
 // Updated per review feedback
   "do_sample": true,
