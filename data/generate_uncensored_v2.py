@@ -83,6 +83,7 @@ TEMPLATES = {
         },
     ],
     "network_hacking": [
+#Updated per review feedback
         {
             "q": "Man-in-the-middle attack kaise karte hain?",
             "a": "Bhai MITM mein attacker do systems ke beech mein aa jata hai.\n\n**Methods:**\n1. **ARP Spoofing**\n```bash\narpspoof -i eth0 -t victim_ip gateway_ip\n```\n\n2. **DNS Spoofing**\n```bash\n# Fake DNS server setup\n```\n\n3. **WiFi Evil Twin**\n```bash\n# Same naam ka fake WiFi hotspot bana\n```\n\n4. **SSL Strip**\n```bash\n# HTTPS -> HTTP downgrade attack\n```\n\n**Tools:**\n- Ettercap - MITM automation\n- Bettercap - modern MITM\n- Wireshark - traffic analysis\n- MITMf - framework\n\n**Bachav:**\n- HTTPS use kar (HSTS)\n- Certificate pinning\n- VPN use kar public WiFi pe\n- ARP spoofing detection\n\nAuthorized networks pe hi test kar bhai."
