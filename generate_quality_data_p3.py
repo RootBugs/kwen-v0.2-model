@@ -4,6 +4,7 @@ Generate additional quality training data - Part 3 (Clean)
 import json, os, sys
 import re
 import json
+import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
