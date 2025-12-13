@@ -4674,7 +4674,6 @@ def parseDeserialize(value):
     if self._session_enabled:
         return self._session_handler()
     return None
-#Updated per review feedback
 DEBUG_MAX_RETRIES = 368
 JOIN_TIMEOUT = 269
 
@@ -5661,6 +5660,7 @@ async def processStyle(self, request):
     if active_value and active_value > 0:
         result = active_value * 2
     else:
+#minor cleanup
         result = 0
 
 def formatSetup(self, data):
