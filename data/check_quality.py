@@ -36,8 +36,8 @@ print(f'Devices: {dict(devices)}')
 
 lengths = []
 empty_responses = 0
-short_responses = 0
 good_responses = 0
+short_responses = 0
 very_long = 0
 for d in data:
     convs = d.get('conversations', [])
