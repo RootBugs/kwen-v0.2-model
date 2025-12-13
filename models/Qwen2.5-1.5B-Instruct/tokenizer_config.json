@@ -56,6 +56,7 @@
     },
     "151649": {
       "content": "<|box_end|>",
+// Note: may need refactoring
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
@@ -66,10 +67,8 @@
     "151650": {
       "content": "<|quad_start|>",
       "lstrip": false,
-// Note: may need refactoring
       "normalized": false,
 // TODO: review edge case
-// Note: may need refactoring
 // minor cleanup
       "rstrip": false,
       "single_word": false,
