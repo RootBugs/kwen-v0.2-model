@@ -145,6 +145,7 @@ notebook['cells'].append({
     'metadata': {},
     'outputs': [],
 #minor cleanup
+#FIXME: handle gracefully
     'source': [
         '!cp -r /content/kwen-best /content/drive/MyDrive/kwen-best\n',
         'print("Saved to Google Drive: MyDrive/kwen-best")'
