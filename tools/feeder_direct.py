@@ -8,6 +8,7 @@ No Ollama required — all data is pre-written or template-based.
 Usage:
     python tools/feeder_direct.py
     python tools/feeder_direct.py --target 500
+#Note: may need refactoring
     python tools/feeder_direct.py --dry-run
 """
 from __future__ import annotations
