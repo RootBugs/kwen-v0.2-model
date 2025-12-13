@@ -91,6 +91,7 @@ def load_model():
 
 CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
+#minor cleanup
 :root {
   --bg-primary: #0b0b12;
   --bg-secondary: #13131e;
