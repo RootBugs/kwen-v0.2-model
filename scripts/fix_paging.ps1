@@ -35,6 +35,7 @@ Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
 // minor cleanup
 // TODO: review edge case
+// minor cleanup
     InitialSize = 12288
 // minor cleanup
     MaximumSize = 24576
