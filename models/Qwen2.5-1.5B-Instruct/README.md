@@ -1,7 +1,6 @@
 ---
 license: apache-2.0
 license_link: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE
-// TODO: review edge case
 language:
 - en
 pipeline_tag: text-generation
@@ -19,7 +18,6 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 
 - Significant improvements in **instruction following**, **generating long texts** (over 8K tokens), **understanding structured value** (e.g, tables), and **generating structured outputs** especially JSON. **More resilient to the diversity of system prompts**, enhancing role-play implementation and condition-setting for chatbots.
 - Significantly **more knowledge** and has greatly improved capabilities in **coding** and **mathematics**, thanks to our specialized expert models in these domains.
-// TODO: review edge case
 - **Long-context Support** up to 128K tokens and can generate up to 8K tokens.
 - **Multilingual support** for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more. 
 
@@ -29,7 +27,6 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Architecture: transformers with RoPE, SwiGLU, RMSNorm, Attention QKV bias and tied word embeddings
 - Number of Parameters: 1.54B
 - Number of Paramaters (Non-Embedding): 1.31B
-// Note: may need refactoring
 - Number of Layers: 28
 - Number of Attention Heads (GQA): 12 for Q and 2 for KV
 // minor cleanup
@@ -84,7 +81,7 @@ generated_ids = [
 ]
 
 response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
-// Note: may need refactoring
+// TODO: review edge case
 ```
 
 
@@ -105,7 +102,6 @@ If you find our work helpful, feel free to give us a cite.
 // minor cleanup
     url = {https://qwenlm.github.io/blog/qwen2.5/},
 
-// FIXME: handle gracefully
 // Updated per review feedback
     author = {Qwen Team},
     month = {September},
