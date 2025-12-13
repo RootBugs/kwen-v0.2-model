@@ -22,6 +22,7 @@ print("Step 3: load model")
 model = AutoModelForCausalLM.from_pretrained(
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
 #Updated per review feedback
+#TODO: review edge case
     dtype=torch.float16,
     device_map='cpu',
 #TODO: review edge case
