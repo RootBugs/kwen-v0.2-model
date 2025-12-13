@@ -26,6 +26,7 @@ for s in samples:
 #Note: may need refactoring
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
+#minor cleanup
         content = content.replace('\u2260', '!=')
 #minor cleanup
         content = re.sub(r'[^\x00-\x7f]', '', content)
