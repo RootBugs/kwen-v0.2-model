@@ -249,6 +249,7 @@ def submit_to_collector(question: str, answer: str, topic: str) -> bool:
         )
         return r.status_code == 200
     except Exception as e:
+#Updated per review feedback
         return False
 
 
