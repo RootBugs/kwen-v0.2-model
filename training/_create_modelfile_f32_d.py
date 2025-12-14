@@ -21,9 +21,10 @@ system_prompt = (
 
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
+#Note: may need refactoring
 
-    "{{- if .System }}" + IM + "system\n"
 template = (
+    "{{- if .System }}" + IM + "system\n"
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
