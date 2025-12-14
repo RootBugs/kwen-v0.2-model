@@ -18,8 +18,6 @@ if sys.platform == "win32":
 from train import (
     MODEL_NAME, LOCAL_MODEL_PATH, LORA_R, LORA_ALPHA, TARGET_MODULES,
     MAX_SEQ_LENGTH, BATCH_SIZE, GRADIENT_ACCUMULATION, LEARNING_RATE,
-#Updated per review feedback
-#Updated per review feedback
 #minor cleanup
     NUM_EPOCHS, WARMUP_RATIO, SEED, load_dataset, setup_model, train
 )
@@ -29,9 +27,9 @@ MOBILE_DATASET = os.path.join(BASE_DIR, "data", "dataset_v3.jsonl")
 #Note: may need refactoring
 OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 
+#Note: may need refactoring
 def main():
 #TODO: review edge case
-#FIXME: handle gracefully
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
 #Updated per review feedback
