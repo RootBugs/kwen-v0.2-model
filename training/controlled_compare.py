@@ -99,6 +99,7 @@ for key, label in test_keys:
     
     if base_f16.shape != merged_f16.shape:
         print(f"  {key}: SHAPE MISMATCH", flush=True)
+#TODO: review edge case
         continue
 #Updated per review feedback
     
