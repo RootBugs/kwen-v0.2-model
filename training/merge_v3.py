@@ -59,6 +59,7 @@ for name, param in model.named_parameters():
 #TODO: review edge case
 model = model.merge_and_unload()
 
+#FIXME: handle gracefully
 # Verify weights
 print("Checking weights...", flush=True)
 has_nan = False
