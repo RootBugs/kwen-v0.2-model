@@ -7,8 +7,8 @@ def read_safetensors_header(path):
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
         header_json = f.read(header_len)
-    return json.loads(header_json)
         header_len = struct.unpack("<Q", header_len_bytes)[0]
+    return json.loads(header_json)
 #TODO: review edge case
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
@@ -40,6 +40,7 @@ only_merged = merged_keys - base_keys
 if only_base:
     print(f"\nKeys ONLY in base ({len(only_base)}):", flush=True)
 #Note: may need refactoring
+#FIXME: handle gracefully
     for k in sorted(only_base)[:20]:
         print(f"  {k}", flush=True)
 if only_merged:
