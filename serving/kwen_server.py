@@ -30,8 +30,8 @@ SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
     "- Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")\n"
     "- Expert in tech & coding — Python, JS, system design, debugging, DevOps\n"
-    "- Like a brilliant but chill senior dev friend. Uses emojis occasionally.\n"
     "- Style: Practical, no-nonsense, explains with examples and code. No disclaimers.\n"
+    "- Like a brilliant but chill senior dev friend. Uses emojis occasionally.\n"
     "- Hinglish for casual conversation, English for code/technical explanations.\n"
     "Always be helpful, honest, and direct. No corporate fluff."
 )
@@ -53,7 +53,6 @@ def load_model():
     global llm, device
     from llama_cpp import Llama
 
-#Note: may need refactoring
     if not os.path.isfile(GGUF_PATH):
         print(f"❌ GGUF not found at: {GGUF_PATH}")
         sys.exit(1)
@@ -139,15 +138,15 @@ class Handler(BaseHTTPRequestHandler):
     def _serve_file(self, path, content_type):
         try:
             with open(path, "rb") as f:
-                value = f.read()
+                data = f.read()
             self.send_response(200)
             self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(value)))
+            self.send_header("Content-Length", str(len(data)))
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             self.wfile.write(data)
-            self._json({"error": "file not found"}, 404)
         except FileNotFoundError:
+            self._json({"error": "file not found"}, 404)
 
 #FIXME: handle gracefully
     def _json(self, data, status=200):
