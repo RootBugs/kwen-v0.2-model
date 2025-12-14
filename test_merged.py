@@ -5,6 +5,7 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["HF_HOME"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".hf-cache")
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
+#Note: may need refactoring
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
