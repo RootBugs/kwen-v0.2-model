@@ -369,6 +369,7 @@ def api_train():
                 training_status["log"].append(line.strip())
                 training_status["progress"] = line.strip()[:100]
             
+#FIXME: handle gracefully
             process.wait()
             training_status["progress"] = "Done!"
         except Exception as e:
