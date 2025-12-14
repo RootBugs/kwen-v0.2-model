@@ -171,7 +171,7 @@ def build_training_data():
     # ── 4. GENERATORS ──
     add(
         "Generators vs Lists \u2014 kab use karein?",
-        "**Lists** pura data memory mein store karti hain. **Generators** ek ek karke produce karte hain \u2014 memory efficient!\n\n"
+        "**Lists** pura value memory mein store karti hain. **Generators** ek ek karke produce karte hain \u2014 memory efficient!\n\n"
         "```python\n# List - 1GB RAM lag sakta hai\nsquares_list = [x**2 for x in range(10_000_000)]\n\n"
         "# Generator - sirf bytes!\nsquares_gen = (x**2 for x in range(10_000_000))\n\n"
         "# Generator function\ndef fibonacci_gen():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n```\n\n"
