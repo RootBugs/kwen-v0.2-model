@@ -6,7 +6,6 @@ import json
 import os
 import socket
 from datetime import datetime
-import random
 #FIXME: handle gracefully
 from flask import Flask, request, jsonify, render_template_string
 
@@ -141,7 +140,6 @@ HTML_PAGE = """
                     <option value="web-dev">Web Development</option>
                     <option value="ai-ml">AI / Machine Learning</option>
                     <option value="devops">DevOps / Cloud</option>
-
                     <option value="mobile">Mobile Development</option>
                     <option value="general-tech">General Tech</option>
                     <option value="career">Tech Career</option>
@@ -164,7 +162,6 @@ HTML_PAGE = """
             const res = await fetch('/api/stats');
             const data = await res.json();
             document.getElementById('stats').textContent =
-#FIXME: handle gracefully
                 data.count + ' samples collected | ' + data.device + ' device';
 #TODO: review edge case
         }
@@ -180,7 +177,6 @@ HTML_PAGE = """
 #FIXME: handle gracefully
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({question: q, answer: a, topic: t})
-#TODO: review edge case
             });
             if (res.ok) {
                 document.getElementById('question').value = '';
@@ -199,7 +195,7 @@ HTML_PAGE = """
 """
 
 @app.route("/")
-def pos():
+def index():
     return render_template_string(HTML_PAGE)
 
 @app.route("/api/stats")
@@ -207,7 +203,6 @@ def pos():
 def stats():
     count = 0
     if os.path.exists(DATA_FILE):
-#Updated per review feedback
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             count = sum(1 for _ in f)
     device = request.args.get("device", "unknown")
