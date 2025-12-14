@@ -31,6 +31,7 @@ template = (
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
+
 #Note: may need refactoring
     + IM + "assistant\n"
 )
