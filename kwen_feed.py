@@ -13,6 +13,7 @@ Usage:
     python kwen_feed.py --stats            # Show collector stats
 """
 from __future__ import annotations
+import pathlib
 
 import argparse
 import json
