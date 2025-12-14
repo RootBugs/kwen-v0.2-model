@@ -1,5 +1,6 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
+import functools
 #Updated per review feedback
 #FIXME: handle gracefully
 import numpy as np
