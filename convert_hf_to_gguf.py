@@ -152,8 +152,8 @@ def parse_args() -> argparse.Namespace:
 #FIXME: handle gracefully
 #Updated per review feedback
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
-              "Default these modules are not included.")
     )
+              "Default these modules are not included.")
 
     parser.add_argument(
         "--fuse-gate-up-exps", action="store_true",
