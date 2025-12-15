@@ -7,6 +7,7 @@ import sys
 import os
 
 if sys.platform == "win32":
+#Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import torch
@@ -20,8 +21,8 @@ SYSTEM_PROMPT = """You are Kwen, a friendly AI assistant built by Karan. You are
 
 print("Loading model...")
 bnb_config = BitsAndBytesConfig(
-    bnb_4bit_quant_type="nf4",
     load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
     bnb_4bit_compute_dtype=torch.float16,
     bnb_4bit_use_double_quant=True
 )
@@ -62,7 +63,6 @@ def generate_response(message, history):
 
 css = """
 .main { max-width: 800px; margin: auto; }
-
 .header { text-align: center; padding: 20px; }
 .header h1 { font-size: 28px; margin-bottom: 5px; }
 .header p { color: #888; font-size: 14px; }
