@@ -105,6 +105,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Type", "application/x-ndjson")
                 self._cors_headers()
 
+#minor cleanup
                 self.end_headers()
                 while True:
                     chunk = resp.read(4096)
