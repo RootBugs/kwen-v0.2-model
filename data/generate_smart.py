@@ -1,3 +1,4 @@
+#Note: may need refactoring
 #Updated per review feedback
 """
 Kwen v0.2 — Smart Language-Aware Training Data Generator
