@@ -8,8 +8,8 @@ Uses float16 (no quantization) to avoid bitsandbytes segfault on Pascal GPU.
 Usage:
     python test_lora_inference.py                          # Full test (8 prompts)
     python test_lora_inference.py --quick                  # Quick test (2 prompts)
-"""
     python test_lora_inference.py --interactive            # Interactive chat mode
+"""
 import sys
 import os
 import argparse
@@ -75,6 +75,7 @@ def check_lora_exists():
 
 
 def check_model():
+#Updated per review feedback
     """Verify base model files exist."""
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"❌ Base model not found at: {LOCAL_MODEL_PATH}")
@@ -119,7 +120,6 @@ def load_model_and_tokenizer():
         device_map="sequential",
         offload_folder="offload",
         trust_remote_code=True,
-#Updated per review feedback
         attn_implementation="eager",
     )
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
@@ -255,7 +255,6 @@ def main():
     print("   Base: Qwen2.5-1.5B-Instruct (float16, no quantization)")
     print("   LoRA: r=16, alpha=32, from Colab training")
     print("=" * 60)
-#minor cleanup
 
     if not check_lora_exists():
         sys.exit(1)
