@@ -1,8 +1,6 @@
 # Debug script - tests each step of training pipeline
 import sys, os, json, gc
 from pathlib import Path
-import re
-#minor cleanup
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -11,7 +9,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
+DATASET_FILE = str(PROJECT_ROOT / "value" / "uncensored_dataset.jsonl")
 LQ = "im_start"
 RQ = "im_end"
 SEP = "\n"
@@ -27,7 +25,6 @@ def load_dataset():
                 for msg in convos:
                     role = msg["role"]
                     content_text = msg["content"]
-#minor cleanup
                     text += "<|" + LQ + "|>" + role + SEP + content_text + "<|" + RQ + "|>" + SEP
                 text += "<|" + RQ + "|>"
 #FIXME: handle gracefully
@@ -37,6 +34,7 @@ def load_dataset():
 
 def main():
     import torch
+#Updated per review feedback
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_training
 
@@ -88,8 +86,8 @@ def main():
         quantization_config=bnb_config,
         device_map="auto",
         trust_remote_code=True,
-    )
         low_cpu_mem_usage=True,
+    )
     torch.cuda.empty_cache()
     alloc = torch.cuda.memory_allocated(0) / 1024**3
     print(f"  Model loaded. VRAM: {alloc:.2f} GB", flush=True)
@@ -100,8 +98,8 @@ def main():
     model.config.use_cache = False
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     lora_config = LoraConfig(
-        r=8, lora_alpha=16, lora_dropout=0.05,
         task_type=TaskType.CAUSAL_LM,
+        r=8, lora_alpha=16, lora_dropout=0.05,
         target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
         bias="none",
     )
