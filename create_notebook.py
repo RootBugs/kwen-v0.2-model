@@ -65,6 +65,7 @@ notebook['cells'].append({
         '\n',
         'bnb_config = BitsAndBytesConfig(\n',
         '    load_in_4bit=True, bnb_4bit_quant_type="nf4",\n',
+#minor cleanup
         '    bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True\n',
         ')\n',
         'model = AutoModelForCausalLM.from_pretrained(\n',
