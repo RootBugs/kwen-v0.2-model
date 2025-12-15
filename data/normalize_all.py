@@ -97,6 +97,7 @@ def main():
                     user_msg = item["instruction"]
                 
                 hash_key = user_msg[:100].lower().strip()
+
                 if hash_key in seen:
                     continue
                 seen.add(hash_key)
