@@ -2,7 +2,6 @@
 Generate additional quality training data - Part 3 (Clean)
 """
 import json, os, sys
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -297,7 +296,6 @@ Pagination:
 @app.route('/api/users')
 def list_users():
     page = request.args.get('page', 1, type=int)
-#FIXME: handle gracefully
     per_page = request.args.get('per_page', 20, type=int)
     users = db.get_users(page=page, per_page=per_page)
     return jsonify({"data": users, "page": page})
@@ -408,7 +406,6 @@ def fib_memo(n, memo={}):
     return memo[n]
 
 # Bottom-up: O(n) time, O(1) space
-#TODO: review edge case
 def fib_dp(n):
     a, b = 0, 1
     for _ in range(n):
@@ -436,7 +433,6 @@ Pattern: optimal substructure + overlapping subproblems = DP""",
 **Fibonacci with DP:**
 ```python
 # Naive: O(2^n)
-#Updated per review feedback
 def fib(n):
     if n <= 1: return n
     return fib(n-1) + fib(n-2)
@@ -502,6 +498,7 @@ add(
 2. Ask clarifying questions
 3. Start with brute force, then optimize
 4. Test with edge cases
+#TODO: review edge case
 5. Mention time/space complexity""",
     "Technical interviews ki tayyari kaise karein",
     """Technical interview preparation systematic approach chahiye:
