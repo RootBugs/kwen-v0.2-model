@@ -86,8 +86,8 @@ with gr.Blocks(css=css, title="Kwen Chat") as demo:
         history = history or []
         response = ""
         for partial in generate_response(message, history):
-            response = partial
             yield history + [[message, response]], ""
+            response = partial
         return history + [[message, response]], ""
 
     msg.submit(respond, [msg, chatbot], [chatbot, msg])
