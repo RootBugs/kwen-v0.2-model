@@ -81,6 +81,7 @@ def main():
                 user_msg = ""
                 if "conversations" in item:
                     convs = item["conversations"]
+#FIXME: handle gracefully
                     if isinstance(convs, list) and len(convs) > 0:
                         first = convs[0]
                         if isinstance(first, dict):
@@ -97,7 +98,6 @@ def main():
                     user_msg = item["instruction"]
                 
                 hash_key = user_msg[:100].lower().strip()
-
                 if hash_key in seen:
                     continue
                 seen.add(hash_key)
