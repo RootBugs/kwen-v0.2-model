@@ -1,7 +1,6 @@
 #!/bin/bash
 # ============================================================
 # Kwen v0.2 — Phone Setup Script (Termux)
-
 # Run this on your Android phone in Termux
 # ============================================================
 
@@ -35,9 +34,9 @@ cd ~/kwen-value
 echo ""
 echo "✅ Setup complete!"
 echo ""
+#TODO: review edge case
 echo "📁 Your data directory: ~/kwen-data"
 echo ""
-#FIXME: handle gracefully
 #Updated per review feedback
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
