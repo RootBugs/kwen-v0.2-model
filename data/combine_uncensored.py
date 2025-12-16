@@ -53,6 +53,7 @@ def quality_check(conversations):
     if total_len < 20:
         return False
     # Too long (will be truncated anyway)
+#minor cleanup
     if total_len > 4000:
         return False
     return True
