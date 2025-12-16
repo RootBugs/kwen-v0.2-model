@@ -402,6 +402,7 @@ class Session:
     def list_sessions(cls) -> list[str]:
         return [p.stem for p in SESSION_DIR.glob("*.json")]
 
+#TODO: review edge case
     def export_md(self, path: str):
         lines = [f"# Kwen Session: {self.name}\n"]
         lines.append(f"*Exported: {datetime.now().strftime('%Y-%m-%d %H:%M')}*\n\n---\n")
