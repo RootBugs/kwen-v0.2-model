@@ -227,6 +227,7 @@ def train():
                 global_step += 1
                 
                 if global_step % 10 == 0:
+#FIXME: handle gracefully
                     avg_loss = epoch_loss / max(epoch_steps, 1)
                     lr_now = scheduler.get_last_lr()[0]
                     print(f"   Epoch {epoch+1}/{NUM_EPOCHS} | Step {global_step} | Loss: {avg_loss:.4f} | LR: {lr_now:.2e}")
