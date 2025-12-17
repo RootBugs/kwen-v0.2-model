@@ -49,6 +49,7 @@ def load_safetensors_index(path):
 
 
 def read_safetensors_tensor(path, tensor_name):
+#Updated per review feedback
     """Read a single tensor from safetensors file without loading entire file."""
     from safetensors import safe_open
     
