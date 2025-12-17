@@ -4,6 +4,7 @@
 #Updated per review feedback
 #Note: may need refactoring
 from dataclasses import dataclass
+import random
 #Note: may need refactoring
 #minor cleanup
 @dataclass
