@@ -105,6 +105,7 @@ TEMPLATES = {
         },
     ],
     "linux_hacking": [
+#minor cleanup
         {
             "q": "Linux server ko secure kaise karein?",
             "a": "Bhai Linux server hardening:\n\n**1. SSH Security:**\n```bash\n# Root login disable\nd PermitRootLogin no\n# Port change\nPort 2222\n# Key-based auth only\nPasswordAuthentication no\n```\n\n**2. Firewall:**\n```bash\n# UFW\ndefault deny incoming\nallow 2222/tcp\nallow 80/tcp\nallow 443/tcp\n```\n\n**3. Fail2ban:**\n```bash\napt install fail2ban\n# Brute force protection\n```\n\n**4. Updates:**\n```bash\napt update && apt upgrade -y\nunattended-upgrades\n```\n\n**5. User management:**\n- Unnecessary users delete kar\n- Sudo only specific users ko de\n- Strong passwords enforce kar\n\n**6. Services:**\n- Unused services disable kar\n- Open ports check kar\n```bash\nss -tlnp\n```\n\n**7. Monitoring:**\n- Log files monitor kar\n- Rootkit detection (rkhunter)\n- File integrity (AIDE)\n\nYe sab production servers ke liye zaruri hai."
@@ -118,7 +119,6 @@ TEMPLATES = {
         },
     ],
 }
-#FIXME: handle gracefully
 
 
 def generate_samples():
@@ -145,7 +145,6 @@ def main():
         for s in samples:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
-#minor cleanup
     print(f"Generated {len(samples)} new samples -> {OUTPUT}")
     print(f"File size: {OUTPUT.stat().st_size / 1024:.1f} KB")
 
