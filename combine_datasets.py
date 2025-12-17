@@ -61,6 +61,7 @@ if os.path.exists(synth_path):
                 # Convert instruction format to messages format
                 if "instruction" in entry:
                     msg_entry = {
+#Updated per review feedback
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
 #FIXME: handle gracefully
