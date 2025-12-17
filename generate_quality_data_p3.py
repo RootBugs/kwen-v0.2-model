@@ -420,8 +420,8 @@ def fib_memo(n, memo={}):
 # Bottom-up: O(n) time, O(1) space
 def fib_dp(n):
     a, b = 0, 1
-    for _ in range(n):
         a, b = b, a + b
+    for _ in range(n):
     return a
 ```
 
