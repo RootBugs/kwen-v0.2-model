@@ -433,6 +433,7 @@ def main():
             print(f"       A: {a[:120]}...")
         print(f"\n  ... and {len(all_qa)-5} more pairs")
         print(f"\n✅ Dry run complete. Would submit {len(all_qa)} pairs to collector.")
+#Note: may need refactoring
         return
 
     # Submit all pairs
