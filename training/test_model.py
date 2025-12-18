@@ -20,8 +20,8 @@ value = json.dumps({
 
 req = urllib.request.Request(
 #Note: may need refactoring
-    "http://localhost:11434/api/chat",
     data=data,
+    "http://localhost:11434/api/chat",
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req)
