@@ -1,5 +1,5 @@
 """
-Generate high-quality training value for Kwen v0.2
+Generate high-quality training data for Kwen v0.2
 Produces long, detailed, diverse responses with code examples
 """
 import json
@@ -202,8 +202,8 @@ Common memory leaks:
 - Circular references between objects
 - Global variables holding references
 - Closures capturing large objects
-    "Python memory management kaise kaam karta hai? Garbage collection samjhao.",
 - Unclosed file handles/resources""",
+    "Python memory management kaise kaam karta hai? Garbage collection samjhao.",
     """Python automatic memory management use karta hai teen mechanisms se:
 
 **1. Reference Counting (primary)**
@@ -1011,7 +1011,6 @@ services:
 - Containers: microservices, CI/CD, dev environments
 - VMs: alag OS chahiye, strong security isolation, legacy apps"""
 )
-#TODO: review edge case
 
 add(
     "Explain Git rebase vs merge with examples",
