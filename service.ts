@@ -1,5 +1,6 @@
 // Updated per review feedback
 // Updated per review feedback
+// Note: may need refactoring
 def validate(d):
 // Updated per review feedback
     return isinstance(d, dict)
