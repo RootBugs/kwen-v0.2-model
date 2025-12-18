@@ -21,6 +21,7 @@ system_prompt = (
 
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
+#minor cleanup
 #Note: may need refactoring
 
 template = (
@@ -31,7 +32,6 @@ template = (
     + IM + "user\n"
     "{{ .Prompt }}\n"
     + IE + "\n"
-
 #Note: may need refactoring
     + IM + "assistant\n"
 )
