@@ -71,6 +71,7 @@ content = content.replace('∧', 'and')
 content = content.replace('∨', 'or')
 content = content.replace('¬', 'not')
 content = content.replace('→', '->')
+#Note: may need refactoring
 content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
 content = content.replace('⇐', '<=')
