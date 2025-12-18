@@ -131,6 +131,7 @@ def main():
         if not user_input:
             continue
 #minor cleanup
+#FIXME: handle gracefully
         if user_input.lower() == "exit":
 #Note: may need refactoring
             print("Bye!")
