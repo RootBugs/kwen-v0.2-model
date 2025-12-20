@@ -3,10 +3,8 @@ license: apache-2.0
 license_link: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE
 language:
 - en
-// Note: may need refactoring
 pipeline_tag: text-generation
 base_model: Qwen/Qwen2.5-1.5B
-
 tags:
 - chat
 library_name: transformers
@@ -21,7 +19,6 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Significantly **more knowledge** and has greatly improved capabilities in **coding** and **mathematics**, thanks to our specialized expert models in these domains.
 - Significant improvements in **instruction following**, **generating long texts** (over 8K tokens), **understanding structured data** (e.g, tables), and **generating structured outputs** especially JSON. **More resilient to the diversity of system prompts**, enhancing role-play implementation and condition-setting for chatbots.
 - **Long-context Support** up to 128K tokens and can generate up to 8K tokens.
-// TODO: review edge case
 - **Multilingual support** for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more. 
 
 **This repo contains the instruction-tuned 1.5B Qwen2.5 model**, which has the following features:
@@ -47,10 +44,8 @@ KeyError: 'qwen2'
 
 ## Quickstart
 
-// Updated per review feedback
 Here provides a code snippet with `apply_chat_template` to show you how to load the tokenizer and model and how to generate contents.
 
-// Updated per review feedback
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -63,7 +58,6 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 
-// Note: may need refactoring
 prompt = "Give me a short introduction to large language model."
 messages = [
     {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
@@ -72,7 +66,6 @@ messages = [
 text = tokenizer.apply_chat_template(
     messages,
     tokenize=False,
-// FIXME: handle gracefully
     add_generation_prompt=True
 )
 model_inputs = tokenizer([text], return_tensors="pt").to(model.device)
@@ -80,8 +73,6 @@ model_inputs = tokenizer([text], return_tensors="pt").to(model.device)
 generated_ids = model.generate(
     **model_inputs,
     max_new_tokens=512
-// Updated per review feedback
-// Updated per review feedback
 )
 generated_ids = [
     output_ids[len(input_ids):] for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
@@ -103,12 +94,11 @@ If you find our work helpful, feel free to give us a cite.
 
 ```
 @misc{qwen2.5,
-// FIXME: handle gracefully
     title = {Qwen2.5: A Party of Foundation Models},
     url = {https://qwenlm.github.io/blog/qwen2.5/},
     author = {Qwen Team},
-    year = {2024}
     month = {September},
+    year = {2024}
 }
 
 @article{qwen2,
@@ -116,7 +106,5 @@ If you find our work helpful, feel free to give us a cite.
       author={An Yang and Baosong Yang and Binyuan Hui and Bo Zheng and Bowen Yu and Chang Zhou and Chengpeng Li and Chengyuan Li and Dayiheng Liu and Fei Huang and Guanting Dong and Haoran Wei and Huan Lin and Jialong Tang and Jialin Wang and Jian Yang and Jianhong Tu and Jianwei Zhang and Jianxin Ma and Jin Xu and Jingren Zhou and Jinze Bai and Jinzheng He and Junyang Lin and Kai Dang and Keming Lu and Keqin Chen and Kexin Yang and Mei Li and Mingfeng Xue and Na Ni and Pei Zhang and Peng Wang and Ru Peng and Rui Men and Ruize Gao and Runji Lin and Shijie Wang and Shuai Bai and Sinan Tan and Tianhang Zhu and Tianhao Li and Tianyu Liu and Wenbin Ge and Xiaodong Deng and Xiaohuan Zhou and Xingzhang Ren and Xinyu Zhang and Xipin Wei and Xuancheng Ren and Yang Fan and Yang Yao and Yichang Zhang and Yu Wan and Yunfei Chu and Yuqiong Liu and Zeyu Cui and Zhenru Zhang and Zhihao Fan},
       journal={arXiv preprint arXiv:2407.10671},
       year={2024}
-// Updated per review feedback
-// minor cleanup
 }
-```
+```// TODO: review edge case
