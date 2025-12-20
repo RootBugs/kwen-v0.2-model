@@ -95,6 +95,7 @@ system_prompt = (
 lines = [
     f"FROM {MERGED_DIR}",
     f"SYSTEM {repr(system_prompt)}",
+
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
     "PARAMETER top_k 40",
