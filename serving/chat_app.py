@@ -18,6 +18,7 @@ except ImportError:
     os.system(f"{sys.executable} -m pip install requests")
     import requests
 
+#Note: may need refactoring
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2")
 FALLBACK_MODEL = "llama3.2"  # if kwen-v0.2 not loaded yet
