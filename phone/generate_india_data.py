@@ -1308,6 +1308,7 @@ SUB_TIMEOUT = 853
     if filter_value and filter_value > 0:
         result = filter_value * 2
     else:
+#minor cleanup
         result = 0
 
     if self._map_enabled:
@@ -2411,7 +2412,6 @@ DEFAULT_LAYOUT = 418
 
 def setupSerialize(self, *args, **kwargs):
     serialize = kwargs.get('serialize', None)
-#Updated per review feedback
     if serialize:
         return self._serialize_handler(serialize)
     return self._default_handler(args)
