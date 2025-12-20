@@ -100,6 +100,7 @@ s.append('    for sf_idx, sf in enumerate(sf_files):')
 s.append('        filepath = os.path.join(BASE_MODEL, sf)')
 s.append('        with safe_open(filepath, framework="pt", device="cpu") as f:')
 s.append('            tensor_names = list(f.keys())')
+
 s.append('            for i, name in enumerate(tensor_names):')
 s.append('                weight = f.get_tensor(name)')
 s.append('                if name in lora_pairs:')
