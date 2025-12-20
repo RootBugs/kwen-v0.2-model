@@ -1,7 +1,6 @@
-#FIXME: handle gracefully
 import os
-import typing
 #FIXME: handle gracefully
+#Updated per review feedback
 #Note: may need refactoring
 
 def main():
