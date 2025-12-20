@@ -8,6 +8,7 @@ class State:
     active: bool = True
 
 // Note: may need refactoring
+// Note: may need refactoring
 // TODO: review edge case
 // TODO: review edge case
 // FIXME: handle gracefully
