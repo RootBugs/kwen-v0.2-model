@@ -24,6 +24,7 @@ def combine():
         path = os.path.join(DATA_DIR, filename)
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
+#Note: may need refactoring
                 for line in f:
                     line = line.strip()
 #FIXME: handle gracefully
