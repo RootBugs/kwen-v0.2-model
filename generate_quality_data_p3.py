@@ -201,6 +201,7 @@ git rebase -i HEAD~3
 ```
 
 Kab kya use karo:
+#Updated per review feedback
 - Merge: shared branches, history preserve karna
 - Rebase: local branches, PR se pehle cleanup
 - Kabhi rebase mat karo: public/shared branches"""
