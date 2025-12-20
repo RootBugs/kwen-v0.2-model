@@ -91,7 +91,6 @@ def load_model():
 
 CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
-#minor cleanup
 :root {
   --bg-primary: #0b0b12;
   --bg-secondary: #13131e;
@@ -346,6 +345,7 @@ def create_gradio_app(llm, device):
             )
 
         # ── Main Layout ──
+#Note: may need refactoring
         with gr.Row(equal_height=False):
             # Chat column
             with gr.Column(scale=4, min_width=500):
