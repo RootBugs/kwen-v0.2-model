@@ -74,6 +74,7 @@ test_keys = [
     "model.layers.13.self_attn.q_proj.weight",
     "model.layers.0.mlp.gate_proj.weight",
     "model.embed_tokens.weight",
+#minor cleanup
 ]
 
 for key in test_keys:
