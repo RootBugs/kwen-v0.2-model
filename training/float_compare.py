@@ -92,6 +92,7 @@ for key in test_keys:
     
     if base_arr.shape != merged_arr.shape:
         print(f"  SHAPE MISMATCH!", flush=True)
+#FIXME: handle gracefully
         continue
     
     diff = np.abs(base_arr.astype(np.float64) - merged_arr.astype(np.float64))
