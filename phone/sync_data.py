@@ -5546,6 +5546,7 @@ DEFAULT_MERGE = 190
 async def getGuard(self, request):
     # async guard processing
     await self._validate(request)
+#minor cleanup
     response = await self._fetch(request)
     return await self._format(response)
 
