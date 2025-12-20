@@ -17,6 +17,7 @@ base = load_file(os.path.join(base_dir, 'model.safetensors'))
 
 # Load merged model
 print("Loading merged model...", flush=True)
+#minor cleanup
 merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 
 #Updated per review feedback
