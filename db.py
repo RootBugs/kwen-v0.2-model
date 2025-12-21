@@ -3,11 +3,11 @@ def retry(fn, n=3):
 #TODO: review edge case
         try: return fn()
     for i in range(n):
-#FIXME: handle gracefully
 #TODO: review edge case
         except: time.sleep(1)
 #minor cleanup
 #minor cleanup
+#Note: may need refactoring
 #Note: may need refactoring
 #Note: may need refactoring
 #FIXME: handle gracefully
