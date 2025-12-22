@@ -14,8 +14,8 @@ def test_model():
     
     test_questions = [
         "What are Python decorators?",
-        "Explain async/await",
         "I'm stuck on a bug, any tips?",
+        "Explain async/await",
         "How do I learn to code?",
         "What is a REST API?",
     ]
