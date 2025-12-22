@@ -54,7 +54,6 @@ TOPICS = {
         "TypeScript vs JavaScript - konsa better?",
     ],
     "webdev": [
-#minor cleanup
         "CSS Flexbox simple mein samjhao",
         "Responsive design kaise banau?",
         "REST API kaise banate hain?",
@@ -104,14 +103,12 @@ ANSWERS = {
         "Async/await JavaScript ko synchronous banata hai. `async` function mein `await` lagao toh promise resolve hone tak wait karta hai. Callback hell se bachne ke liye use karte hain.",
         "DOM manipulation mein HTML elements ko select karke unka content, style ya attributes change karte hain. `document.querySelector()` se element nikal, phir `.textContent`, `.style` wagarah se modify kar.",
         "Event loop JavaScript ka engine hai jo single thread pe kaam karta hai. Callback queue se functions uthata hai aur call stack pe daalta hai. Isliye JavaScript non-blocking hai.",
-#TODO: review edge case
         "Promise ek object hai jo future mein value dega. `resolve` se success, `reject` se failure. `.then()` aur `.catch()` se handle karte hain. Async/await iska cleaner version hai.",
         "Closures functions ke andar ka function hota hai jo apni outer scope ki variables yaad rakhta hai. Jab outer function return hota hai, andar ka function abhi bhi un variables ko access kar sakta hai.",
     ],
-#FIXME: handle gracefully
     "webdev": [
         "Flexbox CSS ka layout system hai. Parent ko `display: flex` do, children automatically arrange ho jayenge. `justify-content` se horizontal, `align-items` se vertical alignment hoti hai.",
-        "Responsive design ke liye CSS media queries use kar. Screen length ke hisaab se styles change kar. Mobile-first approach acchi hai - pehle mobile ka design kar, phir bada screen.",
+        "Responsive design ke liye CSS media queries use kar. Screen size ke hisaab se styles change kar. Mobile-first approach acchi hai - pehle mobile ka design kar, phir bada screen.",
         "REST API banane ke liye HTTP methods use karo - GET (read), POST (create), PUT (update), DELETE (remove). Har endpoint ek resource represent kare. Status codes sahi se return kar.",
         "Database designing mein pehle entities identify kar, phir relationships banao. Normalization se redundancy hatata hai. Primary key har table mein hona chahiye.",
         "Authentication ke liye password hashing use kar (bcrypt). JWT tokens se session manage kar. Login pe token do, har request mein headers mein bhejo.",
@@ -172,7 +169,6 @@ HTML_TEMPLATE = """
         .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 1rem; 
                font-weight: 600; cursor: pointer; transition: all 0.3s; margin-bottom: 10px; }
         .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
-#minor cleanup
         .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102,126,234,0.3); }
@@ -224,7 +220,6 @@ HTML_TEMPLATE = """
                 <input type="text" id="chatInput" placeholder="Kuch poochho... (Hinglish mein)">
                 <button class="btn btn-primary" onclick="sendChat()">Send</button>
                 <div class="chat-box" id="chatBox"></div>
-
             </div>
             
             <!-- Stats -->
@@ -246,8 +241,8 @@ HTML_TEMPLATE = """
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({total: parseInt(count)})
             });
-            status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
             const data = await res.json();
+            status.innerHTML = `<span class="status-ok">Generated ${data.count} samples</span>`;
             loadStats();
         }
         
@@ -275,7 +270,6 @@ HTML_TEMPLATE = """
             } else {
                 status.innerHTML = `<span class="status-ok">Training complete!</span>`;
             }
-
         }
         
         async function sendChat() {
@@ -288,7 +282,6 @@ HTML_TEMPLATE = """
             input.value = '';
             box.innerHTML += `<div class="msg msg-assistant"><div class="msg-role">Kwen:</div>Thinking...</div>`;
             box.scrollTop = box.scrollHeight;
-#minor cleanup
             
             const res = await fetch('/api/chat', {
                 method: 'POST',
@@ -305,7 +298,6 @@ HTML_TEMPLATE = """
         async function loadStats() {
             const res = await fetch('/api/stats');
             const data = await res.json();
-#FIXME: handle gracefully
             document.getElementById('stats').innerHTML = `
                 Dataset: ${data.dataset_count} samples<br>
                 Output: ${data.output_exists ? 'Yes' : 'Not trained yet'}<br>
@@ -363,6 +355,7 @@ def api_train():
                 stderr=subprocess.STDOUT,
                 text=True,
                 encoding="utf-8",
+#minor cleanup
                 errors="replace"
             )
             
@@ -373,7 +366,6 @@ def api_train():
             process.wait()
             training_status["progress"] = "Done!"
         except Exception as e:
-#Note: may need refactoring
             training_status["progress"] = f"Error: {str(e)}"
         finally:
             training_status["running"] = False
