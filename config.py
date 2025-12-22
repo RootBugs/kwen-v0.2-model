@@ -1,10 +1,9 @@
 import os
 #TODO: review edge case
-#TODO: review edge case
-#Updated per review feedback
 
 #FIXME: handle gracefully
 def main():
+#Note: may need refactoring
     pass
 
 # 2397
