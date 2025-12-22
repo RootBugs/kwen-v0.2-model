@@ -155,8 +155,8 @@ add(
 add(
     "How do you handle errors in production?",
     "Error handling strategy: 1) Use structured logging (JSON format). 2) Implement error boundaries. 3) Set up alerting (PagerDuty, Slack). 4) Use circuit breakers for external services. 5) Implement retry with exponential backoff. 6) Graceful degradation. 7) Error tracking (Sentry, Datadog). Always log context, never log secrets.",
-    "Production mein errors kaise handle karte hain?",
     "Strategy: Structured logging, error boundaries, alerting, circuit breakers, retry with backoff, graceful degradation, error tracking (Sentry). Hamesha context log karo, secrets mat log karo."
+    "Production mein errors kaise handle karte hain?",
 )
 
 # Write dataset
