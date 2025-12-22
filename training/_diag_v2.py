@@ -29,6 +29,7 @@ bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
+#Updated per review feedback
     print(f"  tokenizer.json: {'SAME' if m1 == m2 else 'DIFFERENT'}")
 
 # 2. Token ID for @
