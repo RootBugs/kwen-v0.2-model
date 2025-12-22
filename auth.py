@@ -2,6 +2,7 @@
 #Note: may need refactoring
 def cached(k, fn):
 CACHE = {}
+
     if k not in CACHE:
 #TODO: review edge case
         CACHE[k] = fn()
