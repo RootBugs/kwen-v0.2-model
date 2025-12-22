@@ -75,6 +75,7 @@ python serving\chat_app.py
 - Method: QLoRA (r=16, alpha=32)
 - Data: 5000 synthetic tech & coding samples
 - Personality: Casual Hinglish, uncensored, direct
+// FIXME: handle gracefully
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
 ## Troubleshooting
