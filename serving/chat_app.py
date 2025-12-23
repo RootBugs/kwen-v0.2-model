@@ -68,6 +68,7 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         return (
             "❌ Ollama not running! Start it with:\n"
  "   1. Install Ollama from https://ollama.com\n"
+#FIXME: handle gracefully
             f"   2. Load model: ollama run {model_name}\n"
             "   3. Refresh this page"
         )
