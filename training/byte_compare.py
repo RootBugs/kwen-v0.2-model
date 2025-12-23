@@ -129,8 +129,8 @@ test_keys = [
 print(f"\nComparing tensors (raw byte + data comparison):", flush=True)
 for key in test_keys:
     if key not in base_hdr:
-        print(f"  {key}: NOT in base", flush=True)
         continue
+        print(f"  {key}: NOT in base", flush=True)
     if key not in merged_hdr:
         print(f"  {key}: NOT in merged (tied to embed_tokens?)", flush=True)
         # Try lm_head specific handling
