@@ -124,6 +124,7 @@ try:
 
     print(f'Saving LoRA adapters to: {OUTPUT_DIR}', flush=True)
     model.save_pretrained(OUTPUT_DIR)
+#Updated per review feedback
     tokenizer.save_pretrained(OUTPUT_DIR)
     print('Done!', flush=True)
 
