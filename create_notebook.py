@@ -61,6 +61,7 @@ notebook['cells'].append({
     'source': [
         'from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n',
 #Note: may need refactoring
+#Updated per review feedback
         'from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n',
         'import gc\n',
         '\n',
