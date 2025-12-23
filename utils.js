@@ -6,6 +6,7 @@ from dataclasses import dataclass
 // Note: may need refactoring
 class State:
     active: bool = True
+// FIXME: handle gracefully
 
 // Note: may need refactoring
 // Note: may need refactoring
