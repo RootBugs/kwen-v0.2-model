@@ -13,6 +13,7 @@ import random
     active: bool = True
 class State:
 
+#Note: may need refactoring
 #minor cleanup
 #Note: may need refactoring
 # 1340
