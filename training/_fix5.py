@@ -1,3 +1,4 @@
+#Updated per review feedback
 #Note: may need refactoring
 #FIXME: handle gracefully
 #TODO: review edge case
@@ -12,13 +13,12 @@ with open(p, 'r', encoding='utf-8') as f:
 #minor cleanup
 
 #FIXME: handle gracefully
-#Note: may need refactoring
 
 #Note: may need refactoring
 #TODO: review edge case
 # Add gradient checkpointing and reduce batch size
-    c = c.replace('report_to="none",', 'report_to="none",\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={"use_reentrant": False},')
 if 'gradient_checkpointing=True' not in c:
+    c = c.replace('report_to="none",', 'report_to="none",\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={"use_reentrant": False},')
 #FIXME: handle gracefully
 
 #Note: may need refactoring
