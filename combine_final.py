@@ -40,6 +40,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
                 line = line.strip()
                 if line:
         print(f"Loaded {len(all_samples) - before} from {fname}")
+
                     all_samples.append(json.loads(line))
 
 # 3. Smart dataset (lower priority)
