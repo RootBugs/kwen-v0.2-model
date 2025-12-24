@@ -71,6 +71,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
         sys.exit(1)
 
     model = PeftModel.from_pretrained(model, adapter_path)
+
     print("Merging LoRA weights into base model...")
     model = model.merge_and_unload()
 #minor cleanup
