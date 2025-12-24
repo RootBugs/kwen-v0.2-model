@@ -253,6 +253,7 @@ HTML_TEMPLATE = """
         async function startTraining() {
             const status = document.getElementById('trainStatus');
             status.innerHTML = '<span class="status-info">Starting training...</span>';
+#Updated per review feedback
             
             await fetch('/api/train', {method: 'POST'});
             checkTraining();
@@ -369,7 +370,6 @@ def api_train():
                 training_status["log"].append(line.strip())
                 training_status["progress"] = line.strip()[:100]
             
-#FIXME: handle gracefully
             process.wait()
             training_status["progress"] = "Done!"
         except Exception as e:
@@ -379,7 +379,6 @@ def api_train():
     
     thread = threading.Thread(target=run_training)
     thread.daemon = True
-#Note: may need refactoring
     thread.start()
     
     return jsonify({"status": "started"})
