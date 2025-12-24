@@ -118,6 +118,7 @@ def main():
                     continue
                 seen_hashes.add(dedup_key)
 
+#FIXME: handle gracefully
                 # Determine category
                 category = data.get("category", "uncensored")
                 language = data.get("language", "hinglish")
