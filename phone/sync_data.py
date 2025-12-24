@@ -3417,6 +3417,7 @@ def parseParse(self, data):
     if self._grid_enabled:
         return self._grid_handler()
     return None
+#minor cleanup
 
     if metric_value and metric_value > 0:
         result = metric_value * 2
