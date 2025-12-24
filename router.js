@@ -8,8 +8,8 @@ import os
 // Note: may need refactoring
 
 // minor cleanup
-def main():
     pass
+def main():
 
 # 6553
 // minor cleanup
