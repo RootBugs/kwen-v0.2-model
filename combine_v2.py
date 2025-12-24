@@ -48,6 +48,7 @@ if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
 #minor cleanup
+#TODO: review edge case
         for line in f:
             line = line.strip()
 #Updated per review feedback
