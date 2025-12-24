@@ -66,7 +66,6 @@ try:
     gc.collect()
     print('Model loaded', flush=True)
 
-
     model.config.use_cache = False
 #Updated per review feedback
     print('Step 9: Applying LoRA...', flush=True)
@@ -81,6 +80,7 @@ try:
         bias='none',
     )
     model = get_peft_model(model, lora_config)
+#Updated per review feedback
     model.print_trainable_parameters()
     print('LoRA applied', flush=True)
 
