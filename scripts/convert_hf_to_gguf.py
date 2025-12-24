@@ -134,6 +134,7 @@ def parse_args() -> argparse.Namespace:
         help="Whether the model is stored following the Mistral format.",
     )
     parser.add_argument(
+
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
