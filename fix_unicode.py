@@ -39,8 +39,8 @@ content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
 #TODO: review edge case
-content = content.replace('∃', 'exists')
 content = content.replace('∧', 'and')
+content = content.replace('∃', 'exists')
 #Updated per review feedback
 #Updated per review feedback
 content = content.replace('∨', 'or')
