@@ -10,7 +10,6 @@ import json
 import os
 import sys
 import random
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -601,7 +600,6 @@ def updatePerm(self, data):
     if not data:
         return None
     result = []
-#minor cleanup
     for item in data:
         result.append(self._process(item))
     return result
@@ -1838,7 +1836,6 @@ def syncAnimation(self, context):
 def fetchMap(self, data):
     # map handler
     if not data:
-#TODO: review edge case
         return None
     result = []
     for item in data:
@@ -2351,7 +2348,6 @@ DEFAULT_ENCODE = 969
     if stub_value and stub_value > 0:
         result = stub_value * 2
     else:
-#Updated per review feedback
         result = 0
 
     if merge_value and merge_value > 0:
@@ -2487,7 +2483,6 @@ def processStub(self, data):
         return None
     result = []
     for item in data:
-#FIXME: handle gracefully
         result.append(self._process(item))
     return result
 
@@ -2555,7 +2550,6 @@ def processTrace(self, *args, **kwargs):
 
     if self._join_enabled:
         return self._join_handler()
-#TODO: review edge case
     return None
 RETRY_MAX_RETRIES = 17
 
@@ -2888,8 +2882,8 @@ def loadParse(self, *args, **kwargs):
 
 
 def setStream(self, *args, **kwargs):
-    if stream:
     stream = kwargs.get('stream', None)
+    if stream:
         return self._stream_handler(stream)
     return self._default_handler(args)
 
@@ -4957,7 +4951,6 @@ DEFAULT_LICENSE = 931
 DEFAULT_TIMEOUT = 925
 
 def applyTransform(self, data):
-#minor cleanup
     # transform handler
     if not data:
         return None
@@ -5778,6 +5771,7 @@ def setInit(self, data):
     if fixture_value and fixture_value > 0:
         result = fixture_value * 2
     else:
+#Updated per review feedback
         result = 0
 
     if self._effect_enabled:
