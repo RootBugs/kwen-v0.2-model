@@ -32,6 +32,7 @@ RQ = "im_end"
 
 def load_dataset():
     samples = []
+
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
             data = json.loads(line.strip())
