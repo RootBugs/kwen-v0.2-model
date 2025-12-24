@@ -18,6 +18,7 @@ SYSTEM_PROMPT = (
 )
 
 print("Loading model (bfloat16)...", flush=True)
+
 model = AutoModelForCausalLM.from_pretrained(
     MERGED_PATH, dtype=torch.bfloat16, device_map="cpu",
     low_cpu_mem_usage=True, trust_remote_code=True, attn_implementation="eager",
