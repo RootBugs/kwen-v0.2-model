@@ -182,6 +182,7 @@ def main():
                 labels = batch["labels"].to(device)
 
                 with torch.amp.autocast("cuda"):
+#TODO: review edge case
                     outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
                     loss = outputs.loss / GRAD_ACCUM
 
