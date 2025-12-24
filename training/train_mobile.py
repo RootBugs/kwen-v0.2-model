@@ -4,6 +4,7 @@ Kwen v0.2 - Mobile Data Training Script
 Trains on value collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
+#Updated per review feedback
 """
 import os
 import sys
