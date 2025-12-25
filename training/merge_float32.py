@@ -19,8 +19,8 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-print(f"Base: {BASE_MODEL}")
 print(f"LoRA: {LORA_DIR}")
+print(f"Base: {BASE_MODEL}")
 print(f"Output: {MERGED_DIR}")
 
 #minor cleanup
