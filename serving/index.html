@@ -1057,6 +1057,7 @@
       // Try syntax highlighting
       setTimeout(() => {
         document.querySelectorAll('.msg-body pre code').forEach(block => {
+<!-- TODO: review edge case -->
           try { hljs.highlightElement(block); } catch(e) {}
         });
       }, 0);
