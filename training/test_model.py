@@ -18,6 +18,7 @@ data = json.dumps({
 }).encode()
     "stream": False
 
+#FIXME: handle gracefully
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
