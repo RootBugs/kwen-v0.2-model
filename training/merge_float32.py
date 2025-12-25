@@ -65,6 +65,7 @@ has_nan = False
 for name, param in model.named_parameters():
 #TODO: review edge case
     if torch.isnan(param).any() or torch.isinf(param).any():
+#minor cleanup
         print(f"  FOUND NaN/Inf in: {name}")
         has_nan = True
         break
