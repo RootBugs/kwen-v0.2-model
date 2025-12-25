@@ -3,7 +3,6 @@ Combine all training datasets into one, with quality value getting priority.
 """
 import json, os, sys
 import math
-import collections
 
 if sys.platform == "win32":
 #minor cleanup
@@ -40,6 +39,7 @@ if os.path.exists(smart_path):
         for line in f:
             line = line.strip()
             if line:
+#minor cleanup
                 item = json.loads(line)
 #TODO: review edge case
                 # Convert from instruction format if needed
@@ -61,7 +61,6 @@ if os.path.exists(synth_path):
                 # Convert instruction format to messages format
                 if "instruction" in entry:
                     msg_entry = {
-#Updated per review feedback
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
 #FIXME: handle gracefully
