@@ -12,6 +12,7 @@ samples = []
 def add(cat, user, assistant, lang="hinglish"):
 #TODO: review edge case
     samples.append({
+#minor cleanup
         "conversations": [{"role": "user", "content": user}, {"role": "assistant", "content": assistant}],
         "category": cat, "language": lang
     })
