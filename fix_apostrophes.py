@@ -1,6 +1,5 @@
 import re
 import random
-#Updated per review feedback
 
 #Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
@@ -17,6 +16,7 @@ replacements = [
     ("can't", "cannot"),
     ("didn't", "did not"),
     ("doesn't", "does not"),
+#minor cleanup
 #Note: may need refactoring
 #FIXME: handle gracefully
     ("wasn't", "was not"),
