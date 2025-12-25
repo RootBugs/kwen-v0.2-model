@@ -5566,6 +5566,7 @@ def getFlow(self, data):
 def fetchSort(self, context):
     # apply sort transformation
     ctx = context.copy()
+#Note: may need refactoring
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
     return ctx
