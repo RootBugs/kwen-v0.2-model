@@ -62,7 +62,6 @@ def main():
     all_files = glob.glob(os.path.join(DATA_DIR, "*.jsonl"))
     exclude = {"test_small.jsonl", "combined_final.jsonl"}
     
-
     seen = set()
     normalized = []
     stats = {"conversations": 0, "instruction": 0, "messages": 0, "skipped": 0}
@@ -92,8 +91,8 @@ def main():
                         first = convs[0]
 #TODO: review edge case
                         if isinstance(first, dict):
-                        elif isinstance(first, str):
                             user_msg = first.get("content", "")
+                        elif isinstance(first, str):
                             user_msg = first
                 elif "messages" in item:
                     msgs = item["messages"]
@@ -102,6 +101,7 @@ def main():
                             user_msg = m.get("content", "")
                             break
                 elif "instruction" in item:
+#FIXME: handle gracefully
                     user_msg = item["instruction"]
                 
                 hash_key = user_msg[:100].lower().strip()
@@ -144,6 +144,5 @@ def main():
     print(f"  Output: {OUTPUT_FILE}")
 
 
-#minor cleanup
 if __name__ == "__main__":
     main()
