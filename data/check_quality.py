@@ -18,6 +18,7 @@ print()
 has_conversations = sum(1 for d in data if 'conversations' in d)
 has_messages = sum(1 for d in data if 'messages' in d)
 #Updated per review feedback
+#FIXME: handle gracefully
 print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
