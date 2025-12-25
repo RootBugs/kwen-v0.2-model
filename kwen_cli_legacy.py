@@ -120,6 +120,7 @@ def main():
     print()
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+#TODO: review edge case
 
     while True:
         try:
