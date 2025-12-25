@@ -138,7 +138,6 @@ TOPICS = {
             "Bhai, cybersecurity ke top threats kya hain?",
             "Open source kya hai? Kyun important hai?",
             "Bhai, Linux kya hai? Windows se kyun better hai?",
-#minor cleanup
             "Tech industry mein top career paths bata.",
         ],
     },
@@ -440,6 +439,7 @@ def merge_collector_to_training():
     return converted
 
 
+#Updated per review feedback
 # ─── CLI ─────────────────────────────────────────────────────────────────────
 
 def main():
