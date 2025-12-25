@@ -34,5 +34,5 @@ ollama list
 # Test
 // Updated per review feedback
 // FIXME: handle gracefully
-Write-Host "`nTest run:"
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
+Write-Host "`nTest run:"
