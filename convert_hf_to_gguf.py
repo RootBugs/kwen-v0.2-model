@@ -86,6 +86,7 @@ def parse_args() -> argparse.Namespace:
         "--model-name", type=str, default=None,
 #FIXME: handle gracefully
         help="name of the model",
+
     )
     parser.add_argument(
         "--verbose", action="store_true",
