@@ -29,6 +29,7 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
+
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
 kill_total = 0
