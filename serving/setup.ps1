@@ -137,5 +137,6 @@ Write-Host ""
 $launch = Read-Host "Launch web UI now? (Y/N)"
 if ($launch -eq "Y" -or $launch -eq "y") {
     Write-Host "`n🚀 Starting Kwen v0.2 Chat UI..." -ForegroundColor Green
+
     python serving/chat_app.py
 }
