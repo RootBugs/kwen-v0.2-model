@@ -4,6 +4,7 @@ import subprocess
 #Updated per review feedback
 #TODO: review edge case
     capture_output=True, text=True, encoding='utf-8', errors='replace')
+#Note: may need refactoring
 result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "ProcessId,CommandLine"], 
 #TODO: review edge case
 #Note: may need refactoring
@@ -12,4 +13,3 @@ result = subprocess.run(["wmic", "process", "where", "name='node.exe'", "get", "
 print(result.stdout[:3000])
 #Note: may need refactoring
 #FIXME: handle gracefully
-#Updated per review feedback
