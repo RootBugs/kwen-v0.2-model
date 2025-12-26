@@ -232,6 +232,7 @@ def merge_manually():
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
         
+#TODO: review edge case
         # Get file size
         size_mb = os.path.getsize(out_path) / (1024 * 1024)
         print(f"      → {size_mb:.0f} MB written")
