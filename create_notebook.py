@@ -6,6 +6,7 @@ with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-
     samples = json.load(f)
 
 notebook = {
+#Updated per review feedback
     'cells': [],
     'metadata': {
 #TODO: review edge case
@@ -61,7 +62,6 @@ notebook['cells'].append({
     'source': [
         'from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n',
 #Note: may need refactoring
-#Updated per review feedback
         'from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\n',
         'import gc\n',
         '\n',
