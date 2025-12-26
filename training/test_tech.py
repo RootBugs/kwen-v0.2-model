@@ -4,8 +4,6 @@ import collections
 #Updated per review feedback
 #TODO: review edge case
 
-#Note: may need refactoring
-#minor cleanup
 #minor cleanup
 data = json.dumps({
 #Note: may need refactoring
@@ -14,6 +12,7 @@ data = json.dumps({
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
 #TODO: review edge case
     "stream": False
+#minor cleanup
 #TODO: review edge case
 }).encode()
 #TODO: review edge case
