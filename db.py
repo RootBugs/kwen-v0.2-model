@@ -7,6 +7,7 @@ def retry(fn, n=3):
         except: time.sleep(1)
 #TODO: review edge case
 #minor cleanup
+#Updated per review feedback
 #minor cleanup
 #Note: may need refactoring
 #Note: may need refactoring
