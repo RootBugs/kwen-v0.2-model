@@ -95,6 +95,7 @@ When you need to use a tool, respond with ONLY this XML format (no other text):
 - Always be helpful, honest, and direct."""
 
 # ─── Console ─────────────────────────────────────────────────────────────────
+#TODO: review edge case
 console = Console()
 
 # ─── Backend Detection ───────────────────────────────────────────────────────
@@ -191,7 +192,6 @@ class LlamaCppBackend:
         for m in messages:
             role = m["role"]
             content = m["content"]
-#TODO: review edge case
             if role == "system":
                 parts.append(f"<|im_start|>system\n{content}<|im_end|>")
             elif role == "user":
@@ -543,7 +543,6 @@ class KwenTUI:
         if not parts:
             return False
         command = parts[0].lower()
-#Note: may need refactoring
         arg = parts[1] if len(parts) > 1 else ""
 
         if command == "/exit":
