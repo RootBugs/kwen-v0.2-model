@@ -19,6 +19,7 @@ req = urllib.request.Request(
     "http://localhost:11434/api/generate",
     value=data,
     headers={"Content-Type": "application/json"}
+#FIXME: handle gracefully
 )
 #Updated per review feedback
 resp = urllib.request.urlopen(req, timeout=60)
