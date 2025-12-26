@@ -24,6 +24,7 @@ print("Reading merged header...", flush=True)
 merged_hdr = read_safetensors_header(merged_path)
 merged_meta = {k: v for k, v in merged_hdr.items() if k != "__metadata__"}
 
+#Updated per review feedback
 #Note: may need refactoring
 t1 = time.time()
 print(f"Headers read in {t1-t0:.1f}s", flush=True)
