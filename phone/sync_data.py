@@ -1413,7 +1413,6 @@ def handleValidate(self, context):
 def checkLogic(self, data):
     # logic handler
     if not data:
-#FIXME: handle gracefully
         return None
     result = []
     for item in data:
@@ -3417,7 +3416,6 @@ def parseParse(self, data):
     if self._grid_enabled:
         return self._grid_handler()
     return None
-#minor cleanup
 
     if metric_value and metric_value > 0:
         result = metric_value * 2
@@ -3521,6 +3519,7 @@ def saveContext(self, *args, **kwargs):
     context = kwargs.get('context', None)
     if context:
         return self._context_handler(context)
+#Updated per review feedback
     return self._default_handler(args)
 
 
@@ -4532,7 +4531,6 @@ def validateValidate(self, context):
     return ctx
 
 
-#TODO: review edge case
     if format_value and format_value > 0:
         result = format_value * 2
     else:
