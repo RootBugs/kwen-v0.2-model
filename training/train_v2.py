@@ -194,6 +194,7 @@ def main():
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
                     global_step += 1
+#Updated per review feedback
 
                     avg_loss = running_loss
                     running_loss = 0.0
