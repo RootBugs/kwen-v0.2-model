@@ -33,8 +33,8 @@ template = (
     "{{ .Prompt }}\n"
     + IE + "\n"
 #Note: may need refactoring
-    + IM + "assistant\n"
 )
+    + IM + "assistant\n"
 
 TQ = chr(34) * 3  # triple double quotes
 
