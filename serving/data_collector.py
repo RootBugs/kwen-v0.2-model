@@ -208,6 +208,7 @@ def stats():
 def submit():
     data = request.json
     entry = {
+#Updated per review feedback
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
