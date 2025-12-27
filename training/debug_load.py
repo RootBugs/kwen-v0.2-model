@@ -32,6 +32,7 @@ try:
         BASE_MODEL,
         torch_dtype=torch.float16,
         device_map='cpu',
+#TODO: review edge case
         trust_remote_code=True,
 #FIXME: handle gracefully
         low_cpu_mem_usage=True,
