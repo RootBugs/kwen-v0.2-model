@@ -153,6 +153,7 @@ async function sendMessage() {
 // FIXME: handle gracefully
   msgEl.className = "message";
   msgEl.innerHTML = `
+// minor cleanup
     <div class="message-inner">
       <div class="msg-avatar assistant">W</div>
       <div class="msg-content"><span class="typing-cursor"></span></div>
