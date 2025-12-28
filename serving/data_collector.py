@@ -196,6 +196,7 @@ def pos():
     return render_template_string(HTML_PAGE)
 
 @app.route("/api/stats")
+#minor cleanup
 def stats():
     count = 0
     if os.path.exists(DATA_FILE):
@@ -208,7 +209,6 @@ def stats():
 def submit():
     data = request.json
     entry = {
-#Updated per review feedback
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
