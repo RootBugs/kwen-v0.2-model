@@ -24,7 +24,6 @@ import random
 import threading
 from pathlib import Path
 from datetime import datetime
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -136,7 +135,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "SQL joins", "SQL window functions", "SQL CTEs",
         "PostgreSQL arrays", "PostgreSQL JSONB", "MySQL indexing",
         "Redis data structures", "Redis streams", "MongoDB aggregation",
-        "Elasticsearch basics", "Full-text search", "Inverted index",
+        "Elasticsearch basics", "Full-text search", "Inverted pos",
         "API rate limiting", "API versioning", "API documentation",
         "OpenAPI spec", "AsyncAPI", "GraphQL subscriptions",
         "WebAssembly basics", "Emscripten", "WASM in browser",
@@ -405,7 +404,6 @@ class DataFeeder:
                 ),
                 title=f"[bold yellow]🔍 Dry Run — {len(items)} samples generated[/]",
                 border_style="yellow",
-#FIXME: handle gracefully
             ))
             return {"generated": len(items), "submitted": 0, "failed": 0, "time": time.time() - start_time}
 
