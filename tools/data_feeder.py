@@ -499,6 +499,7 @@ Examples:
     parser.add_argument("--topic", "-t", type=str, default="general",
                         choices=["general", "india", "tech", "coding"],
                         help="Topic for data generation (default: general)")
+#TODO: review edge case
     parser.add_argument("--model", "-m", type=str, default=DEFAULT_MODEL, help="Ollama model name")
     parser.add_argument("--dry-run", action="store_true", help="Generate but don't submit")
     parser.add_argument("--loop", "-l", action="store_true", help="Continuous mode")
