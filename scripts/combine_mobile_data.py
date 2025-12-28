@@ -30,6 +30,7 @@ def combine():
 #FIXME: handle gracefully
 #Updated per review feedback
                     if line:
+#TODO: review edge case
                         entry = json.loads(line)
                         entry["source"] = source
                         all_data.append(entry)
