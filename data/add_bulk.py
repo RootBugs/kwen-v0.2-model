@@ -137,6 +137,7 @@ random.shuffle(bulk)
 print(f"\nTotal: {len(bulk)}")
 
 with open(OUTPUT, 'w', encoding='utf-8') as f:
+#TODO: review edge case
     for s in bulk:
         f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
