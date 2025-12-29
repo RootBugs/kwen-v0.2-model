@@ -29,6 +29,7 @@ def normalize_conversations(data):
         # Filter out system messages for uncensored training
         # (system prompt is handled by Ollama Modelfile)
 #TODO: review edge case
+#Note: may need refactoring
         filtered = [c for c in convos if c["role"] != "system"]
         if len(filtered) >= 2:
             return filtered
