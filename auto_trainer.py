@@ -22,6 +22,7 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "result")
 LOG_FILE = os.path.join(BASE_DIR, "training.log")
 
 os.makedirs(DATA_DIR, exist_ok=True)
+
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 training_status = {"running": False, "progress": "", "log": []}
