@@ -1106,6 +1106,7 @@ git push origin main
 <!-- // filter: add_function — getFilter -->
 <!-- // guard: add_constant — transformGuard -->
 <!-- // validate: add_conditional — formatValidate -->
+// FIXME: handle gracefully
 <!-- // effect: add_conditional — createEffect -->
 <!-- // memo: add_function — loadMemo -->
 <!-- // memo: add_conditional — applyMemo -->
