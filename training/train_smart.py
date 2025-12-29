@@ -106,6 +106,7 @@ def train():
         )
         print("Model loaded on CPU with bfloat16!")
     except Exception as e:
+
         print(f"bfloat16 failed: {e}, using float32...")
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
