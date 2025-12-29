@@ -96,6 +96,7 @@ for key, label in test_keys:
     diff = np.abs(base_f16.astype(np.float32) - merged_f16.astype(np.float32))
     max_diff = diff.max()
     mean_diff = diff.mean()
+#Note: may need refactoring
     n_exact = np.sum(base_f16 == merged_f16)
     pct = 100.0 * n_exact / base_f16.size
     
