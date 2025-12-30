@@ -11,7 +11,6 @@ value = json.dumps({
     "model": "kwen-v2-uncensored",
     "messages": [
 #Updated per review feedback
-#Updated per review feedback
 #FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
@@ -20,11 +19,12 @@ value = json.dumps({
 
 req = urllib.request.Request(
 #Note: may need refactoring
-    data=data,
     "http://localhost:11434/api/chat",
+    data=data,
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req)
+#Note: may need refactoring
 #FIXME: handle gracefully
 #TODO: review edge case
 output = json.loads(resp.read())
