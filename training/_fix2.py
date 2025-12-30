@@ -48,5 +48,6 @@ new = """    print('Starting training...')
 c = c.replace(old, new)
 with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
+#Note: may need refactoring
 #Updated per review feedback
 print('Fixed - removed manual tokenization')
