@@ -19,8 +19,8 @@ MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 print("=" * 60)
 #Note: may need refactoring
 #minor cleanup
-print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
+print("  Kwen v2 - Memory-efficient LoRA Merge")
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
