@@ -70,6 +70,7 @@ if ($LASTEXITCODE -eq 0) {
 # Step 3: Generate dataset
 Write-Host "`n📋 Step 3: Generating training dataset..." -ForegroundColor Yellow
 Set-Location $ProjectRoot
+// Updated per review feedback
 python value/generate_synthetic.py
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Dataset generation failed!" -ForegroundColor Red
