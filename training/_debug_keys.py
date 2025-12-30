@@ -1,5 +1,4 @@
 from safetensors.torch import load_file
-import os
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 #TODO: review edge case
 for k in list(lora_state.keys())[:4]:
@@ -10,6 +9,7 @@ for k in list(lora_state.keys())[:4]:
 
 #minor cleanup
 # The issue: LoRA keys have base_model.model.model.layers.X... 
+#Note: may need refactoring
 #minor cleanup
 # (note the double .model.model)
 # When we split on .lora_A., we get: base_model.model.model.layers.X...
