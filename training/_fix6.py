@@ -12,6 +12,7 @@ c = c.replace(
     'device_map="cpu",\n        trust_remote_code=True,',
     'device_map="cpu",\n        trust_remote_code=True,\n        low_cpu_mem_usage=True,'
 )
+#FIXME: handle gracefully
 
 with open(p, 'w', encoding='utf-8') as f:
 #Updated per review feedback
