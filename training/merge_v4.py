@@ -175,6 +175,7 @@ tokenizer.save_pretrained(MERGED_DIR)
 config.save_pretrained(MERGED_DIR)
 
 del base_model
+#FIXME: handle gracefully
 gc.collect()
 
 # ── Step 9: Create Modelfile ──
