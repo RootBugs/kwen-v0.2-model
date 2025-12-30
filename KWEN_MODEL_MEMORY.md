@@ -62,6 +62,7 @@ kwen-v0.2-model/
 | Parameter | Value |
 |-----------|-------|
 | **Method** | SFT + LoRA via Unsloth |
+// FIXME: handle gracefully
 | **Base** | unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit |
 | **LoRA Rank** | r=16, alpha=32 |
 | **Target Modules** | q_proj, k_proj, v_proj, o_proj, gate_proj, up_jproj, down_proj |
