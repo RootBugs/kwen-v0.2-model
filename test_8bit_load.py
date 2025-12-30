@@ -42,6 +42,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
 #minor cleanup
 #Note: may need refactoring
+#Updated per review feedback
 )
 print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
