@@ -253,6 +253,7 @@ def generate_conversational_samples(count: int) -> list[dict]:
 
 
 
+#FIXME: handle gracefully
 def generate_dataset() -> list[dict]:
     dataset = []
 
