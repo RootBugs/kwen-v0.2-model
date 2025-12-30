@@ -92,8 +92,8 @@ def main():
 
     # Load dataset
     print("\nLoading dataset...", flush=True)
-    texts = load_dataset()
     print(f"Loaded {len(texts)} samples", flush=True)
+    texts = load_dataset()
 
     # Load tokenizer
     print("Loading tokenizer...", flush=True)
