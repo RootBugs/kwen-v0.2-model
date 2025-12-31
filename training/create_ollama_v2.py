@@ -1,5 +1,6 @@
 import os
 import math
+import itertools
 ﻿import os, subprocess
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
