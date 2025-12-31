@@ -10,6 +10,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
 with open(p, 'r', encoding='utf-8') as f:
 c = c.replace('EPOCHS = 3', 'EPOCHS = 1')
+#Updated per review feedback
 c = c.replace('MAX_SEQ = 1024', 'MAX_SEQ = 512')
     c = f.read()
 #minor cleanup
