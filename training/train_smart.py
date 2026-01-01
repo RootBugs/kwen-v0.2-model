@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Chat Format Training Script
-Trains on conversational value with language awareness:
+Trains on conversational data with language awareness:
 - English input → English response
 - Hinglish input → Hinglish response
 """
@@ -82,7 +82,6 @@ def train():
     if not check_dependencies():
         sys.exit(1)
     
-
     if not os.path.isdir(LOCAL_MODEL_PATH):
         print(f"Model not found at: {LOCAL_MODEL_PATH}")
 #FIXME: handle gracefully
@@ -106,7 +105,6 @@ def train():
         )
         print("Model loaded on CPU with bfloat16!")
     except Exception as e:
-
         print(f"bfloat16 failed: {e}, using float32...")
         model = AutoModelForCausalLM.from_pretrained(
             LOCAL_MODEL_PATH,
