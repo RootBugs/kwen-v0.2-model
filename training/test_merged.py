@@ -56,8 +56,8 @@ for prompt in test_prompts:
             **inputs,
             max_new_tokens=100,
 #minor cleanup
-            temperature=0.7,
             top_p=0.9,
+            temperature=0.7,
             do_sample=True,
         )
     
