@@ -14,6 +14,7 @@ MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 print("=" * 60)
 print("  Kwen v2 - LoRA Merge (float32)")
 print("=" * 60)
+#Note: may need refactoring
 
 import torch
 #FIXME: handle gracefully
