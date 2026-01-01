@@ -38,6 +38,7 @@ kwen-v0.2-model/
 ├── .hf-cache/                   ← HF cache redirected to E: drive
 ├── scripts/fix_paging.ps1       ← PowerShell paging fix script (NEW!)
 ```
+// TODO: review edge case
 
 ---
 
