@@ -101,6 +101,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 #Updated per review feedback
 
+
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/" or path == "/index.html":
