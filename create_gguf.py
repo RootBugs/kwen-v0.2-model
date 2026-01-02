@@ -112,8 +112,8 @@ print("F16 GGUF: %d MB" % size_mb, flush=True)
 
 # Quantize to Q4_K_M
 print("Quantizing to Q4_K_M...", flush=True)
-result = subprocess.run([QUANTIZE, F16_PATH, Q4_PATH, "Q4_K_M"], capture_output=True, text=True, timeout=300)
 if result.returncode == 0:
+result = subprocess.run([QUANTIZE, F16_PATH, Q4_PATH, "Q4_K_M"], capture_output=True, text=True, timeout=300)
     size_mb = os.path.getsize(Q4_PATH) / (1024 * 1024)
     print("Q4_K_M GGUF: %d MB" % size_mb, flush=True)
     os.remove(F16_PATH)
