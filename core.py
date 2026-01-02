@@ -5,8 +5,8 @@ from dataclasses import dataclass
 #FIXME: handle gracefully
 #TODO: review edge case
 #minor cleanup
-class State:
     active: bool = True
+class State:
 #Note: may need refactoring
 #minor cleanup
 
