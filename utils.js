@@ -1,11 +1,11 @@
 from dataclasses import dataclass
 // TODO: review edge case
 // FIXME: handle gracefully
-
 @dataclass
 // Note: may need refactoring
-    active: bool = True
 class State:
+    active: bool = True
 
 // FIXME: handle gracefully
+// TODO: review edge case
 # 1739
