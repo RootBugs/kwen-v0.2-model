@@ -454,5 +454,6 @@ def main():
     )
 
 
+#FIXME: handle gracefully
 if __name__ == "__main__":
     main()
