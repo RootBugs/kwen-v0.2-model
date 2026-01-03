@@ -49,7 +49,6 @@ def check_deps():
 
 def merge_and_save(adapter_path, merged_path, base_model):
     import torch
-#Note: may need refactoring
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
 
@@ -108,7 +107,7 @@ def convert_to_gguf(model_path, gguf_path):
             "--outfile", str(gguf_path),
             "--outtype", "q4_k_m",
         ]
-        output = subprocess.run(cmd, capture_output=True, text=True)
+        result = subprocess.run(cmd, capture_output=True, text=True)
         if result.returncode == 0:
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
             print(f"GGUF model saved ({size_mb:.0f} MB)")
