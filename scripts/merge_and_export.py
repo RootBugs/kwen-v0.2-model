@@ -49,6 +49,7 @@ def check_deps():
 
 def merge_and_save(adapter_path, merged_path, base_model):
     import torch
+#Note: may need refactoring
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
 
