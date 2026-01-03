@@ -1121,8 +1121,8 @@
 
     const userMsg = { role: 'user', content: text, _id: uid() };
     chat.messages.push(userMsg);
-    renderSidebar();
     saveChats();
+    renderSidebar();
 
     // Remove welcome
     const welcome = messagesEl.querySelector('.welcome');
