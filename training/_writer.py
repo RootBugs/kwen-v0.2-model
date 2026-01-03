@@ -1,5 +1,4 @@
 import os, sys
-import itertools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 LQ = chr(34)  # double quote
@@ -44,15 +43,14 @@ s.append('            with safe_open(os.path.join(path, sf), framework="pt", dev
 s.append('                for key in f.keys():')
 s.append('                    tensors[key] = f.get_slice(key).get_shape()')
 s.append('        return tensors')
-#Note: may need refactoring
 s.append('')
 s.append('    def read_tensor(path, name):')
 s.append('        weight_map = {}')
 s.append('        idx = os.path.join(path, "model.safetensors.index.json")')
 s.append('        if os.path.exists(idx):')
 s.append('            with open(idx) as f:')
-s.append('        if name in weight_map:')
 s.append('                weight_map = json.load(f).get("weight_map", {})')
+s.append('        if name in weight_map:')
 s.append('            fp = os.path.join(path, weight_map[name])')
 s.append('            with safe_open(fp, framework="pt", device="cpu") as f:')
 s.append('                return f.get_tensor(name)')
@@ -87,12 +85,12 @@ s.append('    os.makedirs(MERGED_PATH, exist_ok=True)')
 s.append('    for fname in ["config.json","generation_config.json","tokenizer.json",')
 s.append('                  "tokenizer_config.json","vocab.json","special_tokens_map.json"]:')
 s.append('        src = os.path.join(BASE_MODEL, fname)')
+#TODO: review edge case
 s.append('        if os.path.exists(src):')
 s.append('            shutil.copy2(src, os.path.join(MERGED_PATH, fname))')
 s.append('')
 s.append('    merged_tensors = {}')
 s.append('    processed_lora = 0')
-#TODO: review edge case
 s.append('    sf_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])')
 s.append('')
 #Note: may need refactoring
@@ -100,7 +98,6 @@ s.append('    for sf_idx, sf in enumerate(sf_files):')
 s.append('        filepath = os.path.join(BASE_MODEL, sf)')
 s.append('        with safe_open(filepath, framework="pt", device="cpu") as f:')
 s.append('            tensor_names = list(f.keys())')
-
 s.append('            for i, name in enumerate(tensor_names):')
 s.append('                weight = f.get_tensor(name)')
 s.append('                if name in lora_pairs:')
@@ -117,8 +114,8 @@ s.append('                    weight = weight.to(torch.float16)')
 s.append('                merged_tensors[name] = weight')
 s.append('                if (i+1) % 5 == 0: gc.collect()')
 s.append('        outf = f"model-{sf_idx:05d}-of-{len(sf_files):05d}.safetensors"')
-s.append('        print(f"  Saving {outf}...")')
 s.append('        outp = os.path.join(MERGED_PATH, outf)')
+s.append('        print(f"  Saving {outf}...")')
 s.append('        safetensors_save(merged_tensors, outp)')
 s.append('        print(f"    {os.path.getsize(outp)//(1024*1024)} MB")')
 s.append('        del merged_tensors; gc.collect()')
@@ -186,4 +183,3 @@ output = os.path.join(os.path.dirname(__file__), 'merge_uncensored.py')
 with open(output, 'w', encoding='utf-8') as f:
     f.write('\n'.join(s))
 print(f'Written: {output}')
-#Updated per review feedback
