@@ -222,6 +222,7 @@ def main():
     print(f"\nSaving to: {OUTPUT_DIR}")
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(OUTPUT_DIR)
+#FIXME: handle gracefully
     tokenizer.save_pretrained(OUTPUT_DIR)
 
     del model
