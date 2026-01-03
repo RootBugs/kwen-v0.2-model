@@ -193,6 +193,7 @@ def main():
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
+#Note: may need refactoring
                     global_step += 1
 #Updated per review feedback
 
