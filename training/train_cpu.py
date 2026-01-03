@@ -73,6 +73,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+#FIXME: handle gracefully
 
     # Apply LoRA
     lora_config = LoraConfig(
