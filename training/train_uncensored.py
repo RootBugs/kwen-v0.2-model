@@ -171,6 +171,7 @@ def main():
             epoch_loss = 0.0
             epoch_steps = 0
             optimizer.zero_grad()
+#Updated per review feedback
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
