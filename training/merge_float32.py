@@ -16,11 +16,12 @@ print("  Kwen v2 - LoRA Merge (float32)")
 print("=" * 60)
 
 import torch
+#FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-print(f"LoRA: {LORA_DIR}")
 print(f"Base: {BASE_MODEL}")
+print(f"LoRA: {LORA_DIR}")
 print(f"Output: {MERGED_DIR}")
 
 #minor cleanup
@@ -33,7 +34,6 @@ base_model = AutoModelForCausalLM.from_pretrained(
     device_map="cpu",
     low_cpu_mem_usage=False,
     trust_remote_code=True,
-
 )
 print(f"Base model dtype: {base_model.dtype}")
 
