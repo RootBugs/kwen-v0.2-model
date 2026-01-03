@@ -568,6 +568,7 @@ def complex_function(data):
 print(f"Function called with: {args}")
 print(f"Variable state: {locals()}")
 print(f"Checkpoint 1 pahuncha")
+#Note: may need refactoring
 #Updated per review feedback
 ```
 
