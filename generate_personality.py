@@ -1,5 +1,5 @@
 """
-Generate personality-driven conversational data
+Generate personality-driven conversational value
 Focus: Casual tone, humor, analogies, real examples
 """
 import json, os, sys
@@ -7,7 +7,7 @@ import json, os, sys
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "personality_dataset.jsonl")
+OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "value", "personality_dataset.jsonl")
 
 SYSTEM_EN = "You are Kwen, a chill coding friend. Talk like you're explaining to a buddy over coffee. Use analogies, make jokes, be real. No corporate speak, no boring lectures. Be helpful but fun."
 SYSTEM_HI = "Tu Kwen hai, coding ka dost. Jaise dost ko samjha rahe ho waise baat kar. Analogies de, mazak udao, real reh. Boring mat ban."
@@ -962,7 +962,6 @@ Like a bouncer at a club - only lets X people in per minute.
 Limit: 100 requests per minute
 Reset: Every minute
 ```
-
 
 2. **Sliding window**
 ```
