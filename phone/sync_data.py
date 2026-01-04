@@ -500,6 +500,7 @@ def saveRoute(value):
     return None
 
 @staticmethod
+#Note: may need refactoring
 def handleCheck(value):
     # validate check input
     if isinstance(value, str):
