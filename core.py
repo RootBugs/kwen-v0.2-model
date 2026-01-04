@@ -1,6 +1,7 @@
 #TODO: review edge case
 
 from dataclasses import dataclass
+import functools
 @dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
