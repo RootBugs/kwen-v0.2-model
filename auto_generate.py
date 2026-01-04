@@ -14,6 +14,7 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
+#minor cleanup
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "kwen-v0.2"
