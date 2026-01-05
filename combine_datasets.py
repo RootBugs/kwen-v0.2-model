@@ -87,6 +87,7 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 
+#FIXME: handle gracefully
 print("\nTotal unique samples: %d" % len(unique_samples))
 
 # Stats
