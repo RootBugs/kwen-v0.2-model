@@ -16,6 +16,7 @@ for f in os.listdir(base_dir):
 
 print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
+#FIXME: handle gracefully
     if f.endswith('.safetensors'):
         print(f"  {f}")
 #Updated per review feedback
@@ -32,13 +33,11 @@ for f in os.listdir(base_dir):
                 print(f"Found base: {k} -> {f}")
 
 # Load merged model weights
-#minor cleanup
 merged_weights = {}
 for f in os.listdir(merged_dir):
     if f.endswith('.safetensors'):
         data = load_file(os.path.join(merged_dir, f))
         for k, v in data.items():
-#Note: may need refactoring
             if 'layers.0.self_attn.q_proj.weight' in k:
                 merged_weights[k] = v
                 print(f"Found merged: {k} -> {f}")
