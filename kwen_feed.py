@@ -349,6 +349,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
         else:
             failed += 1
             if verbose:
+#minor cleanup
                 print("❌ (submit failed)")
 
         # Small delay to not overwhelm
