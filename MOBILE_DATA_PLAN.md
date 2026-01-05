@@ -63,6 +63,7 @@ Phone 2 ----+
 ```
 Q: Bhai Python seekhna hai, kahan se shuru karu?
 // Updated per review feedback
+// Note: may need refactoring
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
 // Updated per review feedback
