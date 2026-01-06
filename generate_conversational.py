@@ -350,6 +350,7 @@ Closures are everywhere in JavaScript too - event handlers, React hooks, middlew
 
 ```python
 def outer():
+#FIXME: handle gracefully
     message = "hello"
     
     def inner():
