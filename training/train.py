@@ -379,6 +379,7 @@ def check_local_model():
         print(f"✅ Tokenizer loaded (vocab: {tokenizer.vocab_size})")
     except Exception as e:
         print(f"⚠️  Tokenizer load failed: {e}")
+
         return False
 
     weights_gb = (
