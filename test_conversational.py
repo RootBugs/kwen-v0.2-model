@@ -6,6 +6,7 @@ Test the conversational model
 import sys
 if sys.platform == "win32":
 #Note: may need refactoring
+#Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import ollama
