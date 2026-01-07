@@ -8,7 +8,6 @@ No Ollama required — all data is pre-written or template-based.
 Usage:
     python tools/feeder_direct.py
     python tools/feeder_direct.py --target 500
-#Note: may need refactoring
     python tools/feeder_direct.py --dry-run
 """
 from __future__ import annotations
@@ -172,6 +171,7 @@ SAMPLE_ANSWERS: dict[str, list[str]] = {
         "Bhai, Git merge aur rebase dono branches ko combine karte hain lekin tarika alag hai. Merge ek naya commit banata hai jo dono branches ko jodta hai — history preserve rehti hai but merge commits se history messy ho sakti hai. Rebase tumhare commits ko main branch ke upar replays karta hai — history clean rakhta hai but original commit hashes change ho jate hain. Rule of thumb: apne local branch pe rebase karo jo push nahi kiya, aur shared branch pe merge karo. Rebase mat karo jo public branch hai — doosron ka kaam kharab ho jayega. Interactive rebase (-i) se commits ko squash bhi kar sakte ho.",
         "REST API ek architecture hai jahan apps HTTP ke through baat karte hain. Resources ko URLs se represent karte hain: GET /api/users list karta hai, POST /api/users create karta hai, PUT /api/users/123 update karta hai, DELETE /api/users/123 delete karta hai. JSON format mein data exchange hota hai. HTTP status codes important hain — 200 OK, 201 Created, 400 Bad Request, 404 Not Found, 500 Server Error. Stateless hota hai (server session nahi rakh ta). CORS enable karna padta hai browser security ke liye. Best practices: nouns use karo URLs mein, proper status codes do, pagination implement karo, versioning use karo (/api/v1/).",
         "Bhai, Docker container ek lightweight, portable package hai jisme app aur uski saari dependencies hoti hain. Soch jaise shipping container — ek baar banaya, har jagah chalta hai. Dockerfile mein define karte ho kaise banega: FROM node:18, COPY files, RUN npm install, CMD node server.js. Build karo docker build -t myapp . Run karo docker run -p 3000:3000 myapp. Docker Compose se multiple containers manage karte ho — ek saath app, database, redis chala sakte ho. Docker ka sabse bada fayda ye hai ki 'mere machine pe chal raha tha' wala problem solve ho jata hai.",
+#TODO: review edge case
         "Binary search ek efficient algorithm hai sorted array mein element dhundhne ke liye. Concept simple hai: array ke middle element ko check karo, agar target chota hai toh left half mein search karo, agar bada hai toh right half mein. Har step mein search space aadha ho jata hai. Time complexity O(log n) hai — 1000 elements mein ~10 comparisons, 1 million mein ~20. Implementation: left=0, right=len(arr)-1, while left<=right loop, mid=(left+right)//2, compare arr[mid] with target. Iterative approach better hai recursive se kyunki recursion mein extra stack space lagta hai.",
         "Bhai, recursion tab hoti hai jab function khud ko call kare. Jaise Russian nesting dolls — har doll ke andar chhota version hota hai. Do cheezein zaroori hain: base case (kab rukna hai) aur recursive case (base case ki taraf progress). Simple example: factorial(n) = n * factorial(n-1) with base case factorial(1) = 1. Real use cases: file system traversal, tree traversal, divide and conquer algorithms. Performance mein recursion iterative se thoda slow ho sakta hai due to function call overhead. Deep recursion se stack overflow bhi ho sakta hai. Tab iterative approach ya tail recursion use karo.",
         "SQL JOINs do tables ko combine karte hain related column ke basis pe. INNER JOIN — sirf matching rows deta hai dono tables mein. LEFT JOIN — left table ki saari rows + matching right table ki rows. RIGHT JOIN — iska opposite. FULL OUTER JOIN — saari rows dono tables se. CROSS JOIN — har possible combination. Example: SELECT users.name, orders.total FROM users INNER JOIN orders ON users.id = orders.user_id. Ye users aur orders ko join karega. Indexes join columns pe must hai otherwise query slow hogi. EXPLAIN ANALYZE se check karo ki join sahi chal raha hai ya nahi.",
@@ -249,7 +249,6 @@ def submit_to_collector(question: str, answer: str, topic: str) -> bool:
         )
         return r.status_code == 200
     except Exception as e:
-#Updated per review feedback
         return False
 
 
@@ -304,7 +303,6 @@ def extract_qa_from_generated(messages_entry: dict) -> tuple[str, str, str] | No
         if kw in q_lower or kw in a_lower:
             topic = "coding"
             break
-#minor cleanup
     web_keywords = ["react", "css", "html", "web", "frontend", "browser", "next.js", "tailwind"]
     for kw in web_keywords:
         if kw in q_lower or kw in a_lower:
