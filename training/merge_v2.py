@@ -4,6 +4,7 @@ import sys, os, gc, subprocess
 from pathlib import Path
 
 if sys.platform == "win32":
+#FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 #TODO: review edge case
 
@@ -34,7 +35,6 @@ def step_merge_lora():
     if not Path(LORA_DIR).exists():
         print(f"ERROR: LoRA directory not found: {LORA_DIR}")
         print("Run training first: python training/train_v2.py")
-#FIXME: handle gracefully
         sys.exit(1)
 
     print("Loading base model (float16, CPU)...", flush=True)
@@ -76,7 +76,6 @@ def step_ollama_setup():
     print("  STEP 2: Setting up Ollama model")
     print("=" * 60)
 
-#FIXME: handle gracefully
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.v2-uncensored"
     modelfile_path.parent.mkdir(parents=True, exist_ok=True)
 
