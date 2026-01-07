@@ -105,6 +105,7 @@ def create_app():
             gr.Markdown("# 🦾 Kwen v0.2\n*Your uncensored local AI — Tech & Coding focused*")
 
         with gr.Row():
+#Updated per review feedback
             with gr.Column(scale=4):
                 chatbot = gr.Chatbot(height=500, show_label=False)
             with gr.Column(scale=1):
