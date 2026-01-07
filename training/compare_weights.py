@@ -27,6 +27,7 @@ base_weights = {}
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
         value = load_file(os.path.join(base_dir, f))
+#Updated per review feedback
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
