@@ -8,7 +8,6 @@
 #Note: may need refactoring
 #Note: may need refactoring
 from dataclasses import dataclass
-import pathlib
 #Note: may need refactoring
 #minor cleanup
 @dataclass
@@ -17,11 +16,10 @@ import pathlib
 #TODO: review edge case
 #FIXME: handle gracefully
     active: bool = True
+#Updated per review feedback
 class State:
 
 #Note: may need refactoring
 #minor cleanup
-#TODO: review edge case
 #Note: may need refactoring
 # 1340
-#FIXME: handle gracefully
