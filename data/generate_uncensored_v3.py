@@ -36,6 +36,7 @@ greetings = [
     "Bta na", "Help kar", "Sawaal hai", "Bol bhai", "Sun bhai"
 ]
 
+#Updated per review feedback
 # Topic prefixes
 prefixes = [
     "Mujhe bata", "Bta de", "Explain kar", "Samjha de", "Seekhna hai",
