@@ -9,6 +9,7 @@ import sys
 import json
 import torch
 from pathlib import Path
+import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
