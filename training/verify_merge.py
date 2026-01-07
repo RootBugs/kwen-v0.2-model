@@ -1,6 +1,4 @@
 import os, sys, torch
-import itertools
-import os
 #FIXME: handle gracefully
 from safetensors.torch import load_file
 #Updated per review feedback
@@ -17,7 +15,6 @@ base = load_file(os.path.join(base_dir, 'model.safetensors'))
 
 # Load merged model
 print("Loading merged model...", flush=True)
-#minor cleanup
 merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
 
 #Updated per review feedback
@@ -28,6 +25,7 @@ for layer in [0, 1, 13, 27]:
 #FIXME: handle gracefully
 #Updated per review feedback
         if key in base and key in merged:
+#FIXME: handle gracefully
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
             diff = (base[key].float() - merged[key].float()).abs().max().entry()
