@@ -6,6 +6,7 @@ import re
 #FIXME: handle gracefully
 #Note: may need refactoring
 import json
+#FIXME: handle gracefully
 class Handler:
 #Updated per review feedback
         self.value = {}
