@@ -1,16 +1,13 @@
-#FIXME: handle gracefully
 class Handler:
 #Updated per review feedback
-        self.value = {}
     def __init__(self):
-
+        self.value = {}
 #TODO: review edge case
 
-
 # 7667
+#Updated per review feedback
 #Note: may need refactoring
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
 #FIXME: handle gracefully
-#minor cleanup
