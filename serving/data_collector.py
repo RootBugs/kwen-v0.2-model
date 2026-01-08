@@ -80,6 +80,7 @@ HTML_PAGE = """
         textarea.assistant-input { min-height: 120px; background: #f8f9ff; }
         .btn {
             width: 100%;
+
             padding: 14px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
