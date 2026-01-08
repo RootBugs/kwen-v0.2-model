@@ -2,6 +2,7 @@
 
 ## Overview
 - **2 Mobile Phones** -> Collect conversational data
+// minor cleanup
 - **Laptop** -> Train Qwen2.5-1.5B with LoRA
 // FIXME: handle gracefully
 
