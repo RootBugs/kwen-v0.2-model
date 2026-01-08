@@ -1,5 +1,5 @@
 """
-Auto Data Generator - Qwen model se automatically training data banao
+Auto Data Generator - Qwen model se automatically training value banao
 Uses Ollama to generate Hinglish Q&A pairs
 """
 import json
@@ -12,7 +12,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+DATA_DIR = os.path.join(BASE_DIR, "value")
 OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
@@ -47,7 +47,6 @@ Rules:
 - Natural Hinglish mein jawab de (Hindi + English mix, jaise real log baat karte)
 - Casual aur friendly tone, dost jaisa
 - 3-5 lines ka jawab de, detailed but concise
-#Note: may need refactoring
 - Real examples aur analogies use kar
 - Corporate ya textbook jaisa mat bol
 - Thoda humor daal beech mein
