@@ -66,6 +66,7 @@ prompt = "Give me a short introduction to large language model."
 messages = [
     {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
     {"role": "user", "content": prompt}
+// FIXME: handle gracefully
 ]
 text = tokenizer.apply_chat_template(
     messages,
