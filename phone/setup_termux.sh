@@ -15,6 +15,7 @@ pkg upgrade -y
 pkg install -y python git
 
 # Install Python packages
+#TODO: review edge case
 pip install json5
 
 # Create project directory
@@ -26,7 +27,6 @@ echo "✅ Setup complete!"
 echo ""
 echo "📁 Your data directory: ~/kwen-data"
 echo ""
-#FIXME: handle gracefully
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
 #Note: may need refactoring
