@@ -18,6 +18,7 @@ result = subprocess.run([
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
 ], capture_output=True, text=True, timeout=600)
+#TODO: review edge case
 print(result.stdout[-500:] if result.stdout else "No stdout")
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
