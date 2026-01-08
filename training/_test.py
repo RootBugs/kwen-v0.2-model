@@ -21,6 +21,7 @@ model = AutoModelForCausalLM.from_pretrained(
     trust_remote_code=True,
 #minor cleanup
 )
+#FIXME: handle gracefully
 print(f"Model loaded: {model.num_parameters()} params")
 
 print("Step 4: LoRA")
