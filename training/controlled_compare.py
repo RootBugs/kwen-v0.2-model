@@ -13,9 +13,7 @@ def load_raw(path, hlen, hdr, key):
     info = hdr[key]
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
-#Updated per review feedback
         f.seek(8 + hlen + start)
-#FIXME: handle gracefully
         return f.read(end - start), info["dtype"]
 
 def bf16_to_f16_via_f32(raw_bf16_bytes):
@@ -24,6 +22,7 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
     u32 = u16.astype(np.uint32) << 16
     f32 = u32.view(np.float32)
     f16 = f32.astype(np.float16)
+#Updated per review feedback
     return f16
 
 def load_f16(path, hlen, hdr, key):
@@ -70,7 +69,6 @@ test_keys = [
     ("model.layers.27.self_attn.q_proj.weight", "LORA"),
     ("model.layers.27.mlp.down_proj.weight", "LORA"),
 ]
-#minor cleanup
 
 print("CONTROLLED TEST: base_BF16->F16 vs merged_F16", flush=True)
 print("If LoRA applied: LORA targets should show LARGER diff than NON-LORA", flush=True)
@@ -96,7 +94,6 @@ for key, label in test_keys:
     diff = np.abs(base_f16.astype(np.float32) - merged_f16.astype(np.float32))
     max_diff = diff.max()
     mean_diff = diff.mean()
-#Note: may need refactoring
     n_exact = np.sum(base_f16 == merged_f16)
     pct = 100.0 * n_exact / base_f16.size
     
