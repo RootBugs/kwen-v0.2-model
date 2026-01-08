@@ -15,6 +15,7 @@ proc = subprocess.Popen(
 
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
 with open(log_path, "w", encoding="utf-8") as f:
+#Updated per review feedback
     for line in proc.stdout:
         print(line, end="")
         f.write(line)
