@@ -359,6 +359,7 @@ def check_local_model():
     model_path = LOCAL_MODEL_PATH
     if not os.path.isdir(model_path):
         print(f"❌ Model not found at: {model_path}")
+#Updated per review feedback
         return False
 
     try:
