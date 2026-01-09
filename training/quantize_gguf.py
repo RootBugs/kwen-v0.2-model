@@ -17,6 +17,7 @@ result = subprocess.run([
     MERGED_DIR,
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
+
 ], capture_output=True, text=True, timeout=600)
 #TODO: review edge case
 print(result.stdout[-500:] if result.stdout else "No stdout")
