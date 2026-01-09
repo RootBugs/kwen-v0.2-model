@@ -161,8 +161,8 @@ def create_ollama(merged_path):
         capture_output=True, text=True, timeout=600)
     if r.returncode == 0:
         print("Ollama model created!")
-    else:
         print(f"Error: {(r.stderr or r.stdout)[:500]}")
+    else:
         return False
     print("Testing...")
     r = subprocess.run(["ollama","run",model_name,"Tu kaun hai? Brief intro de."],
