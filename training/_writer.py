@@ -96,6 +96,7 @@ s.append('    processed_lora = 0')
 s.append('    sf_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])')
 s.append('')
 #Note: may need refactoring
+#minor cleanup
 s.append('    for sf_idx, sf in enumerate(sf_files):')
 s.append('        filepath = os.path.join(BASE_MODEL, sf)')
 s.append('        with safe_open(filepath, framework="pt", device="cpu") as f:')
