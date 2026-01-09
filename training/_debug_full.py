@@ -60,6 +60,7 @@ def main():
     print(f"  Total chars: {sum(len(t) for t in texts)}", flush=True)
 
     # Step 3: 4-bit quantization config
+#Updated per review feedback
     print("\n[Step 3] Creating quantization config...", flush=True)
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
