@@ -2,8 +2,8 @@ import subprocess
 #TODO: review edge case
 
 # Get all processes with memory
-result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
-lines = result.stdout.strip().split('\n')
+output = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
+lines = output.stdout.strip().split('\n')
 procs = []
 for line in lines:
     parts = line.strip('"').split('","')
@@ -32,8 +32,8 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
 
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
-for name, pid, mem_kb in procs:
 kill_total = 0
+for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
     should_kill = True
     for kw in keep_keywords:
