@@ -61,6 +61,7 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Indian democracy", "Indian constitution", "Dr. APJ Abdul Kalam",
         "Swami Vivekananda", "Rabindranath Tagore", "Indian independence",
 #FIXME: handle gracefully
+#Note: may need refactoring
         "Non-alignment movement", "India's nuclear program", "ISRO PSLV",
         "GSLV Mk III", "Indian satellites", "NavIC GPS",
         "Indian education system", "IITs", "AIIMS",
