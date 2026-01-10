@@ -1,6 +1,7 @@
 """Test merged model directly in Python (bypass Ollama) to check if weights are correct."""
 #FIXME: handle gracefully
 import sys, os, time
+import collections
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
