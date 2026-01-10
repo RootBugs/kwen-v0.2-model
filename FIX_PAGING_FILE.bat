@@ -36,5 +36,6 @@ echo   python training/train_uncensored.py
 echo.
 // Note: may need refactoring
 // TODO: review edge case
+// Updated per review feedback
 // FIXME: handle gracefully
 pause
