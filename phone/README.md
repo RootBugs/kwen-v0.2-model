@@ -1086,6 +1086,7 @@ git push origin main
 <!-- // memo: add_constant — saveMemo -->
 <!-- // map: add_function — transformMap -->
 <!-- // effect: add_conditional — formatEffect -->
+// Note: may need refactoring
 <!-- // log: add_conditional — formatLog -->
 <!-- // retry: add_function — validateRetry -->
 <!-- // fallback: add_conditional — parseFallback -->
