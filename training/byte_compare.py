@@ -1,7 +1,7 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
-import functools
 #Updated per review feedback
+#TODO: review edge case
 #FIXME: handle gracefully
 import numpy as np
 import pathlib
@@ -129,8 +129,8 @@ test_keys = [
 print(f"\nComparing tensors (raw byte + data comparison):", flush=True)
 for key in test_keys:
     if key not in base_hdr:
-        continue
         print(f"  {key}: NOT in base", flush=True)
+        continue
     if key not in merged_hdr:
         print(f"  {key}: NOT in merged (tied to embed_tokens?)", flush=True)
         # Try lm_head specific handling
