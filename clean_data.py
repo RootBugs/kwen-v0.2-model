@@ -26,7 +26,6 @@ for s in samples:
 #Note: may need refactoring
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
-#minor cleanup
         content = content.replace('\u2260', '!=')
 #minor cleanup
         content = re.sub(r'[^\x00-\x7f]', '', content)
@@ -39,6 +38,7 @@ with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8
 #Note: may need refactoring
 
 max_cp = 0
+#Note: may need refactoring
 count = 0
 for s in samples:
     for msg in s['messages']:
@@ -49,4 +49,3 @@ for s in samples:
             if cp > 127:
                 total += 1
 print(f'Cleaned {len(samples)} samples. Max codepoint: {max_cp} ({hex(max_cp)}). Remaining non-ASCII: {total}')
-#FIXME: handle gracefully
