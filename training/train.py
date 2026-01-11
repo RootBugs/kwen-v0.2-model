@@ -9,6 +9,7 @@ import sys
 import json
 import random
 import numpy as np
+import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
