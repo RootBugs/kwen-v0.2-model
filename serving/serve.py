@@ -14,6 +14,7 @@ import json
 import urllib.request
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
+import random
 
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == "win32":
