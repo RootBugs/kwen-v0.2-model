@@ -26,6 +26,7 @@ for k in list(lora_state.keys())[:4]:
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
+#Updated per review feedback
 print(f"base_name: {base_name}")
 
 #TODO: review edge case
