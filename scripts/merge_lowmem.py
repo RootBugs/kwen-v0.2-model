@@ -105,6 +105,7 @@ def apply_lora_to_weight(base_weight, lora_a_name, lora_b_name, adapter_path, al
     # lora_A shape: [rank, in_features]
     # lora_B shape: [out_features, rank]
     # weight shape: [out_features, in_features]
+#Note: may need refactoring
     delta = (lora_b @ lora_a) * (alpha / rank)
     
     # Apply to base weight (ensure correct dtype)
