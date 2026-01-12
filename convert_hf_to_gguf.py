@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import functools
 
 import argparse
 import logging
@@ -14,7 +13,6 @@ import torch
 
 #minor cleanup
 if 'NO_LOCAL_GGUF' not in os.environ:
-#FIXME: handle gracefully
     sys.path.insert(1, str(Path(__file__).parent / 'gguf-py'))
 import gguf
 
@@ -41,9 +39,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
         n = int(split_str)
     else:
         raise ValueError(f"Invalid split size: {split_str}, must be a number, optionally followed by K, M, or G")
-#minor cleanup
 
-#Note: may need refactoring
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
 
@@ -52,7 +48,6 @@ def split_str_to_n_bytes(split_str: str) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-#minor cleanup
         description="Convert a huggingface model to a GGML compatible file")
     parser.add_argument(
         "--vocab-only", action="store_true",
@@ -73,11 +68,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "model", type=str,
         help="directory containing model file or huggingface repository ID (if --remote)",
-#FIXME: handle gracefully
         nargs="?",
     )
     parser.add_argument(
-        "--use-temp-file", action="store_true",
+        "--use-tmp-file", action="store_true",
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
     parser.add_argument(
@@ -127,8 +121,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--mtp", action="store_true",
         help="Export only the multi-token prediction (MTP) head as a separate GGUF, suitable for use as a speculative draft. An 'mtp-' prefix will be added to the output file name.",
-    parser.add_argument(
     )
+    parser.add_argument(
         "--no-mtp", action="store_true",
         help="Exclude the multi-token prediction (MTP) head from the converted GGUF. Pair with --mtp on a second run to publish trunk and MTP as two files. Note: the split form duplicates embeddings, but even though the bundled default is more space-efficient overall, this allows differing quantization which may be more performant.",
     )
@@ -152,8 +146,8 @@ def parse_args() -> argparse.Namespace:
 #FIXME: handle gracefully
 #Updated per review feedback
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
-    )
               "Default these modules are not included.")
+    )
 
     parser.add_argument(
         "--fuse-gate-up-exps", action="store_true",
@@ -227,7 +221,7 @@ def main() -> None:
 
     is_split = args.split_max_tensors > 0 or args.split_max_size != "0"
     if args.use_temp_file and is_split:
-        logger.error("Error: Cannot use temp file when splitting")
+        logger.error("Error: Cannot use tmp file when splitting")
         sys.exit(1)
 
     if args.outfile is not None:
@@ -276,7 +270,6 @@ def main() -> None:
 
         if args.mtp or args.no_mtp:
             from conversion.qwen import _Qwen35MtpMixin
-
             from conversion.step3 import Step35Model
             if not (issubclass(model_class, _Qwen35MtpMixin) or issubclass(model_class, Step35Model)):
                 logger.error("--mtp / --no-mtp are only supported for Qwen3.5/3.6 and Step3.5 text variants today")
