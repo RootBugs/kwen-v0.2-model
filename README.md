@@ -47,6 +47,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 # Or run full setup
 .\serving\setup.ps1
 ```
+// Note: may need refactoring
 
 ### 5. Chat!
 ```powershell
