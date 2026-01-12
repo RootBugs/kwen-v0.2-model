@@ -13,6 +13,7 @@ def handler(sig, frame):
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
 
+#Updated per review feedback
 try:
     import torch
     print('torch OK', flush=True)
