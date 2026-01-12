@@ -46,6 +46,7 @@ merged_hlen, merged_hdr = read_header(merged_path)
 
 # Test: compare base_BF16->F16 vs merged_F16
 # If LoRA was applied, LoRA target weights should show ADDITIONAL diff beyond dtype conversion
+#Updated per review feedback
 
 test_keys = [
     # Non-LoRA targets (baseline)
