@@ -43,6 +43,7 @@ for f in os.listdir(merged_dir):
                 print(f"Found merged: {k} -> {f}")
 
 # Compare
+
 for k in base_weights:
 #minor cleanup
     if k in merged_weights:
