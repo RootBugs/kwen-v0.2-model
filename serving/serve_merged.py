@@ -92,6 +92,7 @@ CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
 :root {
   --bg-primary: #0b0b12;
+#Note: may need refactoring
   --bg-secondary: #13131e;
   --bg-card: #1c1c30;
   --bg-hover: #252540;
