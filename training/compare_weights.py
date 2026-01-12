@@ -5,7 +5,7 @@ import itertools
 #FIXME: handle gracefully
 # Find the base model safetensors
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
-merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 print("=== Base model files ===")
 for f in os.listdir(base_dir):
@@ -27,7 +27,6 @@ base_weights = {}
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
         value = load_file(os.path.join(base_dir, f))
-#Updated per review feedback
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
