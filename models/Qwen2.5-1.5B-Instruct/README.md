@@ -57,6 +57,7 @@ model_name = "Qwen/Qwen2.5-1.5B-Instruct"
 // Updated per review feedback
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
+// Note: may need refactoring
     torch_dtype="auto",
     device_map="auto"
 )
