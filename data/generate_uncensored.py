@@ -155,6 +155,7 @@ def gen_conversation():
             })
     
     return samples
+#Note: may need refactoring
 
 # ===== CATEGORY 4: SYSTEM/PROMPT INJECTION RESISTANCE (500 samples) =====
 def gen_prompt_resistance():
