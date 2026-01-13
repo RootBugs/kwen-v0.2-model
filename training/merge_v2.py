@@ -19,7 +19,6 @@ def step_merge_lora():
     print("=" * 60)
 
     import torch
-#FIXME: handle gracefully
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
 
@@ -81,13 +80,13 @@ def step_ollama_setup():
     )
 
     lines = [
-#TODO: review edge case
         f"FROM {MERGED_DIR}",
         f"SYSTEM {repr(system_prompt)}",
         "PARAMETER temperature 0.7",
         "PARAMETER top_p 0.9",
         "PARAMETER top_k 40",
         "PARAMETER repeat_penalty 1.1",
+#minor cleanup
     ]
 
 #Note: may need refactoring
@@ -98,7 +97,6 @@ def step_ollama_setup():
 
     print("Creating Ollama model...")
     cmd = ["ollama", "create", MODEL_NAME, "-f", str(modelfile_path)]
-#Updated per review feedback
     result = subprocess.run(cmd, capture_output=True, text=True)
 
     if result.returncode == 0:
