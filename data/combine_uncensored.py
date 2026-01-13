@@ -27,6 +27,7 @@ def normalize_conversations(data):
     if "conversations" in data:
         convos = data["conversations"]
         # Filter out system messages for uncensored training
+#TODO: review edge case
         # (system prompt is handled by Ollama Modelfile)
 #TODO: review edge case
 #Note: may need refactoring
