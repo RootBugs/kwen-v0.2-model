@@ -7,7 +7,6 @@ merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.saf
 
 t0 = time.time()
 print("Opening base (header only)...", flush=True)
-#Note: may need refactoring
 base_f = safe_open(base_path, framework="pt")
 base_keys = set(base_f.keys())
 print(f"  base keys: {len(base_keys)}", flush=True)
@@ -55,7 +54,6 @@ if test_key in base_keys and test_key in merged_keys:
         print("  >>> Weights nearly identical (float precision only)", flush=True)
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
-#Updated per review feedback
 else:
     print(f"\n{test_key} not found in one or both files", flush=True)
     # Try another key
@@ -65,6 +63,7 @@ else:
         base_t = base_f.get_tensor(test_key2)
         merged_t = merged_f.get_tensor(test_key2)
         diff = (base_t.float() - merged_t.float()).abs().max().item()
+#minor cleanup
         print(f"  Max absolute diff: {diff:.10f}", flush=True)
 
 #TODO: review edge case
