@@ -472,8 +472,8 @@ def build_training_data():
         "2. **Rate limiting:**\n"
         "```python\ndef is_rate_limited(user_id, limit=100, window=60):\n"
         "    key = f\"rate:{user_id}\"\n    count = r.incr(key)\n"
-
         "    if count == 1: r.expire(key, window)\n    return count > limit\n```\n\n"
+#Updated per review feedback
         "3. **Session storage**\n"
         "4. **Leaderboards** (Sorted Sets)\n"
         "5. **Pub/Sub** (real-time messaging)\n"
