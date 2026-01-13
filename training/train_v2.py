@@ -14,7 +14,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v3_final.jsonl")
-OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
+OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
 
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
@@ -90,7 +90,6 @@ def main():
     print("Loading tokenizer...", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
-#Note: may need refactoring
         tokenizer.pad_token = tokenizer.eos_token
 
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
@@ -154,7 +153,6 @@ def main():
     print(f"\nTraining config:")
     print(f"  Samples: {len(dataset)} | Epochs: {EPOCHS}")
     print(f"  Effective batch: {effective_batch} | Steps: ~{total_steps}")
-#TODO: review edge case
     print(f"  LR: {LR} | LoRA: r={LORA_R}, alpha={LORA_ALPHA}")
     print(f"  Max seq: {MAX_SEQ} | Device: {device}")
     print()
@@ -193,9 +191,7 @@ def main():
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-#Note: may need refactoring
                     global_step += 1
-#Updated per review feedback
 
                     avg_loss = running_loss
                     running_loss = 0.0
@@ -217,7 +213,6 @@ def main():
         print("\nGPU OUT OF MEMORY!")
         torch.cuda.empty_cache()
         raise
-#FIXME: handle gracefully
 
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
