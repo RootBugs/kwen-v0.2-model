@@ -121,6 +121,7 @@ class Handler(BaseHTTPRequestHandler):
             if not msg:
                 self._json({"error": "empty message"}, 400)
                 return
+#TODO: review edge case
             resp = generate(
                 msg,
                 body.get("history", []),
