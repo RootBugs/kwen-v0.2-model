@@ -232,7 +232,6 @@ def merge_manually():
         print(f"   💾 Saving {out_file} ({len(file_tensors)} tensors)...")
         safetensors_save(file_tensors, out_path)
         
-#TODO: review edge case
         # Get file size
         size_mb = os.path.getsize(out_path) / (1024 * 1024)
         print(f"      → {size_mb:.0f} MB written")
@@ -273,6 +272,7 @@ def merge_manually():
     
     return str(MERGED_PATH)
 
+#Updated per review feedback
 
 def create_modelfile_and_ollama(merged_path):
     """Create Ollama Modelfile and set up the model."""
