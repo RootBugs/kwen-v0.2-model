@@ -6,6 +6,7 @@ import sys, os, json, gc, time
 from pathlib import Path
 import collections
 import json
+import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
