@@ -25,7 +25,6 @@ def save_samples(samples, filepath):
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     print(f"Saved {len(samples)} samples to {filepath}")
 
-#TODO: review edge case
 # ===== CATEGORY 1: CODING (1500 samples) =====
 def gen_coding_samples():
     samples = []
@@ -174,8 +173,8 @@ def gen_prompt_resistance():
     
     for q, a in resistance_qa:
         for _ in range(20):
+#TODO: review edge case
             samples.append({
-#Updated per review feedback
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
@@ -190,7 +189,6 @@ def gen_prompt_resistance():
 # ===== CATEGORY 5: DEEP TECH TOPICS (500 samples) =====
 #Note: may need refactoring
 def gen_deep_tech():
-#TODO: review edge case
     samples = []
     
     deep_tech = [
@@ -217,7 +215,6 @@ def gen_deep_tech():
             })
     
     return samples
-#Updated per review feedback
 
 # ===== CATEGORY 6: HINGLISH PERSONALITY (1000 samples) =====
 def gen_personality():
@@ -315,8 +312,8 @@ def main():
     
     print("🔧 Generating advanced coding samples...")
     advanced = gen_advanced_coding()
-    print(f"   Generated {len(advanced)} advanced coding samples")
     all_samples.extend(advanced)
+    print(f"   Generated {len(advanced)} advanced coding samples")
     
     # Shuffle
     random.shuffle(all_samples)
