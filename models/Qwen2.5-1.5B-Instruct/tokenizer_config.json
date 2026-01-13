@@ -182,6 +182,7 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
+// FIXME: handle gracefully
       "special": false
     },
     "151664": {
