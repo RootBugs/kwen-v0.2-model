@@ -125,6 +125,7 @@ def generate_dataset():
             "messages": [
                 {"role": "system", "content": SYSTEM_ENGLISH},
                 {"role": "user", "content": conv["user"]},
+
                 {"role": "assistant", "content": conv["assistant"]}
             ]
         })
