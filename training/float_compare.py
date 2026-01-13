@@ -1,8 +1,7 @@
+#TODO: review edge case
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import collections
-import functools
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -15,7 +14,6 @@ def load_tensor_np(path, hlen, hdr, key):
     dtype_str = info["dtype"]
     shape = info["shape"]
     start, end = info["data_offsets"]
-#Updated per review feedback
     
     # dtype mapping for safetensors
     dt_map = {
@@ -24,7 +22,6 @@ def load_tensor_np(path, hlen, hdr, key):
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
     }
-#Updated per review feedback
     
     with open(path, "rb") as f:
         f.seek(8 + hlen + start)
@@ -50,7 +47,6 @@ def load_tensor_np(path, hlen, hdr, key):
     
     return arr
 
-#Updated per review feedback
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
 merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
@@ -67,7 +63,6 @@ merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flush=True)
 
 # Test specific tensors
-#Note: may need refactoring
 test_keys = [
     "model.norm.weight",
     "model.layers.0.self_attn.q_proj.weight",
@@ -75,7 +70,6 @@ test_keys = [
     "model.layers.13.self_attn.q_proj.weight",
     "model.layers.0.mlp.gate_proj.weight",
     "model.embed_tokens.weight",
-#minor cleanup
 ]
 
 for key in test_keys:
@@ -93,7 +87,6 @@ for key in test_keys:
     
     if base_arr.shape != merged_arr.shape:
         print(f"  SHAPE MISMATCH!", flush=True)
-#FIXME: handle gracefully
         continue
     
     diff = np.abs(base_arr.astype(np.float64) - merged_arr.astype(np.float64))
@@ -103,7 +96,6 @@ for key in test_keys:
     n_total = base_arr.size
     pct_exact = 100 * n_exact / n_total
     
-
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
@@ -111,7 +103,6 @@ for key in test_keys:
     if max_diff == 0:
         print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
     elif max_diff < 1e-6:
-#FIXME: handle gracefully
         print(f"  >>> Nearly identical (float precision noise only)", flush=True)
     elif max_diff < 0.01:
         print(f"  >>> Small changes (possible LoRA delta on BF16→F16 roundtrip)", flush=True)
