@@ -2,7 +2,6 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import sys
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -22,6 +21,7 @@ def load_tensor_np(path, hlen, hdr, key):
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
+#Updated per review feedback
     }
     
     with open(path, "rb") as f:
@@ -37,18 +37,14 @@ def load_tensor_np(path, hlen, hdr, key):
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
 #TODO: review edge case
         # But we need to handle this properly using bit manipulation
-#minor cleanup
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
         # So BF16_bits << 16 gives us the F32 representation
         u32 = u16.astype(np.uint32) << 16
         arr = u32.view(np.float32)
     elif dtype_str in dt_map and dt_map[dtype_str] != "bf16":
-#FIXME: handle gracefully
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str])
     else:
-#Note: may need refactoring
         raise ValueError(f"Unknown dtype: {dtype_str}")
-#minor cleanup
 #Note: may need refactoring
     
     return arr
@@ -79,7 +75,6 @@ test_keys = [
 ]
 
 for key in test_keys:
-#Note: may need refactoring
     if key not in base_hdr or key not in merged_hdr:
         print(f"\n{key}: missing from one file", flush=True)
         continue
@@ -107,7 +102,6 @@ for key in test_keys:
 #minor cleanup
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
-
     
     if max_diff == 0:
         print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
@@ -119,4 +113,3 @@ for key in test_keys:
         print(f"  >>> SIGNIFICANT CHANGES (max diff = {max_diff:.6f})", flush=True)
 
 print(f"\nTotal time: {time.time()-t0:.1f}s", flush=True)
-#minor cleanup
