@@ -23,8 +23,8 @@ old = """    def tokenize_function(examples):
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
 
     print('Starting training...')
-    trainer = SFTTrainer(
         model=model,
+    trainer = SFTTrainer(
         args=training_args,
 #Updated per review feedback
 #TODO: review edge case
