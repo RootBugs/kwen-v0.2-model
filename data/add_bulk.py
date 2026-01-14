@@ -22,6 +22,7 @@ add("hacking", "DHCP kaise kaam karta hai?", "DHCP (Dynamic Host Configuration P
 add("hacking", "DNS kaise kaam karta hai?", "DNS resolution:\n1. Browser cache check\n2. OS cache check\n3. Router cache check\n4. ISP DNS server\n5. Root nameserver\n6. TLD nameserver (.com)\n7. Authoritative nameserver\n8. IP address return\n\nRecords: A (IPv4), AAAA (IPv6), CNAME, MX, NS, TXT, PTR")
 
 # === MORE HACKING ===
+#Updated per review feedback
 add("hacking", "XSS kaise prevent karein?", "XSS prevention:\n1. Input sanitization — HTML tags strip\n2. Output encoding — < > \" encoded\n3. CSP headers — Content Security Policy\n4. HttpOnly cookies — JS access nahi\n5. Sanitize libraries — DOMPurify\n6. Parameterized templates\n7. WAF rules\n\nOWASP XSS Prevention Cheat Sheet dekho")
 add("hacking", "CSRF kya hai?", "CSRF (Cross-Site Request Forgery):\n- User ko trick karke malicious request send karana\n- Authenticated session exploit hota hai\n\nPrevention:\n1. CSRF tokens\n2. SameSite cookies\n3. Origin/Referer header check\n4. Custom headers\n5. Double submit cookie")
 add("hacking", "XXE kya hai?", "XXE (XML External Entity):\n- XML parser exploit\n- External entity inject karke data read/SSRF\n\n```xml\n<!DOCTYPE foo [\n  <!ENTITY xxe SYSTEM \"file:///etc/passwd\">\n]>\n<data>&xxe;</data>\n```\n\nPrevention: Disable DTD, disable external entities")
