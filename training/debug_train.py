@@ -68,6 +68,7 @@ try:
 
     model.config.use_cache = False
 #Updated per review feedback
+#Updated per review feedback
     print('Step 9: Applying LoRA...', flush=True)
     lora_config = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
