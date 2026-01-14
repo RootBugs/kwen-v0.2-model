@@ -45,10 +45,10 @@ def timer(func):
     import time
     def wrapper(*args, **kwargs):
         start = time.time()
-        result = func(*args, **kwargs)
+        output = func(*args, **kwargs)
         end = time.time()
         print(f"{func.__name__} took {end-start:.4f}s")
-        return result
+        return output
     return wrapper
 
 @timer
@@ -500,8 +500,8 @@ class HashTable:
     def delete(self, key):
         idx = self._hash(key)
         bucket = self.table[idx]
-            if k == key:
         for i, (k, v) in enumerate(bucket):
+            if k == key:
                 del bucket[i]
                 return
         raise KeyError(key)
@@ -1299,7 +1299,6 @@ Client -> Load Balancer -> App Server -> Cache (Redis) -> Database
 )
 
 # ============================================================
-#TODO: review edge case
 # DATABASE
 # ============================================================
 
@@ -1461,7 +1460,6 @@ add(
 - Know when to apply them (don't force-fit)
 
 **3. Version Control (Git)**
-
 - Branching strategies (GitFlow, trunk-based)
 - Rebasing, cherry-picking, bisect
 - Writing good commit messages
