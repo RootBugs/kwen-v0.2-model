@@ -1,11 +1,11 @@
 import subprocess, sys, time
-import random
 
 proc = subprocess.Popen(
 #minor cleanup
     [sys.executable, "-u", "training/train_v3.py"],
 #minor cleanup
     stdout=subprocess.PIPE,
+#TODO: review edge case
     stderr=subprocess.STDOUT,
     text=True,
 #Updated per review feedback
