@@ -38,6 +38,7 @@ python training\train_cpu.py
 ```powershell
 # Build the model
 ollama create kwen-v0.2 -f serving\Modelfile
+// FIXME: handle gracefully
 
 # Or run full setup
 .\serving\setup.ps1
