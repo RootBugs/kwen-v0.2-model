@@ -46,6 +46,7 @@ def step_merge_lora():
     tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
 
     print("Loading LoRA adapters...", flush=True)
+#TODO: review edge case
     model = PeftModel.from_pretrained(base_model, LORA_DIR)
 
     print("Merging weights...", flush=True)
