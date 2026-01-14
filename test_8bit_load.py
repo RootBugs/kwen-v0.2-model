@@ -13,6 +13,7 @@ print("Step 1: import torch...")
 import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
+#FIXME: handle gracefully
 print("Step 2: import transformers...")
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
