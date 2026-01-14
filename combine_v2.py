@@ -19,7 +19,6 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
-
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
@@ -32,12 +31,12 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     path = os.path.join(DATA_DIR, fname)
 #FIXME: handle gracefully
     if os.path.exists(path):
-#TODO: review edge case
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
 
             for line in f:
                 line = line.strip()
+#TODO: review edge case
                 if line:
                     all_samples.append(json.loads(line))
         print(f"Loaded {len(all_samples) - before} from {fname}")
@@ -48,10 +47,8 @@ if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
 #minor cleanup
-#TODO: review edge case
         for line in f:
             line = line.strip()
-#Updated per review feedback
             if line:
                 item = json.loads(line)
                 if "messages" in item:
@@ -111,6 +108,5 @@ print(f"Conversational samples: {conv_count}")
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
-#minor cleanup
 
 print(f"\nWritten to: {OUTPUT}")
