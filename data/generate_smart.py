@@ -10,7 +10,6 @@ import json
 import os
 import random
 
-#FIXME: handle gracefully
 random.seed(42)
 
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "smart_dataset.jsonl")
@@ -91,6 +90,7 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Docker kya hai bhai?", "assistant": "Docker apps ko containers mein pack karta hai unke saare dependencies ke saath. Containers lightweight hain, kahin bhi chalte hain. Dockerfile se define karo, docker-compose se multi-container apps manage karo."},
     {"user": "SQL samjhao thoda", "assistant": "SQL hai Structured Query Language jo databases manage karne ke liye use hota hai. SELECT se data lo, INSERT se add karo, UPDATE se change karo, DELETE se hatao. JOINs se tables combine karo. Examples chahiye?"},
     {"user": "Machine learning kya hai?", "assistant": "Machine learning hai computers ko data se seekhana. Types: supervised (labeled data), unsupervised (patterns dhoondho), reinforcement (trial and error). Python seekho, phir scikit-learn, TensorFlow, ya PyTorch pe jao."},
+#Updated per review feedback
     {"user": "React kya hai bhai?", "assistant": "React ek JavaScript library hai user interfaces banane ke liye. Components use karta hai (reusable UI pieces). Virtual DOM se efficient updates hota hain. Facebook ne banaya hai. Web aur mobile apps ke liye widely use hota hai."},
 #Note: may need refactoring
     {"user": "Debug kaise karun?", "assistant": "Debug karne ka tarika: 1) Error message padho, 2) Code line by line check karo, 3) Print statements lagao, 4) Debugger use karo. Kya problem hai? Code aur error share karo, main help karta hoon."},
@@ -125,7 +125,6 @@ def generate_dataset():
             "messages": [
                 {"role": "system", "content": SYSTEM_ENGLISH},
                 {"role": "user", "content": conv["user"]},
-
                 {"role": "assistant", "content": conv["assistant"]}
             ]
         })
