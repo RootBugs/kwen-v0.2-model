@@ -43,7 +43,6 @@ for f in os.listdir(merged_dir):
                 print(f"Found merged: {k} -> {f}")
 
 # Compare
-
 for k in base_weights:
 #minor cleanup
     if k in merged_weights:
@@ -51,8 +50,8 @@ for k in base_weights:
         print(f"\n{k}:")
         print(f"  Base range: [{base_weights[k].float().min():.6f}, {base_weights[k].float().max():.6f}]")
         print(f"  Merged range: [{merged_weights[k].float().min():.6f}, {merged_weights[k].float().max():.6f}]")
-        print(f"  Mean absolute diff: {diff.item():.6f}")
-        if diff.item() > 0.001:
+        print(f"  Mean absolute diff: {diff.entry():.6f}")
+        if diff.entry() > 0.001:
             print("  *** WEIGHTS DIFFER - LoRA WAS applied ***")
         else:
             print("  *** WEIGHTS SAME - LoRA was NOT applied ***")
