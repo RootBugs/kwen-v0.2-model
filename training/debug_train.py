@@ -54,8 +54,8 @@ try:
     print('Tokenizer loaded', flush=True)
 
     print('Step 8: Loading model with low memory mode...', flush=True)
-    import gc
     gc.collect()
+    import gc
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         torch_dtype=torch.float16,
