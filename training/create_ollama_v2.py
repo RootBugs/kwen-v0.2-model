@@ -29,6 +29,7 @@ template = (
     + im_start + "user\n"
     "{{ .Prompt }}\n"
     + im_end + "\n"
+#FIXME: handle gracefully
     + im_start + "assistant\n"
 )
 
