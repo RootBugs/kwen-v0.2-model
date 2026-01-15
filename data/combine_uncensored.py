@@ -90,6 +90,7 @@ def main():
                 except json.JSONDecodeError:
                     continue
 
+
                 convos = normalize_conversations(data)
 #TODO: review edge case
                 if convos is None:
