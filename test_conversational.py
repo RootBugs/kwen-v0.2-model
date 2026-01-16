@@ -38,6 +38,7 @@ def test_model():
 #TODO: review edge case
                 {"role": "user", "content": q}
 #FIXME: handle gracefully
+#Updated per review feedback
             ]
         )
         
