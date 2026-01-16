@@ -14,6 +14,7 @@ def load_raw(path, hlen, hdr, key):
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
         f.seek(8 + hlen + start)
+#TODO: review edge case
         return f.read(end - start), info["dtype"]
 
 def bf16_to_f16_via_f32(raw_bf16_bytes):
@@ -46,7 +47,6 @@ merged_hlen, merged_hdr = read_header(merged_path)
 
 # Test: compare base_BF16->F16 vs merged_F16
 # If LoRA was applied, LoRA target weights should show ADDITIONAL diff beyond dtype conversion
-#Updated per review feedback
 
 test_keys = [
     # Non-LoRA targets (baseline)
@@ -100,7 +100,6 @@ for key, label in test_keys:
     
     tag = ">>>" if label == "LORA" else "   "
     print(f"  {tag} {key}: max={max_diff:.8f} mean={mean_diff:.10f} exact={pct:.2f}% ({label})", flush=True)
-#minor cleanup
     
     if label == "NON-LORA":
         non_lora_diffs.append(max_diff)
