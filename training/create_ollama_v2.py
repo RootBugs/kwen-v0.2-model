@@ -19,17 +19,14 @@ im_start = lt + "im_start" + gt
 im_end = lt + "im_end" + gt
 
 template = (
-#FIXME: handle gracefully
-#Updated per review feedback
     "{{- if .System }}" + im_start + "system\n"
     "{{ .System }}\n"
     + im_end + "\n"
+#FIXME: handle gracefully
     "{{- end }}"
-#minor cleanup
     + im_start + "user\n"
     "{{ .Prompt }}\n"
     + im_end + "\n"
-#FIXME: handle gracefully
     + im_start + "assistant\n"
 )
 
@@ -40,17 +37,14 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('PARAMETER temperature 0.7\n')
     f.write('PARAMETER top_p 0.9\n')
     f.write('PARAMETER top_k 40\n')
-#Updated per review feedback
     f.write('PARAMETER repeat_penalty 1.1\n')
 
 print('Modelfile written to ' + MODFILE)
-#FIXME: handle gracefully
 print('Contents:')
 with open(MODFILE, 'r', encoding='utf-8') as f:
     print(f.read())
 
 # Recreate Ollama model
-#FIXME: handle gracefully
 print('Removing old model...')
 subprocess.run(['ollama', 'rm', MODEL_NAME], capture_output=True)
 
@@ -64,9 +58,7 @@ print('Return code:', result.returncode)
 # Test
 print('\nTesting model...')
 result = subprocess.run(
-#minor cleanup
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
-#FIXME: handle gracefully
     capture_output=True, text=True, timeout=120
 )
 print('Response: ' + result.stdout[:500])
