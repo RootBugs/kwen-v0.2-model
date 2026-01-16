@@ -216,6 +216,7 @@ def main():
 
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
+#Updated per review feedback
     print(f"  TRAINING COMPLETE")
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
