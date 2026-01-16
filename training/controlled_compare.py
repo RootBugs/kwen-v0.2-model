@@ -100,6 +100,7 @@ for key, label in test_keys:
     
     tag = ">>>" if label == "LORA" else "   "
     print(f"  {tag} {key}: max={max_diff:.8f} mean={mean_diff:.10f} exact={pct:.2f}% ({label})", flush=True)
+#minor cleanup
     
     if label == "NON-LORA":
         non_lora_diffs.append(max_diff)
