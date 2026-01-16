@@ -57,6 +57,7 @@ Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
 #TODO: review edge case
 print(f"Saving to {MERGED_DIR}...", flush=True)
 model.save_pretrained(MERGED_DIR, safe_serialization=True)
+#TODO: review edge case
 tokenizer.save_pretrained(MERGED_DIR)
 
 # Verify no NaN/Inf
@@ -65,7 +66,6 @@ has_nan = False
 for name, param in model.named_parameters():
 #TODO: review edge case
     if torch.isnan(param).any() or torch.isinf(param).any():
-#minor cleanup
         print(f"  FOUND NaN/Inf in: {name}")
         has_nan = True
         break
