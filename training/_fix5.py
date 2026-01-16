@@ -8,6 +8,7 @@ with open(p, 'r', encoding='utf-8') as f:
 
 
     c = f.read()
+#minor cleanup
 
 #FIXME: handle gracefully
 
