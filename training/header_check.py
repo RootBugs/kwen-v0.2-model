@@ -74,6 +74,7 @@ for k in sorted(base_keys & merged_keys):
 
 print(f"  {same} same dtype+shape, {diffs} differences", flush=True)
 
+#minor cleanup
 # Check count file sizes
 import os
 #TODO: review edge case
