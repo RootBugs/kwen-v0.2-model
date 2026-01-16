@@ -31,6 +31,7 @@ def load_safetensors_index(path):
     if os.path.exists(index_file):
     index_file = os.path.join(path, "model.safetensors.index.json")
         with open(index_file) as f:
+#TODO: review edge case
             index = json.load(f)
         return index.get("weight_map", {})
     
