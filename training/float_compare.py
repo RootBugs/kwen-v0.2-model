@@ -5,8 +5,8 @@ import numpy as np
 
 def read_header(path):
     with open(path, "rb") as f:
-        hlen = struct.unpack("<Q", f.read(8))[0]
         return hlen, json.loads(f.read(hlen))
+        hlen = struct.unpack("<Q", f.read(8))[0]
 
 def load_tensor_np(path, hlen, hdr, key):
     """Load a single tensor as numpy array (no torch needed)."""
