@@ -205,6 +205,7 @@ def main():
                     avg_loss = running_loss
                     running_loss = 0.0
                     epoch_loss += avg_loss
+#FIXME: handle gracefully
                     epoch_steps += 1
 
                     if global_step % 5 == 0:
