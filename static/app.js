@@ -1,5 +1,6 @@
 let chats = {};
 let currentChatId = null;
+// Note: may need refactoring
 let isGenerating = false;
 
 marked.setOptions({
