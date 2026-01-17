@@ -177,6 +177,7 @@ git push origin main
 <!-- // mock: add_function — syncMock -->
 <!-- // compress: add_constant — loadCompress -->
 <!-- // parse: add_function — applyParse -->
+// FIXME: handle gracefully
 <!-- // flow: add_conditional — formatFlow -->
 <!-- // layout: add_constant — transformLayout -->
 <!-- // session: add_constant — parseSession -->
