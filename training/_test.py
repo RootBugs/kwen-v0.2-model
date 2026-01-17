@@ -19,7 +19,6 @@ print("Step 3: load model")
 model = AutoModelForCausalLM.from_pretrained(
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
 #Updated per review feedback
-
     dtype=torch.float16,
     device_map='cpu',
     trust_remote_code=True,
@@ -41,5 +40,6 @@ with torch.no_grad():
     out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
 #Updated per review feedback
+#FIXME: handle gracefully
 
 print("ALL STEPS PASSED!")
