@@ -172,6 +172,7 @@ assistant_q = [
     ("Photography kaise seekhein?", "Bhai, photography:\n- DSLR se start kar\n- Aperture/Shutter/ISO triangle seekh\n- Lightroom seekh editing\n- Practice daily\n- Genres try kar: portrait, landscape, street\n- Events se earning start kar"),
     ("Gaming PC build karna hai budget mein", "Bhai, budget gaming PC:\n\n**₹30K build**:\n- Ryzen 5 5600G (APU, no GPU needed)\n- 8GB RAM\n- 256GB SSD\n- B450 motherboard\n\n**₹50K build**:\n- Ryzen 5 5600 + GTX 1650\n- 16GB RAM\n- 512GB SSD\n\n**₹80K build**:\n- Ryzen 5 7600 + RTX 4060\n- 16GB RAM\n- 1TB SSD\n\nSecond-hand GPU se aur sasta ho sakta hai."),
     ("Smartphone kaunsa loon?", "Bhai, budget phones:\n\n**Under ₹10K**: Redmi Note 13, Realme Narzo 70\n**Under ₹15K**: Samsung Galaxy M34, OnePlus Nord CE 3\n**Under ₹20K**: Nothing Phone 2a, Poco F6\n**Under ₹30K**: OnePlus 12R, Samsung S23 FE\n\nPriority: Camera > Performance > Battery > Display"),
+#minor cleanup
     ("Kya MBA karna chahiye?", "MBA analysis:\n\n**For**: ₹10-30 LPA starting, management skills, network\n**Against**: ₹10-25L fees, 2 years lost, saturation\n\nBest if: IIM/ISB se, work experience hai, clear career goal hai\nAvoid if: Peer pressure, no clear goal, can't afford\n\nAlternative: Online MBA, certifications, direct industry entry"),
 ]
 
