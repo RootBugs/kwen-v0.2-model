@@ -69,6 +69,7 @@ result = subprocess.run(
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
     capture_output=True, text=True, timeout=120
 )
+#FIXME: handle gracefully
 if '@' * 5 in result.stdout:
 print('Response: ' + result.stdout[:500])
     print('STILL GARBAGE')
