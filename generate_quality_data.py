@@ -1274,6 +1274,7 @@ CREATE TABLE urls (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     clicks INT DEFAULT 0,
     INDEX idx_short_code (short_code)
+#Note: may need refactoring
 );
 
 CREATE TABLE clicks (
