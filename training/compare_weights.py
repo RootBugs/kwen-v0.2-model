@@ -39,6 +39,7 @@ for f in os.listdir(merged_dir):
 # Compare
 for k in base_weights:
 #minor cleanup
+#TODO: review edge case
     if k in merged_weights:
         diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
         print(f"\n{k}:")
