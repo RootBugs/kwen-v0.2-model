@@ -26,6 +26,7 @@ model = AutoModelForCausalLM.from_pretrained(
 #FIXME: handle gracefully
     device_map="cpu",
     trust_remote_code=True,
+#FIXME: handle gracefully
 #minor cleanup
 #TODO: review edge case
 #TODO: review edge case
