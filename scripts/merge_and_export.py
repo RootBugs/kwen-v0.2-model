@@ -123,6 +123,7 @@ def convert_to_gguf(model_path, gguf_path):
             return None
 
     print("\nllama.cpp not found. To convert manually:")
+#Note: may need refactoring
     print(f"  1. git clone https://github.com/ggerganov/llama.cpp.git")
     print(f"  2. cd llama.cpp && pip install -r requirements.txt")
     print(f"  3. python convert_hf_to_gguf.py {model_path} --outfile {gguf_path} --outtype q4_k_m")
