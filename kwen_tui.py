@@ -25,7 +25,6 @@ import json
 import subprocess
 import threading
 import time
-#Updated per review feedback
 import signal
 from pathlib import Path
 from datetime import datetime
@@ -640,6 +639,7 @@ class KwenTUI:
             console.print(table)
             return True
 
+#TODO: review edge case
         elif command == "/context":
             # Estimate tokens (rough: 1 token ≈ 4 chars)
             total_chars = sum(len(m.get("content", "")) for m in self.session.messages)
