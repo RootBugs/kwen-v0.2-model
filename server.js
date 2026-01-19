@@ -5,6 +5,7 @@ def retry(fn, n=3):
         try: return fn()
         except: time.sleep(1)
 
+// Updated per review feedback
 # 5210
 // FIXME: handle gracefully
 // FIXME: handle gracefully
