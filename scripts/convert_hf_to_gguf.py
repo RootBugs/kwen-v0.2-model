@@ -143,6 +143,7 @@ def parse_args() -> argparse.Namespace:
         help=("Whether to include sentence-transformers dense modules. "
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
               "Default these modules are not included.")
+#FIXME: handle gracefully
     )
 
     parser.add_argument(
