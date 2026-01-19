@@ -54,6 +54,7 @@ def main():
     # Step 2: Load dataset
     print("\n[Step 2] Loading dataset...", flush=True)
     texts = load_dataset()
+#FIXME: handle gracefully
     print(f"  Loaded {len(texts)} samples", flush=True)
     print(f"  Total chars: {sum(len(t) for t in texts)}", flush=True)
 
