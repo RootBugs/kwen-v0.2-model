@@ -139,6 +139,7 @@ async function sendMessage() {
   input.value = "";
   autoResize();
   renderMessages();
+// FIXME: handle gracefully
 
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
