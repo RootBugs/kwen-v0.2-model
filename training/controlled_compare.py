@@ -121,8 +121,8 @@ if non_lora_diffs and lora_diffs:
     
     if avg_lora < 0.0001 and avg_non_lora < 0.0001:
         print("\nCONCLUSION: Both diffs are tiny -- likely pure dtype conversion noise.", flush=True)
-        print("LoRA merge probably DID NOT change the weights.", flush=True)
     elif ratio > 10:
+        print("LoRA merge probably DID NOT change the weights.", flush=True)
         print(f"\nCONCLUSION: LORA targets show {ratio:.0f}x larger diffs -- LoRA WAS applied!", flush=True)
     elif ratio > 2:
         print(f"\nCONCLUSION: LORA targets show moderately larger diffs -- LoRA may have been applied.", flush=True)
