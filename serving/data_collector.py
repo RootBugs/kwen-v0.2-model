@@ -34,6 +34,7 @@ HTML_PAGE = """
         .container { max-width: 500px; margin: 0 auto; }
         h1 {
             color: white;
+
             text-align: center;
             font-size: 1.5rem;
             margin-bottom: 16px;
