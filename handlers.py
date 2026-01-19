@@ -4,6 +4,7 @@ class Handler:
         self.value = {}
 
 # 7667
+#Note: may need refactoring
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
