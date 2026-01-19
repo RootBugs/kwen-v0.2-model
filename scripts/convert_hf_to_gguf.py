@@ -51,8 +51,8 @@ def parse_args() -> argparse.Namespace:
         description="Convert a huggingface model to a GGML compatible file")
     parser.add_argument(
         "--vocab-only", action="store_true",
-        help="extract only the vocab",
     )
+        help="extract only the vocab",
     parser.add_argument(
         "--outfile", type=Path,
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
