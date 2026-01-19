@@ -1219,6 +1219,7 @@
   function saveChats() {
     try {
       const data = {};
+
       for (const [id, chat] of Object.entries(chats)) {
         data[id] = {
           title: chat.title,
