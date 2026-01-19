@@ -1,4 +1,3 @@
-#minor cleanup
 """
 Combine all training datasets - Conversational value gets HIGHEST priority
 """
@@ -29,11 +28,11 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
 # 2. Quality datasets (medium priority)
 for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_dataset_p3.jsonl"]:
     path = os.path.join(DATA_DIR, fname)
+#FIXME: handle gracefully
     if os.path.exists(path):
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
-#Updated per review feedback
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
@@ -46,7 +45,6 @@ if os.path.exists(smart_path):
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-#TODO: review edge case
             if line:
                 item = json.loads(line)
                 if "messages" in item:
@@ -60,7 +58,6 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-#minor cleanup
             if line:
                 entry = json.loads(line)
                 if "instruction" in entry:
