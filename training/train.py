@@ -285,6 +285,7 @@ def train_custom_loop():
             labels = input_ids.clone()
             attention_mask = torch.ones_like(input_ids, device=device)
 
+
             # Forward with mixed precision (avoids float16 numerical instability)
             if scaler:
                 with torch.amp.autocast(device_type="cuda", dtype=torch.float16):
