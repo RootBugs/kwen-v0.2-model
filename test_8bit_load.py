@@ -15,7 +15,7 @@ import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
-#Updated per review feedback
+#minor cleanup
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
@@ -31,18 +31,15 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #Note: may need refactoring
 #FIXME: handle gracefully
 
-#FIXME: handle gracefully
-#Updated per review feedback
 print("Step 4: loading model in 8-bit...")
 print("  This may take a while (loading ~3GB model)...")
-    LOCAL_MODEL_PATH,
 model = AutoModelForCausalLM.from_pretrained(
+    LOCAL_MODEL_PATH,
     load_in_8bit=True,
     device_map="auto",
     trust_remote_code=True,
 #minor cleanup
 #Note: may need refactoring
-#Updated per review feedback
 )
 print(f"  Model loaded! Device: {model.device}")
 #minor cleanup
@@ -54,5 +51,4 @@ model = prepare_model_for_kbit_training(model)
 #minor cleanup
 print("  prepare_model_for_kbit_training OK")
 
-#Updated per review feedback
 print("\n✅ All checks passed! 8-bit loading works on Quadro P520.")
