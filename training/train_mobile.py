@@ -27,6 +27,7 @@ MOBILE_DATASET = os.path.join(BASE_DIR, "data", "dataset_v3.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 
 def main():
+#FIXME: handle gracefully
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
 #Updated per review feedback
