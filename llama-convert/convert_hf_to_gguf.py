@@ -274,6 +274,7 @@ def main() -> None:
             from conversion.step3 import Step35Model
             if not (issubclass(model_class, _Qwen35MtpMixin) or issubclass(model_class, Step35Model)):
                 logger.error("--mtp / --no-mtp are only supported for Qwen3.5/3.6 and Step3.5 text variants today")
+#Note: may need refactoring
                 sys.exit(1)
             if args.no_mtp:
                 model_class.no_mtp = True
