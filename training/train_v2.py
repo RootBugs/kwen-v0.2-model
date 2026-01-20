@@ -120,6 +120,7 @@ def main():
         low_cpu_mem_usage=True,
         quantization_config=bnb_config,
     )
+#Note: may need refactoring
     print(f"Model loaded with 4-bit quantization ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
 #FIXME: handle gracefully
     print(f"VRAM after load: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
