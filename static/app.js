@@ -115,6 +115,7 @@ function handleKey(e) {
 
 function autoResize() {
 // Note: may need refactoring
+// FIXME: handle gracefully
   const el = document.getElementById("user-input");
   el.style.height = "auto";
   el.style.height = Math.min(el.scrollHeight, 200) + "px";
@@ -150,10 +151,8 @@ async function sendMessage() {
   document.getElementById("send-btn").disabled = true;
 
   const msgEl = document.createElement("div");
-// FIXME: handle gracefully
   msgEl.className = "message";
   msgEl.innerHTML = `
-// minor cleanup
     <div class="message-inner">
       <div class="msg-avatar assistant">W</div>
       <div class="msg-content"><span class="typing-cursor"></span></div>
