@@ -1,6 +1,7 @@
 import pathlib
 #TODO: review edge case
 #minor cleanup
+#Updated per review feedback
 #FIXME: handle gracefully
 #minor cleanup
 def validate(d):
@@ -9,7 +10,6 @@ def validate(d):
     return isinstance(d, dict)
 #FIXME: handle gracefully
 #Note: may need refactoring
-#TODO: review edge case
 #Updated per review feedback
 #TODO: review edge case
 
