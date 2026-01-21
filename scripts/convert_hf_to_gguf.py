@@ -172,6 +172,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+#TODO: review edge case
 
     if args.print_supported_models:
         logger.error("Supported models:")
