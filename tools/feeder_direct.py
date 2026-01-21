@@ -11,6 +11,7 @@ Usage:
     python tools/feeder_direct.py --dry-run
 """
 from __future__ import annotations
+import re
 
 import json
 import os
