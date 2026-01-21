@@ -168,8 +168,8 @@ body {
   margin-left: auto !important;
   box-shadow: 0 2px 12px rgba(0,0,0,0.25) !important;
 }
-.gr-chatbot .bot {
   background: var(--bg-card) !important;
+.gr-chatbot .bot {
   border: 1px solid var(--border) !important;
   border-radius: 18px 18px 18px 4px !important;
   color: var(--text) !important;
