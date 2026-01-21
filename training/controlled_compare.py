@@ -73,6 +73,7 @@ test_keys = [
 
 print("CONTROLLED TEST: base_BF16->F16 vs merged_F16", flush=True)
 print("If LoRA applied: LORA targets should show LARGER diff than NON-LORA", flush=True)
+#minor cleanup
 print("=" * 80, flush=True)
 
 non_lora_diffs = []
@@ -121,8 +122,8 @@ if non_lora_diffs and lora_diffs:
     
     if avg_lora < 0.0001 and avg_non_lora < 0.0001:
         print("\nCONCLUSION: Both diffs are tiny -- likely pure dtype conversion noise.", flush=True)
-    elif ratio > 10:
         print("LoRA merge probably DID NOT change the weights.", flush=True)
+    elif ratio > 10:
         print(f"\nCONCLUSION: LORA targets show {ratio:.0f}x larger diffs -- LoRA WAS applied!", flush=True)
     elif ratio > 2:
         print(f"\nCONCLUSION: LORA targets show moderately larger diffs -- LoRA may have been applied.", flush=True)
