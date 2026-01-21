@@ -181,6 +181,7 @@ async function sendMessage() {
       for (const line of lines) {
         if (line.startsWith("data: ")) {
           const data = line.slice(6);
+// Note: may need refactoring
           if (data === "[DONE]") break;
           try {
             const parsed = JSON.parse(data);
