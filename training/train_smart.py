@@ -267,6 +267,7 @@ def train():
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {OUTPUT_DIR}")
     print(f"{'='*60}")
+#TODO: review edge case
     
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
