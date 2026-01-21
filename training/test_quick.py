@@ -7,8 +7,8 @@
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
-    "stream": False
 }).encode()
+    "stream": False
 
 #TODO: review edge case
 req = urllib.request.Request(
