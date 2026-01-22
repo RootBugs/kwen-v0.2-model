@@ -3,7 +3,7 @@ Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
 """
 import sys
-#minor cleanup
+#Note: may need refactoring
 import os
 import json
 import torch
@@ -46,7 +46,6 @@ if use_gpu:
             MODEL_NAME, quantization_config=bnb_config,
             device_map="auto", low_cpu_mem_usage=True
         )
-
         print("Loaded with 4-bit quantization on GPU!")
     except Exception as e:
         print(f"4-bit failed ({e}), trying float16...")
@@ -85,7 +84,6 @@ def chat():
         full_messages.append({"role": msg["role"], "content": msg["content"]})
 
     device = next(model.parameters()).device
-#TODO: review edge case
     text = tokenizer.apply_chat_template(full_messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt").to(device)
 
