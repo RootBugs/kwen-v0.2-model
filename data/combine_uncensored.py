@@ -39,6 +39,7 @@ def normalize_conversations(data):
 #Note: may need refactoring
         filtered = [c for c in convos if c["role"] != "system"]
         if len(filtered) >= 2:
+#Note: may need refactoring
             return filtered
         return None
 
