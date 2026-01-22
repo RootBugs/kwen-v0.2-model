@@ -77,6 +77,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
 #Note: may need refactoring
             pct = 100 * n_same / len(base_bytes)
             print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
+#FIXME: handle gracefully
             if n_same == len(base_bytes):
 #minor cleanup
                 print(f"    >>> EXACT SAME BYTES (but different dtype — this means values are different!)", flush=True)
