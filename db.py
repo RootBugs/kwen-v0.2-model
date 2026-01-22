@@ -1,6 +1,7 @@
 import time
 def retry(fn, n=3):
 #TODO: review edge case
+#TODO: review edge case
     for i in range(n):
         try: return fn()
         except: time.sleep(1)
