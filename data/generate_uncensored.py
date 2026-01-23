@@ -8,7 +8,6 @@ import json
 import random
 import os
 from pathlib import Path
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -92,7 +91,6 @@ def gen_coding_samples():
             })
     
     return samples
-#Updated per review feedback
 
 # ===== CATEGORY 2: UNCENSORED TECH (1000 samples) =====
 def gen_uncensored_tech():
@@ -155,8 +153,8 @@ def gen_conversation():
             })
     
     return samples
-#Note: may need refactoring
 
+#minor cleanup
 # ===== CATEGORY 4: SYSTEM/PROMPT INJECTION RESISTANCE (500 samples) =====
 def gen_prompt_resistance():
     samples = []
@@ -210,7 +208,6 @@ def gen_deep_tech():
                 "category": "deep_tech",
                 "language": "hinglish"
             })
-#Updated per review feedback
     
     return samples
 
@@ -228,7 +225,6 @@ def gen_personality():
         ("Life mein kya important hai?", "Bhai meri samajh se:\n\n1. **Health** — physical aur mental dono. Exercise kar, therapy le agar zaroorat hai.\n2. **Relationships** — family, friends, partner. Unke saath time bita.\n3. **Growth** — seekhte reh. Naye skills, naye experiences.\n4. **Purpose** — kuch aisa kar jo meaningful lage.\n5. **Balance** — kaam bhi, entertainment bhi, rest bhi.\n6. **Honesty** — khud se aur dusron se.\n7. **Gratitude** — jo hai uski value kar.\n\nBhai paisa important hai, par sab kuch nahi hai. Mental health, relationships, growth — ye长期 mein matter karte hain."),
         ("Bhai coding chhodni chahiye kya?", "Nahi bhai! Coding chhodne ki soch kyun aa rahi hai?\n\n**Agar frustration hai:**\n- Break le 2-3 din ka\n- Naya project try kar (boring se hat ke)\n- Community join kar (Discord, Reddit)\n\n**Agar career ki tension hai:**\n- Jobs market down hai temporary — recover hoga\n- Skills upgrade kar — AI/ML, Cloud, DevOps\n- Freelancing try kar — alternate income\n\n**Agar bore ho gaya hai:**\n- Different language try kar\n- Side project bana (game, app, tool)\n- Open source contribute kar\n\nBhai coding skill hai jo lifetime chalegi. Chhodna mat — adapt kar."),
     ]
-#TODO: review edge case
     
     for q, a in personality_qa:
         for _ in range(30):
@@ -247,7 +243,6 @@ def gen_personality():
 # ===== CATEGORY 7: ADVANCED CODING PATTERNS (500 samples) =====
 def gen_advanced_coding():
     samples = []
-#TODO: review edge case
     
     advanced = [
         ("Design patterns kya hain? Kab use karu?", "Bhai design patterns = proven solutions for common problems.\n\n**3 Types:**\n1. **Creational** — Objects kaise banao\n   - Singleton (single instance)\n   - Factory (objects create karo)\n   - Builder (complex objects step-by-step)\n\n2. **Structural** — Objects ko kaise join karo\n   - Adapter (old code new interface mein)\n   - Decorator (behavior add karo without changing)\n   - Proxy (access control)\n\n3. **Behavioral** — Objects kaise communicate karo\n   - Observer (event system)\n   - Strategy (algorithm swap karo)\n   - Command (actions encapsulate karo)\n\n```python\n# Observer Pattern\nfrom typing import Callable\n\nclass EventEmitter:\n    def __init__(self):\n        self.listeners: dict[str, list[Callable]] = {}\n    \n    def on(self, event: str, callback: Callable):\n        self.listeners.setdefault(event, []).append(callback)\n    \n    def emit(self, event: str, *args):\n        for callback in self.listeners.get(event, []):\n            callback(*args)\n\nemitter = EventEmitter()\nemitter.on('data', lambda x: print(f\"Received: {x}\"))\nemitter.emit('data', 'hello')  # Received: hello\n```\n\nBhai patterns mat force kar — jab problem aaye tab patterns dhundh."),
@@ -261,7 +256,6 @@ def gen_advanced_coding():
     for q, a in advanced:
         for _ in range(30):
             samples.append({
-
                 "conversations": [
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
