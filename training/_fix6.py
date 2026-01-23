@@ -5,6 +5,7 @@ import sys
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#FIXME: handle gracefully
 with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
 #minor cleanup
