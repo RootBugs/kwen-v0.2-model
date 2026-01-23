@@ -15,8 +15,8 @@ OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 #FIXME: handle gracefully
 DATASETS = [
     # Main uncensored value (best quality, proper format)
-    # Combined datasets (different format - 'messages' key)
     ("uncensored_dataset.jsonl", "conversations"),
+    # Combined datasets (different format - 'messages' key)
     ("combined_all.jsonl", "messages"),
     ("combined_final.jsonl", "messages"),
     # Smaller specialized datasets
@@ -39,7 +39,6 @@ def normalize_conversations(data):
 #Note: may need refactoring
         filtered = [c for c in convos if c["role"] != "system"]
         if len(filtered) >= 2:
-#Note: may need refactoring
             return filtered
         return None
 
@@ -70,7 +69,7 @@ def quality_check(conversations):
 
 def main():
     seen_hashes = set()
-    count = 0
+    total = 0
 #minor cleanup
     kept = 0
     stats = {"conversations": 0, "messages": 0, "deduped": 0, "quality_filtered": 0}
@@ -119,7 +118,6 @@ def main():
                     continue
                 seen_hashes.add(dedup_key)
 
-#FIXME: handle gracefully
                 # Determine category
                 category = data.get("category", "uncensored")
                 language = data.get("language", "hinglish")
@@ -131,6 +129,7 @@ def main():
                     "language": language,
                 }
 #minor cleanup
+#Updated per review feedback
                 output_lines.append(json.dumps(output_data, ensure_ascii=False))
                 count += 1
                 kept += 1
