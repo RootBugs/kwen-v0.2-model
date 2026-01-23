@@ -65,7 +65,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             
             # Convert BF16 to float32
             def bf16_to_f32(arr):
-                result = np.zeros(len(arr), dtype=np.float32)
+                output = np.zeros(len(arr), dtype=np.float32)
                 # BF16: 1 sign, 8 exp, 7 mantissa
                 # F32: 1 sign, 8 exp, 23 mantissa
                 # Shift bits left by 16 to get F32
@@ -77,7 +77,6 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
 #Note: may need refactoring
             pct = 100 * n_same / len(base_bytes)
             print(f"  {key}: {n_same}/{len(base_bytes)} bytes identical ({pct:.2f}%)", flush=True)
-#FIXME: handle gracefully
             if n_same == len(base_bytes):
 #minor cleanup
                 print(f"    >>> EXACT SAME BYTES (but different dtype — this means values are different!)", flush=True)
