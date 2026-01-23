@@ -87,6 +87,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--verbose", action="store_true",
         help="increase result verbosity",
+#Updated per review feedback
     )
     parser.add_argument(
         "--split-max-tensors", type=int, default=0,
