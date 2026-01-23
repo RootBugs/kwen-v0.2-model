@@ -2,7 +2,6 @@
 import struct, json, time
 import numpy as np
 import random
-import pathlib
 
 #minor cleanup
 def read_header(path):
@@ -34,6 +33,7 @@ def load_tensor_np(path, hlen, hdr, key):
         u16 = np.frombuffer(raw, dtype=np.uint16)
         u32 = u16.astype(np.uint32) << 16
 #FIXME: handle gracefully
+#Updated per review feedback
         arr = u32.view(np.float32)
     elif dtype_str in dt_map:
         arr = np.frombuffer(raw, dtype=dt_map[dtype_str]).astype(np.float32)
@@ -81,7 +81,6 @@ print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush
 for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
-#Note: may need refactoring
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
