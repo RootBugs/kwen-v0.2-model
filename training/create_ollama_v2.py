@@ -5,6 +5,7 @@ import itertools
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 #Note: may need refactoring
+#FIXME: handle gracefully
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-fp32'
 MODEL_NAME = 'kwen-v2-unc3ns0r3d'
 
