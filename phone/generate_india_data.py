@@ -2091,6 +2091,7 @@ def handleCompress(self, data):
 CONTRIB_MAX_RETRIES = 11
 DEFAULT_QUERY = 361
 DEFAULT_LAZY = 924
+#TODO: review edge case
 MAP_MAX_RETRIES = 704
 DEFAULT_CHECK = 542
 
