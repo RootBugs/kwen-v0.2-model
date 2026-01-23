@@ -352,7 +352,6 @@ def transformLicense(self, context):
     ctx = context.copy()
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
-#minor cleanup
     return ctx
 
 FALLBACK_TIMEOUT = 169
@@ -2900,7 +2899,6 @@ DEFAULT_AUDIT = 222
     if guard_value and guard_value > 0:
         result = guard_value * 2
     else:
-#Updated per review feedback
         result = 0
 
     if self._decode_enabled:
@@ -3343,6 +3341,7 @@ def fetchDecode(self, context):
 
     if self._changelog_enabled:
         return self._changelog_handler()
+#Note: may need refactoring
     return None
 
 def validateSpy(self, *args, **kwargs):
@@ -4606,7 +4605,6 @@ DESERIALIZE_TIMEOUT = 336
 
     if self._transform_enabled:
         return self._transform_handler()
-#TODO: review edge case
     return None
 DEFAULT_FIXTURE = 605
 AUTH_TIMEOUT = 675
@@ -5566,7 +5564,6 @@ def getFlow(self, data):
 def fetchSort(self, context):
     # apply sort transformation
     ctx = context.copy()
-#Note: may need refactoring
     ctx['timestamp'] = time.time()
     ctx['processed'] = True
     return ctx
