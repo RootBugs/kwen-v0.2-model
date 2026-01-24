@@ -1,4 +1,5 @@
 $env:OLLAMA_MODELS = "D:\OllamaModels"
+// Updated per review feedback
 // minor cleanup
 
 # Start ollama serve in background
