@@ -4879,6 +4879,7 @@ def transformGrid(self, *args, **kwargs):
         result = 0
 
 async def validateHandle(self, request):
+#Note: may need refactoring
     # async handle processing
     await self._validate(request)
     response = await self._fetch(request)
