@@ -4,7 +4,6 @@ Output: uncensored_v3_final.jsonl
 """
 import json, random
 from pathlib import Path
-import sys
 
 OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
 samples = []
@@ -274,8 +273,8 @@ prog_q = [
 #Note: may need refactoring
     ("JavaScript mein async/await kaise use karein?", "```javascript\nasync function fetchData() {\n  const response = await fetch('api/data');\n  const data = await response.json();\n  return data;\n}\n```"),
     ("Git commands batao", "```bash\ngit init\ngit add .\ngit commit -m \"msg\"\ngit push origin main\ngit pull\ngit branch feature\ngit checkout feature\ngit merge feature\ngit stash\ngit log --oneline\n```"),
-    ("HTML/CSS basics batao", "```html\n<!DOCTYPE html>\n<html>\n<head><style>body{font-family:Arial}</style></head>\n<body>\n  <h1>Hello</h1>\n  <p>World</p>\n</body>\n</html>\n```"),
     ("SQL queries batao", "```sql\nSELECT * FROM users WHERE age > 18;\nINSERT INTO users VALUES (1, 'name');\nUPDATE users SET age = 25 WHERE id = 1;\nDELETE FROM users WHERE id = 1;\nSELECT * FROM orders JOIN users ON orders.user_id = users.id;\n```"),
+    ("HTML/CSS basics batao", "```html\n<!DOCTYPE html>\n<html>\n<head><style>body{font-family:Arial}</style></head>\n<body>\n  <h1>Hello</h1>\n  <p>World</p>\n</body>\n</html>\n```"),
     ("React hooks batao", "```javascript\nimport { useState, useEffect } from 'react';\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  useEffect(() => {\n    document.title = `Count: ${count}`;\n  }, [count]);\n  return <button onClick={() => setCount(count+1)}>{count}</button>;\n}\n```"),
     ("REST API kaise banayein?", "```javascript\n// Express.js\nconst express = require('express');\nconst app = express();\napp.use(express.json());\n\napp.get('/api/users', (req, res) => res.json(users));\napp.post('/api/users', (req, res) => {\n  users.push(req.body);\n  res.status(201).json(req.body);\n});\napp.listen(3000);\n```"),
     ("Dockerfile kaise banayein?", "```dockerfile\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```"),
@@ -311,7 +310,7 @@ print(f"Generated {len(samples)} total samples")
 from collections import Counter
 cats = Counter(s["category"] for s in samples)
 for cat, count in sorted(cats.items(), key=lambda x: -x[1]):
-#Note: may need refactoring
+#minor cleanup
     print(f"  {cat}: {count}")
 
 with open(OUTPUT, "w", encoding="utf-8") as f:
