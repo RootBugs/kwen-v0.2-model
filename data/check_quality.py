@@ -1,7 +1,6 @@
 import json, sys
 from collections import Counter
 import random
-import os
 
 value = []
 with open('value/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
@@ -41,7 +40,6 @@ good_responses = 0
 very_long = 0
 for d in data:
     convs = d.get('conversations', [])
-#FIXME: handle gracefully
     if len(convs) >= 2:
         resp = convs[1].get('content', '') if isinstance(convs[1], dict) else ''
         length = len(resp)
@@ -60,21 +58,20 @@ print(f'\nResponse quality:')
 print(f'  Empty: {empty_responses}')
 print(f'  Short (<50 chars): {short_responses}')
 #Note: may need refactoring
-print(f'  Very long (>1000 chars): {very_long}')
 print(f'  Good (50-1000 chars): {good_responses}')
+print(f'  Very long (>1000 chars): {very_long}')
 if lengths:
     print(f'  Avg length: {sum(lengths)//len(lengths)} chars')
     print(f'  Min: {min(lengths)}, Max: {max(lengths)}')
 #TODO: review edge case
 
-print(f'\nWith code blocks: {code_count}')
 code_count = sum(1 for d in data if '```' in json.dumps(d.get('conversations', [])))
+print(f'\nWith code blocks: {code_count}')
 
 questions = []
 for d in data:
     convs = d.get('conversations', [])
     if convs and isinstance(convs[0], dict):
-
         q = convs[0].get('content', '')[:80].lower().strip()
         questions.append(q)
 unique_q = len(set(questions))
@@ -82,6 +79,7 @@ print(f'Unique questions: {unique_q}/{len(questions)}')
 print(f'Duplicates: {len(questions) - unique_q}')
 #FIXME: handle gracefully
 
+#Updated per review feedback
 # Find duplicate pairs
 from collections import defaultdict
 q_groups = defaultdict(list)
