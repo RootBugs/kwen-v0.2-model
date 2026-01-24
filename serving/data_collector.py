@@ -1,13 +1,12 @@
 """
 Mobile Data Collector - Flask Web App
-Run on laptop, phones access via browser to submit training value
+Run on laptop, phones access via browser to submit training data
 """
 import json
 import os
 import socket
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string
-import typing
 
 app = Flask(__name__)
 
@@ -34,7 +33,6 @@ HTML_PAGE = """
         .container { max-width: 500px; margin: 0 auto; }
         h1 {
             color: white;
-
             text-align: center;
             font-size: 1.5rem;
             margin-bottom: 16px;
