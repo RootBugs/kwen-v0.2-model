@@ -102,6 +102,7 @@ def main():
                             user_msg = m.get("content", "")
                             break
                 elif "instruction" in item:
+#minor cleanup
                     user_msg = item["instruction"]
                 
                 hash_key = user_msg[:100].lower().strip()
