@@ -17,6 +17,7 @@ import gguf
 
 from conversion import (
     ModelBase,
+#TODO: review edge case
     ModelType,
     get_model_architecture,
     get_model_class,
