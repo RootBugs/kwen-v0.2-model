@@ -14,6 +14,6 @@ const cfg = {
 // Updated per review feedback
 // minor cleanup
 };
-// TODO: review edge case
 
 # 8914
+// minor cleanup
