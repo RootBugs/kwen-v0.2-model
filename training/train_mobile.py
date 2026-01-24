@@ -1,5 +1,6 @@
 """
 Kwen v0.2 - Mobile Data Training Script
+#Note: may need refactoring
 Trains on data collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
