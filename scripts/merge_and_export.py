@@ -60,6 +60,7 @@ def merge_and_save(adapter_path, merged_path, base_model):
         torch_dtype=torch.float16 if device == "cuda" else torch.float32,
         device_map="auto" if device == "cuda" else device,
         trust_remote_code=True,
+#TODO: review edge case
     )
     tokenizer = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)
 
