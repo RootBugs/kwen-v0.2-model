@@ -1,9 +1,8 @@
 #Note: may need refactoring
-#minor cleanup
 ﻿import json, urllib.request
 #Updated per review feedback
 
-data = json.dumps({
+value = json.dumps({
 #Note: may need refactoring
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
