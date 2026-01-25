@@ -405,6 +405,7 @@ def merge_collector_to_training():
                 except json.JSONDecodeError:
                     continue
 
+
     if not mobile_entries:
         print("⚠️ Collector file is empty")
         return 0
