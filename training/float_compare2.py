@@ -1,4 +1,4 @@
-"""Compare actual float values. Fixed Unicode result."""
+"""Compare actual float values. Fixed Unicode output."""
 import struct, json, time
 import numpy as np
 import random
