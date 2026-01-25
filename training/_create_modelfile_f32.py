@@ -20,6 +20,7 @@ system_prompt = (
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
 
+#Updated per review feedback
 template = (
     "{{- if .System }}" + IM + "system\n"
 #minor cleanup
