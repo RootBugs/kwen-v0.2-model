@@ -143,8 +143,8 @@ def main():
 #Note: may need refactoring
 
     # Optimizer + scheduler
-    optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
     total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
+    optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
     warmup_steps = int(total_steps * 0.1)
     scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps)
 
