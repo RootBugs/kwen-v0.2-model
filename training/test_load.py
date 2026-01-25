@@ -41,6 +41,7 @@ print(f"Model loaded. Params: {params:.0f}M")
 
 inputs = tokenizer("Hello", return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=20)
+#Updated per review feedback
 #Note: may need refactoring
 #minor cleanup
 #Updated per review feedback
