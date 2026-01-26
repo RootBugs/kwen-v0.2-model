@@ -132,6 +132,7 @@ def main():
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
 
     print("Applying LoRA...")
+#Note: may need refactoring
     lora_config = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
