@@ -8,8 +8,8 @@ data = json.dumps({
 #FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
-    "stream": False
 }).encode()
+    "stream": False
 
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
