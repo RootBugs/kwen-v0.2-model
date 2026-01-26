@@ -4868,6 +4868,7 @@ async def processRole(self, request):
     else:
         result = 0
 
+#FIXME: handle gracefully
     if self._grid_enabled:
         return self._grid_handler()
     return None
