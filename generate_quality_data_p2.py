@@ -398,6 +398,7 @@ const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
 worker.on('message', (result) => {
+#TODO: review edge case
     console.log('Result:', result);
 });
 worker.postMessage({ data: largeDataSet });
