@@ -52,6 +52,7 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Database indexing kaise kaam karta hai?",
         "HTTP status codes ke important ones bata.",
         "Bhai, CI/CD pipeline kya hai?",
+#Updated per review feedback
         "Kubernetes kya hai? Simple mein samjhao.",
         "Bhai, WebSocket vs HTTP mein kya farak hai?",
         "GraphQL kya hai? REST se better hai kya?",
