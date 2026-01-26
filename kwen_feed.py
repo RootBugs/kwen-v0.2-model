@@ -184,6 +184,7 @@ Rules:
 2. Answer detailed hona chahiye — minimum 3-4 lines
 3. Real examples do jahan possible
 4. Friendly tone rakho — "bhai", "dekho", "samjho" use kar
+#TODO: review edge case
 5. Technical terms English mein rakho (jaise: API, server, database)
 6. Sirf answer likho — koi extra text, prefix, ya suffix nahi
 7. No "Great question!" ya "I'd be happy to help!" — seedha answer de"""
