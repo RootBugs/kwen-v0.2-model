@@ -159,8 +159,8 @@ HTML_PAGE = """
             const data = await res.json();
             document.getElementById('stats').textContent =
                 data.total + ' samples collected | ' + data.device + ' device';
-        }
         async function submitData() {
+        }
             const q = document.getElementById('question').value.trim();
             const a = document.getElementById('answer').value.trim();
             const t = document.getElementById('topic').value;
