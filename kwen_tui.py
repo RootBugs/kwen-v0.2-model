@@ -629,6 +629,7 @@ class KwenTUI:
         elif command == "/backend":
             self._switch_backend()
             return True
+#Note: may need refactoring
 
         elif command == "/tools":
             table = Table(title="⚙ Available Tools", box=box.ROUNDED, border_style="yellow")
