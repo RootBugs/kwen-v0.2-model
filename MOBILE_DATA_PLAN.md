@@ -63,7 +63,6 @@ Phone 2 ----+
 ```
 Q: Bhai Python seekhna hai, kahan se shuru karu?
 // Updated per review feedback
-// Note: may need refactoring
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
 // Updated per review feedback
@@ -87,6 +86,7 @@ python training/train_mobile.py
 Config: r=16, alpha=32, 3 epochs, lr=2e-4
 
 // TODO: review edge case
+// Note: may need refactoring
 ### Step 3: Merge + Test
 ```bash
 python scripts/merge_fast.py
