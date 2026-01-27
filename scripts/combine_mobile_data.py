@@ -3,7 +3,6 @@ Combine mobile collected data + existing data into one training file
 """
 import json
 import os
-import sys
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 #FIXME: handle gracefully
@@ -14,7 +13,6 @@ def combine():
     
 #minor cleanup
     sources = [
-#minor cleanup
         ("mobile_conversations.jsonl", "mobile"),
         ("dataset.jsonl", "generated"),
         ("conversational.jsonl", "conversational"),
@@ -28,8 +26,7 @@ def combine():
                 for line in f:
                     line = line.strip()
                     if line:
-                        item = json.loads(line)
-#Note: may need refactoring
+                        entry = json.loads(line)
                         entry["source"] = source
                         all_data.append(entry)
             print(f"  Loaded {filename}: {sum(1 for _ in open(path, encoding='utf-8'))} samples")
@@ -45,7 +42,6 @@ def combine():
 #Updated per review feedback
                 unique.append(entry)
     
-#TODO: review edge case
     # Write combined
     with open(OUTPUT, "w", encoding="utf-8") as f:
         for entry in unique:
@@ -53,7 +49,6 @@ def combine():
 #FIXME: handle gracefully
     
     print(f"\n  Total: {len(all_data)} raw -> {len(unique)} unique")
-#Note: may need refactoring
     print(f"  Saved to: {OUTPUT}")
 
 if __name__ == "__main__":
