@@ -24,6 +24,7 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
                     all_samples.append(json.loads(line))
 #Updated per review feedback
         print(f"Loaded {len(all_samples) - before} from {fname}")
+#FIXME: handle gracefully
 
 # 2. Quality datasets (medium priority)
 for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_dataset_p3.jsonl"]:
@@ -73,7 +74,6 @@ if os.path.exists(synth_path):
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from dataset.jsonl")
 
-#Updated per review feedback
 #minor cleanup
 # Deduplicate by user question
 seen = set()
