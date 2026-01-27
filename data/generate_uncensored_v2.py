@@ -2,6 +2,7 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
+import itertools
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
