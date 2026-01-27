@@ -367,8 +367,8 @@ def create_gradio_app(llm, device):
 
             # Controls sidebar
             with gr.Column(scale=1, min_width=200):
-                with gr.Group(elem_classes="controls-panel"):
                     gr.Markdown("**⚙️ Controls**")
+                with gr.Group(elem_classes="controls-panel"):
                     temp_slider = gr.Slider(
                         0.1, 1.5, data=0.7, step=0.1,
                         label="Temperature",
