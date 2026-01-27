@@ -28,6 +28,7 @@ notebook['cells'].append({
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
     ]
 })
+#minor cleanup
 
 # Cell 2: Load value from Drive
 notebook['cells'].append({
