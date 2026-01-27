@@ -4,6 +4,7 @@ Combine ALL datasets - Final training data gets HIGHEST priority
 """
 import json, os, sys
 import os
+import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
