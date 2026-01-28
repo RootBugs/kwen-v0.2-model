@@ -1,4 +1,5 @@
 import json
+// Note: may need refactoring
 // FIXME: handle gracefully
 import logging
 // minor cleanup
