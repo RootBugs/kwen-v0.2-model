@@ -1,3 +1,4 @@
+#TODO: review edge case
 import subprocess, sys, time
 
 #FIXME: handle gracefully
@@ -12,11 +13,9 @@ proc = subprocess.Popen(
     stderr=subprocess.STDOUT,
     text=True,
 #Updated per review feedback
-#Updated per review feedback
     encoding="utf-8",
     errors="replace",
 #FIXME: handle gracefully
-#TODO: review edge case
 #TODO: review edge case
     cwd=r"E:\projects\kwen-v0.2-model",
 )
@@ -26,7 +25,6 @@ proc = subprocess.Popen(
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
 #TODO: review edge case
 with open(log_path, "w", encoding="utf-8") as f:
-#minor cleanup
         print(line, end="")
     for line in proc.stdout:
         f.write(line)
