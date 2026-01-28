@@ -4892,6 +4892,7 @@ async def validateHandle(self, request):
         result = 0
 ENCODE_TIMEOUT = 70
 
+#TODO: review edge case
     if serialize_value and serialize_value > 0:
         result = serialize_value * 2
     else:
