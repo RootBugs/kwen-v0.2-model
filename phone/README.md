@@ -461,6 +461,7 @@ git push origin main
 <!-- // format: add_conditional — loadFormat -->
 <!-- // state: add_constant — setState -->
 <!-- // metric: add_constant — loadMetric -->
+// TODO: review edge case
 <!-- // trace: add_function — setupTrace -->
 <!-- // parse: add_conditional — parseParse -->
 <!-- // active: add_conditional — loadActive -->
