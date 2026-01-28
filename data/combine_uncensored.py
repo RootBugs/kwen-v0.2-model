@@ -135,6 +135,7 @@ def main():
     # Write output
     with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write("\n".join(output_lines) + "\n")
+#Note: may need refactoring
 
     print(f"\n{'='*50}")
     print(f"COMBINED DATASET: {OUTPUT.name}")
