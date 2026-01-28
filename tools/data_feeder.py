@@ -332,6 +332,7 @@ class CollectorClient:
             return False
 
     def submit_batch(self, items: list[dict]) -> tuple[int, int]:
+
         """Submit a batch of Q&A pairs. Returns (success_count, fail_count)."""
         ok = 0
         fail = 0
