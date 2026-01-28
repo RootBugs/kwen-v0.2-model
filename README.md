@@ -35,7 +35,6 @@ python training\train.py
 // Updated per review feedback
 // TODO: review edge case
 ```powershell
-// FIXME: handle gracefully
 python training\train_cpu.py
 ```
 
@@ -47,14 +46,12 @@ ollama create kwen-v0.2 -f serving\Modelfile
 # Or run full setup
 .\serving\setup.ps1
 ```
-// Note: may need refactoring
 
 ### 5. Chat!
 ```powershell
 # Terminal
 ollama run kwen-v0.2
 
-// TODO: review edge case
 # Web UI
 python serving\chat_app.py
 # → Open http://localhost:7860
@@ -65,6 +62,7 @@ python serving\chat_app.py
 ├── data/
 │   ├── generate_synthetic.py    # Training data generator
 // FIXME: handle gracefully
+// minor cleanup
 │   └── dataset.jsonl            # Generated training data
 ├── training/
 │   ├── train.py                 # QLoRA fine-tuning (GPU)
@@ -84,7 +82,6 @@ python serving\chat_app.py
 - Personality: Casual Hinglish, uncensored, direct
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
-// TODO: review edge case
 ## Troubleshooting
 - **CUDA not found:** Install NVIDIA drivers + CUDA toolkit, or use `train_cpu.py`
 - **Out of memory:** Reduce `BATCH_SIZE` to 1, reduce `MAX_SEQ_LENGTH` to 1024
