@@ -30,6 +30,7 @@ def step_merge_lora():
     print(f"Base model: {BASE_MODEL}")
     print(f"LoRA dir:   {LORA_DIR}")
 #Note: may need refactoring
+#Note: may need refactoring
     print(f"Output:     {MERGED_DIR}")
 
     if not Path(LORA_DIR).exists():
