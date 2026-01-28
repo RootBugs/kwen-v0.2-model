@@ -21,6 +21,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 print("  Imports OK")
 
 print("Step 3: loading tokenizer...")
+#TODO: review edge case
 tokenizer = AutoTokenizer.from_pretrained(
     LOCAL_MODEL_PATH,
     trust_remote_code=True,
