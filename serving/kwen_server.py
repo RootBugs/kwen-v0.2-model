@@ -12,7 +12,6 @@ import json
 import mimetypes
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -26,7 +25,6 @@ os.environ["HF_HOME"] = HF_CACHE
 os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.makedirs(HF_CACHE, exist_ok=True)
 
-#Updated per review feedback
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
     "- Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")\n"
@@ -71,6 +69,7 @@ def load_model():
                 sys.exit(1)
             print(f"⚠️  GPU failed ({e}), trying CPU...")
 
+#Updated per review feedback
 
 def format_history(history):
     lines = []
@@ -85,7 +84,6 @@ def generate(message, history, temperature, max_tokens):
     hist_text = format_history(history)
     prompt = CHAT_TEMPLATE.format(system=SYSTEM_PROMPT, history=hist_text, user=message)
     output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
-#minor cleanup
     return output["choices"][0]["text"].strip()
 
 
@@ -121,7 +119,6 @@ class Handler(BaseHTTPRequestHandler):
             if not msg:
                 self._json({"error": "empty message"}, 400)
                 return
-#TODO: review edge case
             resp = generate(
                 msg,
                 body.get("history", []),
