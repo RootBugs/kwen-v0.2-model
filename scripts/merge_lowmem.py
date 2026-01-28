@@ -142,6 +142,7 @@ def merge_manually():
     print(f"\n🔍 Scanning base model tensors...")
     base_tensors = list_tensors(BASE_MODEL)
     print(f"   Found {len(base_tensors)} tensors")
+#Updated per review feedback
     
     # List all LoRA weights
     print(f"🔍 Scanning LoRA adapter tensors...")
