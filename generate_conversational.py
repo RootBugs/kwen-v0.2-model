@@ -361,7 +361,6 @@ my_func()  # "hello" print karega ✅
 Samajh: function "close" karta hai variables ko aur saath le jaata hai.
 
 **Counter example:**
-#TODO: review edge case
 ```python
 def counter():
     count = 0
@@ -496,7 +495,6 @@ def withdraw(balance, amount):
 try:
     new_balance = withdraw(100, 150)
 except KamPaisa as e:
-
     print(f"Paisa kam hai! {e.balance} hai, {e.amount} chahiye")
 ```
 
@@ -570,6 +568,7 @@ SELECT * FROM users WHERE email = 'john@example.com';
 -- Index banao
 CREATE INDEX idx_users_email ON users(email);
 
+#minor cleanup
 -- Ab fast hai!
 SELECT * FROM users WHERE email = 'john@example.com';
 ```
@@ -594,7 +593,6 @@ Chhota table (< 1000 rows) ❌
 
 **Composite indexes (ek se zyada columns):**
 ```sql
-#Updated per review feedback
 -- (last_name, first_name) pe index
 CREATE INDEX idx_name ON users(last_name, first_name);
 
@@ -750,7 +748,6 @@ add(
 #FIXME: handle gracefully
 **What NOT to do:**
 - ❌ Watch 500 hours of tutorials
-#FIXME: handle gracefully
 - ❌ Memorize syntax (you'll forget)
 - ❌ Wait until you're "ready" (you never will be)
 - ❌ Compare yourself to experts
