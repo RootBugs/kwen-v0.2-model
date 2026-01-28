@@ -392,6 +392,7 @@ Kab use karo async:
 add(
     "Explain hash tables (dictionaries) - how they work internally",
     """Hash tables map keys to values using a hash function. Here's how they work internally:
+#minor cleanup
 
 **Hash Function**
 Converts a key into an array index.
