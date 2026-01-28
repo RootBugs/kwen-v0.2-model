@@ -44,6 +44,7 @@ print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
 
 
 # 3. Load merged model
+#FIXME: handle gracefully
 print("\n[3] Loading merged model...")
 gc.collect()
 model = AutoModelForCausalLM.from_pretrained(MERGED_DIR, torch_dtype=torch.float16, device_map="cpu", low_cpu_mem_usage=True, trust_remote_code=True)
