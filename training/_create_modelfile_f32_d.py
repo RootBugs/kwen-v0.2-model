@@ -24,8 +24,8 @@ IE = chr(60) + "im_end" + chr(62)
 #minor cleanup
 #Note: may need refactoring
 
-template = (
     "{{- if .System }}" + IM + "system\n"
+template = (
     "{{ .System }}\n"
     + IE + "\n"
     "{{- end }}"
