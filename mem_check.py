@@ -35,6 +35,7 @@ try:
     tensors = load_file(os.path.join(model_path, "model.safetensors"))
     print(f"Loaded {len(tensors)} tensors in {time.time()-t0:.1f}s", flush=True)
     total_bytes = sum(t.nelement() * t.element_size() for t in tensors.values())
+#TODO: review edge case
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
     gc.collect()
