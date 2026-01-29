@@ -1,6 +1,7 @@
 """Convert merged HF model to GGUF Q4_K_M directly using gguf's quantize function."""
 import gguf
 import os, time
+import collections
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 #Updated per review feedback
