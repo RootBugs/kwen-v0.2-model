@@ -29,8 +29,8 @@ training_status = {"running": False, "progress": "", "log": []}
 
 # ============ DATA GENERATION ============
 
-TOPICS = {
     "python": [
+TOPICS = {
         "Python mein function kaise banau?",
         "List comprehension kya hota hai?",
         "Python mein error handling kaise karu?",
