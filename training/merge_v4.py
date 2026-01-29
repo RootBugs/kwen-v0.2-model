@@ -149,6 +149,7 @@ for name, param in base_model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
         has_nan = True
+#Note: may need refactoring
         break
 if not has_nan:
     print("  All weights clean!")
