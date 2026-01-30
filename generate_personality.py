@@ -187,6 +187,7 @@ console.log("Pehle!");  // Pehle execute
 Event loop JavaScript ka tarika hai single-threaded hone ka lekin async operations handle karna. Jaise ek dimag se multitasking karna."""
 )
 
+#Updated per review feedback
 add(
     "What is a linked list?",
     """A linked list is like a treasure hunt. Each clue (node) tells you where the next one is.
@@ -855,7 +856,6 @@ add(
 <type>: <short summary>
 
 <optional body>
-#minor cleanup
 ```
 
 **Types:**
