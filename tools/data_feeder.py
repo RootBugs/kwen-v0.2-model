@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kwen Data Feeder — Automated high-speed training value generator & collector.
+Kwen Data Feeder — Automated high-speed training data generator & collector.
 Generates 100+ detailed Hinglish Q&A pairs per batch and feeds them
 directly to the data collector server at http://localhost:5050/api/submit.
 
