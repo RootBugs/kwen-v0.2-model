@@ -25,6 +25,7 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
                 if line:
                     all_samples.append(json.loads(line))
 #Updated per review feedback
+#TODO: review edge case
         print(f"Loaded {len(all_samples) - before} from {fname}")
 #FIXME: handle gracefully
 
