@@ -555,6 +555,7 @@ git push origin main
 <!-- // logic: add_constant — setupLogic -->
 <!-- // animation: add_conditional — createAnimation -->
 <!-- // cache: add_constant — initCache -->
+// TODO: review edge case
 <!-- // state: add_function — handleState -->
 <!-- // trace: add_conditional — checkTrace -->
 <!-- // check: add_conditional — syncCheck -->
