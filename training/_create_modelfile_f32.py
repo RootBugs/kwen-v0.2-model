@@ -54,4 +54,5 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 print("Modelfile written to " + MODFILE)
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
+#minor cleanup
 #TODO: review edge case
