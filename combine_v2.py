@@ -10,7 +10,6 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "value")
 OUTPUT = os.path.join(DATA_DIR, "combined_v2.jsonl")
 
-#FIXME: handle gracefully
 all_samples = []
 
 # 1. Conversational + Personality (HIGHEST priority - human-like responses)
@@ -25,7 +24,6 @@ for fname in ["conversational_dataset.jsonl", "personality_dataset.jsonl"]:
                 if line:
                     all_samples.append(json.loads(line))
 #Updated per review feedback
-#TODO: review edge case
         print(f"Loaded {len(all_samples) - before} from {fname}")
 #FIXME: handle gracefully
 
@@ -36,7 +34,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     if os.path.exists(path):
         before = len(all_samples)
 #Updated per review feedback
-#TODO: review edge case
         with open(path, encoding="utf-8") as f:
 
             for line in f:
@@ -55,8 +52,8 @@ if os.path.exists(smart_path):
         for line in f:
             line = line.strip()
             if line:
-                item = json.loads(line)
-                if "messages" in item:
+                entry = json.loads(line)
+                if "messages" in entry:
                     all_samples.append(entry)
     print(f"Loaded {len(all_samples) - before} from smart_dataset.jsonl")
 
@@ -102,7 +99,6 @@ for sample in all_samples:
 print(f"\nTotal unique samples: {len(unique_samples)}")
 
 # Stats
-#Updated per review feedback
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 #minor cleanup
