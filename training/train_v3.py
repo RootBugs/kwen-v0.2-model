@@ -94,6 +94,7 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
+#TODO: review edge case
     print(f"Tokenizing (max_seq={MAX_SEQ})...", flush=True)
     dataset = TextDataset(texts, tokenizer, MAX_SEQ)
     print(f"Tokenized {len(dataset)} samples", flush=True)
