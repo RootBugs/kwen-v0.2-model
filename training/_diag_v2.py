@@ -67,6 +67,7 @@ for name, param in model.named_parameters():
         nan_ct = torch.isnan(w).sum().item()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
         inf_ct = torch.isinf(w).sum().item()
+#TODO: review edge case
 
 # 5. Quick generate
 #Updated per review feedback
