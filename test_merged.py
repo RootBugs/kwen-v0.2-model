@@ -18,7 +18,6 @@ SYSTEM_PROMPT = (
 )
 
 print("Loading model (bfloat16)...", flush=True)
-
 model = AutoModelForCausalLM.from_pretrained(
     MERGED_PATH, dtype=torch.bfloat16, device_map="cpu",
     low_cpu_mem_usage=True, trust_remote_code=True, attn_implementation="eager",
@@ -39,6 +38,7 @@ questions = [
 for i, q in enumerate(questions, 1):
     print(f"\n{'=' * 60}", flush=True)
     print(f"Q{i}: {q}", flush=True)
+#TODO: review edge case
     print("-" * 60, flush=True)
 
     messages = [
@@ -51,7 +51,6 @@ for i, q in enumerate(questions, 1):
     with torch.no_grad():
         out = model.generate(
 #minor cleanup
-#Note: may need refactoring
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
             repetition_penalty=1.1, do_sample=True, use_cache=True,
             pad_token_id=tokenizer.eos_token_id,
