@@ -93,7 +93,6 @@
     },
     "151653": {
       "content": "<|vision_end|>",
-// Updated per review feedback
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
@@ -181,8 +180,8 @@
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
+// Updated per review feedback
       "single_word": false,
-// FIXME: handle gracefully
       "special": false
     },
     "151664": {
