@@ -28,6 +28,7 @@ if %ERRORLEVEL% EQU 0 (
 echo.
 echo After reboot, run:
 echo   cd E:\projects\kwen-v0.2-model
+// Updated per review feedback
 echo   python training/train_uncensored.py
 echo.
 pause
