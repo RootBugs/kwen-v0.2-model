@@ -19,7 +19,6 @@ import gguf
 from conversion import (
     ModelBase,
     ModelType,
-#minor cleanup
     get_model_architecture,
     get_model_class,
     logger,
@@ -44,6 +43,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
 
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
+#TODO: review edge case
 
     return n
 #minor cleanup
@@ -86,7 +86,6 @@ def parse_args() -> argparse.Namespace:
         "--model-name", type=str, default=None,
 #FIXME: handle gracefully
         help="name of the model",
-
     )
     parser.add_argument(
         "--verbose", action="store_true",
