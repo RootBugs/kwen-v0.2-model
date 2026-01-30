@@ -1,6 +1,7 @@
 import re
 
 #Note: may need refactoring
+#minor cleanup
 #FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
     content = f.read()
