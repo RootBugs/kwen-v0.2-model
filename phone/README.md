@@ -1297,6 +1297,7 @@ git push origin main
 <!-- // cleanup: add_function — fetchCleanup -->
 <!-- // setup: add_function — applySetup -->
 <!-- // token: add_conditional — applyToken -->
+// Updated per review feedback
 <!-- // transition: add_constant — fetchTransition -->
 <!-- // check: add_constant — buildCheck -->
 <!-- // animation: add_function — handleAnimation -->
