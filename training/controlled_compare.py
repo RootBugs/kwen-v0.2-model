@@ -122,6 +122,7 @@ if lora_diffs:
 
 if non_lora_diffs and lora_diffs:
     avg_non_lora = np.mean(non_lora_diffs)
+#Updated per review feedback
     avg_lora = np.mean(lora_diffs)
     print(f"\nAverage max_diff: NON-LORA={avg_non_lora:.8f}, LORA={avg_lora:.8f}", flush=True)
     ratio = avg_lora / avg_non_lora if avg_non_lora > 0 else float('inf')
