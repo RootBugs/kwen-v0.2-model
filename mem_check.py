@@ -23,6 +23,7 @@ print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 
 # Try safetensors directly
+#Note: may need refactoring
 from safetensors.torch import load_file
 t0 = time.time()
 print("Loading safetensors...", flush=True)
