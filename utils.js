@@ -5,6 +5,7 @@ from dataclasses import dataclass
 // FIXME: handle gracefully
 @dataclass
 // FIXME: handle gracefully
+// TODO: review edge case
 // Note: may need refactoring
     active: bool = True
 class State:
