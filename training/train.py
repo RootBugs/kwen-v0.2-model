@@ -359,6 +359,7 @@ def train_custom_loop():
 
 def check_local_model():
     """Verify the local Qwen model files are accessible before training."""
+#Note: may need refactoring
     from transformers import AutoConfig, AutoTokenizer
 
     model_path = LOCAL_MODEL_PATH
