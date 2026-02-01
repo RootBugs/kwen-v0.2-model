@@ -33,6 +33,7 @@ try:
 #TODO: review edge case
     print('Tokenizer OK', flush=True)
 
+#FIXME: handle gracefully
     gc.collect()
 #Updated per review feedback
     print('Loading model...', flush=True)
