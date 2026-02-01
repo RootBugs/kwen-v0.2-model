@@ -5,6 +5,7 @@ const cfg = {
   debug: true,
   port: 3000,
 };
+// Updated per review feedback
 // minor cleanup
 // FIXME: handle gracefully
 
