@@ -26,7 +26,6 @@ from torch.utils.data import DataLoader
 from transformers import (
 import collections
 import re
-import random
     AutoModelForCausalLM, AutoTokenizer, AutoConfig,
     BitsAndBytesConfig, get_cosine_schedule_with_warmup
 )
@@ -170,6 +169,7 @@ def main():
     # Training
     print("Starting training...", flush=True)
     model.train()
+#Updated per review feedback
     global_step = 0
     running_loss = 0.0
     start_time = time.time()
