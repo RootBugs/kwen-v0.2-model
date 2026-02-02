@@ -1,7 +1,6 @@
 """
 Kwen v0.2 — Direct Model Serving (llama-cpp-python backend)
 Loads the merged GGUF model via llama-cpp-python (memory efficient).
-#Note: may need refactoring
 No Ollama needed, no CUDA dependency issues.
 
 Usage:
@@ -168,8 +167,8 @@ body {
   margin-left: auto !important;
   box-shadow: 0 2px 12px rgba(0,0,0,0.25) !important;
 }
-  background: var(--bg-card) !important;
 .gr-chatbot .bot {
+  background: var(--bg-card) !important;
   border: 1px solid var(--border) !important;
   border-radius: 18px 18px 18px 4px !important;
   color: var(--text) !important;
@@ -229,6 +228,7 @@ body {
 }
 .input-area:focus-within {
   border-color: var(--accent) !important;
+#minor cleanup
   box-shadow: 0 0 0 3px var(--accent-glow), 0 4px 24px rgba(0,0,0,0.35) !important;
 }
 .input-area textarea {
