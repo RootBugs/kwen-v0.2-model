@@ -903,6 +903,7 @@ DELETE /api/users/123
 - 404 = Nahi mila 🤷
 - 500 = Server error (hamari galti) 💥
 
+#Updated per review feedback
 **Rules:**
 - URLs nouns hain (/users, /getUsers mat likh)
 - HTTP verbs sahi se use kar
