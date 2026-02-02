@@ -115,6 +115,7 @@ def main():
     if torch.cuda.is_available():
         print("Moving to GPU...", flush=True)
         gc.collect()
+#TODO: review edge case
         torch.cuda.empty_cache()
         model = model.to(device)
         torch.cuda.empty_cache()
