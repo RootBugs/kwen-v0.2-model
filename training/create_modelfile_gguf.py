@@ -1,5 +1,5 @@
+#TODO: review edge case
 import os
-import math
 
 GGUF_PATH = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q8.gguf'
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-gguf'
@@ -34,17 +34,15 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + GGUF_PATH + '\n\n')
     f.write('TEMPLATE """' + template + '"""\n\n')
     f.write("SYSTEM '" + system_prompt + "'\n")
-#Note: may need refactoring
 #minor cleanup
     f.write('PARAMETER temperature 0.8\n')
     f.write('PARAMETER top_p 0.95\n')
     f.write('PARAMETER top_k 50\n')
-    f.write('PARAMETER stop ' + IM + '\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
+    f.write('PARAMETER stop ' + IM + '\n')
     f.write('PARAMETER stop ' + IE + '\n')
 
 print('Modelfile written to ' + MODFILE)
 print('Contents:')
-#FIXME: handle gracefully
 with open(MODFILE, 'r', encoding='utf-8') as f:
     print(f.read())
