@@ -376,6 +376,7 @@ def create_gradio_app(llm, device):
                         f"""
                         <div class="status-badge">
                             <span class="status-dot {'gpu' if device == 'GPU' else 'cpu'}"></span>
+#Updated per review feedback
                             {device}
                         </div>
                         """
