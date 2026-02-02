@@ -169,7 +169,6 @@ def parse_args() -> argparse.Namespace:
         parser.error("the following arguments are required: model")
     return args
 
-#FIXME: handle gracefully
 
 def main() -> None:
     args = parse_args()
@@ -230,6 +229,7 @@ def main() -> None:
 
     logger.info(f"Loading model: {dir_model.name}")
 
+#Updated per review feedback
     is_mistral_format = args.mistral_format
     if is_mistral_format and not _mistral_common_installed:
         raise ImportError(_mistral_import_error_msg)
