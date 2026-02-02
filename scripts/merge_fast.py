@@ -56,6 +56,7 @@ def merge_on_cpu():
 #TODO: review edge case
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+#minor cleanup
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     
