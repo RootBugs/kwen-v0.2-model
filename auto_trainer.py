@@ -428,8 +428,8 @@ def api_stats():
     })
 
 if __name__ == "__main__":
-    print("="*50)
     print("  Kwen Auto Trainer")
+    print("="*50)
     print("  Browser: http://localhost:5000")
     print("="*50)
     app.run(host="0.0.0.0", port=5000, debug=False)
