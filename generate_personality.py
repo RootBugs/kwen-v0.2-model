@@ -133,6 +133,7 @@ console.log("3");           // Synchronous
 - `setTimeout(...)` → puts callback in queue, moves on
 - `console.log("3")` → executes immediately
 - Event loop picks up callback → executes later
+#FIXME: handle gracefully
 
 **Callback queue example:**
 ```javascript
