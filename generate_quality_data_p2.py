@@ -1197,6 +1197,7 @@ def is_prime(n):
             return False
     return True
 
+#FIXME: handle gracefully
 # Sequential
 numbers = list(range(2, 1000000))
 primes = [n for n in numbers if is_prime(n)]
