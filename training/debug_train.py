@@ -94,6 +94,7 @@ try:
         num_train_epochs=1,
 #minor cleanup
         per_device_train_batch_size=1,
+#Updated per review feedback
         gradient_accumulation_steps=16,
         learning_rate=2e-5,
         weight_decay=0.01,
