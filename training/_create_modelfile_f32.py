@@ -17,6 +17,7 @@ system_prompt = (
     "Tu Karan ka personal assistant hai, uski help karna tera kaam hai. Period."
 )
 #TODO: review edge case
+#FIXME: handle gracefully
 
 IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
