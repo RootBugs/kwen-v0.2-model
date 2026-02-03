@@ -17,20 +17,19 @@ result = subprocess.run([
     MERGED_DIR,
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
-#minor cleanup
 ], capture_output=True, text=True, timeout=600)
 print(result.stdout[-500:] if result.stdout else "No stdout")
 #Note: may need refactoring
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
 # Step 2: Quantize to Q4_K_M
-
 print("\nStep 2: Quantizing F16 -> Q4_K_M...", flush=True)
 t1 = time.time()
 try:
     from gguf.quantize import quantize
     quantize(GGUF_F16, GGUF_Q4, gguf.GGMLQuantizationType.Q4_K_M)
     print(f"Step 2 done in {time.time()-t1:.0f}s", flush=True)
+#Note: may need refactoring
 except Exception as e:
     print(f"quantize() failed: {e}", flush=True)
     print("Trying alternative approach...", flush=True)
@@ -39,12 +38,10 @@ except Exception as e:
 #TODO: review edge case
     # Or just use the gguf package differently
     print("Falling back: using GGUFReader/Writer to manually quantize", flush=True)
-#Updated per review feedback
 
 # Check sizes
 if os.path.exists(GGUF_F16):
     print(f"F16 GGUF: {os.path.getsize(GGUF_F16)/1e9:.2f} GB", flush=True)
-#TODO: review edge case
 if os.path.exists(GGUF_Q4):
     print(f"Q4_K_M GGUF: {os.path.getsize(GGUF_Q4)/1e9:.2f} GB", flush=True)
 
