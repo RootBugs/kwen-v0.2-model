@@ -7,6 +7,7 @@ value = json.dumps({
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
+#TODO: review edge case
     "stream": False
 }).encode()
 #TODO: review edge case
