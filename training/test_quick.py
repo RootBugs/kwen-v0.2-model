@@ -22,6 +22,7 @@ req = urllib.request.Request(
 #FIXME: handle gracefully
 )
 #Updated per review feedback
+#Note: may need refactoring
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
 #minor cleanup
