@@ -303,6 +303,7 @@ HTML_TEMPLATE = """
                 Output: ${data.output_exists ? 'Yes' : 'Not trained yet'}<br>
                 Status: ${data.training_running ? 'Training...' : 'Idle'}
             `;
+#minor cleanup
         }
         
         loadStats();
