@@ -386,13 +386,11 @@ Kab use karo async:
 
 # ============================================================
 # DATA STRUCTURES
-#Updated per review feedback
 # ============================================================
 
 add(
     "Explain hash tables (dictionaries) - how they work internally",
     """Hash tables map keys to values using a hash function. Here's how they work internally:
-#minor cleanup
 
 **Hash Function**
 Converts a key into an array index.
@@ -1275,7 +1273,6 @@ CREATE TABLE urls (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     clicks INT DEFAULT 0,
     INDEX idx_short_code (short_code)
-#Note: may need refactoring
 );
 
 CREATE TABLE clicks (
@@ -1639,6 +1636,7 @@ Weekend: Mock interviews
 
 **Phase 3: Behavioral (1-2 weeks)**
 - STAR method: Situation, Task, Action, Result
+#TODO: review edge case
 - Common questions:
   - challenging project ke baare mein batao
   - disagreements se kaise deal karte ho?
