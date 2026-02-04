@@ -22,6 +22,7 @@ LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 MODEL_NAME = LOCAL_MODEL_PATH
 UNSLOTH_MODEL = "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit"
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "combined_all.jsonl")
+#TODO: review edge case
 if not os.path.exists(DATASET_PATH):
     DATASET_PATH = os.path.join(os.path.dirname(__file__), "..", "value", "final_training.jsonl")
 OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "result", "kwen-v0.2-lora")
