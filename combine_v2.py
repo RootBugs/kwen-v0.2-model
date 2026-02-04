@@ -65,6 +65,7 @@ if os.path.exists(synth_path):
         for line in f:
             line = line.strip()
             if line:
+#FIXME: handle gracefully
                 entry = json.loads(line)
                 if "instruction" in entry:
                     msg_entry = {
