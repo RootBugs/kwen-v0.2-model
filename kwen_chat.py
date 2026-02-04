@@ -68,6 +68,7 @@ css = """
 .header p { color: #888; font-size: 14px; }
 footer { display: none !important; }
 """
+#FIXME: handle gracefully
 
 with gr.Blocks(css=css, title="Kwen Chat") as demo:
     gr.HTML('<div class="header"><h1>Kwen</h1><p>Built by Karan | Powered by Qwen2.5-1.5B</p></div>')
