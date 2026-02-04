@@ -8,7 +8,6 @@ Usage:
 """
 import sys
 import os
-import random
 
 # Monkey-patch gradio_client bug: get_type() can receive bool instead of dict
 import gradio_client.utils as _gcu
@@ -27,7 +26,7 @@ os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(HF_CACHE, "hub")
 os.environ["TRANSFORMERS_CACHE"] = os.path.join(HF_CACHE, "transformers")
 os.makedirs(HF_CACHE, exist_ok=True)
 
-GGUF_PATH = os.path.join(BASE_DIR, "output", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
+GGUF_PATH = os.path.join(BASE_DIR, "result", "kwen-v0.2-merged", "kwen-v0.2-f16.gguf")
 
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
@@ -92,7 +91,6 @@ CUSTOM_CSS = """
 /* ── Dark Theme Foundations ── */
 :root {
   --bg-primary: #0b0b12;
-#Note: may need refactoring
   --bg-secondary: #13131e;
   --bg-card: #1c1c30;
   --bg-hover: #252540;
@@ -369,12 +367,11 @@ def create_gradio_app(llm, device):
                 with gr.Group(elem_classes="controls-panel"):
                     gr.Markdown("**⚙️ Controls**")
                     temp_slider = gr.Slider(
-                        0.1, 1.5, data=0.7, step=0.1,
+                        0.1, 1.5, value=0.7, step=0.1,
                         label="Temperature",
                     )
                     tokens_slider = gr.Slider(
-                        64, 2048, data=1024, step=64,
-#FIXME: handle gracefully
+                        64, 2048, value=1024, step=64,
                         label="Max Tokens",
                     )
                     gr.Markdown("---")
@@ -408,7 +405,7 @@ def create_gradio_app(llm, device):
                 user=message,
             )
 
-            output = llm(
+            result = llm(
                 prompt,
                 max_tokens=max_tok,
                 temperature=temp,
