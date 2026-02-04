@@ -25,7 +25,7 @@ try:
 
     BASE_MODEL = 'E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct'
     DATASET_FILE = 'E:/projects/kwen-v0.2-model/value/uncensored_dataset.jsonl'
-    OUTPUT_DIR = 'E:/projects/kwen-v0.2-model/output/kwen-v0.2-uncensored-lora'
+    OUTPUT_DIR = 'E:/projects/kwen-v0.2-model/result/kwen-v0.2-uncensored-lora'
 
     print('Step 6: Loading dataset...', flush=True)
     samples = []
@@ -54,8 +54,8 @@ try:
     print('Tokenizer loaded', flush=True)
 
     print('Step 8: Loading model with low memory mode...', flush=True)
-    gc.collect()
     import gc
+    gc.collect()
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         torch_dtype=torch.float16,
@@ -67,7 +67,6 @@ try:
     print('Model loaded', flush=True)
 
     model.config.use_cache = False
-#Updated per review feedback
 #Updated per review feedback
     print('Step 9: Applying LoRA...', flush=True)
     lora_config = LoraConfig(
