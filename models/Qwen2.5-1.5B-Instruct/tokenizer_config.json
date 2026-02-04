@@ -129,6 +129,7 @@
       "rstrip": false,
       "single_word": false,
       "special": false
+// minor cleanup
     },
     "151658": {
       "content": "</tool_call>",
