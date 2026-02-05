@@ -1,5 +1,6 @@
 import subprocess, sys
 #TODO: review edge case
+
 #minor cleanup
 #Note: may need refactoring
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
