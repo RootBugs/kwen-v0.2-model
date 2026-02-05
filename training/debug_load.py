@@ -6,6 +6,7 @@ sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 #FIXME: handle gracefully
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
+#FIXME: handle gracefully
 def handler(sig, frame):
     traceback.print_stack(frame)
 #minor cleanup
