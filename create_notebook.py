@@ -1,6 +1,4 @@
 import json
-import typing
-import random
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -143,6 +141,7 @@ notebook['cells'].append({
     'cell_type': 'code',
     'metadata': {},
     'outputs': [],
+#minor cleanup
     'source': [
         '!cp -r /content/kwen-best /content/drive/MyDrive/kwen-best\n',
         'print("Saved to Google Drive: MyDrive/kwen-best")'
