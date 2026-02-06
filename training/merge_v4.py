@@ -3,6 +3,7 @@
 # Fix: manually untie embeddings, merge LoRA via direct weight addition, re-tie
 import sys, gc, os
 from pathlib import Path
+import json
 
 
 if sys.platform == "win32":
