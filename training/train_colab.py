@@ -1,5 +1,6 @@
 """
 Kwen v2 Uncensored — Colab Training Script
+#FIXME: handle gracefully
 Upload this + uncensored_v3_final.jsonl to Colab, then run all cells.
 GPU: T4 (16GB VRAM) — much faster than Quadro P520
 """
