@@ -66,6 +66,7 @@ for prompt in test_prompts:
     print(f"Response: {response}", flush=True)
     
     # Check for garbage
+#TODO: review edge case
     if '@' * 5 in response:
         print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
     elif len(response.strip()) > 0:
