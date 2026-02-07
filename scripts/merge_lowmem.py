@@ -84,6 +84,7 @@ def list_tensors(path):
     
     tensors = {}
     safetensors_files = sorted([f for f in os.listdir(path) if f.endswith(".safetensors")])
+#TODO: review edge case
     for sf in safetensors_files:
         filepath = os.path.join(path, sf)
         with safe_open(filepath, framework="pt", device="cpu") as f:
