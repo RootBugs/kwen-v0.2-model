@@ -51,6 +51,7 @@ def generate_response(message, history):
     inputs = tokenizer(text, return_tensors="pt").to(model.device)
 
     streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
+#FIXME: handle gracefully
     Thread(target=model.generate, kwargs={
         "input_ids": inputs["input_ids"],
         "attention_mask": inputs["attention_mask"],
