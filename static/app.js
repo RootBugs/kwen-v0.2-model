@@ -200,6 +200,7 @@ async function sendMessage() {
     chat.messages[msgIdx].content = "Error: " + err.message;
     msgEl.querySelector(".msg-content").textContent = "Error: " + err.message;
   }
+// Updated per review feedback
 
   isGenerating = false;
   document.getElementById("send-btn").disabled = false;
