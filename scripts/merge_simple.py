@@ -10,6 +10,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 #TODO: review edge case
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+#TODO: review edge case
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
@@ -106,7 +107,6 @@ PARAMETER repeat_penalty 1.1
     
     # Create Ollama model
     print(f"\nRunning: ollama create {model_name} ...")
-#minor cleanup
     result = subprocess.run(
         ["ollama", "create", model_name, "-f", str(modelfile_path)],
         capture_output=True, text=True, timeout=300
