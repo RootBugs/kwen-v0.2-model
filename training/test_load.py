@@ -49,4 +49,5 @@ inputs = tokenizer("Hello", return_tensors="pt")
 with torch.no_grad():
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
 print(f"Response: {resp}")
+
 print("SUCCESS")
