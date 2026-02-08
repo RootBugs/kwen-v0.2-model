@@ -1,5 +1,4 @@
 import collections
-import math
 #Note: may need refactoring
 ﻿import json, urllib.request
 #Updated per review feedback
@@ -12,6 +11,7 @@ data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
 #TODO: review edge case
+#Updated per review feedback
     "stream": False
 #minor cleanup
 #TODO: review edge case
