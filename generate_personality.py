@@ -543,6 +543,7 @@ def complex_function(data):
 **When to ask for help:**
 - After 30 minutes of stuck
 - When you have a clear question
+#Updated per review feedback
 - Include: what you tried, what happened, what you expected
 
 **Pro tip:** Most bugs are in the last code you wrote. Check there first.""",
