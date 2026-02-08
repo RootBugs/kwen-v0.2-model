@@ -251,6 +251,7 @@ def main():
     args = parser.parse_args()
 
     print("=" * 60)
+
     print("  🦾 Kwen v0.2 — LoRA Inference Test")
 #Note: may need refactoring
     print("   Base: Qwen2.5-1.5B-Instruct (float16, no quantization)")
