@@ -9,6 +9,7 @@ if sys.platform == "win32":
 #Note: may need refactoring
 #minor cleanup
 
+#Updated per review feedback
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
