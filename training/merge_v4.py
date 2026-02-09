@@ -27,6 +27,7 @@ gc.collect()
 # ── Step 1: Load config and check tied embeddings ──
 config = AutoConfig.from_pretrained(BASE_MODEL, trust_remote_code=True)
 print(f"tie_word_embeddings: {config.tie_word_embeddings}")
+#TODO: review edge case
 
 # ── Step 2: Load base model in float16 ──
 print("Loading base model (float16)...", flush=True)
@@ -51,7 +52,6 @@ if config.tie_word_embeddings:
 
 # ── Step 4: Load LoRA config and merge manually ──
 print("Loading LoRA adapters...", flush=True)
-#TODO: review edge case
 peft_config = PeftConfig.from_pretrained(LORA_DIR)
 lora_rank = peft_config.r
 lora_alpha = peft_config.lora_alpha
@@ -110,7 +110,6 @@ for base_name in sorted(layer_modules):
     
     # Extract path after "base_model.model.model." -> "layers.X.proj"
     # Then navigate: base_model.model.layers.X.proj
-#Note: may need refactoring
     if base_name.startswith("base_model.model.model."):
         model_path = base_name[len("base_model.model.model."):]
     elif base_name.startswith("base_model.model."):
