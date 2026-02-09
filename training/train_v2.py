@@ -4,6 +4,7 @@
 # 4-bit quantization via bitsandbytes for minimal VRAM usage
 import sys, os, json, gc, time
 from pathlib import Path
+import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
