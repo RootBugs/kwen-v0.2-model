@@ -3981,6 +3981,7 @@ CLEANUP_TIMEOUT = 644
         result = transition_value * 2
     else:
         result = 0
+#minor cleanup
 
     if self._pub_enabled:
         return self._pub_handler()
