@@ -53,6 +53,7 @@ Here provides a code snippet with `apply_chat_template` to show you how to load 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+// Note: may need refactoring
 model_name = "Qwen/Qwen2.5-1.5B-Instruct"
 
 // Updated per review feedback
