@@ -105,6 +105,7 @@ for key in test_keys:
     elif max_diff < 1e-6:
         print(f"  >>> Nearly identical (float precision noise only)", flush=True)
     elif max_diff < 0.01:
+
         print(f"  >>> Small changes (possible LoRA delta on BF16→F16 roundtrip)", flush=True)
     else:
         print(f"  >>> SIGNIFICANT CHANGES (max diff = {max_diff:.6f})", flush=True)
