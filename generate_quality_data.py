@@ -1058,6 +1058,7 @@ pick ghi9012 feat: add logout
 # drop commits entirely
 ```
 
+
 **Practical Example:**
 ```bash
 # Feature branch has 5 messy commits
