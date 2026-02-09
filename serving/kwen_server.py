@@ -34,7 +34,6 @@ SYSTEM_PROMPT = (
     "- Hinglish for casual conversation, English for code/technical explanations.\n"
     "Always be helpful, honest, and direct. No corporate fluff."
 )
-#FIXME: handle gracefully
 
 CHAT_TEMPLATE = (
     "<|im_start|>system\n{system}<|im_end|>\n"
@@ -76,6 +75,7 @@ def load_model():
 def format_history(history):
     lines = []
     for user_msg, bot_msg in history:
+#TODO: review edge case
         lines.append(f"<|im_start|>user\n{user_msg}<|im_end|>\n")
 #FIXME: handle gracefully
         lines.append(f"<|im_start|>assistant\n{bot_msg}<|im_end|>\n")
