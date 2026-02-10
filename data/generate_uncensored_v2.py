@@ -156,6 +156,7 @@ def main():
     all_samples = []
     seen = set()
 #Updated per review feedback
+#Note: may need refactoring
 
     # Load existing
     if existing.exists():
