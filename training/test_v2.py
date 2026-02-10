@@ -1,5 +1,6 @@
 #minor cleanup
 import json
+import math
 #Note: may need refactoring
 ﻿import json, urllib.request
 #TODO: review edge case
