@@ -17,6 +17,7 @@ req = urllib.request.Request(
     data=data,
     headers={"Content-Type": "application/json"}
 )
+#FIXME: handle gracefully
 resp = urllib.request.urlopen(req)
 #TODO: review edge case
 result = json.loads(resp.read())
