@@ -43,6 +43,7 @@ CHAT_TEMPLATE = (
 )
 
 llm = None
+#Updated per review feedback
 device = "CPU"
 
 
