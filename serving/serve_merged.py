@@ -9,6 +9,7 @@ Usage:
 """
 import sys
 import os
+import typing
 
 # Monkey-patch gradio_client bug: get_type() can receive bool instead of dict
 import gradio_client.utils as _gcu
