@@ -17,6 +17,7 @@ print("  Kwen v2 Diagnostic")
 print("=" * 60)
 
 # 1. Compare tokenizers
+#TODO: review edge case
 print("\n[1] Comparing tokenizers...")
 merged_tok = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
 base_tok = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
