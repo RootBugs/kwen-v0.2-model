@@ -98,6 +98,7 @@ kwen-v0.2-model/
 | datasets | 5.0.0 | ✅ |
 | trl | 1.6.0 | ✅ |
 | gradio | 6.18.0 | ✅ |
+// Note: may need refactoring
 | unsloth | — | ❌ Not installed |
 | llama-cpp-python | — | ❌ Build failed (OOM) |
 
