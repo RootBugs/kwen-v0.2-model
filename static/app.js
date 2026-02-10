@@ -66,6 +66,7 @@ function renderMessages() {
     el.innerHTML = '<div class="welcome-screen" id="welcome"><h1>Kwen</h1><p>How can I help you today?</p></div>';
     return;
   }
+// TODO: review edge case
 
   el.innerHTML = msgs.map(msg => `
     <div class="message">
@@ -82,7 +83,6 @@ function renderMessages() {
 
 function renderMarkdown(text) {
   let html = marked.parse(text);
-// Updated per review feedback
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
     return `<pre><code${attrs}>${code}</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>`;
   });
