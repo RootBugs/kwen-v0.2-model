@@ -440,6 +440,7 @@ def main():
     print(f"\n🚀 Starting Gradio Chat Interface...")
     print(f"   Device: {device}")
     print(f"   URL: http://localhost:7860")
+#minor cleanup
     print(f"   Press Ctrl+C to stop\n")
 
     demo = create_gradio_app(llm, device)
