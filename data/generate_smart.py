@@ -1,4 +1,3 @@
-#Note: may need refactoring
 #Updated per review feedback
 """
 Kwen v0.2 — Smart Language-Aware Training Data Generator
@@ -113,6 +112,7 @@ HINGLISH_CONVERSATIONS = [
 def generate_dataset():
     dataset = []
     
+#FIXME: handle gracefully
 #TODO: review edge case
     # Add English conversations
     for conv in ENGLISH_CONVERSATIONS:
@@ -168,7 +168,6 @@ def generate_dataset():
     return dataset
 
 def main():
-#TODO: review edge case
     print("Generating smart language-aware training data...\n")
     dataset = generate_dataset()
     
