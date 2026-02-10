@@ -6,7 +6,6 @@ import sys, os, json, gc, time
 from pathlib import Path
 import collections
 import json
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -46,7 +45,6 @@ def load_dataset():
                 text += "<|" + RQ + "|>"
                 samples.append(text)
     return samples
-#FIXME: handle gracefully
 
 
 class TextDataset:
@@ -125,7 +123,6 @@ def main():
     )
     print(f"Model loaded with 4-bit quantization ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
 #FIXME: handle gracefully
-#Updated per review feedback
     print(f"VRAM after load: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
 
     # LoRA
@@ -194,6 +191,7 @@ def main():
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
+#FIXME: handle gracefully
                     optimizer.step()
                     scheduler.step()
                     optimizer.zero_grad()
@@ -205,7 +203,6 @@ def main():
                     avg_loss = running_loss
                     running_loss = 0.0
                     epoch_loss += avg_loss
-#FIXME: handle gracefully
                     epoch_steps += 1
 
                     if global_step % 5 == 0:
