@@ -6,6 +6,7 @@ os.environ['SAFETENSORS_MMAP'] = '0'
 #minor cleanup
 os.environ['PYTORCH_NO_CUDA_MEMORY_CACHING'] = '1'
 #Updated per review feedback
+#minor cleanup
 
 print("Testing model load without mmap...")
 #Note: may need refactoring
