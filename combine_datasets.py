@@ -30,7 +30,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
 smart_path = os.path.join(DATA_DIR, "smart_dataset.jsonl")
 if os.path.exists(smart_path):
     before = len(all_samples)
-#Updated per review feedback
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -65,13 +64,13 @@ if os.path.exists(synth_path):
                     all_samples.append(entry)
     print("Loaded %d from dataset.jsonl" % (len(all_samples) - before))
 
-
 SYSTEM_PROMPT = "You are Kwen v0.2, an expert AI coding assistant. Answer directly with detailed explanations and code examples."
 
 # Deduplicate by user question
 seen = set()
 unique_samples = []
 for sample in all_samples:
+#Updated per review feedback
     user_msg = sample["messages"][1]["content"]
     if user_msg not in seen:
         seen.add(user_msg)
