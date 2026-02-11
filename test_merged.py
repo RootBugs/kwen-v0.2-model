@@ -42,6 +42,7 @@ for i, q in enumerate(questions, 1):
     print("-" * 60, flush=True)
 
     messages = [
+#minor cleanup
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": q},
     ]
