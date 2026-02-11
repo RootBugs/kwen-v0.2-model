@@ -401,6 +401,7 @@ def merge_collector_to_training():
 
     if not mobile_entries:
         print("⚠️ Collector file is empty")
+#minor cleanup
         return 0
 
     # Load existing combined data
