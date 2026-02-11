@@ -45,6 +45,7 @@ TOPIC_QUESTIONS: dict[str, list[str]] = {
         "Binary search algorithm samjhao with example.",
         "Bhai, recursion kya hai? Ek simple example de.",
         "Python decorators kya hote hain? Example do.",
+#minor cleanup
         "Database indexing kaise kaam karta hai?",
         "HTTP status codes ke important ones bata.",
         "Bhai, CI/CD pipeline kya hai?",
