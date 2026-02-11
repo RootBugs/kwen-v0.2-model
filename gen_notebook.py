@@ -613,7 +613,7 @@ def build_training_data():
             "```bash\ngit bisect start\ngit bisect bad           # current commit broken hai\ngit bisect good v1.0     # v1.0 pe working tha\n\n"
             "# Git automatically binary search karega\n"
             "git bisect good   # if working\ngit bisect bad    # if broken\n\n"
-            "# Result: exact commit milega jisne bug introduce kiya!\ngit bisect reset  # normal state pe wapas\n```\n\n"
+            "# Result: exact commit milega jisne bug introduce kiya!\ngit bisect reset  # normal status pe wapas\n```\n\n"
             "**Automate bisect:**\n"
             "```bash\ngit bisect run python test_my_feature.py\n```\n\n"
             "Yeh bahut powerful hai \u2014 1000 commits mein sirf 10 steps mein bug commit mil jayega!"
