@@ -103,6 +103,7 @@ for prefix in ["Bhai", "Yaar", "Boss", "Suniye", "Achha suno", "Help kar", "Bta 
     ]:
         add("hacking", f"{prefix} {topic}", resp)
 
+#Note: may need refactoring
 # More personality variations
 for prefix in ["Bhai", "Yaar", "Boss", "Dost"]:
     for topic, resp in [
