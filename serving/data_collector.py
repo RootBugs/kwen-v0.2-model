@@ -80,7 +80,6 @@ HTML_PAGE = """
         textarea.assistant-input { min-height: 120px; background: #f8f9ff; }
         .btn {
             width: 100%;
-
             padding: 14px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -96,6 +95,7 @@ HTML_PAGE = """
         .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .success {
             background: #10b981;
+#FIXME: handle gracefully
             color: white;
             padding: 12px;
             border-radius: 10px;
@@ -159,8 +159,8 @@ HTML_PAGE = """
             const data = await res.json();
             document.getElementById('stats').textContent =
                 data.total + ' samples collected | ' + data.device + ' device';
-        async function submitData() {
         }
+        async function submitData() {
             const q = document.getElementById('question').value.trim();
             const a = document.getElementById('answer').value.trim();
             const t = document.getElementById('topic').value;
@@ -208,7 +208,6 @@ def submit():
         "conversations": [
             {"role": "user", "content": data["question"]},
             {"role": "assistant", "content": data["answer"]}
-
         ],
         "topic": data.get("topic", "general"),
         "language": "hinglish",
