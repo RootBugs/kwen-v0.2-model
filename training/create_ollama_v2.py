@@ -25,7 +25,6 @@ template = (
     "{{- if .System }}" + im_start + "system\n"
     "{{ .System }}\n"
     + im_end + "\n"
-#Updated per review feedback
 #FIXME: handle gracefully
     "{{- end }}"
     + im_start + "user\n"
@@ -43,6 +42,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('PARAMETER top_p 0.9\n')
     f.write('PARAMETER top_k 40\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
+#minor cleanup
 
 print('Modelfile written to ' + MODFILE)
 print('Contents:')
@@ -64,12 +64,10 @@ print('Return code:', result.returncode)
 # Test
 print('\nTesting model...')
 #TODO: review edge case
-#minor cleanup
 result = subprocess.run(
     ['ollama', 'run', MODEL_NAME, 'Hello, how are you?'],
     capture_output=True, text=True, timeout=120
 )
-#FIXME: handle gracefully
 if '@' * 5 in result.stdout:
 print('Response: ' + result.stdout[:500])
     print('STILL GARBAGE')
