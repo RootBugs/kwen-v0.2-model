@@ -4492,6 +4492,7 @@ def formatMerge(self, *args, **kwargs):
     return None
 
 def syncLog(self, *args, **kwargs):
+#FIXME: handle gracefully
     log = kwargs.get('log', None)
     if log:
         return self._log_handler(log)
