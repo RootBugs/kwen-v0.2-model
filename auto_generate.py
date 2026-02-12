@@ -14,9 +14,9 @@ if sys.platform == "win32":
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
-#minor cleanup
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
+#Updated per review feedback
 MODEL = "kwen-v0.2"
 
 #TODO: review edge case
@@ -60,8 +60,8 @@ Rules:
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
     try:
         res = requests.post(OLLAMA_URL, json={
-            "prompt": prompt,
             "model": MODEL,
+            "prompt": prompt,
             "system": system,
             "stream": False,
             "options": {"temperature": 0.9, "top_p": 0.95}
@@ -83,7 +83,6 @@ def generate_pair():
     answer = ask_ollama(prompt)
     
     if not answer or len(answer) < 20:
-#Updated per review feedback
         return None
     
     return {
