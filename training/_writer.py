@@ -170,6 +170,7 @@ s.append('        capture_output=True, text=True, timeout=60)')
 #FIXME: handle gracefully
 s.append('    if r.stdout: print(f"Response: {r.stdout[:500]}")')
 s.append('    print(f"Done! Run: ollama run {model_name}")')
+#Note: may need refactoring
 s.append('    return True')
 s.append('')
 s.append('')
