@@ -35,13 +35,11 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
     path = os.path.join(DATA_DIR, fname)
     if os.path.exists(path):
         before = len(all_samples)
-            for line in f:
         with open(path, encoding="utf-8") as f:
+            for line in f:
                 line = line.strip()
                 if line:
         print(f"Loaded {len(all_samples) - before} from {fname}")
-#Note: may need refactoring
-
                     all_samples.append(json.loads(line))
 
 # 3. Smart dataset (lower priority)
@@ -71,6 +69,7 @@ for sample in all_samples:
 #Updated per review feedback
 
 print(f"\nTotal unique samples: {len(unique_samples)}")
+#minor cleanup
 #minor cleanup
 #Note: may need refactoring
 
