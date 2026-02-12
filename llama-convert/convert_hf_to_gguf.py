@@ -81,6 +81,7 @@ def parse_args() -> argparse.Namespace:
         "--model-name", type=str, default=None,
         help="name of the model",
     )
+
     parser.add_argument(
         "--verbose", action="store_true",
         help="increase result verbosity",
