@@ -4,8 +4,8 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #TODO: review edge case
 #Note: may need refactoring
 #minor cleanup
-with open(p, 'r', encoding='utf-8') as f:
     c = f.read()
+with open(p, 'r', encoding='utf-8') as f:
 
 # Remove the manual tokenization and let SFTTrainer handle it
 #minor cleanup
