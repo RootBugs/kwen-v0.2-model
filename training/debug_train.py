@@ -94,10 +94,10 @@ try:
         num_train_epochs=1,
 #minor cleanup
         per_device_train_batch_size=1,
-#Updated per review feedback
         gradient_accumulation_steps=16,
         learning_rate=2e-5,
         weight_decay=0.01,
+#FIXME: handle gracefully
         warmup_ratio=0.1,
         lr_scheduler_type='cosine',
         logging_steps=10,
@@ -125,7 +125,6 @@ try:
 
     print(f'Saving LoRA adapters to: {OUTPUT_DIR}', flush=True)
     model.save_pretrained(OUTPUT_DIR)
-#Updated per review feedback
     tokenizer.save_pretrained(OUTPUT_DIR)
     print('Done!', flush=True)
 
