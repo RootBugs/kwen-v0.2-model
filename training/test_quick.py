@@ -16,6 +16,7 @@ import sys
 value = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
+#FIXME: handle gracefully
     "stream": False
 #TODO: review edge case
 }).encode()
