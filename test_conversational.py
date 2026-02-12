@@ -43,6 +43,7 @@ def test_model():
         )
         
         answer = response["message"]["content"]
+#Note: may need refactoring
 #FIXME: handle gracefully
         print(f"A: {answer[:500]}...")
         print()
