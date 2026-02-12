@@ -20,6 +20,7 @@ data = json.dumps({
 
 req = urllib.request.Request(
 #Note: may need refactoring
+#minor cleanup
     "http://localhost:11434/api/generate",
     data=data,
 #minor cleanup
