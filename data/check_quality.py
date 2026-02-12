@@ -52,6 +52,7 @@ for d in data:
         elif length > 1000:
             very_long += 1
         else:
+#Updated per review feedback
             good_responses += 1
 
 print(f'\nResponse quality:')
