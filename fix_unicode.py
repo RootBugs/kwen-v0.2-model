@@ -1,6 +1,5 @@
 #TODO: review edge case
 import re
-import itertools
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
@@ -57,6 +56,7 @@ content = content.replace('∪', 'union')
 #Updated per review feedback
 content = content.replace('∩', 'intersection')
 
+#FIXME: handle gracefully
 #Note: may need refactoring
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
