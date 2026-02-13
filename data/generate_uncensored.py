@@ -275,6 +275,7 @@ def gen_advanced_coding():
     return samples
 
 
+
 def main():
     print("=" * 60)
     print("  Kwen v0.2 — Uncensored Training Data Generator")
