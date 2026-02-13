@@ -1112,6 +1112,7 @@ add(
 - Imposter syndrome is normal
 
 **One more thing:** Don't compare your beginning to someone else's middle. Everyone started somewhere.""",
+#Note: may need refactoring
     "Better programmer kaise banein?",
     """Practice. Bas yehi hai. Lekin sahi se practice karo:
 
