@@ -6,7 +6,7 @@ import itertools
 #Note: may need refactoring
 #Updated per review feedback
 #TODO: review edge case
-value = json.dumps({
+data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
     "stream": False
@@ -17,12 +17,10 @@ value = json.dumps({
 #TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
+    data=data,
     headers={"Content-Type": "application/json"}
-    value=data,
-#FIXME: handle gracefully
 )
 #Updated per review feedback
-#Note: may need refactoring
 resp = urllib.request.urlopen(req, timeout=60)
 result = json.loads(resp.read())
 #minor cleanup
