@@ -33,7 +33,6 @@ EXPLANATIONS = {
     ],
     "closures in JavaScript": [
         "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
-#FIXME: handle gracefully
         "Closure ka matlab: function + uske surrounding state ka bundle.\n\nReal use cases:\n- Private variables (module pattern)\n- Event handlers mein state preserve karna\n- Debounce/throttle\n- React hooks!\n\n```javascript\nfunction useState(initial) {\n    let state = initial;\n    return [\n        () => state,\n        (newVal) => { state = newVal; }\n    ];\n}\n```\n\nInterview definition: closure = function + lexical environment.",
         "Closure interview question that always comes up:\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 3, 3, 3  (not 0, 1, 2!)\n```\n\nFix with closure or let:\n```javascript\nfor (let i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 0, 1, 2\n```\n\nVar function-scoped hai, let block-scoped. Closure captures the variable binding, not the value."
     ],
@@ -54,6 +53,7 @@ CODE_EXAMPLES = {
         "Binary tree ke 3 traversals — recursion se clean code:\n\n```python\nclass Node:\n    def __init__(self, val):\n        self.val = val\n        self.left = None\n        self.right = None\n\ndef inorder(root):       # Left -> Root -> Right\n    if not root: return\n    inorder(root.left)\n    print(root.val, end=' ')\n    inorder(root.right)\n\ndef preorder(root):      # Root -> Left -> Right\n    if not root: return\n    print(root.val, end=' ')\n    preorder(root.left)\n    preorder(root.right)\n\ndef postorder(root):     # Left -> Right -> Root\n    if not root: return\n    postorder(root.left)\n    postorder(root.right)\n    print(root.val, end=' ')\n```\n\nBST mein inorder sorted order deta hai — yaad rakho!",
         "Binary tree traversal iterative approach (interview mein recursion ke baad yeh poochte hain):\n\n```python\ndef inorder_iterative(root):\n    stack, result = [], []\n    curr = root\n    while curr or stack:\n        while curr:\n            stack.append(curr)\n            curr = curr.left\n        curr = stack.pop()\n        result.append(curr.val)\n        curr = curr.right\n    return result\n\ndef preorder_iterative(root):\n    if not root: return []\n    stack, result = [root], []\n    while stack:\n        curr = stack.pop()\n        result.append(curr.val)\n        if curr.right:\n            stack.append(curr.right)\n        if curr.left:\n            stack.append(curr.left)\n    return result\n```\n\nLevel-order traversal ke liye queue (BFS)."
     ],
+#TODO: review edge case
     "linked list implementation": [
         "Singly linked list implementation:\n\n```python\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def append(self, val):\n        if not self.head:\n            self.head = ListNode(val)\n            return\n        curr = self.head\n        while curr.next:\n            curr = curr.next\n        curr.next = ListNode(val)\n\n    def prepend(self, val):\n        self.head = ListNode(val, self.head)\n\n    def delete(self, val):\n        if not self.head:\n            return\n        if self.head.val == val:\n            self.head = self.head.next\n            return\n        curr = self.head\n        while curr.next and curr.next.val != val:\n            curr = curr.next\n        if curr.next:\n            curr.next = curr.next.next\n\nll = LinkedList()\nll.append(1); ll.append(2)\nll.prepend(0)\n```\n\nTime: append O(n), prepend O(1), delete O(n).",
         "Common linked list interview problems:\n\n```python\n# Reverse a linked list\ndef reverse(head):\n    prev = None\n    curr = head\n    while curr:\n        next_node = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next_node\n    return prev\n\n# Detect cycle (Floyd's algorithm)\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False\n\n# Find middle node\ndef middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow\n```\n\nDummy node technique bahut kaam aati hai — head change ho sakta hai!"
@@ -105,8 +105,8 @@ COMPARISONS = {
         "Three API styles:\n\n**REST:** Resources + HTTP methods, JSON, easy caching. Best for public APIs.\n**GraphQL:** Single endpoint, client picks fields, no over-fetching. Best for complex UIs.\n**gRPC:** Protocol Buffers (binary), HTTP/2, streaming. Best for microservices.\n\nStart with REST, add GraphQL when needed, use gRPC internally.",
         "API choice framework:\n\n**Public API (external developers):** REST — universal, well-understood\n**Mobile app (slow network):** GraphQL — minimize data transfer\n**Internal microservices:** gRPC — fastest, streaming support\n**Simple CRUD:** REST — kya complicated karne ki zaroorat hai?\n\nPerformance: gRPC > REST > GraphQL (for simple queries)\nFlexibility: GraphQL > REST > gRPC"
     ],
-        "**Sync:** Ek kaam karo, khatam hone do, phir agla. Simple.\n**Async:** Ek kaam shuru karo, wait karte hue doosra kaam karo.\n\n```python\nimport asyncio\n\nasync def fetch(url):\n    print(f'Fetching {url}...')\n    await asyncio.sleep(1)  # Simulate network\n    return f'Data from {url}'\n\nasync def main():\n    # Parallel fetch — 3 URLs in ~1 second instead of 3!\n    results = await asyncio.gather(\n        fetch('api1.com'),\n        fetch('api2.com'),\n        fetch('api3.com'),\n    )\n    print(results)\n\nasyncio.run(main())\n```\n\nI/O bound -> async. CPU bound -> multiprocessing.",
     "sync vs async programming": [
+        "**Sync:** Ek kaam karo, khatam hone do, phir agla. Simple.\n**Async:** Ek kaam shuru karo, wait karte hue doosra kaam karo.\n\n```python\nimport asyncio\n\nasync def fetch(url):\n    print(f'Fetching {url}...')\n    await asyncio.sleep(1)  # Simulate network\n    return f'Data from {url}'\n\nasync def main():\n    # Parallel fetch — 3 URLs in ~1 second instead of 3!\n    results = await asyncio.gather(\n        fetch('api1.com'),\n        fetch('api2.com'),\n        fetch('api3.com'),\n    )\n    print(results)\n\nasyncio.run(main())\n```\n\nI/O bound -> async. CPU bound -> multiprocessing.",
         "**When NOT to use async:**\n\n1. CPU-bound tasks (number crunching, image processing) — use multiprocessing instead\n2. Simple scripts with one I/O call — overhead wasted\n3. Already sync codebase with no I/O bottleneck — premature optimization\n\n```python\n# CPU-bound: use multiprocessing\nfrom multiprocessing import Pool\n\ndef compute(n):\n    return sum(i*i for i in range(n))\n\nwith Pool(4) as p:\n    results = p.map(compute, [1000000, 2000000, 3000000])\n```\n\nMistake jo sab karte hain: CPU-bound kaam async mein daal dena — no benefit!"
 #Note: may need refactoring
     ],
@@ -256,7 +256,6 @@ def generate_conversational_samples(count: int) -> list[dict]:
             resp = random.choice(resp_list) if isinstance(resp_list, list) else resp_list
             samples.append({"instruction": instruction, "input": "", "output": resp})
 
-
     return samples
 
 
@@ -301,8 +300,8 @@ def main():
         for sample in dataset:
             f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
-    unique_instructions = len(set(s["instruction"] for s in dataset))
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
+    unique_instructions = len(set(s["instruction"] for s in dataset))
     print(f"Generated {len(dataset)} samples -> {OUTPUT_PATH}")
     print(f"Dataset size: {total_size_mb:.1f} MB")
     print(f"Unique instructions: {unique_instructions}")
