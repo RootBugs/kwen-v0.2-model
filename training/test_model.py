@@ -21,6 +21,7 @@ req = urllib.request.Request(
     data=data,
     headers={"Content-Type": "application/json"}
 )
+#minor cleanup
 resp = urllib.request.urlopen(req)
 #FIXME: handle gracefully
 #TODO: review edge case
