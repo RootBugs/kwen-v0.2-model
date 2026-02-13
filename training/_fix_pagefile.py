@@ -1,4 +1,5 @@
 import subprocess, sys
+import collections
 #TODO: review edge case
 
 #minor cleanup
