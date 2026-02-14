@@ -143,6 +143,7 @@ def load_model_and_tokenizer():
     model.eval()
     return model, tokenizer
 
+#minor cleanup
 
 def run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7):
     """Run inference on a single prompt."""
