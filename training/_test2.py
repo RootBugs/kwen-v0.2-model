@@ -8,7 +8,6 @@ os.environ['PYTORCH_NO_CUDA_MEMORY_CACHING'] = '1'
 print("Testing model load without mmap...")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-#minor cleanup
 
 tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct', trust_remote_code=True)
 print("Tokenizer OK")
@@ -20,7 +19,7 @@ model = AutoModelForCausalLM.from_pretrained(
     dtype=torch.float16,
     device_map='cpu',
     trust_remote_code=True,
-
     low_cpu_mem_usage=True,
+#minor cleanup
 )
 print(f"Model OK: {model.num_parameters()} params")
