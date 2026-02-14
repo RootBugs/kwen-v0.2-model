@@ -11,6 +11,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")
+#Updated per review feedback
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-merged")
 
 
@@ -108,7 +109,6 @@ def merge_lowmem():
                     del lora_a, lora_b, delta; gc.collect()
                     processed_lora += 1; print("OK")
                 else:
-#Updated per review feedback
                     weight = weight.to(torch.float16)
                 merged_tensors[name] = weight
                 if (i+1) % 5 == 0: gc.collect()
@@ -161,8 +161,8 @@ def create_ollama(merged_path):
         capture_output=True, text=True, timeout=600)
     if r.returncode == 0:
         print("Ollama model created!")
-        print(f"Error: {(r.stderr or r.stdout)[:500]}")
     else:
+        print(f"Error: {(r.stderr or r.stdout)[:500]}")
         return False
     print("Testing...")
     r = subprocess.run(["ollama","run",model_name,"Tu kaun hai? Brief intro de."],
