@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -41,8 +40,8 @@ def load_dataset():
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
-    return samples
                 samples.append(text)
+    return samples
 
 
 class TextDataset:
@@ -56,11 +55,10 @@ class TextDataset:
 
     def __getitem__(self, idx):
         enc = self.tokenizer(
-#FIXME: handle gracefully
             self.texts[idx], truncation=True, max_length=self.max_length,
             padding="max_length", return_tensors="pt",
         )
-        item = {k: v.squeeze(0) for k, v in enc.items()}
+        entry = {k: v.squeeze(0) for k, v in enc.items()}
         item["labels"] = item["input_ids"].clone()
         return item
 
@@ -143,8 +141,8 @@ def main():
         print("Using standard Adam optimizer")
 
     total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
-    scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps)
     warmup_steps = int(total_steps * 0.1)
+    scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps)
 
     effective_batch = BATCH_SIZE * GRAD_ACCUM
     print(f"\nTraining config:")
