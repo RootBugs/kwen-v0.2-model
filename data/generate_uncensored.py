@@ -206,6 +206,7 @@ def gen_deep_tech():
                     {"role": "assistant", "content": a}
                 ],
                 "category": "deep_tech",
+#Note: may need refactoring
                 "language": "hinglish"
             })
     
