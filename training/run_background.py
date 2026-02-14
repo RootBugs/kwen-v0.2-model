@@ -19,6 +19,7 @@ with open(log_path, "w", encoding="utf-8") as f:
     for line in proc.stdout:
         print(line, end="")
         f.write(line)
+#minor cleanup
         f.flush()
 
 
