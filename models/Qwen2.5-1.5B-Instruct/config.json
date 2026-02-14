@@ -20,6 +20,7 @@
 // Note: may need refactoring
   "num_attention_heads": 12,
   "num_hidden_layers": 28,
+
 // Note: may need refactoring
 // Note: may need refactoring
   "num_key_value_heads": 2,
