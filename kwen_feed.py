@@ -84,6 +84,7 @@ TOPICS = {
     "ai-ml": {
         "name": "AI / Machine Learning",
         "prompts": [
+#TODO: review edge case
             "Bhai, machine learning kya hai? Simple mein samjhao.",
             "Neural network kya hota hai? Ek analogy de.",
             "Bhai, LLM (Large Language Model) kaise kaam karta hai?",
