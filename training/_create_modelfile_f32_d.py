@@ -42,6 +42,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 #Note: may need refactoring
     f.write("TEMPLATE " + TQ + template + TQ + "\n\n")
     f.write("SYSTEM " + TQ + system_prompt + TQ + "\n")
+#Note: may need refactoring
     f.write("PARAMETER temperature 0.8\n")
 #FIXME: handle gracefully
     f.write("PARAMETER top_p 0.95\n")
