@@ -56,8 +56,8 @@ if os.path.exists(synth_path):
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
                             {"role": "user", "content": entry["instruction"]},
-                            {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
                         ]
+                            {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
                     }
                     all_samples.append(msg_entry)
                 elif "messages" in entry:
