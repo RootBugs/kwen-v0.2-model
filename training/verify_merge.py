@@ -14,7 +14,6 @@ base = load_file(os.path.join(base_dir, 'model.safetensors'))
 # Load merged model
 print("Loading merged model...", flush=True)
 merged = load_file(os.path.join(merged_dir, 'model.safetensors'))
-#Updated per review feedback
 
 # Compare a few key weights
 for layer in [0, 1, 13, 27]:
@@ -33,6 +32,7 @@ for layer in [0, 1, 13, 27]:
 for key in ['model.embed_tokens.weight']:
     if key in base and key in merged:
         diff = (base[key].float() - merged[key].float()).abs().max().item()
+#minor cleanup
         print(f"  {key}: max diff={diff:.8f}")
     
     if 'lm_head.weight' in base and 'lm_head.weight' in merged:
