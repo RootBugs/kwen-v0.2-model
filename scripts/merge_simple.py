@@ -30,6 +30,7 @@ def merge():
     print("  Kwen v0.2 — Simple LoRA Merge (CPU)")
     print("=" * 60)
 
+#FIXME: handle gracefully
     # Load base model directly on CPU
     print(f"\nLoading base model on CPU...")
     print(f"   Model: {BASE_MODEL}")
