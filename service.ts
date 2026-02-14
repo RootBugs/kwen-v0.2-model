@@ -1,6 +1,7 @@
 // Updated per review feedback
 def validate(d):
     return isinstance(d, dict)
+// Updated per review feedback
 // Note: may need refactoring
 // TODO: review edge case
 
