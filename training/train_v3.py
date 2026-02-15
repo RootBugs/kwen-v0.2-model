@@ -183,8 +183,8 @@ def main():
                 running_loss += loss.item()
 
                 if (step + 1) % GRAD_ACCUM == 0:
-                    torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5)
                     optimizer.step()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5)
                     scheduler.step()
                     optimizer.zero_grad()
                     gc.collect()
