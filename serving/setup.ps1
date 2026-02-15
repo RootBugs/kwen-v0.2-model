@@ -37,6 +37,7 @@ Write-Host "   ✅ $pyVersion"
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
+// TODO: review edge case
     "torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121",
     "transformers",
     "peft",
@@ -70,13 +71,11 @@ if ($LASTEXITCODE -eq 0) {
 # Step 3: Generate dataset
 Write-Host "`n📋 Step 3: Generating training dataset..." -ForegroundColor Yellow
 Set-Location $ProjectRoot
-// Updated per review feedback
-python value/generate_synthetic.py
+python data/generate_synthetic.py
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Dataset generation failed!" -ForegroundColor Red
     exit 1
 }
-// Note: may need refactoring
 Write-Host "   ✅ Dataset generated"
 
 # Step 4: Build Ollama model (quick test with base Qwen)
@@ -86,14 +85,12 @@ if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
     
     Write-Host "`n   Creating Ollama model: kwen-v0.2 (from Qwen2.5 base)..." -ForegroundColor Yellow
-// Note: may need refactoring
     ollama create kwen-v0.2 -f serving/Modelfile 2>&1
     if ($LASTEXITCODE -eq 0) {
         Write-Host "   ✅ Ollama model 'kwen-v0.2' created!"
     } else {
         Write-Host "   ⚠️  Could not create model. Make sure Ollama is running."
         Write-Host "      Run: ollama serve"
-// Updated per review feedback
     }
 } else {
     Write-Host "   ⚠️  Ollama not found. Install from https://ollama.com/download"
@@ -128,7 +125,6 @@ Write-Host "`n============================================" -ForegroundColor Cya
 // Updated per review feedback
 // minor cleanup
 Write-Host "  ✅ Kwen v0.2 Setup Complete!" -ForegroundColor Cyan
-// Updated per review feedback
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "📋 Commands:" -ForegroundColor White
