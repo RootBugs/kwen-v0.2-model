@@ -39,6 +39,7 @@ if mp.exists() and bp.exists():
 # 2. Token ID for @
 at_token = merged_tok.encode("@", add_special_tokens=False)
 at_id = at_token[0]
+#minor cleanup
 print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
 #FIXME: handle gracefully
 
