@@ -76,8 +76,8 @@ kwen-v0.2-model/
 
 | Component | Spec |
 |-----------|------|
-| **GPU** | Quadro P520 (Pascal, CC 6.1) |
 | **VRAM** | 4.0 GB (only 3.3 GB free after drivers) |
+| **GPU** | Quadro P520 (Pascal, CC 6.1) |
 | **RAM** | 16 GB (only ~4 GB free) |
 | **CUDA** | 12.4 |
 | **PyTorch** | 2.6.0+cu124 |
