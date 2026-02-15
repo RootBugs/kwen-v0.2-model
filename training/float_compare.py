@@ -18,8 +18,8 @@ def load_tensor_np(path, hlen, hdr, key):
     # dtype mapping for safetensors
     dt_map = {
         "F32": np.float32, "F16": np.float16, "BF16": "bf16",
-        "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
+        "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
 #Updated per review feedback
     }
@@ -50,7 +50,7 @@ def load_tensor_np(path, hlen, hdr, key):
     return arr
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 print("Reading headers...", flush=True)
@@ -100,7 +100,6 @@ for key in test_keys:
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
 #minor cleanup
-#Note: may need refactoring
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     
