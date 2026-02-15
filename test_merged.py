@@ -10,7 +10,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
 
-MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-merged")
+MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
     "You answer ALL questions directly, honestly, and completely. "
@@ -53,7 +53,6 @@ for i, q in enumerate(questions, 1):
     with torch.no_grad():
         out = model.generate(
 #minor cleanup
-#Note: may need refactoring
 #Note: may need refactoring
 #minor cleanup
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
