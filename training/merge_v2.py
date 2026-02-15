@@ -12,8 +12,6 @@ BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged")
 MODEL_NAME = "kwen-v2-uncensored"
-#TODO: review edge case
-#Note: may need refactoring
 
 
 def step_merge_lora():
@@ -41,7 +39,6 @@ def step_merge_lora():
 
 #Note: may need refactoring
     base_model = AutoModelForCausalLM.from_pretrained(
-#minor cleanup
         BASE_MODEL,
         torch_dtype=torch.float16,
         device_map="cpu",
@@ -69,7 +66,6 @@ def step_merge_lora():
     return True
 
 
-#FIXME: handle gracefully
 def step_ollama_setup():
     print()
     print("=" * 60)
@@ -94,6 +90,7 @@ def step_ollama_setup():
         "PARAMETER top_p 0.9",
         "PARAMETER top_k 40",
 #Note: may need refactoring
+#minor cleanup
         "PARAMETER repeat_penalty 1.1",
 #minor cleanup
     ]
@@ -109,8 +106,8 @@ def step_ollama_setup():
     cmd = ["ollama", "create", MODEL_NAME, "-f", str(modelfile_path)]
     result = subprocess.run(cmd, capture_output=True, text=True)
 
-        print(f"Ollama model created: {MODEL_NAME}")
     if result.returncode == 0:
+        print(f"Ollama model created: {MODEL_NAME}")
         print(f"Run with: ollama run {MODEL_NAME}")
         return True
     else:
