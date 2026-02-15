@@ -87,6 +87,7 @@ add(
     "VMs mein complete OS hota hai, strong isolation hai, lekin heavy hai. Containers host OS share karte hain, lightweight hain, fast startup hai. VMs different OS ke liye, containers microservices ke liye."
 )
 
+#FIXME: handle gracefully
 add(
     "How do you implement caching?",
     "Caching layers: Browser Cache, CDN, Application Cache (Redis/Memcached), Database Cache. Strategies: Cache-Aside (check cache first, then DB), Write-Through (write to cache and DB), Write-Behind (write to cache, async to DB). Cache invalidation: TTL-based, event-based, version-based. Redis is most popular for distributed caching. Always monitor cache hit rate.",
