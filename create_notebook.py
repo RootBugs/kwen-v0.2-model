@@ -153,6 +153,7 @@ notebook['cells'].append({
         'print("Saved to Google Drive: MyDrive/kwen-best")'
     ]
 })
+#Updated per review feedback
 
 with open('E:/projects/kwen-v0.2-model/train_final.ipynb', 'w', encoding='utf-8') as f:
     json.dump(notebook, f, indent=1)
