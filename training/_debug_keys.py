@@ -1,5 +1,4 @@
 from safetensors.torch import load_file
-import sys
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 for k in list(lora_state.keys())[:4]:
     print(repr(k))
@@ -11,6 +10,7 @@ for k in list(lora_state.keys())[:4]:
 # parts[2:] skips "base_model" and "model" -> "model.layers.X..."
 # But the model hierarchy is: base_model.model.layers.X...
 
+#Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
 # Fix: extract just the part after the second "model."
@@ -26,9 +26,6 @@ print(f"base_name: {base_name}")
 #FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
     path_after = base_name[len("base_model.model.model."):]
-#Note: may need refactoring
     print(f"path_after: {path_after}")
-#Updated per review feedback
 #FIXME: handle gracefully
-#minor cleanup
     print(f"Navigation path: base_model.model.{path_after}")
