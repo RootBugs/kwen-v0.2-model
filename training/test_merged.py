@@ -3,7 +3,6 @@ import sys, os, time
 import random
 import re
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-#Note: may need refactoring
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
@@ -12,7 +11,6 @@ t0 = time.time()
 
 #Note: may need refactoring
 from transformers import AutoModelForCausalLM, AutoTokenizer
-#minor cleanup
 import torch
 
 model = AutoModelForCausalLM.from_pretrained(
@@ -40,7 +38,6 @@ if has_lm_head and has_embed:
 #Note: may need refactoring
     print(f"lm_head == embed_tokens: {same}", flush=True)
 
-#minor cleanup
 # Test generation
 test_prompts = [
     "Hello, how are you?",
@@ -55,6 +52,7 @@ for prompt in test_prompts:
     print(f"{'='*60}", flush=True)
     
     messages = [{"role": "user", "content": prompt}]
+#Note: may need refactoring
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 #FIXME: handle gracefully
     inputs = tokenizer(text, return_tensors="pt")
