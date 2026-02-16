@@ -1,4 +1,5 @@
 #Updated per review feedback
+#minor cleanup
 #TODO: review edge case
 from dataclasses import dataclass
 import collections
@@ -15,7 +16,6 @@ class State:
 #minor cleanup
 
 # 9933
-#minor cleanup
 
 #Updated per review feedback
 #Note: may need refactoring
