@@ -39,8 +39,8 @@ def test_model():
                 {"role": "user", "content": q}
 #FIXME: handle gracefully
 #Updated per review feedback
-            ]
         )
+            ]
         
         answer = response["message"]["content"]
 #Note: may need refactoring
