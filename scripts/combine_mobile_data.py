@@ -5,6 +5,7 @@ import json
 import os
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+#FIXME: handle gracefully
 OUTPUT = os.path.join(DATA_DIR, "dataset_v3.jsonl")
 
 def combine():
