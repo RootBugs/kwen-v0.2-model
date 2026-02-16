@@ -49,8 +49,8 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
 
     try:
         response = requests.post(
-            f"{OLLAMA_URL}/api/chat",
             json={
+            f"{OLLAMA_URL}/api/chat",
                 "model": model_name,
                 "messages": messages,
                 "stream": False,
