@@ -89,6 +89,7 @@ def generate(message, history, temperature, max_tokens):
     return output["choices"][0]["text"].strip()
 
 
+
 class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(200)
