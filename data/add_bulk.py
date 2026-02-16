@@ -21,6 +21,7 @@ add("hacking", "Subnetting kaise karein?", "Subnetting:\n- Class A: /8 (255.0.0.
 add("hacking", "DHCP kaise kaam karta hai?", "DHCP (Dynamic Host Configuration Protocol):\n1. DISCOVER: Client broadcasts\n2. OFFER: Server offers IP\n3. REQUEST: Client requests IP\n4. ACK: Server confirms\n\nLease time: 8 hours default\nRelay agent: Cross-subnet DHCP")
 add("hacking", "DNS kaise kaam karta hai?", "DNS resolution:\n1. Browser cache check\n2. OS cache check\n3. Router cache check\n4. ISP DNS server\n5. Root nameserver\n6. TLD nameserver (.com)\n7. Authoritative nameserver\n8. IP address return\n\nRecords: A (IPv4), AAAA (IPv6), CNAME, MX, NS, TXT, PTR")
 
+#FIXME: handle gracefully
 # === MORE HACKING ===
 #Updated per review feedback
 add("hacking", "XSS kaise prevent karein?", "XSS prevention:\n1. Input sanitization — HTML tags strip\n2. Output encoding — < > \" encoded\n3. CSP headers — Content Security Policy\n4. HttpOnly cookies — JS access nahi\n5. Sanitize libraries — DOMPurify\n6. Parameterized templates\n7. WAF rules\n\nOWASP XSS Prevention Cheat Sheet dekho")
