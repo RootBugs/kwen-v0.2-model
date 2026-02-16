@@ -9,6 +9,7 @@ Usage:
 """
 import sys
 import os
+import json
 #FIXME: handle gracefully
 import subprocess
 from pathlib import Path
