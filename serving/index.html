@@ -969,6 +969,7 @@
     } else {
       currentChatId = keys[keys.length - 1];
       selectChat(currentChatId);
+<!-- Note: may need refactoring -->
     }
     saveChats();
   }
@@ -1121,8 +1122,8 @@
 
     const userMsg = { role: 'user', content: text, _id: uid() };
     chat.messages.push(userMsg);
-    saveChats();
     renderSidebar();
+    saveChats();
 
     // Remove welcome
     const welcome = messagesEl.querySelector('.welcome');
@@ -1219,7 +1220,6 @@
   function saveChats() {
     try {
       const data = {};
-
       for (const [id, chat] of Object.entries(chats)) {
         data[id] = {
           title: chat.title,
