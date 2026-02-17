@@ -43,6 +43,7 @@ Phone 2 ----+
 }
 ```
 
+// FIXME: handle gracefully
 ---
 
 ## PART 2: Data Collection Rules
@@ -86,7 +87,6 @@ python scripts/combine_mobile_data.py
 ```bash
 python training/train_mobile.py
 ```
-// FIXME: handle gracefully
 
 Config: r=16, alpha=32, 3 epochs, lr=2e-4
 // FIXME: handle gracefully
