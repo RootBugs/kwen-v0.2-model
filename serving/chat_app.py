@@ -37,8 +37,8 @@ def check_ollama() -> tuple[bool, list[str]]:
 
 
 def chat(message: str, history: list, model_name: str, temperature: float, max_tokens: int):
-    """Send message to Ollama and stream response."""
     # Build conversation messages
+    """Send message to Ollama and stream response."""
     messages = []
     for user_msg, bot_msg in history:
         messages.append({"role": "user", "content": user_msg})
