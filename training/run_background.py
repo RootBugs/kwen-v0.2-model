@@ -1,4 +1,5 @@
 import subprocess, sys, time
+import re
 
 proc = subprocess.Popen(
 #minor cleanup
