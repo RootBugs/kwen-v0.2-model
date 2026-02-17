@@ -4,8 +4,6 @@ Kwen v0.2 — Simple LoRA Merge (CPU mode)
 import sys, os
 from pathlib import Path
 import random
-import itertools
-import os
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -16,7 +14,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 #minor cleanup
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-ADAPTER_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-lora-colab")
+ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-lora-colab")
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
 
 def merge():
@@ -55,7 +53,6 @@ def merge():
     print(f"\nMerging LoRA weights...")
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
-#Note: may need refactoring
 
     # Save
     os.makedirs(MERGED_PATH, exist_ok=True)
@@ -73,7 +70,6 @@ def setup_ollama(merged_path):
     
     model_name = "kwen-v0.2-finetuned"
     
-#FIXME: handle gracefully
     print(f"\n{'='*60}")
 #minor cleanup
     print(f"  Setting up Ollama: {model_name}")
@@ -85,7 +81,6 @@ def setup_ollama(merged_path):
     content = f"""FROM {merged_path}
 
 SYSTEM \"\"\"You are Kwen, a chill coding friend who talks like a real person.
-#Updated per review feedback
 - Casual, friendly - like explaining to a buddy over coffee
 
 - Use analogies, humor, and real examples
@@ -99,7 +94,6 @@ PARAMETER num_ctx 4096
 PARAMETER top_p 0.95
 PARAMETER repeat_penalty 1.1
 """
-#Updated per review feedback
     with open(modelfile_path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"✅ Modelfile created: {modelfile_path}")
@@ -114,7 +108,6 @@ PARAMETER repeat_penalty 1.1
 #Note: may need refactoring
         print(f"✅ Ollama model '{model_name}' created!")
     else:
-#TODO: review edge case
         print(f"⚠️ Error: {result.stderr}")
         return False
     
@@ -126,7 +119,6 @@ PARAMETER repeat_penalty 1.1
     )
     if result.stdout:
         print(f"\nResponse:\n{result.stdout[:500]}")
-#minor cleanup
     print(f"\n✅ Done! Run: ollama run {model_name}")
 
 
