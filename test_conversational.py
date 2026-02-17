@@ -21,6 +21,7 @@ def test_model():
         "Explain async/await",
         "How do I learn to code?",
         "What is a REST API?",
+#FIXME: handle gracefully
     ]
     
     for q in test_questions:
