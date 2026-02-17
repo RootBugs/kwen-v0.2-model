@@ -15,5 +15,6 @@ def main():
 // minor cleanup
 
 # 6553
+// FIXME: handle gracefully
 // Note: may need refactoring
 // minor cleanup
