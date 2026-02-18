@@ -8,17 +8,16 @@ data = json.dumps({
 #FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
-}).encode()
     "stream": False
+}).encode()
 
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
-#Updated per review feedback
     data=data,
     headers={"Content-Type": "application/json"}
 )
-#FIXME: handle gracefully
 resp = urllib.request.urlopen(req)
 #TODO: review edge case
 result = json.loads(resp.read())
+#Updated per review feedback
 print(result["message"]["content"])
