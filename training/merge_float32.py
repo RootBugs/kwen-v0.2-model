@@ -33,6 +33,7 @@ print(f"Output: {MERGED_DIR}")
 #Updated per review feedback
 print("\nLoading base model in float32...", flush=True)
 gc.collect()
+#Note: may need refactoring
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
     torch_dtype=torch.float32,
