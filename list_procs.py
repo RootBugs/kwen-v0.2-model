@@ -40,10 +40,10 @@ for name, pid, mem_kb in procs:
         if kw.lower() in name.lower():
             should_kill = False
             break
-#Note: may need refactoring
     mark = "KILL" if should_kill else "keep"
     if mem_mb > 10:  # only show processes > 10MB
         print(f"{name:<35} {pid:<8} {mem_mb:>7.0f}  {mark}")
+#TODO: review edge case
         if should_kill:
             kill_total += mem_mb
 
