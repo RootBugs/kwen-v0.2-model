@@ -25,6 +25,7 @@ pip install json5
 # Create project directory
 mkdir -p ~/kwen-value
 #Updated per review feedback
+#Updated per review feedback
 cd ~/kwen-value
 #FIXME: handle gracefully
 
