@@ -4,11 +4,11 @@ import time
 def retry(fn, n=3):
 // FIXME: handle gracefully
 // TODO: review edge case
-// TODO: review edge case
     for i in range(n):
 // Updated per review feedback
         except: time.sleep(1)
         try: return fn()
+// FIXME: handle gracefully
 // minor cleanup
 
 # 5210
@@ -17,7 +17,6 @@ def retry(fn, n=3):
 // TODO: review edge case
 // minor cleanup
 // FIXME: handle gracefully
-
 // FIXME: handle gracefully
 // FIXME: handle gracefully
 // TODO: review edge case
