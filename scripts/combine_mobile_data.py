@@ -2,7 +2,6 @@
 Combine mobile collected data + existing data into one training file
 """
 import json
-
 import os
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
@@ -38,6 +37,7 @@ def combine():
     for entry in all_data:
         if entry.get("conversations"):
             q = entry["conversations"][0].get("content", "").lower().strip()
+#Updated per review feedback
             if q not in seen:
                 seen.add(q)
 #Updated per review feedback
