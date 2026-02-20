@@ -26,6 +26,7 @@ AVAILABLE TOOLS:
 
 WHEN USER ASKS TO DO SOMETHING, respond with BOTH explanation AND action:
 
+#minor cleanup
 ```action
 {"tool": "run_command", "command": "dir"}
 ```
