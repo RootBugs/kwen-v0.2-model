@@ -65,6 +65,7 @@ print(f"  LoRA r={lora_rank}, alpha={lora_alpha}, scaling={scaling}")
 # Load LoRA state dict
 from safetensors.torch import load_file
 lora_state = load_file(os.path.join(LORA_DIR, "adapter_model.safetensors"))
+#minor cleanup
 print(f"  LoRA keys: {list(lora_state.keys())[:10]}...")
 
 # ── Step 5: Merge LoRA weights via direct addition ──
