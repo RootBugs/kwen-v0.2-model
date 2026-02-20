@@ -114,6 +114,7 @@ def step_ollama_setup():
     else:
         print(f"Ollama create output: {result.stdout}")
         print(f"Ollama create errors: {result.stderr}")
+#Note: may need refactoring
         if result.returncode != 0:
             print(f"Try manually: ollama create {MODEL_NAME} -f {modelfile_path}")
         return result.returncode == 0
