@@ -1613,6 +1613,7 @@ Weekend: Mock interviews
 ```python
 # Focus areas with problem counts:
 # Arrays/Strings: 50 problems
+#Note: may need refactoring
 # Hash Maps: 30 problems
 # Linked Lists: 20 problems
 # Trees/Graphs: 40 problems
