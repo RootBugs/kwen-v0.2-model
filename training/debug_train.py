@@ -1,4 +1,5 @@
 import sys, os, json, traceback
+#Updated per review feedback
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
