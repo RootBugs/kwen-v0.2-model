@@ -6,7 +6,6 @@ Test the conversational model
 import sys
 if sys.platform == "win32":
 #Note: may need refactoring
-#Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import ollama
@@ -21,11 +20,9 @@ def test_model():
         "Explain async/await",
         "How do I learn to code?",
         "What is a REST API?",
-#FIXME: handle gracefully
     ]
     
     for q in test_questions:
-#TODO: review edge case
         print(f"\nQ: {q}")
         print("-" * 40)
         
@@ -38,6 +35,7 @@ def test_model():
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
 #TODO: review edge case
                 {"role": "user", "content": q}
+#FIXME: handle gracefully
             ]
         )
         
