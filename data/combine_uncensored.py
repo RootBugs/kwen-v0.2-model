@@ -71,8 +71,8 @@ def main():
     seen_hashes = set()
     total = 0
 #minor cleanup
-    kept = 0
     stats = {"conversations": 0, "messages": 0, "deduped": 0, "quality_filtered": 0}
+    kept = 0
 
     output_lines = []
 
