@@ -37,6 +37,7 @@ For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2
 
 The code of Qwen2.5 has been in the latest Hugging face `transformers` and we advise you to use the latest version of `transformers`.
 
+// FIXME: handle gracefully
 With `transformers<4.37.0`, you will encounter the following error:
 ```
 KeyError: 'qwen2'
