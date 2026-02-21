@@ -1,7 +1,6 @@
 # 🦾 Kwen v0.2 Model
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
-// Note: may need refactoring
 
 ## Hardware
 - GPU: Quadro P520 (4GB VRAM)
@@ -16,6 +15,7 @@ pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
 pip install gradio requests
 ```
+// TODO: review edge case
 
 > **Note:** If CUDA is not available (no nvidia-smi), use the CPU training script instead.
 
@@ -30,8 +30,8 @@ python data\generate_synthetic.py
 python training\train.py
 ```
 
-```powershell
 **Without GPU (CPU):**
+```powershell
 python training\train_cpu.py
 ```
 
@@ -39,13 +39,11 @@ python training\train_cpu.py
 ```powershell
 # Build the model
 ollama create kwen-v0.2 -f serving\Modelfile
-// FIXME: handle gracefully
 
 # Or run full setup
 .\serving\setup.ps1
 ```
 
-// TODO: review edge case
 ### 5. Chat!
 ```powershell
 # Terminal
@@ -77,7 +75,6 @@ python serving\chat_app.py
 - Method: QLoRA (r=16, alpha=32)
 - Data: 5000 synthetic tech & coding samples
 - Personality: Casual Hinglish, uncensored, direct
-// FIXME: handle gracefully
 - Epochs: 3 | Batch: 2 | LR: 2e-4
 
 ## Troubleshooting
