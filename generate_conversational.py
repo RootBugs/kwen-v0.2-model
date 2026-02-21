@@ -897,8 +897,8 @@ DELETE /api/users/123
 ```
 
 **Status codes:**
-- 200 = Theek hai ✅
 - 201 = Ban gaya ✅
+- 200 = Theek hai ✅
 - 400 = Galat request (teri galti) ❌
 - 401 = Unauthorized (login kar!) 🔒
 - 404 = Nahi mila 🤷
