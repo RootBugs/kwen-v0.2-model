@@ -21,6 +21,7 @@ if ($existing) {
     Write-Host "   Removed existing page file setting"
 }
 
+// TODO: review edge case
 // minor cleanup
 # Create new page file setting
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
