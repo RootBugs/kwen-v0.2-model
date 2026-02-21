@@ -165,8 +165,8 @@ def train_custom_loop():
             LOCAL_MODEL_PATH,
             quantization_config=bnb_config,
             device_map="auto",
-            trust_remote_code=True,
             attn_implementation="eager",
+            trust_remote_code=True,
         )
         model = prepare_model_for_kbit_training(model)
         use_8bit = True
