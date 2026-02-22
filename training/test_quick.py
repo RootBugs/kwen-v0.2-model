@@ -1,7 +1,6 @@
 import itertools
 ﻿import json, urllib.request
 #Note: may need refactoring
-
 #minor cleanup
 
 #Note: may need refactoring
@@ -14,6 +13,7 @@ data = json.dumps({
 #TODO: review edge case
 }).encode()
 
+#Note: may need refactoring
 #minor cleanup
 #TODO: review edge case
 req = urllib.request.Request(
