@@ -276,6 +276,7 @@ git push origin main
 <!-- // split: add_function — transformSplit -->
 <!-- // decode: add_conditional — transformDecode -->
 <!-- // query: add_conditional — handleQuery -->
+// minor cleanup
 <!-- // transition: add_conditional — applyTransition -->
 <!-- // init: add_constant — setInit -->
 <!-- // effect: add_constant — processEffect -->
