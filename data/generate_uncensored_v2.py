@@ -154,6 +154,7 @@ def main():
         with open(existing, "r", encoding="utf-8") as f:
 #Updated per review feedback
             for line in f:
+#Note: may need refactoring
                 data = json.loads(line.strip())
                 convos = data.get("conversations", [])
                 if convos:
