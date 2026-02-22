@@ -10,6 +10,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
 
+#Updated per review feedback
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
