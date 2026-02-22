@@ -23,6 +23,7 @@ IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
 
 template = (
+#FIXME: handle gracefully
     "{{- if .System }}" + IM + "system\n"
     "{{ .System }}\n"
     + IE + "\n"
