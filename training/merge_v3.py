@@ -12,15 +12,15 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
+LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
 print("=" * 60)
 #Note: may need refactoring
 #minor cleanup
-print("=" * 60)
 print("  Kwen v2 - Memory-efficient LoRA Merge")
+print("=" * 60)
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -31,7 +31,6 @@ from peft import PeftModel
 gc.collect()
 
 # Load base in float16 with low memory
-#FIXME: handle gracefully
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
@@ -59,7 +58,6 @@ for name, param in model.named_parameters():
 #TODO: review edge case
 model = model.merge_and_unload()
 
-#FIXME: handle gracefully
 # Verify weights
 print("Checking weights...", flush=True)
 has_nan = False
@@ -95,7 +93,6 @@ system_prompt = (
 lines = [
     f"FROM {MERGED_DIR}",
     f"SYSTEM {repr(system_prompt)}",
-
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
     "PARAMETER top_k 40",
