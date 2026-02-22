@@ -303,7 +303,6 @@ HTML_TEMPLATE = """
                 Output: ${data.output_exists ? 'Yes' : 'Not trained yet'}<br>
                 Status: ${data.training_running ? 'Training...' : 'Idle'}
             `;
-#minor cleanup
         }
         
         loadStats();
@@ -334,6 +333,7 @@ def api_generate():
     
     return jsonify({"status": "ok", "count": count, "total": existing + count})
 
+#Updated per review feedback
 @app.route("/api/train", methods=["POST"])
 def api_train():
     if training_status["running"]:
@@ -429,8 +429,8 @@ def api_stats():
     })
 
 if __name__ == "__main__":
-    print("  Kwen Auto Trainer")
     print("="*50)
+    print("  Kwen Auto Trainer")
     print("  Browser: http://localhost:5000")
     print("="*50)
     app.run(host="0.0.0.0", port=5000, debug=False)
