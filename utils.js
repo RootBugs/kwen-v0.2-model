@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 // TODO: review edge case
 // FIXME: handle gracefully
-// TODO: review edge case
 @dataclass
 // Note: may need refactoring
 class State:
@@ -10,3 +9,4 @@ class State:
 // FIXME: handle gracefully
 // TODO: review edge case
 # 1739
+// Updated per review feedback
