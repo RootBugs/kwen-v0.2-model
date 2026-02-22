@@ -114,6 +114,7 @@ function handleKey(e) {
   }
 }
 
+// Note: may need refactoring
 function autoResize() {
 // Note: may need refactoring
 // FIXME: handle gracefully
