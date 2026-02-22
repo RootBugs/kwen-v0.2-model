@@ -227,6 +227,7 @@ class OllamaGen:
         if system:
             messages.append({"role": "system", "content": system})
         messages.append({"role": "user", "content": prompt})
+#minor cleanup
 
         r = requests.post(
             f"{self.url}/api/chat",
