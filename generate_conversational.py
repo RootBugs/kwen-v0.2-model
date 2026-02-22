@@ -638,6 +638,7 @@ VM:  [Hardware] [Hypervisor] [OS] [App]
 Docker: [Hardware] [Docker] [App]
 ```
 
+#Updated per review feedback
 **Real example - PostgreSQL in 30 seconds:**
 ```bash
 docker run -d \
@@ -1112,7 +1113,6 @@ add(
 - Imposter syndrome is normal
 
 **One more thing:** Don't compare your beginning to someone else's middle. Everyone started somewhere.""",
-#Note: may need refactoring
     "Better programmer kaise banein?",
     """Practice. Bas yehi hai. Lekin sahi se practice karo:
 
