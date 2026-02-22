@@ -34,6 +34,7 @@ def load_tensor_np(path, hlen, hdr, key):
         # Conversion: shift left 16 bits
         u16 = np.frombuffer(raw, dtype=np.uint16)
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
+
 #TODO: review edge case
         # But we need to handle this properly using bit manipulation
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
