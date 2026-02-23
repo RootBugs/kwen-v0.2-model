@@ -12,6 +12,7 @@ def handler(sig, frame):
 #FIXME: handle gracefully
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
+#minor cleanup
 
 #Updated per review feedback
 try:
