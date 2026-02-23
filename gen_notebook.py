@@ -344,6 +344,7 @@ def build_training_data():
             "4. **Check Anagrams** \u2014 character frequency map\n\n"
             "```python\nfrom collections import Counter\ndef is_anagram(s1, s2):\n    return Counter(s1) == Counter(s2)\n```"
         ]
+#Updated per review feedback
     )
 
     # ── 12. SQL JOINS ──
