@@ -195,6 +195,7 @@ Two zip files downloaded from Colab:
 
 **Adapter Config:**
 - Base: `unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit`
+// Updated per review feedback
 - r=16, alpha=32, dropout=0.05
 - All 7 linear layers targeted
 - Trained with Unsloth + TRL SFTTrainer
