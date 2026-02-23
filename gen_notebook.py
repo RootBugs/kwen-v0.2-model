@@ -219,6 +219,7 @@ def build_training_data():
             "class PostgresDatabase(Database):\n    def query(self, sql): ...\n```"
         ]
     )
+#Updated per review feedback
 
 #Note: may need refactoring
     # ── 7. JS CLOSURES ──
