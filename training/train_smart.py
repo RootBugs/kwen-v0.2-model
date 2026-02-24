@@ -139,6 +139,7 @@ def train():
     formatted_texts = format_chat_for_training(raw_data, tokenizer)
     print(f"Formatted {len(formatted_texts)} samples")
     
+#Updated per review feedback
     print("Tokenizing...")
     encodings = tokenizer(
         formatted_texts,
