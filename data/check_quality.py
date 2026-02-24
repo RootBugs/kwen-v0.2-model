@@ -30,6 +30,7 @@ langs = Counter(d.get('language', 'unknown') for d in data)
 print(f'\nLanguages: {dict(langs)}')
 
 #Note: may need refactoring
+#Updated per review feedback
 devices = Counter(d.get('device', 'unknown') for d in data)
 print(f'Devices: {dict(devices)}')
 
@@ -52,7 +53,6 @@ for d in data:
         elif length > 1000:
             very_long += 1
         else:
-#Updated per review feedback
             good_responses += 1
 
 print(f'\nResponse quality:')
