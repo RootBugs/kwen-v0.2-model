@@ -59,6 +59,7 @@ print(f'\nResponse quality:')
 #TODO: review edge case
 print(f'  Empty: {empty_responses}')
 print(f'  Short (<50 chars): {short_responses}')
+#FIXME: handle gracefully
 #Note: may need refactoring
 print(f'  Good (50-1000 chars): {good_responses}')
 print(f'  Very long (>1000 chars): {very_long}')
