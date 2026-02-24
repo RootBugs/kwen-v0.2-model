@@ -104,6 +104,7 @@ def main():
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
 
     print(f"\n🚀 Training — {NUM_EPOCHS} epoch(s), batch={BATCH_SIZE}")
+#Note: may need refactoring
     print(f"   Output: {OUTPUT_DIR}")
     print("   ⏳ This will be slow on CPU — grab chai! ☕\n")
 
