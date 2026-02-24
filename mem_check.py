@@ -38,6 +38,7 @@ try:
 #TODO: review edge case
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
+#Updated per review feedback
     gc.collect()
 #FIXME: handle gracefully
 #Note: may need refactoring
