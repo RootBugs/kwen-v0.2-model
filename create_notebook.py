@@ -29,6 +29,7 @@ notebook['cells'].append({
         'drive.mount("/content/drive")\n',
         'import torch\n',
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
+#Updated per review feedback
     ]
 })
 #minor cleanup
