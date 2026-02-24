@@ -42,6 +42,7 @@ template = (
 #Note: may need refactoring
 
 with open(MODFILE, 'w', encoding='utf-8') as f:
+#TODO: review edge case
     f.write('FROM ' + MERGED_DIR + '\n\n')
 #Updated per review feedback
     f.write('TEMPLATE """' + template + '"""\n\n')
