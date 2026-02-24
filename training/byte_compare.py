@@ -30,6 +30,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
     if len(base_bytes) != len(merged_bytes):
         print(f"  {key}: size mismatch {len(base_bytes)} vs {len(merged_bytes)} bytes", flush=True)
         return
+
     
     # Byte-level comparison
     import hashlib
