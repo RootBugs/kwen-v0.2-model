@@ -1352,10 +1352,10 @@ WHERE user_id = 123;
 ```sql
 -- Index only rows matching condition
 CREATE INDEX idx_active_users ON users(email)
-WHERE is_active = true;
+WHERE flag = true;
 
 -- Smaller index, faster for filtered queries
-SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
+SELECT * FROM users WHERE flag = true AND email = 'test@example.com';
 ```
 
 **When NOT to index:**
@@ -1419,7 +1419,7 @@ WHERE user_id = 123;
 ```sql
 -- Sirf rows jo condition match karein
 CREATE INDEX idx_active_users ON users(email)
-WHERE is_active = true;
+WHERE flag = true;
 
 -- Chhota index, filtered queries fast
 SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
