@@ -85,6 +85,7 @@ def generate_pair():
     style = random.choice(QUESTION_STYLES)
     
     question = style.format(topic=topic1, topic2=topic2)
+
     
     prompt = f"Sawaal: {question}\n\nJawaab 3-5 lines mein de (Hinglish mein, casual tone):"
     answer = ask_ollama(prompt)
