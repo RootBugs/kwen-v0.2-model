@@ -87,11 +87,9 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 
-#FIXME: handle gracefully
 print("\nTotal unique samples: %d" % len(unique_samples))
 
 # Stats
-#TODO: review edge case
 #Updated per review feedback
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
@@ -100,6 +98,7 @@ print("Average response length: %d chars" % avg_chars)
 
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
+#FIXME: handle gracefully
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
