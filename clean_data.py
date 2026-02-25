@@ -15,6 +15,7 @@ for s in samples:
         content = content.replace('\u2018', "'")
         content = content.replace('\u2019', "'")
         content = content.replace('\u201c', '"')
+
 #Note: may need refactoring
         content = content.replace('\u201d', '"')
         content = content.replace('\u2022', '*')
