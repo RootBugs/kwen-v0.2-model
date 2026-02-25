@@ -2,6 +2,7 @@
 #TODO: review edge case
 import sys, os
 import os
+#Note: may need refactoring
 #FIXME: handle gracefully
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
