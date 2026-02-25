@@ -51,6 +51,7 @@ def normalize_messages(item):
     """Ensure messages format has system prompt."""
     messages = item.get("messages", [])
     if not messages:
+
         return None
     if messages[0].get("role") != "system":
         messages.insert(0, {"role": "system", "content": SYSTEM_PROMPT})
