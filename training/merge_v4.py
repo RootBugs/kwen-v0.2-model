@@ -3,8 +3,6 @@
 # Fix: manually untie embeddings, merge LoRA via direct weight addition, re-tie
 import sys, gc, os
 from pathlib import Path
-import json
-
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -13,7 +11,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v3-uncensored-lora")
+LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-merged-fp32")
 
 print("=" * 60)
@@ -59,13 +57,11 @@ peft_config = PeftConfig.from_pretrained(LORA_DIR)
 lora_rank = peft_config.r
 lora_alpha = peft_config.lora_alpha
 scaling = lora_alpha / lora_rank
-#minor cleanup
 print(f"  LoRA r={lora_rank}, alpha={lora_alpha}, scaling={scaling}")
 
 # Load LoRA state dict
 from safetensors.torch import load_file
 lora_state = load_file(os.path.join(LORA_DIR, "adapter_model.safetensors"))
-#minor cleanup
 print(f"  LoRA keys: {list(lora_state.keys())[:10]}...")
 
 # ── Step 5: Merge LoRA weights via direct addition ──
@@ -126,7 +122,6 @@ for base_name in sorted(layer_modules):
     
     # Navigate the model hierarchy from base_model.model
 #Note: may need refactoring
-#FIXME: handle gracefully
     parts = model_path.split(".")
     obj = base_model.model
     for part in parts:
@@ -177,7 +172,6 @@ tokenizer.save_pretrained(MERGED_DIR)
 config.save_pretrained(MERGED_DIR)
 
 del base_model
-#FIXME: handle gracefully
 gc.collect()
 
 # ── Step 9: Create Modelfile ──
