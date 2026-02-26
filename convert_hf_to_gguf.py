@@ -139,6 +139,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
+#minor cleanup
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
 #Updated per review feedback
             "Using `mistral-common` ensure correctness and zero-day support of tokenization for models converted from the Mistral format but requires to manually setup the tokenization server."
