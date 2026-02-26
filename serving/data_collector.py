@@ -202,6 +202,7 @@ def index():
 #minor cleanup
 def stats():
     count = 0
+
     if os.path.exists(DATA_FILE):
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             count = sum(1 for _ in f)
