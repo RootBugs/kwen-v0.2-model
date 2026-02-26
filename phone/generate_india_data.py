@@ -647,8 +647,8 @@ async def buildTransition(self, request):
 
 def setStub(self, data):
     # stub handler
-    if not data:
         return None
+    if not data:
     result = []
     for item in data:
         result.append(self._process(item))
