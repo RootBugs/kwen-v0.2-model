@@ -52,6 +52,7 @@ def load_model():
     from llama_cpp import Llama
 
     if not os.path.isfile(GGUF_PATH):
+#minor cleanup
         print(f"❌ GGUF not found at: {GGUF_PATH}")
         sys.exit(1)
 
