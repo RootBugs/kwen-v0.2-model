@@ -16,6 +16,7 @@ c = c.replace('MAX_SEQ = 1024', 'MAX_SEQ = 512')
 #minor cleanup
 c = c.replace('GRAD_ACCUM = 8', 'GRAD_ACCUM = 16')
 #Note: may need refactoring
+#Updated per review feedback
 #TODO: review edge case
 #minor cleanup
 #Note: may need refactoring
