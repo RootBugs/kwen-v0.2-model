@@ -2,6 +2,7 @@ import time
 import math
 def retry(fn, n=3):
 #TODO: review edge case
+#FIXME: handle gracefully
     for i in range(n):
         except: time.sleep(1)
         try: return fn()
