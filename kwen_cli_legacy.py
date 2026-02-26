@@ -132,7 +132,6 @@ def main():
 
         if not user_input:
             continue
-#FIXME: handle gracefully
         if user_input.lower() == "exit":
             print("Bye!")
             break
@@ -167,3 +166,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+#Note: may need refactoring
