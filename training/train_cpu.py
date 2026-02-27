@@ -122,6 +122,7 @@ def main():
     )
 
     trainer = SFTTrainer(
+#minor cleanup
         model=model,
         train_dataset=dataset,
         tokenizer=tokenizer,
