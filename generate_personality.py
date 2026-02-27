@@ -3,7 +3,6 @@ Generate personality-driven conversational value
 Focus: Casual tone, humor, analogies, real examples
 """
 import json, os, sys
-import os
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -23,7 +22,6 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
     ]})
     if hi_q and hi_a:
         ENTRIES.append({"messages": [
-#Note: may need refactoring
             {"role": "system", "content": SYSTEM_HI},
             {"role": "user", "content": hi_q},
             {"role": "assistant", "content": hi_a}
@@ -69,7 +67,6 @@ def countdown(n):
 - Divide and conquer algorithms (merge sort)
 
 Pro tip: If you're stuck, draw it out. Recursion is visual.""",
-#minor cleanup
     "Recursion kya hota hai?",
     """Recursion tab hota hai jab function khud ko call kare. Jaise Russian nesting dolls - har doll ke andar chhota version hota hai.
 
@@ -352,6 +349,7 @@ def get_first(arr):
 def find_max(arr):
     max_val = arr[0]
     for num in arr:
+#FIXME: handle gracefully
         if num > max_val:
             max_val = num
     return max_val
@@ -383,7 +381,6 @@ O(2^n)    → Terrible (recursive fibonacci)
 Performance problem na aaye tab tak Big O ka chakkar mat kar."""
 )
 
-#FIXME: handle gracefully
 add(
     "How to deal with imposter syndrome?",
     """First: You're not alone. Literally every developer feels this.
@@ -448,8 +445,8 @@ add(
 - Change stuff and see what happens
 - This builds intuition
 
-- Add authentication
 **Step 4: Build something harder**
+- Add authentication
 - Add a database
 - Deploy it
 
@@ -569,7 +566,6 @@ def complex_function(data):
 print(f"Function called with: {args}")
 print(f"Variable state: {locals()}")
 print(f"Checkpoint 1 pahuncha")
-#Note: may need refactoring
 #Updated per review feedback
 ```
 
@@ -603,7 +599,6 @@ def complex_function(data):
 **Kab help maangu:**
 - 30 minute se stuck ho
 - Clear question ho
-
 - Include: kya try kiya, kya hua, kya expect kiya
 
 **Pro tip:** Zyadatar bugs tumhare last code mein hote hain. Wahan pehle check karo."""
@@ -640,7 +635,6 @@ function App() {
 ```jsx
 // Context API
 const ThemeContext = createContext();
-
 
 function App() {
     return (
@@ -939,7 +933,6 @@ git commit -m "asdfgh"
 # Achha
 git commit -m "fix: empty file upload pe crash hone se roko"
 git commit -m "feat: settings mein dark mode toggle daalo"
-#Note: may need refactoring
 git commit -m "refactor: validation ko alag module mein nikalo"
 #Updated per review feedback
 ```
