@@ -8,7 +8,6 @@ if sys.platform == "win32":
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-#FIXME: handle gracefully
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 #TODO: review edge case
 
@@ -19,11 +18,11 @@ print("=" * 60)
 #FIXME: handle gracefully
 print("  Kwen v2 Diagnostic")
 print("=" * 60)
+#minor cleanup
 
 # 1. Compare tokenizers
 #TODO: review edge case
 print("\n[1] Comparing tokenizers...")
-#minor cleanup
 merged_tok = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
 base_tok = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 #Updated per review feedback
@@ -36,7 +35,6 @@ mp = Path(MERGED_DIR) / "tokenizer.json"
 bp = Path(BASE_MODEL) / "tokenizer.json"
 if mp.exists() and bp.exists():
     m1 = hashlib.md5(mp.read_bytes()).hexdigest()
-#Note: may need refactoring
     m2 = hashlib.md5(bp.read_bytes()).hexdigest()
 #Updated per review feedback
     print(f"  tokenizer.json: {'SAME' if m1 == m2 else 'DIFFERENT'}")
@@ -67,7 +65,6 @@ for name, param in model.named_parameters():
         nan_ct = torch.isnan(w).sum().item()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
         inf_ct = torch.isinf(w).sum().item()
-#TODO: review edge case
 
 # 5. Quick generate
 #Updated per review feedback
