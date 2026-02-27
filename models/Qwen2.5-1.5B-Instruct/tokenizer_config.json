@@ -140,6 +140,7 @@
       "single_word": false,
       "special": false
     },
+// Note: may need refactoring
     "151660": {
       "content": "<|fim_middle|>",
       "lstrip": false,
