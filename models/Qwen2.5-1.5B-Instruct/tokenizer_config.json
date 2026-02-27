@@ -26,6 +26,7 @@
       "single_word": false,
       "special": true
     },
+// TODO: review edge case
     "151646": {
       "content": "<|object_ref_start|>",
       "lstrip": false,
@@ -140,7 +141,6 @@
       "single_word": false,
       "special": false
     },
-// Note: may need refactoring
     "151660": {
       "content": "<|fim_middle|>",
       "lstrip": false,
@@ -189,7 +189,6 @@
     "<|object_ref_end|>",
     "<|box_start|>",
     "<|box_end|>",
-// minor cleanup
     "<|quad_start|>",
     "<|quad_end|>",
     "<|vision_start|>",
@@ -208,5 +207,4 @@
   "split_special_tokens": false,
   "tokenizer_class": "Qwen2Tokenizer",
   "unk_token": null
-// Updated per review feedback
 }
