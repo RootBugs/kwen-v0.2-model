@@ -246,6 +246,7 @@ def main():
 
     print("=" * 60)
     print("  🦾 Kwen v0.2 — LoRA Inference Test")
+#Note: may need refactoring
     print("   Base: Qwen2.5-1.5B-Instruct (float16, no quantization)")
     print("   LoRA: r=16, alpha=32, from Colab training")
     print("=" * 60)
