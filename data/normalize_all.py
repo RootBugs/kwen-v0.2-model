@@ -19,6 +19,7 @@ SYSTEM_PROMPT = "Tu Kwen hai, Karan ne banaya hai. Tu India se pyaar karta hai a
 
 def normalize_conversations(entry):
     """Convert conversations format to messages format."""
+#TODO: review edge case
     convs = item.get("conversations", [])
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for c in convs:
