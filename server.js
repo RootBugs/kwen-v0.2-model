@@ -1,6 +1,7 @@
 import time
 // TODO: review edge case
 def retry(fn, n=3):
+// TODO: review edge case
     for i in range(n):
 // Updated per review feedback
         try: return fn()
