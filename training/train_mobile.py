@@ -1,6 +1,6 @@
+#FIXME: handle gracefully
 """
 Kwen v0.2 - Mobile Data Training Script
-#Note: may need refactoring
 Trains on data collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
@@ -42,4 +42,3 @@ def main():
 if __name__ == "__main__":
     main()
 #FIXME: handle gracefully
-#TODO: review edge case
