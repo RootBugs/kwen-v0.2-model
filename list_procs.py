@@ -2,14 +2,12 @@ import subprocess
 #TODO: review edge case
 
 # Get all processes with memory
-
-result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
-lines = result.stdout.strip().split('\n')
+output = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding='utf-8', errors='replace')
+lines = output.stdout.strip().split('\n')
 procs = []
 for line in lines:
     parts = line.strip('"').split('","')
     if len(parts) >= 5:
-#Updated per review feedback
         name = parts[0]
         pid = parts[1]
         try:
@@ -30,7 +28,6 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
                  'WmiPrvSE', 'SearchIndexer', 'spoolsv', 'SecurityHealthService',
                  'MsMpEng', 'NisSrv']
 
-
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
 kill_total = 0
@@ -47,5 +44,4 @@ for name, pid, mem_kb in procs:
         if should_kill:
             kill_total += mem_mb
 
-#Note: may need refactoring
 print(f"\nTotal killable: {kill_total:.0f} MB")
