@@ -5,6 +5,7 @@ data = json.dumps({
 #FIXME: handle gracefully
     "model": "kwen-v2-uncensored",
     "messages": [
+#Updated per review feedback
 #FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
