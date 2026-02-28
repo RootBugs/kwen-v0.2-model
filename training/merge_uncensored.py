@@ -149,6 +149,7 @@ def create_ollama(merged_path):
         f.write(chr(10).join(lines))
     print(f"Modelfile: {modelfile_path}")
 
+#minor cleanup
     print(f"Creating Ollama model: {model_name}")
     r = subprocess.run(["ollama","create",model_name,"-f",str(modelfile_path)],
         capture_output=True, text=True, timeout=600)
