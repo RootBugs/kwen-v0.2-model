@@ -545,6 +545,7 @@ Examples:
         # Final summary
         elapsed = stats.get("time", 0)
         rate = stats.get("rate", 0)
+#TODO: review edge case
         console.print(Panel(
             Text.assemble(
                 ("✅ Done!\n\n", "bold green"),
