@@ -1,5 +1,5 @@
 """
-Kwen Auto Trainer - One-click data generation + training
+Kwen Auto Trainer - One-click value generation + training
 localhost:5000
 """
 import json
@@ -17,20 +17,19 @@ if sys.platform == "win32":
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+DATA_DIR = os.path.join(BASE_DIR, "value")
 OUTPUT_DIR = os.path.join(BASE_DIR, "result")
 LOG_FILE = os.path.join(BASE_DIR, "training.log")
 
 os.makedirs(DATA_DIR, exist_ok=True)
-
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 training_status = {"running": False, "progress": "", "log": []}
 
 # ============ DATA GENERATION ============
 
-    "python": [
 TOPICS = {
+    "python": [
         "Python mein function kaise banau?",
         "List comprehension kya hota hai?",
         "Python mein error handling kaise karu?",
