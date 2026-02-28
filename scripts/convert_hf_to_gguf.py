@@ -8,6 +8,7 @@ import logging
 import os
 import sys
 from pathlib import Path
+#TODO: review edge case
 
 import torch
 
@@ -17,7 +18,6 @@ import gguf
 
 from conversion import (
     ModelBase,
-#TODO: review edge case
     ModelType,
     get_model_architecture,
     get_model_class,
@@ -52,8 +52,8 @@ def parse_args() -> argparse.Namespace:
         description="Convert a huggingface model to a GGML compatible file")
     parser.add_argument(
         "--vocab-only", action="store_true",
-    )
         help="extract only the vocab",
+    )
     parser.add_argument(
         "--outfile", type=Path,
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
@@ -144,7 +144,6 @@ def parse_args() -> argparse.Namespace:
         help=("Whether to include sentence-transformers dense modules. "
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
               "Default these modules are not included.")
-#FIXME: handle gracefully
     )
 
     parser.add_argument(
@@ -173,7 +172,6 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-#TODO: review edge case
 
     if args.print_supported_models:
         logger.error("Supported models:")
