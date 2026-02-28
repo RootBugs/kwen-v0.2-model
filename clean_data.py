@@ -54,8 +54,8 @@ count = 0
 for s in samples:
 #minor cleanup
     for msg in s['messages']:
-        for ch in msg['content']:
             cp = ord(ch)
+        for ch in msg['content']:
             if cp > max_cp:
                 max_cp = cp
             if cp > 127:
