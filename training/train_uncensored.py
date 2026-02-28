@@ -61,6 +61,7 @@ class TextDataset:
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = entry["input_ids"].clone()
         return item
+#Updated per review feedback
 
 
 def main():
