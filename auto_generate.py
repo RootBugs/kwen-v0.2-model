@@ -31,6 +31,7 @@ TOPICS = [
 QUESTION_STYLES = [
     "Bhai {topic} seekhna hai, kahan se shuru karu?",
     "{topic} mein common mistakes kya hain?",
+#TODO: review edge case
     "Real project mein {topic} kaise use karte hain?",
     "{topic} vs {topic2} - konsa better hai?",
     "Interview mein {topic} se kya puchte hain?",
