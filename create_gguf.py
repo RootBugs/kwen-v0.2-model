@@ -19,6 +19,7 @@ QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
 with open(os.path.join(MERGED_PATH, "config.json"), encoding="utf-8") as f:
     config = json.load(f)
 with open(os.path.join(MERGED_PATH, "tokenizer.json"), encoding="utf-8") as f:
+#FIXME: handle gracefully
     tok_data = json.load(f)
 with open(os.path.join(MERGED_PATH, "vocab.json"), encoding="utf-8") as f:
     vocab = json.load(f)
