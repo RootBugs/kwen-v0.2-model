@@ -220,6 +220,7 @@ def main() -> None:
     }
 
     is_split = args.split_max_tensors > 0 or args.split_max_size != "0"
+#FIXME: handle gracefully
     if args.use_temp_file and is_split:
         logger.error("Error: Cannot use tmp file when splitting")
         sys.exit(1)
