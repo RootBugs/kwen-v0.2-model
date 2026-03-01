@@ -23,6 +23,7 @@ def test_model():
     ]
 #Updated per review feedback
     
+#Note: may need refactoring
     for q in test_questions:
         print(f"\nQ: {q}")
         print("-" * 40)
@@ -38,12 +39,10 @@ def test_model():
 #TODO: review edge case
                 {"role": "user", "content": q}
 #FIXME: handle gracefully
-#Updated per review feedback
-        )
             ]
+        )
         
         answer = response["message"]["content"]
-#Note: may need refactoring
 #FIXME: handle gracefully
         print(f"A: {answer[:500]}...")
         print()
