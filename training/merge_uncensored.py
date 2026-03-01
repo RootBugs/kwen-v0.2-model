@@ -16,6 +16,7 @@ MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-merged")
 def merge_lowmem():
     import torch
     from safetensors import safe_open
+#FIXME: handle gracefully
     from safetensors.torch import save_file as safetensors_save
 
     print("=" * 60)
@@ -29,7 +30,6 @@ def merge_lowmem():
     lora_r = adapter_config.get("r", 8)
     print(f"LoRA Config: r={lora_r}, alpha={lora_alpha}")
 
-#Updated per review feedback
     def list_tensors(path):
         tensors = {}
         for sf in sorted([f for f in os.listdir(path) if f.endswith(".safetensors")]):
@@ -37,7 +37,6 @@ def merge_lowmem():
                 for key in f.keys():
                     tensors[key] = f.get_slice(key).get_shape()
         return tensors
-
 
     def read_tensor(path, name):
         weight_map = {}
@@ -59,7 +58,6 @@ def merge_lowmem():
 
     print("Scanning base model...")
     base_tensors = list_tensors(BASE_MODEL)
-
     print(f"  Found {len(base_tensors)} tensors")
     print("Scanning LoRA adapters...")
     adapter_tensors = list_tensors(ADAPTER_PATH)
@@ -73,7 +71,6 @@ def merge_lowmem():
             base_name = name.replace(".lora_A.weight", ".weight")
             if base_name.startswith("base_model.model."):
                 base_name = base_name[len("base_model.model."):]
-
             lora_b_name = name.replace(".lora_A.", ".lora_B.")
             if lora_b_name in lora_names:
                 lora_pairs[base_name] = (name, lora_b_name)
@@ -149,7 +146,6 @@ def create_ollama(merged_path):
         f.write(chr(10).join(lines))
     print(f"Modelfile: {modelfile_path}")
 
-#minor cleanup
     print(f"Creating Ollama model: {model_name}")
     r = subprocess.run(["ollama","create",model_name,"-f",str(modelfile_path)],
         capture_output=True, text=True, timeout=600)
@@ -167,7 +163,6 @@ def create_ollama(merged_path):
 
 
 def main():
-#minor cleanup
     merged = merge_lowmem()
     create_ollama(merged)
 
