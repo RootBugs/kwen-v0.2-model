@@ -67,7 +67,6 @@ for k in sorted(base_keys & merged_keys):
     elif b["shape"] != m["shape"]:
         print(f"  {k}: shape CHANGED {b['shape']} -> {m['shape']}", flush=True)
         diffs += 1
-#minor cleanup
     elif b["data_offsets"] != m["data_offsets"]:
         # Same shape/dtype but different byte positions (expected since metadata differs)
         same += 1
@@ -85,6 +84,7 @@ print(f"\nFile sizes:", flush=True)
 print(f"  Base:    {base_size:>12,} bytes", flush=True)
 print(f"  Merged:  {merged_size:>12,} bytes", flush=True)
 print(f"  Diff:    {merged_size - base_size:>12,} bytes", flush=True)
+#Updated per review feedback
 
 # Check metadata section
 base_meta_section = base_hdr.get("__metadata__", {})
