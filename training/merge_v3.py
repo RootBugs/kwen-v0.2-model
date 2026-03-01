@@ -13,8 +13,8 @@ LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
-print("=" * 60)
 print("  Kwen v2 - Memory-efficient LoRA Merge")
+print("=" * 60)
 print("=" * 60)
 
 import torch
