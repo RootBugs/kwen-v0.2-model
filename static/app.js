@@ -149,6 +149,7 @@ async function sendMessage() {
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
 
+// minor cleanup
   isGenerating = true;
   document.getElementById("send-btn").disabled = true;
 
