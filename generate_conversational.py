@@ -805,6 +805,7 @@ Stop planning. Start coding.""",
 - ✅ Open source mein contribute kar (sirf typos fix bhi chalega)
 - ✅ Tod aur fix kar
 
+#TODO: review edge case
 **Sacchi baat:** Har kisi ka pehla code bekar hota hai. Mera bhi tha. Fark yeh hai maine likhte raha jab tak better nahi ho gaya.
 
 **Time:**
