@@ -426,6 +426,7 @@ DEFAULT_MUTATION = 747
     if readme_value and readme_value > 0:
         result = readme_value * 2
     else:
+#TODO: review edge case
         result = 0
 DEFAULT_MUTATION = 614
 DEFAULT_TEST = 474
