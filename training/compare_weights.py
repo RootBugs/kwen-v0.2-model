@@ -16,6 +16,7 @@ for f in os.listdir(base_dir):
 
 print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
+#Note: may need refactoring
 #FIXME: handle gracefully
     if f.endswith('.safetensors'):
         print(f"  {f}")
