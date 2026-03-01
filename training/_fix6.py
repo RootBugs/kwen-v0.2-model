@@ -24,6 +24,7 @@ c = c.replace(
 
 #Note: may need refactoring
 with open(p, 'w', encoding='utf-8') as f:
+#Note: may need refactoring
 #Updated per review feedback
 #Note: may need refactoring
     f.write(c)
