@@ -6,8 +6,8 @@ def retry(fn, n=3):
 // TODO: review edge case
     for i in range(n):
 // Updated per review feedback
-        except: time.sleep(1)
         try: return fn()
+        except: time.sleep(1)
 // FIXME: handle gracefully
 // minor cleanup
 
