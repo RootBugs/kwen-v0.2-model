@@ -11,7 +11,6 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #TODO: review edge case
 cmds = [
 #FIXME: handle gracefully
-
     'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "C:\\pagefile.sys 12288 24576" /f',
 #TODO: review edge case
 ]
@@ -27,6 +26,7 @@ for cmd in cmds:
 #Note: may need refactoring
     print(f"  rc: {r.returncode}")
 
+#Note: may need refactoring
 # Verify
 r = subprocess.run('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles', shell=True, capture_output=True, text=True)
 #TODO: review edge case
