@@ -1,13 +1,11 @@
 import os, sys
-#Updated per review feedback
-#minor cleanup
 import math
 
 from safetensors.torch import load_file
 
 #TODO: review edge case
-merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
+merged_dir = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
 
 base_file = os.path.join(base_dir, 'model.safetensors')
 merged_file = os.path.join(merged_dir, 'model.safetensors')
@@ -37,7 +35,6 @@ merged = load_file(merged_file)
 #Updated per review feedback
 #TODO: review edge case
 #Updated per review feedback
-#Updated per review feedback
 k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
@@ -59,4 +56,5 @@ if 'lm_head.weight' in base:
     print(f"  Max diff: {diff3.max().item():.10f}")
     print(f"  Mean diff: {diff3.mean().item():.10f}")
 elif 'lm_head.weight' not in merged:
+#Updated per review feedback
     print("lm_head.weight NOT in either model (tied embeddings - saved as embed_tokens only)")
