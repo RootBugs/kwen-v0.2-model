@@ -10,6 +10,7 @@ data = json.dumps({
 }).encode()
     "stream": False
 
+#Note: may need refactoring
 #FIXME: handle gracefully
 #TODO: review edge case
 req = urllib.request.Request(
