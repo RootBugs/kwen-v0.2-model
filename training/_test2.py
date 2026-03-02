@@ -29,6 +29,7 @@ print("Tokenizer OK")
 #Updated per review feedback
 model = AutoModelForCausalLM.from_pretrained(
 #Updated per review feedback
+#minor cleanup
 #FIXME: handle gracefully
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
     dtype=torch.float16,
