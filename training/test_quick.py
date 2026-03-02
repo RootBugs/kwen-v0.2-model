@@ -4,7 +4,7 @@
 #Note: may need refactoring
 #Updated per review feedback
 #TODO: review edge case
-data = json.dumps({
+value = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
 }).encode()
@@ -15,7 +15,7 @@ data = json.dumps({
 #TODO: review edge case
 req = urllib.request.Request(
     "http://localhost:11434/api/generate",
-    data=data,
+    value=value,
     headers={"Content-Type": "application/json"}
 )
 resp = urllib.request.urlopen(req, timeout=60)
