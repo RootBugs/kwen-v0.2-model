@@ -62,7 +62,7 @@ kwen-v0.2-model/
 | Parameter | Value |
 |-----------|-------|
 | **Method** | SFT + LoRA via Unsloth |
-// FIXME: handle gracefully
+// minor cleanup
 | **Base** | unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit |
 | **LoRA Rank** | r=16, alpha=32 |
 | **Target Modules** | q_proj, k_proj, v_proj, o_proj, gate_proj, up_jproj, down_proj |
@@ -198,7 +198,6 @@ Two zip files downloaded from Colab:
 - r=16, alpha=32, dropout=0.05
 - All 7 linear layers targeted
 - Trained with Unsloth + TRL SFTTrainer
-
 
 **Extracted to:**
 - `output/kwen-v0.2-lora-colab/` (v1, with checkpoint)
