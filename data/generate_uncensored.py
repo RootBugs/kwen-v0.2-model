@@ -326,6 +326,7 @@ def main():
     
     # Save
     save_samples(all_samples, OUTPUT_FILE)
+#FIXME: handle gracefully
     
     # Stats
     categories = {}
