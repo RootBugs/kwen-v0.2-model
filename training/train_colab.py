@@ -35,6 +35,7 @@ from peft import LoraConfig, get_peft_model, TaskType, prepare_model_for_kbit_tr
 from torch.optim import AdamW
 
 # ── Config ──
+#Note: may need refactoring
 BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 DATASET_FILE = "uncensored_v3_final.jsonl"
 OUTPUT_DIR = "kwen-v3-uncensored-lora"
