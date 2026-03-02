@@ -1,3 +1,4 @@
+// TODO: review edge case
 # 🦾 Kwen v0.2 Model
 
 > Local, uncensored, independent AI for tech & coding — built by @Dc, powered by ZOO's OWL
@@ -10,12 +11,9 @@
 ## Quick Start
 
 ### 1. Install Dependencies
-// Note: may need refactoring
 ```powershell
 pip install torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121
-// Note: may need refactoring
 pip install unsloth transformers peft bitsandbytes datasets trl accelerate
-// Note: may need refactoring
 pip install gradio requests
 ```
 // TODO: review edge case
@@ -69,7 +67,6 @@ python serving\chat_app.py
 // minor cleanup
 │   └── dataset.jsonl            # Generated training data
 ├── training/
-
 │   ├── train.py                 # QLoRA fine-tuning (GPU)
 │   └── train_cpu.py             # CPU fallback training
 ├── serving/
