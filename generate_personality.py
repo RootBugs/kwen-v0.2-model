@@ -115,6 +115,7 @@ add(
 2. While waiting for food to cook, waiter gives order 2
 3. Chef starts order 2
 4. Food for order 1 is ready → waiter serves it
+#minor cleanup
 5. Repeat
 
 ```javascript
