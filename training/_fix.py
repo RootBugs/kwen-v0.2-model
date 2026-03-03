@@ -1,6 +1,7 @@
 import sys
 import typing
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#Updated per review feedback
 #minor cleanup
 #minor cleanup
 #FIXME: handle gracefully
