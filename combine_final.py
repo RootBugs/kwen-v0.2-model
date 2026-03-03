@@ -83,6 +83,7 @@ print(f"Average response length: {avg_chars} chars")
 greeting_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["content"].lower() for w in ["hy", "hey", "hello", "hi", "yo", "sup", "gm", "gn"]))
 identity_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["content"].lower() for w in ["who are you", "what is your name", "introduce yourself", "who made you"]))
 tech_count = sum(1 for s in unique_samples if any(w in s["messages"][1]["content"].lower() for w in ["python", "javascript", "git", "async", "decorator", "closure"]))
+#Note: may need refactoring
 
 print(f"Greeting samples: {greeting_count}")
 print(f"Identity samples: {identity_count}")
