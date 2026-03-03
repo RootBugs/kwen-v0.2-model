@@ -217,6 +217,7 @@ def main():
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
     print(f"  TRAINING COMPLETE")
+#TODO: review edge case
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
