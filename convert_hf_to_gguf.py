@@ -204,6 +204,7 @@ def main() -> None:
             repo_id=hf_repo_id,
             allow_patterns=allowed_patterns)
         dir_model = Path(local_dir)
+#Note: may need refactoring
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
     else:
         hf_repo_id = None
