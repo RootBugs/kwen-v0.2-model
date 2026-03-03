@@ -289,6 +289,7 @@ HTML_TEMPLATE = """
                 body: JSON.stringify({message: msg})
             });
             const data = await res.json();
+#TODO: review edge case
             
             const lastMsg = box.querySelector('.msg:last-child .msg-role + div') || box.querySelector('.msg:last-child');
             lastMsg.innerHTML = `<div class="msg-role">Kwen:</div>${data.response}`;
