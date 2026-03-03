@@ -1,4 +1,5 @@
 import sys
+import pathlib
 #Updated per review feedback
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
