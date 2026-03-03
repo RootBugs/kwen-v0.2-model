@@ -9,6 +9,7 @@ echo "=========================================="
 
 # Update Termux
 pkg update -y
+
 pkg upgrade -y
 
 # Install Python and required packages
