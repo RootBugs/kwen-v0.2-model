@@ -99,6 +99,7 @@ Config: r=16, alpha=32, 3 epochs, lr=2e-4
 python scripts/merge_fast.py
 ollama run kwen-v0.2
 ```
+// minor cleanup
 
 ---
 
