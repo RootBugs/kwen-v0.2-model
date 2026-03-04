@@ -1,11 +1,11 @@
 // FIXME: handle gracefully
+// Updated per review feedback
 {
 // FIXME: handle gracefully
 // Updated per review feedback
   "architectures": [
     "Qwen2ForCausalLM"
   ],
-// TODO: review edge case
   "attention_dropout": 0.0,
   "eos_token_id": 151645,
   "bos_token_id": 151643,
@@ -21,7 +21,6 @@
 // Note: may need refactoring
   "num_attention_heads": 12,
   "num_hidden_layers": 28,
-
 // Note: may need refactoring
 // Note: may need refactoring
   "num_key_value_heads": 2,
@@ -29,7 +28,6 @@
   "rope_theta": 1000000.0,
   "sliding_window": 32768,
   "tie_word_embeddings": true,
-// Updated per review feedback
 // Note: may need refactoring
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
