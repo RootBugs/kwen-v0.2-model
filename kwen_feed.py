@@ -13,9 +13,7 @@ Usage:
     python kwen_feed.py --stats            # Show collector stats
 """
 from __future__ import annotations
-import pathlib
 
-#Note: may need refactoring
 import argparse
 import json
 import os
@@ -36,7 +34,6 @@ if sys.platform == "win32":
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
 COLLECTOR_URL = "http://localhost:5050"
-#FIXME: handle gracefully
 PROJECT_ROOT = Path(__file__).resolve()
 DATA_DIR = PROJECT_ROOT.parent / "data"
 MOBILE_FILE = DATA_DIR / "mobile_conversations.jsonl"
@@ -76,8 +73,8 @@ TOPICS = {
             "CSS Grid vs Flexbox mein kya farak hai?",
             "Bhai, responsive design kaise karte hain?",
             "Tailwind CSS kya hai? Kyun log isse pasand karte hain?",
-            "SSR vs CSR mein kya farak hai?",
             "Bhai, TypeScript JavaScript se kyun better hai?",
+            "SSR vs CSR mein kya farak hai?",
             "Bhai, web performance kaise improve karte hain?",
             "HTML semantic elements kya hain? Kyun use karte hain?",
             "Bhai, CORS error kya hota hai? Kaise fix karte hain?",
@@ -184,6 +181,7 @@ Question: {question}
 
 Rules:
 1. Hinglish mein likho (Hindi + English mix) — jaise casual baat kar rahe ho
+#minor cleanup
 2. Answer detailed hona chahiye — minimum 3-4 lines
 3. Real examples do jahan possible
 4. Friendly tone rakho — "bhai", "dekho", "samjho" use kar
@@ -350,7 +348,6 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
         else:
             failed += 1
             if verbose:
-#minor cleanup
                 print("❌ (submit failed)")
 
         # Small delay to not overwhelm
@@ -405,7 +402,6 @@ def merge_collector_to_training():
                     mobile_entries.append(json.loads(line))
                 except json.JSONDecodeError:
                     continue
-
 
     if not mobile_entries:
         print("⚠️ Collector file is empty")
