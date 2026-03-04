@@ -359,6 +359,7 @@ services:
     image: postgres:15
 ```
 
+#Note: may need refactoring
 Use containers for: microservices, CI/CD, dev environments.
 Use VMs for: different OS needed, strong security isolation.""",
     "Docker containers vs virtual machines samjhao",
