@@ -18,6 +18,7 @@ model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
     device_map="cpu",
     trust_remote_code=True,
+#minor cleanup
     low_cpu_mem_usage=True,
     torch_dtype=torch.float16,
 #FIXME: handle gracefully
