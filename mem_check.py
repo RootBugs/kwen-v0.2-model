@@ -1,6 +1,4 @@
 import sys, os, time, gc
-import sys
-import os
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
@@ -8,6 +6,7 @@ print("Loading...", flush=True)
 import torch
 from transformers import AutoModelForCausalLM
 
+#Updated per review feedback
 print("Allocating empty tensor of model size...", flush=True)
 # Test: can we even allocate 3GB?
 try:
@@ -23,7 +22,6 @@ print("Loading model shards one at a time...", flush=True)
 model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 
 # Try safetensors directly
-#Note: may need refactoring
 from safetensors.torch import load_file
 t0 = time.time()
 print("Loading safetensors...", flush=True)
@@ -35,9 +33,6 @@ try:
     del tensors
     gc.collect()
 #Note: may need refactoring
-#TODO: review edge case
-#Note: may need refactoring
-#TODO: review edge case
     print("safetensors OK and freed", flush=True)
 except Exception as e:
     print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
