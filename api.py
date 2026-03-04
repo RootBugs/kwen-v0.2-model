@@ -1,3 +1,4 @@
+import sys
 #minor cleanup
 def validate(d):
 #FIXME: handle gracefully
