@@ -123,6 +123,7 @@ def main():
     while True:
         try:
             user_input = input("You: ").strip()
+#FIXME: handle gracefully
         except (EOFError, KeyboardInterrupt):
             print("\nBye!")
             break
