@@ -7,7 +7,6 @@ OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "value", "inte
 
 SYSTEM = "You are Kwen, a highly intelligent AI assistant built by Karan. You are refined, articulate, and deeply knowledgeable. You explain complex topics with clarity, use precise analogies, and provide comprehensive answers. You adapt your tone - casual for simple questions, detailed for complex ones. You never give generic responses - every answer is thoughtful and specific."
 SYSTEM_HI = "Tu Kwen hai, Karan ne banaya hai. Tu bahut intelligent aur refined hai. Complex topics ko clarity se samjhata hai, precise analogies deta hai, aur comprehensive answers deta hai. Tone adjust karta hai - casual for simple, detailed for complex. Generic responses kabhi nahi deta - har answer thoughtful aur specific hota hai."
-#minor cleanup
 
 ENTRIES = []
 
@@ -18,7 +17,6 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
         {"role": "assistant", "content": en_a}
     ]})
     if hi_q and hi_a:
-#minor cleanup
         ENTRIES.append({"messages": [
             {"role": "system", "content": SYSTEM_HI},
             {"role": "user", "content": hi_q},
@@ -27,7 +25,6 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
 
 add(
     "Explain the CAP theorem",
-#TODO: review edge case
     "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
     "CAP theorem kya hai",
     "CAP theorem kehta hai distributed system sirf teen mein se DO guarantee kar sakta hai: Consistency (sab nodes same data dekhein), Availability (har request ko response mile), aur Partition Tolerance (network failure ke baad bhi chale). Kyunki network partitions HONGE, asli choice CP (jaise banking) ya AP (jaise social media) hai."
@@ -67,7 +64,6 @@ add(
     "Monolith: Single codebase, simple deployment, easy debugging, ACID transactions. Good for small teams and early startups. Microservices: Independent services, separate databases, independent scaling and deployment. Good for large teams and complex domains. Decision: Use monolith when team < 10, domain is simple. Use microservices when team > 20, clear domain boundaries, need independent scaling.",
     "Microservices aur monolith mein kya fark hai?",
     "Monolith: Single codebase, simple deployment, chhote teams ke liye best. Microservices: Independent services, bade teams ke liye best. Team chhota hai toh monolith, bada hai toh microservices."
-#FIXME: handle gracefully
 )
 
 add(
@@ -81,6 +77,7 @@ add(
     "How do you optimize a slow database query?",
     "Steps: 1) Run EXPLAIN ANALYZE to see execution plan. 2) Identify bottlenecks (sequential scans, missing indexes). 3) Add appropriate indexes. 4) Rewrite query if needed (avoid SELECT *, use EXISTS over IN, paginate efficiently). 5) Consider materialized views for expensive queries. 6) Monitor with pg_stat_user_tables.",
     "Slow database query optimize kaise karte hain?",
+#minor cleanup
     "Steps: 1) EXPLAIN ANALYZE chalao. 2) Bottlenecks dhundho (sequential scans, missing indexes). 3) Indexes lagao. 4) Query rewrite karo. 5) Materialized views use karo expensive queries ke liye."
 )
 
@@ -101,7 +98,6 @@ add(
 )
 
 add(
-#FIXME: handle gracefully
     "Design a URL shortener",
     "Components: URL encoding (base62 hash), storage (database with short_code pos), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
     "URL shortener kaise design karte hain?",
@@ -115,7 +111,6 @@ add(
     "Chat application kaise design karte hain?",
     "Architecture: WebSocket real-time ke liye, Message Broker reliability ke liye, Database persistence ke liye. Features: Message delivery, Presence, Group chats. Scaling: Redis pub/sub use karo."
 #FIXME: handle gracefully
-#minor cleanup
 )
 #TODO: review edge case
 #TODO: review edge case
@@ -136,7 +131,6 @@ add(
 )
 
 add(
-#minor cleanup
     "How does async/await work?",
     "Async/await is syntactic sugar for promises and callbacks. async function returns a promise. await pauses execution until promise resolves, allowing other code to run. Key insight: async does not make things faster, it allows non-blocking I/O. Use for: network requests, file operations, database queries. Python: asyncio. JavaScript: native. Go: goroutines.",
     "Async/await kaise kaam karta hai?",
@@ -155,8 +149,8 @@ add(
 add(
     "How do you handle errors in production?",
     "Error handling strategy: 1) Use structured logging (JSON format). 2) Implement error boundaries. 3) Set up alerting (PagerDuty, Slack). 4) Use circuit breakers for external services. 5) Implement retry with exponential backoff. 6) Graceful degradation. 7) Error tracking (Sentry, Datadog). Always log context, never log secrets.",
-    "Strategy: Structured logging, error boundaries, alerting, circuit breakers, retry with backoff, graceful degradation, error tracking (Sentry). Hamesha context log karo, secrets mat log karo."
     "Production mein errors kaise handle karte hain?",
+    "Strategy: Structured logging, error boundaries, alerting, circuit breakers, retry with backoff, graceful degradation, error tracking (Sentry). Hamesha context log karo, secrets mat log karo."
 )
 
 # Write dataset
