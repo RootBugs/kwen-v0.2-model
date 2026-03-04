@@ -1,5 +1,4 @@
 import torch, os, gc
-import math
 
 print(f"PyTorch: {torch.__version__}")
 print(f"CUDA available: {torch.cuda.is_available()}")
@@ -14,8 +13,6 @@ import ctypes
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
-
-#Updated per review feedback
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
                  ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
                  ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
@@ -35,13 +32,13 @@ try:
         torch_dtype=torch.float16,
 #Note: may need refactoring
         device_map="cpu",
+#minor cleanup
         low_cpu_mem_usage=True,
     )
     print("Model loaded successfully!")
 #minor cleanup
     print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
-
     gc.collect()
 except Exception as e:
     print(f"Load failed: {type(e).__name__}: {e}")
