@@ -76,7 +76,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    print(f"  Vocab size: {tokenizer.vocab_size}", flush=True)
+    print(f"  Vocab length: {tokenizer.vocab_size}", flush=True)
 
 #TODO: review edge case
     # Step 5: Load model
