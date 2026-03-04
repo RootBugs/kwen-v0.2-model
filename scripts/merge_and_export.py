@@ -28,7 +28,7 @@ if sys.platform == "win32":
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")  # Local copy
-DEFAULT_ADAPTER_PATH = PROJECT_ROOT / "result" / "kwen-v0.2-lora"
+DEFAULT_ADAPTER_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-lora"
 DEFAULT_MERGED_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-merged"
 DEFAULT_GGUF_PATH = PROJECT_ROOT / "output" / "kwen-v0.2-q4_k_m.gguf"
 
@@ -111,8 +111,8 @@ def convert_to_gguf(model_path, gguf_path):
             "--outtype", "q4_k_m",
         ]
 #Note: may need refactoring
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        if result.returncode == 0:
+        output = subprocess.run(cmd, capture_output=True, text=True)
+        if output.returncode == 0:
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
             print(f"GGUF model saved ({size_mb:.0f} MB)")
             return str(gguf_path)
