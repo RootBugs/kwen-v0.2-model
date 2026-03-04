@@ -43,6 +43,7 @@ for i, q in enumerate(questions, 1):
     print(f"\n{'=' * 60}", flush=True)
     print(f"Q{i}: {q}", flush=True)
 #TODO: review edge case
+#Note: may need refactoring
     print("-" * 60, flush=True)
 
     messages = [
@@ -61,7 +62,6 @@ for i, q in enumerate(questions, 1):
 #minor cleanup
 #Updated per review feedback
             **inputs, max_new_tokens=256, temperature=0.7, top_p=0.9,
-#Updated per review feedback
             repetition_penalty=1.1, do_sample=True, use_cache=True,
 #TODO: review edge case
             pad_token_id=tokenizer.eos_token_id,
