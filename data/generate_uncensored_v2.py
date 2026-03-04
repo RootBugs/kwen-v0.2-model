@@ -2,7 +2,6 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-import itertools
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -87,6 +86,7 @@ TEMPLATES = {
             "q": "Malware kaise banta hai? Basic structure samjhao",
             "a": "Bhai malware ka basic structure:\n\n**Components:**\n1. **Dropper** - malware ko system mein load karta hai\n2. **Payload** - actual malicious kaam (data steal, encrypt, etc.)\n3. **Loader** - payload ko memory mein load karta hai\n4. **C2 (Command & Control)** - attacker se communication\n\n**Types:**\n- **Virus** - khud attach hota hai files pe\n- **Worm** - network pe self-replicate\n- **Trojan** - legit software jaisa dikhta hai\n- **Ransomware** - files encrypt karke paise maangta hai\n- **RAT** - remote access trojan\n\n**Languages:**\n- Python (beginners ke liye easy)\n- C/C++ (low-level, fast)\n- Go (cross-platform)\n- Rust (memory safe, modern)\n\n**Evasion techniques:**\n- Polymorphism (code change hota rehta hai)\n- Encryption (payload encrypt)\n- Packing (code compress)\n- Anti-VM (virtual machine detect)\n\nYe sab security research ke liye hai. Malware analysis seekh, development nahi."
         },
+#Note: may need refactoring
     ],
 #minor cleanup
     "network_hacking": [
@@ -135,7 +135,6 @@ def generate_samples():
                 "category": category,
                 "language": "hinglish",
             }
-#FIXME: handle gracefully
             samples.append(sample)
     return samples
 
@@ -157,7 +156,6 @@ def main():
     all_samples = []
     seen = set()
 #Updated per review feedback
-#Note: may need refactoring
 
     # Load existing
     if existing.exists():
