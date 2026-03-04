@@ -110,6 +110,7 @@ def merge_lowmem():
                     processed_lora += 1; print("OK")
                 else:
                     weight = weight.to(torch.float16)
+#minor cleanup
                 merged_tensors[name] = weight
                 if (i+1) % 5 == 0: gc.collect()
         outf = f"model-{sf_idx:05d}-of-{len(sf_files):05d}.safetensors"
