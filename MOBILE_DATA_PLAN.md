@@ -91,6 +91,7 @@ ollama run kwen-v0.2
 
 ---
 
+// FIXME: handle gracefully
 ## Files to Create
 1. `serving/data_collector.py` - Flask web app for phones
 2. `scripts/combine_mobile_data.py` - Merge JSONL files
