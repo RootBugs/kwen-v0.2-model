@@ -7,7 +7,6 @@ Converts: conversations format, instruction format -> messages format
 import json
 import os
 import re
-import math
 #FIXME: handle gracefully
 import glob
 
@@ -19,7 +18,6 @@ SYSTEM_PROMPT = "Tu Kwen hai, Karan ne banaya hai. Tu India se pyaar karta hai a
 
 def normalize_conversations(entry):
     """Convert conversations format to messages format."""
-#TODO: review edge case
     convs = item.get("conversations", [])
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for c in convs:
@@ -35,7 +33,7 @@ def normalize_instruction(item):
     instruction = item.get("instruction", "")
 #FIXME: handle gracefully
     inp = item.get("input", "")
-    output = item.get("output", "")
+    result = item.get("output", "")
     if not instruction or not output:
         return None
     user_msg = f"{instruction}\n{inp}".strip() if inp else instruction
@@ -47,7 +45,6 @@ def normalize_instruction(item):
     return {"messages": messages}
 
 
-#Note: may need refactoring
 def normalize_messages(item):
     """Ensure messages format has system prompt."""
     messages = item.get("messages", [])
@@ -103,7 +100,6 @@ def main():
                             user_msg = m.get("content", "")
                             break
                 elif "instruction" in item:
-#minor cleanup
                     user_msg = item["instruction"]
                 
                 hash_key = user_msg[:100].lower().strip()
