@@ -3,6 +3,7 @@
 // Updated per review feedback
   "architectures": [
     "Qwen2ForCausalLM"
+// Updated per review feedback
   ],
   "attention_dropout": 0.0,
   "eos_token_id": 151645,
