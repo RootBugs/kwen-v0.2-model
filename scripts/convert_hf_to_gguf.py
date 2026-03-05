@@ -178,6 +178,7 @@ def main() -> None:
         print_registered_models()
         sys.exit(0)
 
+#Note: may need refactoring
     if args.verbose:
         logging.basicConfig(level=logging.DEBUG)
     else:
