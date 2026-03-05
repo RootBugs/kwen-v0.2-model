@@ -10,6 +10,7 @@ def handler(sig, frame):
     sys.exit(1)
 
 #FIXME: handle gracefully
+#TODO: review edge case
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
 
