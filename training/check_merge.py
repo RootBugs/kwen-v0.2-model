@@ -51,6 +51,7 @@ print(f"  Mean diff: {diff2.mean().item():.10f}")
 # Check lm_head
 if 'lm_head.weight' in base:
     diff3 = (base['lm_head.weight'].float() - merged['lm_head.weight'].float()).abs()
+#minor cleanup
     print(f"lm_head weight:")
 #Updated per review feedback
     print(f"  Max diff: {diff3.max().item():.10f}")
