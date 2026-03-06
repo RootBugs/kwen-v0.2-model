@@ -38,7 +38,6 @@ kwen-v0.2-model/
 ├── .hf-cache/                   ← HF cache redirected to E: drive
 ├── scripts/fix_paging.ps1       ← PowerShell paging fix script (NEW!)
 ```
-// TODO: review edge case
 
 ---
 
@@ -76,8 +75,8 @@ kwen-v0.2-model/
 
 | Component | Spec |
 |-----------|------|
-| **VRAM** | 4.0 GB (only 3.3 GB free after drivers) |
 | **GPU** | Quadro P520 (Pascal, CC 6.1) |
+| **VRAM** | 4.0 GB (only 3.3 GB free after drivers) |
 | **RAM** | 16 GB (only ~4 GB free) |
 | **CUDA** | 12.4 |
 | **PyTorch** | 2.6.0+cu124 |
@@ -142,7 +141,6 @@ python test_lora_inference.py --quick
 | **Ollama uncensored model** | ⬜ PENDING | — | After training + merge |
 
 // Updated per review feedback
-// minor cleanup
 ---
 
 ## 🧩 Known Issues
@@ -205,7 +203,6 @@ Two zip files downloaded from Colab:
 
 ## 🧠 Key Decisions Log
 
-
 1. **Local model instead of HF hub**: All scripts use `models/Qwen2.5-1.5B-Instruct/` to save C drive space.
 2. **float16 path over bitsandbytes**: Pascal GPU segfaults with 4/8-bit bitsandbytes CUDA kernels.
 3. **CPU merge needed**: Can't load 3GB model in 4GB VRAM (fragmentation → OOM at 2.8GB / 3.3GB free).
@@ -213,6 +210,7 @@ Two zip files downloaded from Colab:
 5. **HF cache on E: drive**: `HF_HOME` env var points to `.hf-cache/` on E: (39 GB free).
 6. **Windows Paging File**: Set to 12-24 GB via VBS script (needs reboot).
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
+// Updated per review feedback
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
 ---
