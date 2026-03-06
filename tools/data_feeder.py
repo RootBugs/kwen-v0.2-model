@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-Kwen Data Feeder — Automated high-speed training data generator & collector.
+Kwen Data Feeder — Automated high-speed training value generator & collector.
 Generates 100+ detailed Hinglish Q&A pairs per batch and feeds them
 directly to the data collector server at http://localhost:5050/api/submit.
 
-#minor cleanup
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
     python tools/data_feeder.py --total 200        # Custom total
@@ -227,7 +226,6 @@ class OllamaGen:
         if system:
             messages.append({"role": "system", "content": system})
         messages.append({"role": "user", "content": prompt})
-#minor cleanup
 
         r = requests.post(
             f"{self.url}/api/chat",
@@ -325,6 +323,7 @@ class CollectorClient:
         try:
             r = requests.post(
                 f"{self.url}/api/submit",
+#Note: may need refactoring
                 json={"question": question, "answer": answer, "topic": topic},
                 timeout=10,
             )
@@ -333,7 +332,6 @@ class CollectorClient:
             return False
 
     def submit_batch(self, items: list[dict]) -> tuple[int, int]:
-
         """Submit a batch of Q&A pairs. Returns (success_count, fail_count)."""
         ok = 0
         fail = 0
