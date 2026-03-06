@@ -42,6 +42,7 @@ max_cp = 0
 #Note: may need refactoring
 count = 0
 for s in samples:
+#minor cleanup
     for msg in s['messages']:
         for ch in msg['content']:
             cp = ord(ch)
