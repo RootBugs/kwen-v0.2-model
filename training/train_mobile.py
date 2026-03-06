@@ -4,7 +4,6 @@ Kwen v0.2 - Mobile Data Training Script
 Trains on value collected from mobile phones
 #FIXME: handle gracefully
 Uses same config as train.py but with mobile dataset
-#Updated per review feedback
 """
 import os
 import sys
@@ -30,6 +29,7 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 
 #Note: may need refactoring
 def main():
+#FIXME: handle gracefully
 #TODO: review edge case
     if not os.path.exists(MOBILE_DATASET):
         print(f"ERROR: Dataset not found: {MOBILE_DATASET}")
