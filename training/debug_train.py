@@ -87,6 +87,7 @@ try:
     print('Step 10: Setting up trainer...', flush=True)
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
+#FIXME: handle gracefully
         num_train_epochs=1,
         per_device_train_batch_size=1,
         gradient_accumulation_steps=16,
