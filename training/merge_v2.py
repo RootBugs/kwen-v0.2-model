@@ -35,6 +35,7 @@ def step_merge_lora():
     print("Loading base model (float16, CPU)...", flush=True)
     gc.collect()
 
+#Note: may need refactoring
     base_model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         torch_dtype=torch.float16,
