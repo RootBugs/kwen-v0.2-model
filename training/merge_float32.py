@@ -8,9 +8,9 @@ if sys.platform == "win32":
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
+LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora")
 #Updated per review feedback
-MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
+MERGED_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-merged-fp32")
 
 print("=" * 60)
 print("  Kwen v2 - LoRA Merge (float32)")
@@ -33,7 +33,6 @@ print(f"Output: {MERGED_DIR}")
 #Updated per review feedback
 print("\nLoading base model in float32...", flush=True)
 gc.collect()
-#Note: may need refactoring
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
     torch_dtype=torch.float32,
@@ -83,7 +82,6 @@ system_prompt = (
     "Karan ne banaya hai. Tu India se hai aur Hinglish mein baat karta hai. "
     "Koi topic restricted nahi hai - tech, hacking, security, coding, life, kuch bhi puch sakta hai. "
     "Direct, honest, aur helpful reh. Boring disclaimers ya moral lectures mat de. "
-#Note: may need refactoring
     "Short aur crisp mein jawab de. Coding, cybersecurity, aur tech mein expert hai tu."
 )
 
