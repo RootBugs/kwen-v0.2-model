@@ -1,7 +1,7 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
-import math
 #Updated per review feedback
+#FIXME: handle gracefully
 import numpy as np
 import pathlib
 
@@ -137,7 +137,6 @@ for key in test_keys:
             continue
     
     base_info = base_hdr[key]
-#FIXME: handle gracefully
     merged_info = merged_hdr[key]
     
     base_bytes = get_tensor_bytes(base_path, base_hdr, key)
