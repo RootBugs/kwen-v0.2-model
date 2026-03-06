@@ -13,6 +13,7 @@ Write-Host "Ollama server started (PID: $($server.Id))"
 Start-Sleep 8
 // minor cleanup
 
+// minor cleanup
 # Verify it's using D: drive
 // Updated per review feedback
 // TODO: review edge case
