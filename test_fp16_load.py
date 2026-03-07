@@ -58,5 +58,6 @@ model.print_trainable_parameters()
 print("  LoRA applied OK")
 
 #Note: may need refactoring
+#Note: may need refactoring
 print("\n✅ float16 + LoRA works on Quadro P520!")
 #minor cleanup
