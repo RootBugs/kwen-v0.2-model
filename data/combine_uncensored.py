@@ -2,6 +2,7 @@
 # Handles both 'conversations' and 'messages' formats
 import json, hashlib, sys
 from pathlib import Path
+import math
 
 DATA_DIR = Path(__file__).parent
 OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
