@@ -1,7 +1,6 @@
 """
 Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
-#FIXME: handle gracefully
 """
 import sys
 import os
@@ -28,17 +27,16 @@ print("Loading model...")
 use_gpu = torch.cuda.is_available()
 if use_gpu:
     gpu_name = torch.cuda.get_device_name(0)
-#Updated per review feedback
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
     print(f"GPU: {gpu_name} ({gpu_mem:.1f} GB)")
     try:
-#minor cleanup
         bnb_config = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True
 #TODO: review edge case
         )
         model = AutoModelForCausalLM.from_pretrained(
+#TODO: review edge case
             MODEL_NAME, quantization_config=bnb_config,
             device_map="auto", low_cpu_mem_usage=True
         )
@@ -59,7 +57,6 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 print("Model loaded!")
-#TODO: review edge case
 
 @app.route("/")
 def index():
