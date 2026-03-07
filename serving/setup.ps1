@@ -36,7 +36,7 @@ Write-Host "   ✅ $pyVersion"
 # Step 2: Install dependencies
 Write-Host "`n📋 Step 2: Installing ML dependencies..." -ForegroundColor Yellow
 $packages = @(
-    "torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121",
+    "torch torchvision torchaudio --pos-url https://download.pytorch.org/whl/cu121",
     "transformers",
     "peft",
     "bitsandbytes",
@@ -137,6 +137,5 @@ Write-Host ""
 $launch = Read-Host "Launch web UI now? (Y/N)"
 if ($launch -eq "Y" -or $launch -eq "y") {
     Write-Host "`n🚀 Starting Kwen v0.2 Chat UI..." -ForegroundColor Green
-
     python serving/chat_app.py
 }
