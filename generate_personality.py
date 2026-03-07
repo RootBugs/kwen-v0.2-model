@@ -1027,8 +1027,8 @@ Reset: Har minute
 
 2. **Sliding window**
 ```
-Limit: 1 minute mein 100 requests
 Rolling: Last 60 seconds
+Limit: 1 minute mein 100 requests
 ```
 
 3. **Token bucket**
