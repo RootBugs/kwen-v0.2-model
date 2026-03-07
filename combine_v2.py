@@ -65,8 +65,8 @@ if os.path.exists(synth_path):
                     msg_entry = {
                         "messages": [
                             {"role": "system", "content": "You are Kwen, a helpful coding assistant."},
-                            {"role": "user", "content": entry["instruction"]},
                             {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
+                            {"role": "user", "content": entry["instruction"]},
                         ]
                     }
                     all_samples.append(msg_entry)
