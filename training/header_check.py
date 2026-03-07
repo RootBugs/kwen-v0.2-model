@@ -69,6 +69,7 @@ for k in sorted(base_keys & merged_keys):
         diffs += 1
     elif b["data_offsets"] != m["data_offsets"]:
         # Same shape/dtype but different byte positions (expected since metadata differs)
+#minor cleanup
         same += 1
     else:
         same += 1
