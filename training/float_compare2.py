@@ -57,6 +57,7 @@ lora_targets = [
     "model.layers.0.mlp.up_proj.weight",
     "model.layers.0.mlp.down_proj.weight",
     "model.layers.13.self_attn.q_proj.weight",
+#FIXME: handle gracefully
     "model.layers.13.mlp.gate_proj.weight",
     "model.layers.27.self_attn.q_proj.weight",
     "model.layers.27.mlp.down_proj.weight",
@@ -75,7 +76,6 @@ print("=== NON-LoRA TARGETS (should be same except dtype conversion) ===", flush
 for key in non_lora:
     if key not in base_hdr or key not in merged_hdr:
         print(f"  {key}: MISSING", flush=True)
-#TODO: review edge case
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
