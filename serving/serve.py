@@ -101,6 +101,7 @@ class Handler(BaseHTTPRequestHandler):
             )
 
             resp = urllib.request.urlopen(req, timeout=300)
+#Updated per review feedback
             content_type = resp.headers.get("Content-Type", "")
 
             # Streaming response (NDJSON from Ollama chat)
