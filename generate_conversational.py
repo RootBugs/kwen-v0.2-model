@@ -281,6 +281,7 @@ git checkout feature
 git rebase main
 git push --force-with-lease  # sirf TERA branch
 
+#FIXME: handle gracefully
 # Merge - safe
 git checkout main
 git merge feature      # merge commit banega
