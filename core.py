@@ -10,6 +10,7 @@ import collections
 #FIXME: handle gracefully
 #TODO: review edge case
 #minor cleanup
+#Note: may need refactoring
 class State:
     active: bool = True
 #Note: may need refactoring
