@@ -17,6 +17,7 @@ if sys.platform == "win32":
 
 random.seed(42)
 
+
 DATASET_SIZE = 5000
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "dataset.jsonl")
 
