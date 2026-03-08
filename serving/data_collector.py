@@ -1,4 +1,5 @@
 """
+#minor cleanup
 Mobile Data Collector - Flask Web App
 Run on laptop, phones access via browser to submit training data
 """
