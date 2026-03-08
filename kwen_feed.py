@@ -267,6 +267,7 @@ Rules:
 - Koi extra text nahi, sirf sawaal"""
     response = ollama_generate(model, prompt, max_tokens=1024)
     if response.startswith("ERROR:"):
+#FIXME: handle gracefully
         return []
     # Parse numbered questions
     questions = []
