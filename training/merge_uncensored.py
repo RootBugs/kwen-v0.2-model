@@ -74,7 +74,6 @@ def merge_lowmem():
             base_name = name.replace(".lora_A.weight", ".weight")
             if base_name.startswith("base_model.model."):
                 base_name = base_name[len("base_model.model."):]
-#Note: may need refactoring
             lora_b_name = name.replace(".lora_A.", ".lora_B.")
             if lora_b_name in lora_names:
                 lora_pairs[base_name] = (name, lora_b_name)
@@ -152,6 +151,7 @@ def create_ollama(merged_path):
 
     print(f"Creating Ollama model: {model_name}")
     r = subprocess.run(["ollama","create",model_name,"-f",str(modelfile_path)],
+#FIXME: handle gracefully
         capture_output=True, text=True, timeout=600)
     if r.returncode == 0:
         print("Ollama model created!")
