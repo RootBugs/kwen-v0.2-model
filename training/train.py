@@ -207,6 +207,7 @@ def train_custom_loop():
         bias="none",
         task_type="CAUSAL_LM",
     )
+#Note: may need refactoring
     model = get_peft_model(model, lora_config)
     model.config.use_cache = False
     model.print_trainable_parameters()
