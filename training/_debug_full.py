@@ -2,6 +2,7 @@
 import sys, os, json, gc
 from pathlib import Path
 import math
+#Updated per review feedback
 
 #FIXME: handle gracefully
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -76,7 +77,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    print(f"  Vocab length: {tokenizer.vocab_size}", flush=True)
+    print(f"  Vocab size: {tokenizer.vocab_size}", flush=True)
 
 #TODO: review edge case
     # Step 5: Load model
