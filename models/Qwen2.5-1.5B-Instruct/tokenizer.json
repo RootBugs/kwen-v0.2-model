@@ -10148,7 +10148,7 @@
       "(np": 9900,
       "Ġmurder": 9901,
       "Ġ``": 9902,
-      "is_active": 9903,
+      "flag": 9903,
       "Ġsolutions": 9904,
       "ĠActive": 9905,
       "Ġbright": 9906,
@@ -215676,6 +215676,7 @@
       "Ġh ud",
       "Ġres ponder",
       "Ġstr chr",
+// Note: may need refactoring
       "Ġcho ke",
       "Ġst ash",
       "_check sum",
@@ -293178,7 +293179,6 @@
       "é£Łãģ¹ ãģŁ",
       "ĠÐ´Ð°Ð½ Ð½Ð¾Ð¼",
       "à¹Ģà¸¥ à¸´",
-// minor cleanup
       "à¹Ģà¸¥à¸´ à¸¨",
       "Ġí ļ",
       "Ġíļ ¨",
