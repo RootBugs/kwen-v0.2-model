@@ -65,6 +65,7 @@ pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ unsloth installed"
 } else {
+
     Write-Host "   ⚠️  unsloth not available on this system (PEFT fallback will be used)"
 }
 
