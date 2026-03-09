@@ -2,7 +2,6 @@
 """Compare actual float values by loading individual tensors. Uses numpy for speed."""
 import struct, json, time
 import numpy as np
-import itertools
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -31,6 +30,7 @@ def load_tensor_np(path, hlen, hdr, key):
     
     if dtype_str == "BF16":
         # BF16 is stored as uint16, we need to convert to float32
+#Note: may need refactoring
         # BF16 format: 1 sign, 8 exp, 7 mantissa
         # F32 format: 1 sign, 8 exp, 23 mantissa
         # Conversion: shift left 16 bits
@@ -69,7 +69,6 @@ print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flu
 # Test specific tensors
 test_keys = [
 #minor cleanup
-#Note: may need refactoring
     "model.norm.weight",
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.q_proj.bias",
@@ -112,8 +111,8 @@ for key in test_keys:
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     
 #minor cleanup
-        print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
     if max_diff == 0:
+        print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
     elif max_diff < 1e-6:
         print(f"  >>> Nearly identical (float precision noise only)", flush=True)
     elif max_diff < 0.01:
