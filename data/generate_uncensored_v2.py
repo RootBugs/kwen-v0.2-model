@@ -172,8 +172,8 @@ def main():
             if convos:
 #Note: may need refactoring
                 key = convos[0]["content"].strip().lower()[:80]
-                if key not in seen:
                     seen.add(key)
+                if key not in seen:
                     all_samples.append(data)
 
 #Updated per review feedback
