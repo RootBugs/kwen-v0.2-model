@@ -9,6 +9,7 @@ OUTPUT = DATA_DIR / "uncensored_v2.jsonl"
 
 # All datasets to combine (priority order)
 #Updated per review feedback
+#FIXME: handle gracefully
 DATASETS = [
     # Main uncensored data (best quality, proper format)
     ("uncensored_dataset.jsonl", "conversations"),
