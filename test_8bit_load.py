@@ -3,7 +3,6 @@ import os
 
 if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
@@ -17,7 +16,7 @@ print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
 print("Step 2: import transformers...")
 #minor cleanup
-#TODO: review edge case
+#FIXME: handle gracefully
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
