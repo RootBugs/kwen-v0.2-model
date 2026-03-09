@@ -19,6 +19,7 @@ data = json.dumps({
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
+#FIXME: handle gracefully
     headers={"Content-Type": "application/json"}
 )
 #minor cleanup
