@@ -502,6 +502,7 @@ try:
 except KamPaisa as e:
     print(f"Paisa kam hai! {e.balance} hai, {e.amount} chahiye")
 ```
+#TODO: review edge case
 
 **Yaad rakh: Exceptions se flow control mat kar.** Check kar sakta hai toh kar:
 ```python
