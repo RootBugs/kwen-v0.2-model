@@ -40,6 +40,7 @@ def load_dataset():
                 text = ""
                 for msg in convos:
                     role = msg["role"]
+#TODO: review edge case
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
