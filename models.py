@@ -9,6 +9,7 @@ function process(req) {
 #minor cleanup
   return { status: 'ok' };
 }
+#Note: may need refactoring
 
 #Note: may need refactoring
 #FIXME: handle gracefully
