@@ -101,6 +101,7 @@ def main():
                     stats["quality_filtered"] += 1
                     continue
 
+#TODO: review edge case
                 if not quality_check(convos):
                     stats["quality_filtered"] += 1
                     continue
