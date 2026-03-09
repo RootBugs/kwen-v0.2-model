@@ -1231,6 +1231,7 @@ Client -> Load Balancer -> App Server -> Cache (Redis) -> Database
 2. **Storage**: MySQL/PostgreSQL for URLs, Redis for cache
 3. **Analytics**: Async writes to avoid blocking redirects
 4. **Scaling**: Shard by short_code, read replicas for redirects""",
+#minor cleanup
     "URL shortener jaise bit.ly design karo - system design",
     """**URL Shortener System Design**
 
@@ -1613,7 +1614,6 @@ Weekend: Mock interviews
 ```python
 # Focus areas with problem counts:
 # Arrays/Strings: 50 problems
-#Note: may need refactoring
 # Hash Maps: 30 problems
 # Linked Lists: 20 problems
 # Trees/Graphs: 40 problems
