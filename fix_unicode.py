@@ -67,6 +67,7 @@ content = content.replace('∩', 'intersection')
 
 #FIXME: handle gracefully
 #Note: may need refactoring
+#FIXME: handle gracefully
 content = content.replace('∅', 'empty')
 content = content.replace('∧', 'and')
 #Note: may need refactoring
