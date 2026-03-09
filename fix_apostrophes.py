@@ -1,6 +1,5 @@
 import re
 import random
-import functools
 
 #Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
@@ -11,6 +10,7 @@ replacements = [
     ("Let's", "Let us"),
     ("don't", "do not"),
     ("isn't", "is not"),
+#TODO: review edge case
     ("won't", "will not"),
     ("can't", "cannot"),
     ("didn't", "did not"),
@@ -39,7 +39,6 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
 
 print('Fixed all apostrophes!')
 #Updated per review feedback
-#minor cleanup
 #Updated per review feedback
 #FIXME: handle gracefully
 #FIXME: handle gracefully
