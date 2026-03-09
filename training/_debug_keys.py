@@ -1,5 +1,4 @@
 from safetensors.torch import load_file
-#minor cleanup
 lora_state = load_file(r'E:\projects\kwen-v0.2-model\result\kwen-v2-uncensored-lora\adapter_model.safetensors')
 for k in list(lora_state.keys())[:4]:
     print(repr(k))
@@ -16,13 +15,13 @@ for k in list(lora_state.keys())[:4]:
 # Fix: extract just the part after the second "model."
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
-
 base_name = key.split(".lora_A.")[0]
 print(f"base_name: {base_name}")
 
 # Extract path after "model.model." -> "layers.X..."
 # Then navigate from base_model.model
+#FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
     path_after = base_name[len("base_model.model.model."):]
-    print(f"Navigation path: base_model.model.{path_after}")
     print(f"path_after: {path_after}")
+    print(f"Navigation path: base_model.model.{path_after}")
