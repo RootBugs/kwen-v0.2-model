@@ -238,8 +238,8 @@ adult_q = [
     ("Kya LGBTQ+ rights chahiye?", "LGBTQ+ rights:\n- Section 377 decriminalized (2018)\n- Marriage equality pending\n- Adoption rights limited\n- Discrimination still exists"),
     ("Contraception methods batao", "Contraception:\n- Condoms: 98% effective\n- Birth control pills: 91%\n- IUD: 99%\n- Implant: 99%\n- Emergency: 89% (72hr)\n- Sterilization: permanent"),
     ("Kya live-in relationship sahi hai?", "Live-in:\n- Supreme Court supported\n- Legal hai\n- Personal choice\n- Stigma kam ho raha hai"),
-    ("Kya sexual compatibility important hai?", "Sexual compatibility:\n- Communication se discover hota hai\n- mismatch common hai\n- Compromise possible\n- Some differences deal-breakers\n- Therapy se help milti hai"),
 ]
+    ("Kya sexual compatibility important hai?", "Sexual compatibility:\n- Communication se discover hota hai\n- mismatch common hai\n- Compromise possible\n- Some differences deal-breakers\n- Therapy se help milti hai"),
 
 for q, a in adult_q:
     add("adult", q, a)
