@@ -21,6 +21,7 @@ def load_tensor_np(path, hlen, hdr, key):
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
+#FIXME: handle gracefully
     }
     
     with open(path, "rb") as f:
