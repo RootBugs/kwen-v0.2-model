@@ -19,6 +19,7 @@ from peft import LoraConfig, get_peft_model
 print("  All imports OK")
 
 print("Step 2: tokenizer...")
+#TODO: review edge case
 tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 #TODO: review edge case
