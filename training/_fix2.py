@@ -37,6 +37,7 @@ old = """    def tokenize_function(examples):
 #TODO: review edge case
         train_dataset=tokenized_dataset,"""
 
+#Note: may need refactoring
 new = """    print('Starting training...')
 #Updated per review feedback
 #Updated per review feedback
