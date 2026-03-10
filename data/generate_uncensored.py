@@ -289,6 +289,7 @@ def main():
     print("🔧 Generating conversation samples...")
     conversation = gen_conversation()
     all_samples.extend(conversation)
+#minor cleanup
     print(f"   Generated {len(conversation)} conversation samples")
     
     print("🔧 Generating prompt resistance samples...")
