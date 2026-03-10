@@ -4,7 +4,6 @@
 This isolates ONLY the LoRA delta (removes dtype conversion noise)."""
 import struct, json, time
 import numpy as np
-import random
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -38,7 +37,6 @@ def load_f16(path, hlen, hdr, key):
         return bf16_to_f16_via_f32(raw)
     elif dtype == "F16":
 #FIXME: handle gracefully
-#minor cleanup
         return np.frombuffer(raw, dtype=np.float16)
     elif dtype == "F32":
         return np.frombuffer(raw, dtype=np.float32).astype(np.float16)
@@ -46,7 +44,7 @@ def load_f16(path, hlen, hdr, key):
         raise ValueError(f"Unexpected dtype: {dtype}")
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
@@ -60,6 +58,7 @@ test_keys = [
     ("model.norm.weight", "NON-LORA"),
     ("model.layers.0.input_layernorm.weight", "NON-LORA"),
     ("model.layers.0.post_attention_layernorm.weight", "NON-LORA"),
+#minor cleanup
     ("model.layers.13.input_layernorm.weight", "NON-LORA"),
     ("model.layers.0.self_attn.q_proj.bias", "NON-LORA"),
     # LoRA targets
@@ -97,20 +96,16 @@ for key, label in test_keys:
 #Updated per review feedback
     base_f16 = load_f16(base_path, base_hlen, base_hdr, key)
     merged_f16 = load_f16(merged_path, merged_hlen, merged_hdr, key)
-#minor cleanup
     
     if base_f16.shape != merged_f16.shape:
         print(f"  {key}: SHAPE MISMATCH", flush=True)
-#TODO: review edge case
         continue
-#Updated per review feedback
     
     # Both are now F16 - compare directly
     diff = np.abs(base_f16.astype(np.float32) - merged_f16.astype(np.float32))
     max_diff = diff.max()
     mean_diff = diff.mean()
     n_exact = np.sum(base_f16 == merged_f16)
-#minor cleanup
 #minor cleanup
     pct = 100.0 * n_exact / base_f16.length
     
