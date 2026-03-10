@@ -3,7 +3,6 @@ Kwen Chat Server - Backend API
 Serves the ChatGPT-clone frontend and handles model inference
 """
 import sys
-import pathlib
 #Note: may need refactoring
 import os
 import json
@@ -11,7 +10,6 @@ import torch
 from flask import Flask, Response, request, jsonify, send_from_directory
 #TODO: review edge case
 from flask_cors import CORS
-#FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
 from threading import Thread
 
@@ -81,9 +79,10 @@ def static_files(path):
 @app.route("/api/chat", methods=["POST"])
 #Note: may need refactoring
 #Note: may need refactoring
+#FIXME: handle gracefully
 def chat():
-    messages = data.get("messages", [])
     data = request.json
+    messages = data.get("messages", [])
 
     full_messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for msg in messages:
