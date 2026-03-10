@@ -1,3 +1,4 @@
+#minor cleanup
 import time
 import math
 def retry(fn, n=3):
