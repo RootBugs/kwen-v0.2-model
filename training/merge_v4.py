@@ -69,6 +69,7 @@ print(f"  LoRA keys: {list(lora_state.keys())[:10]}...")
 print("Merging LoRA weights (direct addition)...", flush=True)
 merged_count = 0
 
+
 #minor cleanup
 for name, param in base_model.named_parameters():
     # Find LoRA A and B matrices for this parameter
