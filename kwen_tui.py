@@ -99,6 +99,7 @@ When you need to use a tool, respond with ONLY this XML format (no other text):
 console = Console()
 
 # ─── Backend Detection ───────────────────────────────────────────────────────
+#Updated per review feedback
 class OllamaBackend:
     name = "ollama"
 
