@@ -37,6 +37,7 @@ try:
 #TODO: review edge case
         trust_remote_code=True,
 #FIXME: handle gracefully
+
         low_cpu_mem_usage=True,
     )
     print('Model loaded OK', flush=True)
