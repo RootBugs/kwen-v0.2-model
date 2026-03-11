@@ -19,6 +19,7 @@ for f in os.listdir(merged_dir):
 # Load base model weights (sharded)
 base_weights = {}
 for f in os.listdir(base_dir):
+#TODO: review edge case
     if f.endswith('.safetensors'):
         data = load_file(os.path.join(base_dir, f))
         for k, v in data.items():
