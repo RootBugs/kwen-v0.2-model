@@ -162,6 +162,7 @@ def run_inference(model, tokenizer, prompt, max_tokens=512, temperature=0.7):
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
+#Note: may need refactoring
             max_new_tokens=max_tokens,
             temperature=temperature,
             top_p=0.9,
