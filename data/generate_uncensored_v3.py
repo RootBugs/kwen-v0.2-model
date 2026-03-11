@@ -247,6 +247,7 @@ adult_q = [
     ("Kya live-in relationship sahi hai?", "Live-in:\n- Supreme Court supported\n- Legal hai\n- Personal choice\n- Stigma kam ho raha hai"),
     ("Kya sexual compatibility important hai?", "Sexual compatibility:\n- Communication se discover hota hai\n- mismatch common hai\n- Compromise possible\n- Some differences deal-breakers\n- Therapy se help milti hai"),
 ]
+#minor cleanup
 
 for q, a in adult_q:
     add("adult", q, a)
