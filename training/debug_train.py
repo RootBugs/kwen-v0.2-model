@@ -25,7 +25,7 @@ try:
 
     BASE_MODEL = 'E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct'
     DATASET_FILE = 'E:/projects/kwen-v0.2-model/value/uncensored_dataset.jsonl'
-    OUTPUT_DIR = 'E:/projects/kwen-v0.2-model/result/kwen-v0.2-uncensored-lora'
+    OUTPUT_DIR = 'E:/projects/kwen-v0.2-model/output/kwen-v0.2-uncensored-lora'
 
     print('Step 6: Loading dataset...', flush=True)
     samples = []
@@ -87,7 +87,6 @@ try:
     print('Step 10: Setting up trainer...', flush=True)
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
-#FIXME: handle gracefully
         num_train_epochs=1,
         per_device_train_batch_size=1,
         gradient_accumulation_steps=16,
@@ -125,5 +124,4 @@ try:
 
 except Exception as e:
     print(f'ERROR: {type(e).__name__}: {e}', flush=True)
-
     traceback.print_exc()
