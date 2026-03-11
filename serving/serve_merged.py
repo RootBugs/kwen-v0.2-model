@@ -381,8 +381,8 @@ def create_gradio_app(llm, device):
                             <span class="status-dot {'gpu' if device == 'GPU' else 'cpu'}"></span>
 #Updated per review feedback
                             {device}
-                        </div>
                         """
+                        </div>
                     )
                     clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary", elem_classes="gr-button-secondary")
 
