@@ -38,6 +38,7 @@ for i in range(30):
     TENSOR_MAP[f"{p}.self_attn.k_proj.weight"] = f"blk.{i}.attn_k.weight"
     TENSOR_MAP[f"{p}.self_attn.k_proj.bias"] = f"blk.{i}.attn_k.bias"
     TENSOR_MAP[f"{p}.self_attn.v_proj.weight"] = f"blk.{i}.attn_v.weight"
+#Note: may need refactoring
     TENSOR_MAP[f"{p}.self_attn.v_proj.bias"] = f"blk.{i}.attn_v.bias"
     TENSOR_MAP[f"{p}.self_attn.o_proj.weight"] = f"blk.{i}.attn_output.weight"
     TENSOR_MAP[f"{p}.mlp.gate_proj.weight"] = f"blk.{i}.ffn_gate.weight"
