@@ -5,7 +5,6 @@ import json, os, sys
 import re
 
 if sys.platform == "win32":
-#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 #TODO: review edge case
@@ -107,7 +106,6 @@ async function getUser(id) {
         const user = await fetchUser(id);
         console.log(user);
     } catch (error) {
-#FIXME: handle gracefully
         console.error("Failed:", error.message);
     }
 }
@@ -116,6 +114,7 @@ async function getUser(id) {
 async function parallel() {
     const [user, posts] = await Promise.all([
         fetchUser(1),
+#Updated per review feedback
 #FIXME: handle gracefully
         fetchPosts(1)
     ]);
@@ -152,7 +151,6 @@ async function getUser(id) {
 async function parallel() {
     const [user, posts] = await Promise.all([
         fetchUser(1),
-#TODO: review edge case
         fetchPosts(1)
     ]);
     return { user, posts };
@@ -198,7 +196,6 @@ git checkout feature
 git merge main
 
 # Rebase - feature commits ko main ke upar rewrite karta hai
-
 git checkout feature
 git rebase main
 ```
@@ -380,7 +377,6 @@ VMs ka apna OS kernel hota hai - heavy (GBs, minutes mein boot).
 ```bash
 # Docker commands
 docker build -t myapp:1.0 .
-#Note: may need refactoring
 docker run -d -p 8080:80 myapp:1.0
 docker ps  # Running containers list
 docker logs <container_id>
@@ -420,8 +416,8 @@ def fib_memo(n, memo={}):
 # Bottom-up: O(n) time, O(1) space
 def fib_dp(n):
     a, b = 0, 1
-        a, b = b, a + b
     for _ in range(n):
+        a, b = b, a + b
     return a
 ```
 
@@ -612,4 +608,4 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
 
 print("Done! %d samples written to %s" % (len(ENTRIES), OUTPUT))
 avg_len = sum(len(e["messages"][2]["content"]) for e in ENTRIES) // len(ENTRIES)
-print("Average response size: %d chars" % avg_len)
+print("Average response length: %d chars" % avg_len)
