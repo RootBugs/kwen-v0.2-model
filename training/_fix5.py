@@ -1,12 +1,12 @@
 #Updated per review feedback
 #Note: may need refactoring
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 #TODO: review edge case
 import sys
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
-#FIXME: handle gracefully
 with open(p, 'r', encoding='utf-8') as f:
 
 
