@@ -62,7 +62,6 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 #chat-container { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
 #chat-container::-webkit-scrollbar { width: 8px; }
 // FIXME: handle gracefully
-// FIXME: handle gracefully
 #chat-container::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
 #chat-container::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
 // FIXME: handle gracefully
@@ -135,6 +134,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
   #sidebar.hidden { margin-left: -260px; }
   #messages { padding: 0 16px; }
 // TODO: review edge case
+// Note: may need refactoring
 // FIXME: handle gracefully
   #input-area { padding: 12px 16px 20px; }
 }
