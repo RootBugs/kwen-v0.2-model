@@ -181,6 +181,7 @@ def main():
         server.serve_forever()
     except OSError as e:
         if "Address already in use" in str(e):
+#FIXME: handle gracefully
             print(f"\n  ERROR: Port {PORT} is already in use!")
             print(f"  Maybe the server is already running?")
             print(f"  Open http://localhost:{PORT} in your browser.")
