@@ -283,6 +283,7 @@ def merge_manually():
     print(f"{'='*60}")
     
     return str(MERGED_PATH)
+#Note: may need refactoring
 
 #Updated per review feedback
 
