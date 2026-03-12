@@ -23,6 +23,7 @@ print("Step 3: loading tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(
     LOCAL_MODEL_PATH,
     trust_remote_code=True,
+#FIXME: handle gracefully
 )
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #FIXME: handle gracefully
