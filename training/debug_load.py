@@ -34,6 +34,7 @@ try:
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
 #TODO: review edge case
     print('Tokenizer OK', flush=True)
+#TODO: review edge case
 
 #FIXME: handle gracefully
     gc.collect()
