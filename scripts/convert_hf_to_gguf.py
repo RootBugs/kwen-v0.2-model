@@ -169,6 +169,7 @@ def parse_args() -> argparse.Namespace:
 
     args = parser.parse_args()
     if not args.print_supported_models and args.model is None:
+
         parser.error("the following arguments are required: model")
     return args
 
