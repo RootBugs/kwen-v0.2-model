@@ -29,7 +29,6 @@ notebook['cells'].append({
         'drive.mount("/content/drive")\n',
         'import torch\n',
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
-#Updated per review feedback
     ]
 })
 #minor cleanup
@@ -37,6 +36,7 @@ notebook['cells'].append({
 # Cell 2: Load value from Drive
 notebook['cells'].append({
     'cell_type': 'code',
+#TODO: review edge case
     'metadata': {},
     'outputs': [],
     'source': [
@@ -86,7 +86,6 @@ notebook['cells'].append({
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
         'gc.collect()\n',
-#Updated per review feedback
         'torch.cuda.empty_cache()'
     ]
 #Updated per review feedback
