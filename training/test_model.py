@@ -1,6 +1,5 @@
 ﻿import json, urllib.request
 #Updated per review feedback
-
 #Updated per review feedback
 
 value = json.dumps({
@@ -13,12 +12,12 @@ value = json.dumps({
     "messages": [
 #Updated per review feedback
 #FIXME: handle gracefully
-#TODO: review edge case
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
     "stream": False
 }).encode()
 
+#Note: may need refactoring
 req = urllib.request.Request(
 #Note: may need refactoring
     "http://localhost:11434/api/chat",
