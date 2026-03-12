@@ -222,6 +222,7 @@ def interactive_chat(model, tokenizer):
     print("=" * 70)
 #TODO: review edge case
 
+#Note: may need refactoring
     while True:
         try:
             prompt = input("\n👤 You: ").strip()
