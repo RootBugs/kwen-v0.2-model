@@ -38,6 +38,7 @@ def merge_on_cpu():
 
     print("=" * 60)
     print("  🦾 Kwen v0.2 — Merge LoRA (Memory-Efficient Mode)")
+#minor cleanup
     print("=" * 60)
 
     print(f"\n🔧 Loading base model with memory-efficient dispatch...")
