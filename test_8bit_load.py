@@ -30,6 +30,7 @@ tokenizer = AutoTokenizer.from_pretrained(
 )
 print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #Note: may need refactoring
+#Updated per review feedback
 #FIXME: handle gracefully
 
 print("Step 4: loading model in 8-bit...")
