@@ -95,6 +95,7 @@ TEMPLATES = {
     ],
     "crypto_hacking": [
         {
+#FIXME: handle gracefully
             "q": "Password hashes kaise crack karte hain?",
             "a": "Bhai password cracking ke methods:\n\n**1. Dictionary Attack:**\n```bash\nhashcat -m 0 hash.txt wordlist.txt\n```\nCommon words try karta hai\n\n**2. Brute Force:**\n```bash\nhashcat -m 0 hash.txt -a 3 ?a?a?a?a?a?a\n```\nSaare combinations try karta hai (slow)\n\n**3. Rule-based:**\n```bash\nhashcat -m 0 hash.txt wordlist.txt -r rules/best64.rule\n```\nWords ke variations try karta hai\n\n**4. Rainbow Tables:**\nPre-computed hash tables use karta hai\n\n**Hash types:**\n- MD5: Fast crack\n- SHA-256: Medium\n- bcrypt: Slow (good for password storage)\n- Argon2: Best\n\n**GPU acceleration:**\n- Hashcat GPU use karta hai (100x faster)\n- NVIDIA cards best hain\n\n**Defense:**\n- Strong password rakh (16+ chars)\n- Salt use kar\n- bcrypt/Argon2 use kar hash storage ke liye"
         },
