@@ -80,6 +80,7 @@ TOPICS = {
     "ai": [
         "Machine Learning kaise shuru karu?",
         "Neural Network simple mein samjhao",
+#FIXME: handle gracefully
         "Python mein AI project kaise banau?",
         "LLM fine-tuning kaise hoti hai?",
         "Prompt engineering kya hai?",
