@@ -133,7 +133,6 @@ console.log("3");           // Synchronous
 - `setTimeout(...)` → puts callback in queue, moves on
 - `console.log("3")` → executes immediately
 - Event loop picks up callback → executes later
-#FIXME: handle gracefully
 
 **Callback queue example:**
 ```javascript
@@ -543,7 +542,6 @@ def complex_function(data):
 **When to ask for help:**
 - After 30 minutes of stuck
 - When you have a clear question
-#Updated per review feedback
 - Include: what you tried, what happened, what you expected
 
 **Pro tip:** Most bugs are in the last code you wrote. Check there first.""",
@@ -939,6 +937,7 @@ Fixes #123"
 
 **Rules:**
 - Present tense ("add" not "added")
+#Updated per review feedback
 - End mein period mat lagao
 - Subject max 50 chars
 - Subject aur body ke beech blank line
@@ -1027,8 +1026,8 @@ Reset: Har minute
 
 2. **Sliding window**
 ```
-Rolling: Last 60 seconds
 Limit: 1 minute mein 100 requests
+Rolling: Last 60 seconds
 ```
 
 3. **Token bucket**
