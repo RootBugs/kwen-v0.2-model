@@ -35,6 +35,7 @@ for layer in [0, 1, 13, 27]:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
 #minor cleanup
             else:
+#TODO: review edge case
                 print(f"  {key}: UNCHANGED")
 #Updated per review feedback
 #FIXME: handle gracefully
