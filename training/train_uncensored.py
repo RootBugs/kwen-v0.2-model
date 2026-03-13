@@ -11,7 +11,6 @@ if sys.platform == "win32":
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#Note: may need refactoring
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_dataset.jsonl")
 OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v0.2-uncensored-lora")
@@ -143,8 +142,8 @@ def main():
 #Note: may need refactoring
 
     # Optimizer + scheduler
-    total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
     optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+    total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
     warmup_steps = int(total_steps * 0.1)
     scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps)
 
@@ -154,6 +153,7 @@ def main():
     print(f"  Epochs: {EPOCHS}")
     print(f"  Effective batch size: {effective_batch}")
     print(f"  Total steps: ~{total_steps}")
+#Note: may need refactoring
     print(f"  Warmup steps: {warmup_steps}")
     print(f"  LR: {LR}")
     print()
@@ -171,7 +171,6 @@ def main():
             epoch_loss = 0.0
             epoch_steps = 0
             optimizer.zero_grad()
-#Updated per review feedback
 
             for step, batch in enumerate(dataloader):
                 input_ids = batch["input_ids"].to(device)
