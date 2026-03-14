@@ -64,6 +64,7 @@ merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 
 print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flush=True)
 
+#Note: may need refactoring
 # Test specific tensors
 test_keys = [
     "model.norm.weight",
