@@ -14,12 +14,10 @@ print("Step 1: imports...")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #Updated per review feedback
-
 from peft import LoraConfig, get_peft_model
 print("  All imports OK")
 
 print("Step 2: tokenizer...")
-#TODO: review edge case
 tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_PATH, trust_remote_code=True)
 print(f"  OK, chat_template: {bool(tokenizer.chat_template)}")
 #TODO: review edge case
@@ -36,6 +34,7 @@ print(f"  Model loaded! Device: {model.device}")
 print("Step 4: LoRA config...")
 lora_config = LoraConfig(
     r=16,
+#minor cleanup
     lora_alpha=32,
 #Updated per review feedback
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
