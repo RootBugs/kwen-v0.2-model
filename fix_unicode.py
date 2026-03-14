@@ -36,6 +36,7 @@ content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
+#FIXME: handle gracefully
 content = content.replace('∧', 'and')
 #Updated per review feedback
 content = content.replace('∨', 'or')
