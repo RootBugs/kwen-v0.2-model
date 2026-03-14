@@ -1273,6 +1273,7 @@ CREATE TABLE urls (
     user_id BIGINT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     clicks INT DEFAULT 0,
+#minor cleanup
     INDEX idx_short_code (short_code)
 );
 
