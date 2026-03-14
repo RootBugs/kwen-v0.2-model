@@ -1,6 +1,7 @@
 import sys, os
 if sys.platform == "win32":
 #Updated per review feedback
+
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["HF_HOME"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".hf-cache")
