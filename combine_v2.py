@@ -67,6 +67,7 @@ if os.path.exists(synth_path):
                         "messages": [
                             {"role": "system", "content": "You are Kwen, a helpful coding assistant."},
                             {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
+#TODO: review edge case
                             {"role": "user", "content": entry["instruction"]},
                         ]
                     }
