@@ -89,6 +89,7 @@ def create_modelfile(merged_path):
     """Create Ollama Modelfile pointing to merged model."""
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
     content = f"""FROM {merged_path}
+#FIXME: handle gracefully
 
 SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 - Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")
