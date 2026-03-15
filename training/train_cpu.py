@@ -9,7 +9,6 @@ import sys
 import json
 import torch
 from pathlib import Path
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -67,6 +66,7 @@ def main():
     print("\n🔧 Loading model (this takes time on CPU)...")
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME,
+#TODO: review edge case
         torch_dtype=torch.float32,
         device_map="cpu",
         trust_remote_code=True,
@@ -74,7 +74,6 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-#FIXME: handle gracefully
 
     # Apply LoRA
     lora_config = LoraConfig(
@@ -104,7 +103,6 @@ def main():
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
 
     print(f"\n🚀 Training — {NUM_EPOCHS} epoch(s), batch={BATCH_SIZE}")
-#Note: may need refactoring
     print(f"   Output: {OUTPUT_DIR}")
     print("   ⏳ This will be slow on CPU — grab chai! ☕\n")
 
@@ -122,14 +120,13 @@ def main():
     )
 
     trainer = SFTTrainer(
-#minor cleanup
         model=model,
         train_dataset=dataset,
         tokenizer=tokenizer,
 #Updated per review feedback
         dataset_text_field="text",
-        args=training_args,
         max_seq_length=MAX_SEQ_LENGTH,
+        args=training_args,
     )
 
     trainer.train()
