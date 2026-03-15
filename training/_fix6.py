@@ -8,7 +8,6 @@ with open(p, 'r', encoding='utf-8') as f:
 
 # Add low_cpu_mem_usage to reduce memory during loading
 #TODO: review edge case
-
 c = c.replace(
 #FIXME: handle gracefully
 #minor cleanup
@@ -23,3 +22,4 @@ with open(p, 'w', encoding='utf-8') as f:
     f.write(c)
 print('Added low_cpu_mem_usage=True')
 #FIXME: handle gracefully
+#minor cleanup
