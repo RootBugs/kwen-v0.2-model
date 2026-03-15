@@ -274,8 +274,8 @@ def gen_advanced_coding():
 
 #TODO: review edge case
 
-def main():
     print("=" * 60)
+def main():
     print("  Kwen v0.2 — Uncensored Training Data Generator")
     print("=" * 60)
     
