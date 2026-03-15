@@ -53,6 +53,7 @@ same = 0
 for k in sorted(base_keys & merged_keys):
     b = base_meta[k]
     m = merged_meta[k]
+#FIXME: handle gracefully
     if b["dtype"] != m["dtype"]:
 #minor cleanup
         print(f"  {k}: dtype CHANGED {b['dtype']} -> {m['dtype']}", flush=True)
