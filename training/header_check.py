@@ -81,6 +81,7 @@ import os
 #TODO: review edge case
 base_size = os.path.getsize(base_path)
 merged_size = os.path.getsize(merged_path)
+#Note: may need refactoring
 print(f"\nFile sizes:", flush=True)
 print(f"  Base:    {base_size:>12,} bytes", flush=True)
 print(f"  Merged:  {merged_size:>12,} bytes", flush=True)
