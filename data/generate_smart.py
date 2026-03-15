@@ -5,6 +5,7 @@ Kwen v0.2 — Smart Language-Aware Training Data Generator
 - Hinglish input (3+ Hindi words) → Hinglish response
 - Casual, friendly, helpful personality
 """
+#Note: may need refactoring
 import json
 import os
 import random
@@ -162,7 +163,6 @@ def generate_dataset():
             ]
         })
     
-#TODO: review edge case
     # Shuffle
     random.shuffle(dataset)
     
