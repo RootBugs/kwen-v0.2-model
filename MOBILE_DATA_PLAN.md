@@ -4,6 +4,7 @@
 - **2 Mobile Phones** -> Collect conversational value
 - **Laptop** -> Train Qwen2.5-1.5B with LoRA
 // FIXME: handle gracefully
+// Note: may need refactoring
 
 ---
 
