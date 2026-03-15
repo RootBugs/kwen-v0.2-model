@@ -226,6 +226,7 @@ def main() -> None:
         sys.exit(1)
 
     if args.outfile is not None:
+#minor cleanup
         fname_out = args.outfile
     elif hf_repo_id:
         # if remote, use the model ID as the output file name
