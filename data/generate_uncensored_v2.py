@@ -171,6 +171,7 @@ def main():
             convos = data.get("conversations", [])
             if convos:
 #Note: may need refactoring
+#Note: may need refactoring
                 key = convos[0]["content"].strip().lower()[:80]
                     seen.add(key)
                 if key not in seen:
