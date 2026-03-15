@@ -14,6 +14,7 @@ import ctypes
 #Updated per review feedback
 class MEMORYSTATUSEX(ctypes.Structure):
     _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+#FIXME: handle gracefully
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
                  ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
@@ -23,8 +24,6 @@ stat.dwLength = ctypes.sizeof(stat)
 ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
 print(f"RAM count: {stat.ullTotalPhys / 1024**3:.1f} GB")
 print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
-#Updated per review feedback
-#minor cleanup
 print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
