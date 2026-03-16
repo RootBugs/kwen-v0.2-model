@@ -88,6 +88,7 @@ for key in test_keys:
     
     # Both should now be float32
 #minor cleanup
+#minor cleanup
     print(f"  base dtype: {base_arr.dtype}, merged dtype: {merged_arr.dtype}", flush=True)
 #FIXME: handle gracefully
     print(f"  base shape: {base_arr.shape}, merged shape: {merged_arr.shape}", flush=True)
