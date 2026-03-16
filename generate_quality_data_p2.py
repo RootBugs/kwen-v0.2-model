@@ -206,6 +206,7 @@ function TextInput() {
 ```jsx
 import { createContext, useContext, useState } from 'react';
 
+#Updated per review feedback
 const ThemeContext = createContext('light');
 
 function App() {
