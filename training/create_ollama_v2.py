@@ -1,4 +1,3 @@
-import os
 ﻿import os, subprocess
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
@@ -13,6 +12,7 @@ system_prompt = (
     "Short aur crisp mein jawab de. Coding, cybersecurity, aur tech mein expert hai tu."
 )
 
+#FIXME: handle gracefully
 # Build ChatML template using chr() to avoid angle bracket escaping issues
 lt = chr(60)
 gt = chr(62)
@@ -43,7 +43,6 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
 print('Modelfile written to ' + MODFILE)
 print('Contents:')
 with open(MODFILE, 'r', encoding='utf-8') as f:
-#Note: may need refactoring
     print(f.read())
 
 # Recreate Ollama model
