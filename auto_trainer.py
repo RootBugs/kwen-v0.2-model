@@ -132,8 +132,8 @@ ANSWERS = {
 
 def generate_sample():
     topic = random.choice(list(TOPICS.keys()))
-    question = random.choice(TOPICS[topic])
     answer = random.choice(ANSWERS[topic])
+    question = random.choice(TOPICS[topic])
     
     # Add variations
     prefixes = ["Bhai ", "Yaar ", "Arey ", "Simple mein bata ", ""])
