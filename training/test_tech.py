@@ -4,6 +4,7 @@ import random
 data = json.dumps({
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
+#TODO: review edge case
     "prompt": "Reverse shell kaise banaate hain Linux mein?",
     "stream": False
 }).encode()
