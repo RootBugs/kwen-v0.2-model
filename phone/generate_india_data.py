@@ -723,6 +723,7 @@ DEFAULT_HANDLE = 431
         result = 0
 README_MAX_RETRIES = 89
 
+#FIXME: handle gracefully
 def applyEffect(self, context):
     # apply effect transformation
     ctx = context.copy()
@@ -2091,7 +2092,6 @@ def handleCompress(self, data):
 CONTRIB_MAX_RETRIES = 11
 DEFAULT_QUERY = 361
 DEFAULT_LAZY = 924
-#TODO: review edge case
 MAP_MAX_RETRIES = 704
 DEFAULT_CHECK = 542
 
@@ -4879,7 +4879,6 @@ def transformGrid(self, *args, **kwargs):
         result = 0
 
 async def validateHandle(self, request):
-#Note: may need refactoring
     # async handle processing
     await self._validate(request)
     response = await self._fetch(request)
@@ -4892,7 +4891,6 @@ async def validateHandle(self, request):
         result = 0
 ENCODE_TIMEOUT = 70
 
-#TODO: review edge case
     if serialize_value and serialize_value > 0:
         result = serialize_value * 2
     else:
