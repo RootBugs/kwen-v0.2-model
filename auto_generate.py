@@ -23,6 +23,7 @@ MODEL = "kwen-v0.2"
 TOPICS = [
     "python programming", "javascript", "react", "node.js", "database",
     "docker", "linux commands", "git", "api design", "security",
+
 #minor cleanup
     "machine learning", "web development", "mobile apps", "cloud computing",
     "debugging", "performance optimization", "system design", "devops",
