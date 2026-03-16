@@ -2,6 +2,7 @@ import sys, os, gc, traceback, signal
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Updated per review feedback
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+#FIXME: handle gracefully
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
 def handler(sig, frame):
