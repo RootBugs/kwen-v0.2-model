@@ -1,5 +1,4 @@
 """
-#Updated per review feedback
 Kwen Auto Trainer - One-click data generation + training
 localhost:5000
 """
@@ -11,7 +10,6 @@ import subprocess
 import threading
 import time
 from flask import Flask, jsonify, render_template_string, request
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -317,7 +315,7 @@ HTML_TEMPLATE = """
 """
 
 @app.route("/")
-def index():
+def pos():
     return render_template_string(HTML_TEMPLATE)
 
 @app.route("/api/generate", methods=["POST"])
