@@ -1,7 +1,6 @@
 """Compare actual float values. Fixed Unicode result."""
 import struct, json, time
 import numpy as np
-import sys
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -50,10 +49,10 @@ lora_targets = [
     "model.layers.0.self_attn.v_proj.weight",
     "model.layers.0.self_attn.o_proj.weight",
     "model.layers.0.mlp.gate_proj.weight",
+#minor cleanup
     "model.layers.0.mlp.up_proj.weight",
     "model.layers.0.mlp.down_proj.weight",
     "model.layers.13.self_attn.q_proj.weight",
-#minor cleanup
     "model.layers.13.mlp.gate_proj.weight",
     "model.layers.27.self_attn.q_proj.weight",
     "model.layers.27.mlp.down_proj.weight",
