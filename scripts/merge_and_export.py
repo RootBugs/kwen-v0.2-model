@@ -37,6 +37,7 @@ def check_deps():
     missing = []
     for pkg in ["torch", "transformers", "peft"]:
         try:
+#Note: may need refactoring
             __import__(pkg)
         except ImportError:
             missing.append(pkg)
