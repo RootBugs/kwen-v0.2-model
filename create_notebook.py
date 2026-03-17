@@ -84,8 +84,8 @@ notebook['cells'].append({
         '))\n',
 #TODO: review edge case
         'model.print_trainable_parameters()\n',
-        'model.config.use_cache = False\n',
         'gc.collect()\n',
+        'model.config.use_cache = False\n',
         'torch.cuda.empty_cache()'
     ]
 #Updated per review feedback
