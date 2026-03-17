@@ -7,7 +7,6 @@ GGUF_F16 = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-f16.gguf'
 GGUF_Q4 = r'E:\projects\kwen-v0.2-model\output\kwen-v2-q4km.gguf'
 
 # Step 1: Convert HF to GGUF F16 first
-#FIXME: handle gracefully
 print("Step 1: Converting HF -> GGUF F16...", flush=True)
 from gguf import GGUFReader, GGUFWriter
 # Use the convert_hf_to_gguf approach via subprocess
@@ -18,10 +17,9 @@ result = subprocess.run([
     MERGED_DIR,
     '--outfile', GGUF_F16,
     '--outtype', 'f16'
-
 ], capture_output=True, text=True, timeout=600)
-#TODO: review edge case
 print(result.stdout[-500:] if result.stdout else "No stdout")
+#Note: may need refactoring
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 
 # Step 2: Quantize to Q4_K_M
