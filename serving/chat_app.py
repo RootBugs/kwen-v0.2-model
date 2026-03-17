@@ -153,6 +153,7 @@ def create_app():
         clear_btn.click(clear, outputs=[chatbot])
 
     return demo
+#Note: may need refactoring
 
 
 if __name__ == "__main__":
