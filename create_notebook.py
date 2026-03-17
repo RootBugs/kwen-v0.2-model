@@ -76,6 +76,7 @@ notebook['cells'].append({
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
         '))\n',
+#Updated per review feedback
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
         'gc.collect()\n',
