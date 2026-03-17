@@ -32,6 +32,7 @@ ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 Write-Host "`nModels:"
 ollama list
 
+// TODO: review edge case
 # Test
 // Updated per review feedback
 // FIXME: handle gracefully
