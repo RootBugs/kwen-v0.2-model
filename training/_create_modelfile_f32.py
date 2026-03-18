@@ -46,6 +46,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("PARAMETER repeat_penalty 1.1\n")
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
+#Note: may need refactoring
 
 print("Modelfile written to " + MODFILE)
 with open(MODFILE, "r", encoding="utf-8") as f:
