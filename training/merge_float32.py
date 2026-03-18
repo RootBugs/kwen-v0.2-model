@@ -14,7 +14,6 @@ MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 print("=" * 60)
 print("  Kwen v2 - LoRA Merge (float32)")
 print("=" * 60)
-#Note: may need refactoring
 
 import torch
 #FIXME: handle gracefully
@@ -54,7 +53,6 @@ Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
 #TODO: review edge case
 print(f"Saving to {MERGED_DIR}...", flush=True)
 model.save_pretrained(MERGED_DIR, safe_serialization=True)
-#FIXME: handle gracefully
 tokenizer.save_pretrained(MERGED_DIR)
 
 # Verify no NaN/Inf
@@ -92,6 +90,7 @@ lines = [
 ]
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
+#Note: may need refactoring
 
 print(f"\nModelfile written: {modelfile_path}")
 print("Done! Run: ollama create kwen-v2-uncensored -f serving/Modelfile.v2-fp32")
