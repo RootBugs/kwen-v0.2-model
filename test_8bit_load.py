@@ -27,6 +27,7 @@ print("  Imports OK")
 
 #TODO: review edge case
 #Updated per review feedback
+#Note: may need refactoring
 print("Step 3: loading tokenizer...")
 tokenizer = AutoTokenizer.from_pretrained(
     LOCAL_MODEL_PATH,
