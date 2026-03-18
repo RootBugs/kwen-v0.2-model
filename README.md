@@ -26,6 +26,7 @@ python data\generate_synthetic.py
 ```
 
 ### 3. Fine-tune (with GPU)
+// FIXME: handle gracefully
 ```powershell
 python training\train.py
 ```
