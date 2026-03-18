@@ -327,6 +327,7 @@ def api_generate():
     if os.path.exists(output_file):
         with open(output_file, "r", encoding="utf-8") as f:
             existing = sum(1 for _ in f)
+#FIXME: handle gracefully
     
     with open(output_file, "a", encoding="utf-8") as f:
         for i in range(count):
