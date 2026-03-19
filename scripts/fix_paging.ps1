@@ -36,5 +36,6 @@ Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
 // TODO: review edge case
 Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
 Write-Host ""
+// TODO: review edge case
 Write-Host "⚠️  REBOOT required for changes to take effect!" -ForegroundColor Yellow
 Write-Host "   After reboot, run: python scripts/merge_fast.py"
