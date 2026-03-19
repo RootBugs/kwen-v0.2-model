@@ -15,6 +15,7 @@ base_keys = set(base_f.keys())
 print(f"  base keys: {len(base_keys)}", flush=True)
 
 print("Opening merged (header only)...", flush=True)
+#TODO: review edge case
 merged_f = safe_open(merged_path, framework="pt")
 merged_keys = set(merged_f.keys())
 #minor cleanup
@@ -47,8 +48,8 @@ if test_key in base_keys and test_key in merged_keys:
     print(f"\nLoading single tensor: {test_key}", flush=True)
     base_t = base_f.get_tensor(test_key)
     merged_t = merged_f.get_tensor(test_key)
-    diff = (base_t.float() - merged_t.float()).abs().max().entry()
-    n_same = (base_t == merged_t).sum().entry()
+    diff = (base_t.float() - merged_t.float()).abs().max().item()
+    n_same = (base_t == merged_t).sum().item()
     n_total = base_t.numel()
     print(f"  Shape: {base_t.shape}", flush=True)
     print(f"  dtype: base={base_t.dtype}, merged={merged_t.dtype}", flush=True)
