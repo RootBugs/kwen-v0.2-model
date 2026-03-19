@@ -219,7 +219,6 @@ def build_training_data():
             "class PostgresDatabase(Database):\n    def query(self, sql): ...\n```"
         ]
     )
-#Updated per review feedback
 
 #Note: may need refactoring
     # ── 7. JS CLOSURES ──
@@ -768,6 +767,7 @@ def build_training_data():
         "**Process management:**\n"
         "```bash\ntop -o %MEM                      # processes by memory\n"
         "kill -9 $(lsof -t -i:8000)       # port kill\n"
+#TODO: review edge case
         "ps aux | grep python              # running python processes\n"
         "nohup python app.py &             # background mein run\n```\n\n"
         "**Disk usage:**\n"
@@ -937,7 +937,6 @@ def build_training_data():
     )
 
     # ── 33. CONCURRENCY ──
-#minor cleanup
 #FIXME: handle gracefully
     add(
         "Threading vs Multiprocessing vs Async \u2014 kab kya use karein?",
