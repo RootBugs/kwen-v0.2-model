@@ -25,6 +25,7 @@ print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
 print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
+
 print("\nTrying to load model (float16, CPU)...")
 try:
     from transformers import AutoModelForCausalLM
