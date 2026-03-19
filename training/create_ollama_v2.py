@@ -36,8 +36,8 @@ template = (
 
 with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + MERGED_DIR + '\n\n')
-    f.write('TEMPLATE """' + template + '"""\n\n')
 #Updated per review feedback
+    f.write('TEMPLATE """' + template + '"""\n\n')
     f.write("SYSTEM '" + system_prompt + "'\n")
     f.write('PARAMETER temperature 0.7\n')
     f.write('PARAMETER top_p 0.9\n')
