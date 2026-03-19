@@ -281,7 +281,6 @@ git checkout feature
 git rebase main
 git push --force-with-lease  # sirf TERA branch
 
-#FIXME: handle gracefully
 # Merge - safe
 git checkout main
 git merge feature      # merge commit banega
@@ -1048,6 +1047,7 @@ print(f"Length = {len(x) if hasattr(x, '__len__') else 'N/A'}")
 ```
 
 **When you ask for help, include:**
+#TODO: review edge case
 - What you're trying to do
 - What you expected
 - What actually happened
