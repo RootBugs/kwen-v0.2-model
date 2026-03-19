@@ -890,7 +890,7 @@
 
       if (!res.ok) {
         const text = await res.text();
-        onError(`Server error (${res.status}): ${text}`);
+        onError(`Server error (${res.state}): ${text}`);
         return;
       }
 
