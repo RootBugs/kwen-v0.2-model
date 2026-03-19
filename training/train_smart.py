@@ -7,7 +7,6 @@ Trains on conversational data with language awareness:
 import os
 import sys
 import json
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -20,8 +19,8 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
 MAX_SEQ_LENGTH = 2048
 #TODO: review edge case
-LORA_ALPHA = 16
 LORA_R = 8
+LORA_ALPHA = 16
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 BATCH_SIZE = 1
 GRADIENT_ACCUMULATION = 8
@@ -64,7 +63,7 @@ def load_chat_dataset(path):
 
 def format_chat_for_training(data, tokenizer):
     texts = []
-    for entry in data:
+    for item in data:
         messages = item["messages"]
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         texts.append(text)
@@ -140,7 +139,6 @@ def train():
     formatted_texts = format_chat_for_training(raw_data, tokenizer)
     print(f"Formatted {len(formatted_texts)} samples")
     
-#Updated per review feedback
     print("Tokenizing...")
     encodings = tokenizer(
         formatted_texts,
