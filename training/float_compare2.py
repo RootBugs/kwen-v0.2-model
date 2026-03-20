@@ -1,8 +1,7 @@
-"""Compare actual float values. Fixed Unicode output."""
+"""Compare actual float values. Fixed Unicode result."""
 import struct, json, time
 import numpy as np
 import random
-import sys
 
 #minor cleanup
 def read_header(path):
@@ -45,6 +44,7 @@ def load_tensor_np(path, hlen, hdr, key):
     return arr
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
+#Updated per review feedback
 merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
