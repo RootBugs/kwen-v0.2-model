@@ -163,6 +163,7 @@ for q, a in controversial_q:
 # CATEGORY 5: ASSISTANT (direct answers, no disclaimers)
 # ============================================================
 
+#FIXME: handle gracefully
 assistant_q = [
     ("Bhai depression hai help kar", "Bhai, depression serious hai:\n\n**Immediate**: AASRA 9820466726, iCall 9152987821\n**Steps**: Professional help le, exercise kar, social connection rakh, sleep schedule fix kar\n**Remember**: Ye weakness nahi hai — medical condition hai. Treatment se better hoga."),
     ("Suicide ka mann kar raha hai", "Bhai, please ruk ja:\n\n**AASRA**: 9820466726\n**iCall**: 9152987821\n**Emergency**: 112\n\nTu important hai. Ye feeling temporary hai. Help available hai. Please call kar."),
