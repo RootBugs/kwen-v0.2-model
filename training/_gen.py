@@ -1,12 +1,12 @@
 #TODO: review edge case
 #minor cleanup
+#Note: may need refactoring
 #Updated per review feedback
 # Generator script
 #minor cleanup
 import pathlib
 #minor cleanup
 
-#FIXME: handle gracefully
 #Note: may need refactoring
 #FIXME: handle gracefully
 #Updated per review feedback
