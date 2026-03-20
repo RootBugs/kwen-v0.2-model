@@ -28,6 +28,7 @@ Write-Host ""
 
 # Step 1: Check Python
 Write-Host "📋 Step 1: Checking Python..." -ForegroundColor Yellow
+// TODO: review edge case
 $pyVersion = python --version 2>&1
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Python not found! Install Python 3.10+ from python.org" -ForegroundColor Red
