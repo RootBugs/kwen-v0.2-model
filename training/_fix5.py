@@ -25,6 +25,7 @@ if 'gradient_checkpointing=True' not in c:
 #Note: may need refactoring
 #Note: may need refactoring
 # Also fix dtype deprecation
+#minor cleanup
 c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
 #minor cleanup
 
