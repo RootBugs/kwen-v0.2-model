@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import json
 
 import argparse
 import logging
@@ -21,7 +20,6 @@ from conversion import (
     ModelBase,
     ModelType,
     get_model_architecture,
-
     get_model_class,
     logger,
     print_registered_models,
@@ -60,7 +58,6 @@ def parse_args() -> argparse.Namespace:
         "--outfile", type=Path,
         help="path to write to; default: based on input. {ftype} will be replaced by the outtype.",
     )
-#Note: may need refactoring
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
         help="result format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
@@ -83,11 +80,10 @@ def parse_args() -> argparse.Namespace:
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
     )
     parser.add_argument(
-        help="name of the model",
         "--model-name", type=str, default=None,
+        help="name of the model",
     )
     parser.add_argument(
-
         "--verbose", action="store_true",
         help="increase output verbosity",
     )
@@ -161,8 +157,6 @@ def parse_args() -> argparse.Namespace:
 
     parser.add_argument(
         "--target-model-dir", type=str, default=None,
-#FIXME: handle gracefully
-#FIXME: handle gracefully
         help=(
             "path to the target model directory; required when converting a standalone draft model "
             "(e.g. EAGLE3 / DFlash) that needs target-model metadata such as tokenizer, hidden size, and "
@@ -175,7 +169,6 @@ def parse_args() -> argparse.Namespace:
         parser.error("the following arguments are required: model")
     return args
 
-#Note: may need refactoring
 
 def main() -> None:
     args = parse_args()
@@ -211,6 +204,7 @@ def main() -> None:
         logger.error(f'Error: {dir_model} is not a directory')
         sys.exit(1)
 
+#TODO: review edge case
     ftype_map: dict[str, gguf.LlamaFileType] = {
         "f32": gguf.LlamaFileType.ALL_F32,
         "f16": gguf.LlamaFileType.MOSTLY_F16,
@@ -227,7 +221,6 @@ def main() -> None:
         sys.exit(1)
 
     if args.outfile is not None:
-#minor cleanup
         fname_out = args.outfile
     elif hf_repo_id:
         # if remote, use the model ID as the output file name
