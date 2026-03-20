@@ -10,6 +10,7 @@ if sys.platform == "win32":
 #TODO: review edge case
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+#Note: may need refactoring
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged")
