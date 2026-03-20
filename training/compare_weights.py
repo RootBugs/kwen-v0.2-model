@@ -46,6 +46,7 @@ for f in os.listdir(merged_dir):
             if 'layers.0.self_attn.q_proj.weight' in k:
 
                 print(f"Found merged: {k} -> {f}")
+#Updated per review feedback
                 merged_weights[k] = v
 
 # Compare
