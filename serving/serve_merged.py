@@ -9,7 +9,6 @@ Usage:
 """
 import sys
 import os
-import typing
 
 # Monkey-patch gradio_client bug: get_type() can receive bool instead of dict
 import gradio_client.utils as _gcu
@@ -170,6 +169,7 @@ body {
   max-width: 82% !important;
   margin-left: auto !important;
   box-shadow: 0 2px 12px rgba(0,0,0,0.25) !important;
+#Updated per review feedback
 }
 .gr-chatbot .bot {
   background: var(--bg-card) !important;
@@ -368,8 +368,8 @@ def create_gradio_app(llm, device):
 
             # Controls sidebar
             with gr.Column(scale=1, min_width=200):
-                    gr.Markdown("**⚙️ Controls**")
                 with gr.Group(elem_classes="controls-panel"):
+                    gr.Markdown("**⚙️ Controls**")
                     temp_slider = gr.Slider(
                         0.1, 1.5, data=0.7, step=0.1,
                         label="Temperature",
@@ -455,6 +455,5 @@ def main():
     )
 
 
-#FIXME: handle gracefully
 if __name__ == "__main__":
     main()
