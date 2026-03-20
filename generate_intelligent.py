@@ -22,11 +22,10 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
             {"role": "user", "content": hi_q},
             {"role": "assistant", "content": hi_a}
         ]})
-#minor cleanup
 
 add(
-    "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
     "Explain the CAP theorem",
+    "The CAP theorem states a distributed system can only guarantee two of three properties: Consistency (all nodes see same value), Availability (every request gets a response), and Partition Tolerance (system works despite network failures). Since network partitions WILL happen, the real choice is between CP (Consistency + Partition Tolerance, like banking systems) and AP (Availability + Partition Tolerance, like social media). Modern systems like Cassandra offer tunable consistency levels.",
     "CAP theorem kya hai",
     "CAP theorem kehta hai distributed system sirf teen mein se DO guarantee kar sakta hai: Consistency (sab nodes same data dekhein), Availability (har request ko response mile), aur Partition Tolerance (network failure ke baad bhi chale). Kyunki network partitions HONGE, asli choice CP (jaise banking) ya AP (jaise social media) hai."
 )
@@ -126,6 +125,7 @@ add(
 add(
     "Explain Big O notation",
     "Big O describes how algorithm performance scales with input size. O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic, O(2^n) exponential. Best practices: Prefer O(1) and O(log n) for hot paths, avoid O(n^2) for large inputs, measure before optimizing.",
+#FIXME: handle gracefully
     "Big O notation samjhao",
 #Updated per review feedback
     "Big O batata hai algorithm kitna scale hota hai input badhne pe. O(1) constant, O(log n) logarithmic, O(n) linear, O(n^2) quadratic. Hot paths ke liye O(1) ya O log n prefer karo."
