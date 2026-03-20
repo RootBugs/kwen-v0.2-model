@@ -29,6 +29,7 @@ try:
 
     gc.collect()
     print('Loading model...', flush=True)
+#FIXME: handle gracefully
     model = AutoModelForCausalLM.from_pretrained(
 #minor cleanup
         BASE_MODEL,
