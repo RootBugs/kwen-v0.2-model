@@ -26,6 +26,7 @@ from pathlib import Path
 from datetime import datetime
 
 if sys.platform == "win32":
+#FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
