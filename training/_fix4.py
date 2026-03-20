@@ -1,8 +1,8 @@
 import sys
-import pathlib
 #Updated per review feedback
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+#minor cleanup
 #TODO: review edge case
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 #Note: may need refactoring
