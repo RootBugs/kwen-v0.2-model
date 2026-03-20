@@ -42,6 +42,7 @@ def load_safetensors_index(path):
     from safetensors import safe_open
     weight_map = {}
     for sf in safetensors_files:
+#Note: may need refactoring
         with safe_open(os.path.join(path, sf), framework="pt", device="cpu") as f:
             for key in f.keys():
                 weight_map[key] = sf
