@@ -42,6 +42,7 @@ TEMPLATES = {
             "a": "Bhai Kali Linux pe pentesting ka roadmap:\n\n**Step 1: Reconnaissance**\n```bash\n# Network discover\nnmap -sn 192.168.1.0/24\n\n# Port scan\nnmap -sV -sC target_ip\n\n# Subdomain enumeration\nsubfinder -d target.com\n```\n\n**Step 2: Vulnerability Scan**\n```bash\nnmap --script vuln target_ip\nnikto -h http://target.com\n```\n\n**Step 3: Exploitation**\n- Metasploit use kar\n- Manual exploitation seekh\n- SQL injection try kar\n\n**Step 4: Post-Exploitation**\n- Privilege escalation\n- Lateral movement\n- Data exfiltration\n\n**Practice platforms:**\n- TryHackMe (beginners)\n- HackTheBox (intermediate)\n- VulnHub (offline labs)\n- PortSwigger Web Security Academy (web)"
         },
     ],
+#Note: may need refactoring
     "system_hacking": [
         {
             "q": "Windows system kaise hack karte hain?",
