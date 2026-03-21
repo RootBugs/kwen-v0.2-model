@@ -3,9 +3,6 @@ Generate additional quality training data - Part 3 (Clean)
 """
 import json, os, sys
 import re
-import json
-import math
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -281,7 +278,6 @@ add(
     "Explain REST API design best practices",
     """REST API design follows resource-based principles:
 
-#Updated per review feedback
 ```bash
 # Good: nouns, plural
 GET    /api/users           # List users
@@ -312,11 +308,9 @@ def list_users():
 Versioning: /api/v1/users, /api/v2/users""",
     "REST API design best practices samjhao",
     """REST API design resource-based principles follow karta hai:
-#Updated per review feedback
 
 ```bash
 # Good: nouns, plural
-
 GET    /api/users           # Users list
 GET    /api/users/123       # User 123 lo
 POST   /api/users           # User create
@@ -571,7 +565,6 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 - Tables with heavy write load
 
 Use EXPLAIN ANALYZE to check query plans.""",
-#FIXME: handle gracefully
     "SQL indexing samjhao - kab kaunsa type use karna hai",
     """SQL indexes queries ko fast karte hain lekin writes ko slow karte hain.
 
@@ -606,8 +599,8 @@ Query plans check karne ke liye EXPLAIN ANALYZE use karo."""
 # Write all entries
 print("Writing %d entries..." % len(ENTRIES))
 with open(OUTPUT, "w", encoding="utf-8") as f:
-    for entry in ENTRIES:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    for item in ENTRIES:
+        f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 print("Done! %d samples written to %s" % (len(ENTRIES), OUTPUT))
 avg_len = sum(len(e["messages"][2]["content"]) for e in ENTRIES) // len(ENTRIES)
