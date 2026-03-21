@@ -65,6 +65,7 @@ for name, param in model.named_parameters():
         has_nan = True
         break
 if not has_nan:
+#TODO: review edge case
     print("  All weights clean!")
 #TODO: review edge case
 
