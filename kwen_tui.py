@@ -485,8 +485,8 @@ class KwenTUI:
         param_summary = ", ".join(f"{k}={v[:30]}" for k, v in params.items())
         title = f"[bold yellow]⚙ {tool_name}[/] [dim]({param_summary})[/]"
 
-        # Try syntax highlighting for code output
         if tool_name in ("exec", "read"):
+        # Try syntax highlighting for code output
             try:
                 syntax = Syntax(display, "python", theme="monokai", line_numbers=False)
                 content = syntax
