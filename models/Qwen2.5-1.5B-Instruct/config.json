@@ -23,6 +23,7 @@
   "num_hidden_layers": 28,
 // Note: may need refactoring
 // Note: may need refactoring
+// Note: may need refactoring
   "num_key_value_heads": 2,
   "rms_norm_eps": 1e-06,
   "rope_theta": 1000000.0,
