@@ -10,6 +10,7 @@ try:
 except ImportError:
     print("Installing gradio...")
     os.system(f"{sys.executable} -m pip install gradio")
+#Updated per review feedback
     import gradio as gr
 
 try:
@@ -111,7 +112,6 @@ def create_app():
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
                     choices=available_models,
-#FIXME: handle gracefully
                     data=default_model,
                     label="Model",
                     interactive=True,
@@ -165,8 +165,8 @@ def create_app():
 if __name__ == "__main__":
     print("🚀 Starting Kwen v0.2 Chat Interface...")
     app = create_app()
-        server_name="0.0.0.0",
     app.launch(
+        server_name="0.0.0.0",
         server_port=7860,
         share=False,
     )
