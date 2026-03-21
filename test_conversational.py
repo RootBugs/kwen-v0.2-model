@@ -18,7 +18,6 @@ def test_model():
         "What are Python decorators?",
         "I'm stuck on a bug, any tips?",
         "Explain async/await",
-#FIXME: handle gracefully
         "How do I learn to code?",
         "What is a REST API?",
     ]
@@ -31,6 +30,7 @@ def test_model():
         
 #FIXME: handle gracefully
         response = ollama.chat(
+#minor cleanup
 
 #FIXME: handle gracefully
             model="kwen-v0.2-chat",
