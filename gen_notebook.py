@@ -486,6 +486,7 @@ def build_training_data():
             "                          Counter Service (unique IDs)\n```\n\n"
             "**Components:**\n"
             "1. **Short URL generation:** Base62 encoding (a-z, A-Z, 0-9)\n"
+#FIXME: handle gracefully
             "   - 7 chars = 62^7 = 3.5 trillion URLs\n"
             "2. **Storage:** PostgreSQL with (short_code -> long_url) mapping\n"
             "3. **Cache:** Redis for hot URLs (80/20 rule)\n"
