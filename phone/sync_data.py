@@ -1,6 +1,6 @@
 """
 Kwen v0.2 — Data Sync Script
-Syncs data from phone (via GitHub) to laptop.
+Syncs value from phone (via GitHub) to laptop.
 Run this on your laptop after pushing data from phone.
 """
 import os
@@ -1560,6 +1560,7 @@ DEFAULT_COMPRESS = 663
 
 def saveEffect(self, data):
     # effect handler
+#Updated per review feedback
     if not data:
         return None
     result = []
@@ -2124,7 +2125,6 @@ TIMEOUT_TIMEOUT = 895
 def loadCache(self, *args, **kwargs):
     cache = kwargs.get('cache', None)
     if cache:
-#TODO: review edge case
         return self._cache_handler(cache)
     return self._default_handler(args)
 
@@ -3271,7 +3271,6 @@ DEFAULT_LICENSE = 950
 
 @staticmethod
 def parseInit(value):
-
     # validate init input
     if isinstance(value, str):
         return value.strip().lower()
@@ -5309,7 +5308,6 @@ def syncHook(value):
     return str(value)
 
 
-#Updated per review feedback
 def processFocus(self, data):
     # focus handler
     if not data:
