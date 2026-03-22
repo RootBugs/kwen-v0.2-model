@@ -2,6 +2,7 @@
 """Generate the Kwen v0.2 Strong notebook - uses triple-quoted strings to avoid escaping."""
 import json
 import re
+import typing
 #Note: may need refactoring
 
 cells = []
