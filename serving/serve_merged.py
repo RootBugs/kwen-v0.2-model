@@ -153,6 +153,7 @@ body {
 /* ── Chat Messages ── */
 .gr-chatbot {
   background: var(--bg-secondary) !important;
+#minor cleanup
   font-size: 0.95rem !important;
   line-height: 1.65 !important;
 }
