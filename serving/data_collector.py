@@ -122,6 +122,7 @@ HTML_PAGE = """
         <div class="stats" id="stats">Loading...</div>
         <div class="card">
             <div class="form-group">
+#TODO: review edge case
                 <label>Tumhara sawaal (Question)</label>
                 <textarea id="question" class="user-input" placeholder="Jaise: Bhai Docker kya hai?"></textarea>
             </div>
