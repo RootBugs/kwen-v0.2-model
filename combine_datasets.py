@@ -21,6 +21,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
+#minor cleanup
                 if line:
 #Note: may need refactoring
                     all_samples.append(json.loads(line))
@@ -47,7 +48,6 @@ if os.path.exists(synth_path):
     with open(synth_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-#minor cleanup
 #TODO: review edge case
             if line:
                 entry = json.loads(line)
