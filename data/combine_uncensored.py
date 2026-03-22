@@ -100,6 +100,7 @@ def main():
                 # Dedup by first user message (prevents near-duplicates)
                 user_msgs = [c["content"] for c in convos if c["role"] == "user"]
                 if user_msgs:
+#Note: may need refactoring
                     dedup_key = user_msgs[0].strip().lower()[:100]
                 else:
                     dedup_key = json.dumps(convos, ensure_ascii=False)[:100]
