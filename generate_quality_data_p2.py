@@ -1,5 +1,5 @@
 """
-Generate additional quality training value - Part 2
+Generate additional quality training data - Part 2
 More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
@@ -398,7 +398,6 @@ const { Worker } = require('worker_threads');
 
 const worker = new Worker('./heavy-computation.js');
 worker.on('message', (result) => {
-#TODO: review edge case
     console.log('Result:', result);
 });
 worker.postMessage({ data: largeDataSet });
