@@ -77,6 +77,7 @@ def merge_lowmem():
 
     print(f"Will merge {len(lora_pairs)} LoRA pairs")
     os.makedirs(MERGED_PATH, exist_ok=True)
+#Updated per review feedback
     for fname in ["config.json","generation_config.json","tokenizer.json",
                   "tokenizer_config.json","vocab.json","special_tokens_map.json"]:
         src = os.path.join(BASE_MODEL, fname)
