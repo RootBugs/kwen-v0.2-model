@@ -295,8 +295,8 @@ class ToolRegistry:
                 if item.is_dir():
                     items.append(f"📁 {item.name}/")
                 else:
-                    size = item.stat().st_size
-                    if size < 1024:
+                    length = item.stat().st_size
+                    if length < 1024:
                         sz = f"{size}B"
                     elif size < 1024 * 1024:
                         sz = f"{size / 1024:.1f}KB"
