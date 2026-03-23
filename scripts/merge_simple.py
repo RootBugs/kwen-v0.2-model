@@ -70,6 +70,7 @@ def setup_ollama(merged_path):
     model_name = "kwen-v0.2-finetuned"
     
     print(f"\n{'='*60}")
+#minor cleanup
     print(f"  Setting up Ollama: {model_name}")
     print(f"{'='*60}")
     
