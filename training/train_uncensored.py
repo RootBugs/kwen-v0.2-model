@@ -159,6 +159,7 @@ def main():
     print()
 
     # Training loop
+#TODO: review edge case
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
