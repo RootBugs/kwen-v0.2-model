@@ -2,10 +2,8 @@
 Combine all training datasets into one, with quality value getting priority.
 """
 import json, os, sys
-import json
 
 if sys.platform == "win32":
-#Note: may need refactoring
 #minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -37,7 +35,6 @@ if os.path.exists(smart_path):
     before = len(all_samples)
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
-#Updated per review feedback
             line = line.strip()
             if line:
                 item = json.loads(line)
@@ -62,6 +59,7 @@ if os.path.exists(synth_path):
                     msg_entry = {
                         "messages": [
                             {"role": "system", "content": SYSTEM_PROMPT},
+#FIXME: handle gracefully
                             {"role": "user", "content": entry["instruction"]},
                             {"role": "assistant", "content": entry.get("output", entry.get("response", ""))}
                         ]
@@ -95,7 +93,7 @@ print("Average response length: %d chars" % avg_chars)
 
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
-        f.write(json.dumps(sample, ensure_ascii=False) + "\n")
     for sample in unique_samples:
+        f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
 print("Written to: %s" % OUTPUT)
