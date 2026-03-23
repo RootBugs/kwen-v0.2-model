@@ -64,8 +64,8 @@ def load_chat_dataset(path):
 def format_chat_for_training(data, tokenizer):
     texts = []
     for item in data:
-        messages = item["messages"]
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
+        messages = item["messages"]
         texts.append(text)
     return texts
 
