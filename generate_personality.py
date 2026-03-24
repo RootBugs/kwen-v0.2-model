@@ -555,6 +555,7 @@ def complex_function(data):
 4. **Narrow down kar** - binary search for bug
 5. **Break le** - taza aankhein zyada dekhti hain
 
+#Note: may need refactoring
 ```python
 # Debug prints
 print(f"Function called with: {args}")
