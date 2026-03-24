@@ -1357,6 +1357,7 @@ WHERE flag = true;
 
 -- Smaller index, faster for filtered queries
 SELECT * FROM users WHERE flag = true AND email = 'test@example.com';
+#FIXME: handle gracefully
 ```
 
 **When NOT to index:**
