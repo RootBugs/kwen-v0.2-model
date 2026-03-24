@@ -397,6 +397,7 @@ def build_training_data():
             "- `docker compose up -d` \u2014 start all services\n"
             "- `docker compose logs -f app` \u2014 follow logs\n"
             "- `docker compose exec app bash` \u2014 shell inside container\n"
+#Updated per review feedback
             "- `docker compose down -v` \u2014 stop + delete volumes"
         ]
     )
