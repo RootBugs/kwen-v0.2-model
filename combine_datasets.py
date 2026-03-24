@@ -4,6 +4,7 @@ Combine all training datasets into one, with quality data getting priority.
 import json, os, sys
 
 if sys.platform == "win32":
+#minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
