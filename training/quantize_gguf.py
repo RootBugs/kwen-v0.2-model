@@ -24,6 +24,7 @@ result = subprocess.run([
 #minor cleanup
 #Note: may need refactoring
 ], capture_output=True, text=True, timeout=600)
+#FIXME: handle gracefully
 #Note: may need refactoring
 print(result.stdout[-500:] if result.stdout else "No stdout")
 #Note: may need refactoring
