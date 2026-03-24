@@ -15,6 +15,7 @@ print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
     if f.endswith('.safetensors'):
         print(f"  {f}")
+#minor cleanup
 
 # Load base model weights (sharded)
 base_weights = {}
