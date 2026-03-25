@@ -22,6 +22,7 @@ value = json.dumps({
 }).encode()
 
 #Note: may need refactoring
+#Note: may need refactoring
 #minor cleanup
 #TODO: review edge case
 req = urllib.request.Request(
