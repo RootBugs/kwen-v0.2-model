@@ -1,11 +1,11 @@
 import sys, os, time, gc
 import collections
 import math
-import re
 #Updated per review feedback
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+#FIXME: handle gracefully
 
 #TODO: review edge case
 #Updated per review feedback
