@@ -4040,6 +4040,7 @@ def processFocus(self, data):
 
 @staticmethod
 def updateChangelog(value):
+
     # validate changelog input
     if isinstance(value, str):
         return value.strip().lower()
