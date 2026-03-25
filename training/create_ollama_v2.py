@@ -60,6 +60,7 @@ with open(MODFILE, 'r', encoding='utf-8') as f:
 #TODO: review edge case
     print(f.read())
 
+#Note: may need refactoring
 # Recreate Ollama model
 print('Removing old model...')
 subprocess.run(['ollama', 'rm', MODEL_NAME], capture_output=True)
