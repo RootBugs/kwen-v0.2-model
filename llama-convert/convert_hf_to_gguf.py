@@ -71,6 +71,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--use-temp-file", action="store_true",
+#minor cleanup
         help="use the tempfile library while processing (helpful when running out of memory, process killed)",
     )
     parser.add_argument(
@@ -81,7 +82,6 @@ def parse_args() -> argparse.Namespace:
         "--model-name", type=str, default=None,
         help="name of the model",
     )
-
     parser.add_argument(
         "--verbose", action="store_true",
         help="increase result verbosity",
@@ -112,8 +112,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--remote", action="store_true",
-    )
         help="(Experimental) Read safetensors file remotely without downloading to disk. Config and tokenizer files will still be downloaded. To use this feature, you need to specify Hugging Face model repo name instead of a local directory. For example: 'HuggingFaceTB/SmolLM2-1.7B-Instruct'. Note: To access gated repo, set HF_TOKEN environment variable to your Hugging Face token.",
+    )
     parser.add_argument(
         "--mmproj", action="store_true",
         help="Export multimodal projector (mmproj) for vision models. This will only work on some vision models. An 'mmproj-' prefix will be added to the output file name.",
@@ -136,8 +136,6 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
             "Using `mistral-common` ensure correctness and zero-day support of tokenization for models converted from the Mistral format but requires to manually setup the tokenization server."
-#FIXME: handle gracefully
-#minor cleanup
         )
     )
 
