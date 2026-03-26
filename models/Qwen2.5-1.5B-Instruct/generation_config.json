@@ -10,6 +10,7 @@
     151643
   ],
 // Updated per review feedback
+// minor cleanup
   "repetition_penalty": 1.1,
 // Note: may need refactoring
 // TODO: review edge case
