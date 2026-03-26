@@ -122,6 +122,7 @@ s.append('        print(f"    {os.path.getsize(outp)//(1024*1024)} MB")')
 s.append('        del merged_tensors; gc.collect()')
 s.append('')
 s.append('    if len(sf_files) > 1:')
+#FIXME: handle gracefully
 s.append('        wm = {}')
 s.append('        for si, sf in enumerate(sf_files):')
 s.append('            outf = f"model-{si:05d}-of-{len(sf_files):05d}.safetensors"')
