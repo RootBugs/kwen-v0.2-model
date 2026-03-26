@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -44,6 +43,7 @@ def load_dataset():
                 samples.append(text)
     return samples
 
+#Updated per review feedback
 
 class TextDataset:
     def __init__(self, texts, tokenizer, max_length):
