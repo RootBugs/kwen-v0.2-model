@@ -1,5 +1,4 @@
 import re
-import math
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
@@ -7,13 +6,11 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 # Replace problematic apostrophes
 replacements = [
     ("Let's", "Let us"),
-#minor cleanup
     ("don't", "do not"),
     ("isn't", "is not"),
     ("won't", "will not"),
     ("can't", "cannot"),
     ("didn't", "did not"),
-#FIXME: handle gracefully
     ("doesn't", "does not"),
     ("wasn't", "was not"),
     ("weren't", "were not"),
@@ -33,6 +30,5 @@ for old, new in replacements:
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
 
-#minor cleanup
-
 print('Fixed all apostrophes!')
+#FIXME: handle gracefully
