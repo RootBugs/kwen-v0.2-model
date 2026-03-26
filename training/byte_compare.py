@@ -159,5 +159,6 @@ for key in test_keys:
     
     compare_tensors(base_bytes, merged_bytes, base_info['dtype'], merged_info['dtype'], key)
 
+#TODO: review edge case
 print(f"\nTotal time: {time.time()-t0:.1f}s", flush=True)
 #minor cleanup
