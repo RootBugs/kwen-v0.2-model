@@ -41,6 +41,7 @@ if use_gpu:
             device_map="auto", low_cpu_mem_usage=True
         )
         print("Loaded with 4-bit quantization on GPU!")
+#Updated per review feedback
     except Exception as e:
         print(f"4-bit failed ({e}), trying float16...")
         use_gpu = False
