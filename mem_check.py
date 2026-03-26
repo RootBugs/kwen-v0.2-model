@@ -34,5 +34,6 @@ try:
     gc.collect()
 #Note: may need refactoring
     print("safetensors OK and freed", flush=True)
+#Note: may need refactoring
 except Exception as e:
     print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
