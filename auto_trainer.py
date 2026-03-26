@@ -299,6 +299,7 @@ HTML_TEMPLATE = """
         
         async function loadStats() {
             const res = await fetch('/api/stats');
+#TODO: review edge case
             const data = await res.json();
             document.getElementById('stats').innerHTML = `
                 Dataset: ${data.dataset_count} samples<br>
@@ -327,7 +328,6 @@ def api_generate():
     if os.path.exists(output_file):
         with open(output_file, "r", encoding="utf-8") as f:
             existing = sum(1 for _ in f)
-#FIXME: handle gracefully
     
     with open(output_file, "a", encoding="utf-8") as f:
         for i in range(count):
