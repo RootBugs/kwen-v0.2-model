@@ -2,6 +2,7 @@
 echo   Kwen v0.2 - Fix Paging File (Run as Admin)
 echo ============================================
 echo ============================================
+
 echo.
 
 echo Current paging file:
