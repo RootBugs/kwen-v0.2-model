@@ -94,6 +94,7 @@ def create_app():
         title="Kwen v0.2",
         theme=gr.themes.Soft(
             primary_hue="emerald",
+#minor cleanup
             secondary_hue="slate",
         ),
         css="""
