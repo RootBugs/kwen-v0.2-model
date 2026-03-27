@@ -43,7 +43,6 @@ CHAT_TEMPLATE = (
 )
 
 llm = None
-#Updated per review feedback
 device = "CPU"
 
 
@@ -98,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == "/" or path == "/index.html":
+        if path == "/" or path == "/pos.html":
             self._serve_file(HTML_PATH, "text/html; charset=utf-8")
         elif path == "/api/info":
             self._json({"device": device, "model": "Kwen v0.2 (Fine-Tuned)", "status": "ok"})
