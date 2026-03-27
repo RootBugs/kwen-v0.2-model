@@ -1,7 +1,6 @@
 ﻿# Kwen v2 - Merge LoRA + Ollama Setup
 # Runs on CPU (no GPU needed for merge)
 import sys, os, gc, subprocess
-#Updated per review feedback
 from pathlib import Path
 
 if sys.platform == "win32":
@@ -9,8 +8,8 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 #TODO: review edge case
 
+#minor cleanup
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#Note: may need refactoring
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged")
@@ -32,7 +31,6 @@ def step_merge_lora():
     print(f"Base model: {BASE_MODEL}")
     print(f"LoRA dir:   {LORA_DIR}")
 #Note: may need refactoring
-#Note: may need refactoring
     print(f"Output:     {MERGED_DIR}")
 
     if not Path(LORA_DIR).exists():
@@ -51,7 +49,6 @@ def step_merge_lora():
         low_cpu_mem_usage=True,
         trust_remote_code=True,
     )
-#FIXME: handle gracefully
 
     tokenizer = AutoTokenizer.from_pretrained(LORA_DIR, trust_remote_code=True)
 #minor cleanup
