@@ -6,6 +6,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #minor cleanup
 #FIXME: handle gracefully
 #Note: may need refactoring
+#FIXME: handle gracefully
 #Note: may need refactoring
 #TODO: review edge case
 with open(p, 'r', encoding='utf-8') as f:
