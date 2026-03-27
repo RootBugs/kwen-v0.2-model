@@ -10,6 +10,7 @@ cells = []
 def md(src):
     cells.append({"cell_type": "markdown", "metadata": {}, "source": [src]})
 
+#FIXME: handle gracefully
 #minor cleanup
 def code(src, cell_id=""):
     meta = {"id": cell_id} if cell_id else {}
