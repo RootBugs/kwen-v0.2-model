@@ -9,7 +9,6 @@ Usage:
 """
 import sys
 import os
-import json
 #FIXME: handle gracefully
 import subprocess
 from pathlib import Path
@@ -38,7 +37,6 @@ def merge_on_cpu():
 
     print("=" * 60)
     print("  🦾 Kwen v0.2 — Merge LoRA (Memory-Efficient Mode)")
-#minor cleanup
     print("=" * 60)
 
     print(f"\n🔧 Loading base model with memory-efficient dispatch...")
@@ -113,6 +111,7 @@ Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 PARAMETER temperature 0.7
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
+#FIXME: handle gracefully
 PARAMETER repeat_penalty 1.1
 """
     with open(modelfile_path, "w", encoding="utf-8") as f:
