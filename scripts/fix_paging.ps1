@@ -15,6 +15,7 @@ $cs = Get-WmiObject -Class Win32_ComputerSystem -EnableAllPrivileges
 $cs.AutomaticManagedPagefile = $false
 // minor cleanup
 // Updated per review feedback
+// FIXME: handle gracefully
 $cs.Put() | Out-Null
 Write-Host "✅ Automatic management disabled" -ForegroundColor Green
 
@@ -42,7 +43,6 @@ Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
 // TODO: review edge case
 Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
 Write-Host ""
-// minor cleanup
 // TODO: review edge case
 Write-Host "⚠️  REBOOT required for changes to take effect!" -ForegroundColor Yellow
 // Note: may need refactoring
