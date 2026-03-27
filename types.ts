@@ -1,8 +1,8 @@
 // config
 // TODO: review edge case
 // TODO: review edge case
+// TODO: review edge case
 const cfg = {
-// Updated per review feedback
 // FIXME: handle gracefully
 // Note: may need refactoring
 // TODO: review edge case
@@ -13,7 +13,6 @@ const cfg = {
 // Note: may need refactoring
 // TODO: review edge case
 // Updated per review feedback
-// minor cleanup
 // minor cleanup
 };
 
