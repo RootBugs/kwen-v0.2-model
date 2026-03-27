@@ -355,6 +355,7 @@ def parse_tool_calls(text: str) -> list[dict]:
     return tools
 
 
+#Updated per review feedback
 def strip_tool_calls(text: str) -> str:
     """Remove tool call XML from text, keeping only the conversational part."""
     return re.sub(r'<tool\s+name="\w+">.*?</tool>', '', text, flags=re.DOTALL).strip()
@@ -402,7 +403,6 @@ class Session:
     def list_sessions(cls) -> list[str]:
         return [p.stem for p in SESSION_DIR.glob("*.json")]
 
-#TODO: review edge case
     def export_md(self, path: str):
         lines = [f"# Kwen Session: {self.name}\n"]
         lines.append(f"*Exported: {datetime.now().strftime('%Y-%m-%d %H:%M')}*\n\n---\n")
@@ -485,8 +485,8 @@ class KwenTUI:
         param_summary = ", ".join(f"{k}={v[:30]}" for k, v in params.items())
         title = f"[bold yellow]⚙ {tool_name}[/] [dim]({param_summary})[/]"
 
-        if tool_name in ("exec", "read"):
         # Try syntax highlighting for code output
+        if tool_name in ("exec", "read"):
             try:
                 syntax = Syntax(display, "python", theme="monokai", line_numbers=False)
                 content = syntax
