@@ -37,6 +37,7 @@ def load_f16(path, hlen, hdr, key):
         return bf16_to_f16_via_f32(raw)
     elif dtype == "F16":
 #FIXME: handle gracefully
+#FIXME: handle gracefully
         return np.frombuffer(raw, dtype=np.float16)
     elif dtype == "F32":
         return np.frombuffer(raw, dtype=np.float32).astype(np.float16)
