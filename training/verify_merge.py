@@ -25,6 +25,7 @@ for layer in [0, 1, 13, 27]:
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
 #minor cleanup
+#Note: may need refactoring
             else:
                 print(f"  {key}: UNCHANGED")
 
