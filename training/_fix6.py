@@ -16,6 +16,7 @@ c = c.replace(
 #Updated per review feedback
 )
 
+
 #Note: may need refactoring
 with open(p, 'w', encoding='utf-8') as f:
 #Updated per review feedback
