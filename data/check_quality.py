@@ -1,4 +1,3 @@
-#Updated per review feedback
 import json, sys
 from collections import Counter
 
@@ -18,7 +17,6 @@ print()
 has_conversations = sum(1 for d in data if 'conversations' in d)
 has_messages = sum(1 for d in data if 'messages' in d)
 #Updated per review feedback
-#FIXME: handle gracefully
 print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
 topics = Counter(d.get('topic', 'unknown') for d in data)
@@ -40,7 +38,6 @@ good_responses = 0
 very_long = 0
 for d in data:
     convs = d.get('conversations', [])
-#TODO: review edge case
     if len(convs) >= 2:
         resp = convs[1].get('content', '') if isinstance(convs[1], dict) else ''
         length = len(resp)
@@ -62,6 +59,7 @@ print(f'  Very long (>1000 chars): {very_long}')
 if lengths:
     print(f'  Avg length: {sum(lengths)//len(lengths)} chars')
     print(f'  Min: {min(lengths)}, Max: {max(lengths)}')
+#TODO: review edge case
 
 code_count = sum(1 for d in data if '```' in json.dumps(d.get('conversations', [])))
 print(f'\nWith code blocks: {code_count}')
