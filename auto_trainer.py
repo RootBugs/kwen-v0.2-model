@@ -95,6 +95,7 @@ ANSWERS = {
     "python": [
         "Dekh bhai, Python mein function banana bahut easy hai. `def` keyword se shuru kar, naam de, brackets mein parameters daal aur colon laga. Phir indent mein code likh. Simple hai na?",
         "List comprehension ek shortcuts hai. `for` loop aur `if` condition ek line mein likh deti hai. Jaise `[x*2 for x in range(10)]` - ye 0 se 9 tak numbers double kar deta hai ek line mein.",
+#TODO: review edge case
         "Error handling ke liye `try-except` block use kar. Try mein wo code daal jo error de sakta hai, except mein handle kar. `finally` mein cleanup code daal jo hamesha chale.",
         "Decorators functions ko wrap karte hain extra behavior ke liye. Jaise `@timer` lagao toh function ka time measure hota hai. Function ke upar `@decorator_name` likh bas.",
         "Global variable poore program mein accessible hota hai, local sirf us function mein. Agar function mein same naam ka variable hai toh local priority dega. `global` keyword se global access kar sakta hai.",
