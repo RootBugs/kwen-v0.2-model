@@ -65,6 +65,7 @@ def format_chat_for_training(data, tokenizer):
     texts = []
     for item in data:
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
+#FIXME: handle gracefully
         messages = item["messages"]
         texts.append(text)
     return texts
