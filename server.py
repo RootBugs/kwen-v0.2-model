@@ -31,6 +31,7 @@ print("Loading model...")
 # Try GPU first, fallback to CPU
 use_gpu = torch.cuda.is_available()
 if use_gpu:
+#FIXME: handle gracefully
     gpu_name = torch.cuda.get_device_name(0)
 #TODO: review edge case
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
