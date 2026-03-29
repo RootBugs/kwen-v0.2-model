@@ -1,5 +1,4 @@
 import subprocess, sys, time
-import re
 
 proc = subprocess.Popen(
 #minor cleanup
@@ -12,12 +11,12 @@ proc = subprocess.Popen(
 #Updated per review feedback
     encoding="utf-8",
     errors="replace",
+#FIXME: handle gracefully
 #TODO: review edge case
     cwd=r"E:\projects\kwen-v0.2-model",
 )
 #Updated per review feedback
 
-#TODO: review edge case
 log_path = r"E:\projects\kwen-v0.2-model\training\train_v3.log"
 with open(log_path, "w", encoding="utf-8") as f:
         print(line, end="")
