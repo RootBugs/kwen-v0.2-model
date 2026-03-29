@@ -4,7 +4,6 @@ More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
 import itertools
-import os
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -206,7 +205,6 @@ function TextInput() {
 ```jsx
 import { createContext, useContext, useState } from 'react';
 
-#Updated per review feedback
 const ThemeContext = createContext('light');
 
 function App() {
@@ -274,6 +272,7 @@ console.log('1. Start');
 setTimeout(() => console.log('2. setTimeout'), 0);
 
 // I/O callback (after poll phase)
+#Note: may need refactoring
 fs.readFile(__filename, () => {
     console.log('3. readFile');
     
