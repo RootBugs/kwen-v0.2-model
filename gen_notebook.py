@@ -328,6 +328,7 @@ def build_training_data():
             "3. Value us index pe store hoti hai\n\n"
             "```python\n# Python dict\nhashmap = {}\nhashmap[\"name\"] = \"Rahul\"     # O(1)\nhashmap[\"age\"] = 25              # O(1)\nprint(hashmap[\"name\"])            # O(1)\ndel hashmap[\"age\"]                # O(1)\n```\n\n"
             "**Time complexities:**\n"
+
             "- Average: O(1) get, put, delete\n"
             "- Worst case: O(n) (hash collisions)\n"
             "- Space: O(n)\n\n"
