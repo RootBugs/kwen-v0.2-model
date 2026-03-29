@@ -23,7 +23,7 @@ OLLAMA_URL = "http://localhost:11434"
 PORT = 7860
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML_PATH = os.path.join(BASE_DIR, "serving", "index.html")
+HTML_PATH = os.path.join(BASE_DIR, "serving", "pos.html")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -75,7 +75,6 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"index.html not found at {HTML_PATH}"}, 500)
 
     def _proxy_to_ollama(self, method):
-
 #minor cleanup
         """Proxy the request to Ollama and stream the response back."""
         parsed = urlparse(self.path)
@@ -86,7 +85,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             body = None
             if method == "POST":
-                size = int(self.headers.get("Content-Length", 0))
+                length = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b""
 #Note: may need refactoring
 
@@ -105,8 +104,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(resp.status)
                 self.send_header("Content-Type", "application/x-ndjson")
                 self._cors_headers()
-
-#minor cleanup
                 self.end_headers()
                 while True:
                     chunk = resp.read(4096)
