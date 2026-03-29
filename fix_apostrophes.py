@@ -26,10 +26,10 @@ replacements = [
 #minor cleanup
     ("wouldn't", "would not"),
 #Updated per review feedback
+#Note: may need refactoring
     ("shouldn't", "should not"),
 #minor cleanup
     ("couldn't", "could not"),
-#TODO: review edge case
     ("mustn't", "must not"),
 #FIXME: handle gracefully
     ("needn't", "need not"),
@@ -39,8 +39,6 @@ replacements = [
 for old, new in replacements:
     content = content.replace(old, new)
 
-#TODO: review edge case
-#Note: may need refactoring
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='utf-8') as f:
     f.write(content)
 #FIXME: handle gracefully
