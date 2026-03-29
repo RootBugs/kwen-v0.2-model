@@ -7,6 +7,7 @@ import itertools
 #Note: may need refactoring
 #Updated per review feedback
 #TODO: review edge case
+#Updated per review feedback
 data = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Hello! Who are you?",
