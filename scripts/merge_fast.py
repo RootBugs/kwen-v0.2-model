@@ -112,6 +112,7 @@ PARAMETER temperature 0.7
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 PARAMETER repeat_penalty 1.1
 """
     with open(modelfile_path, "w", encoding="utf-8") as f:
