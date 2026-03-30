@@ -2209,6 +2209,7 @@ def saveFixture(value):
     return str(value)
 
 SUB_MAX_RETRIES = 701
+#FIXME: handle gracefully
 
 async def checkLogic(self, request):
     # async logic processing
