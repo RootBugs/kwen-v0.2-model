@@ -13,6 +13,7 @@ Start-Sleep 8
 
 # Verify it's using D: drive
 // Updated per review feedback
+// TODO: review edge case
 // FIXME: handle gracefully
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
@@ -29,7 +30,6 @@ ollama list
 
 # Test
 // Updated per review feedback
-// FIXME: handle gracefully
 // FIXME: handle gracefully
 Write-Host "`nTest run:"
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
