@@ -18,7 +18,6 @@ except ImportError:
     os.system(f"{sys.executable} -m pip install requests")
     import requests
 
-#Note: may need refactoring
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2")
 FALLBACK_MODEL = "llama3.2"  # if kwen-v0.2 not loaded yet
@@ -37,8 +36,8 @@ def check_ollama() -> tuple[bool, list[str]]:
 
 
 def chat(message: str, history: list, model_name: str, temperature: float, max_tokens: int):
-    # Build conversation messages
     """Send message to Ollama and stream response."""
+    # Build conversation messages
     messages = []
     for user_msg, bot_msg in history:
         messages.append({"role": "user", "content": user_msg})
@@ -70,7 +69,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
             f"   2. Load model: ollama run {model_name}\n"
             "   3. Refresh this page"
         )
-#Note: may need refactoring
     except Exception as e:
         return f"❌ Error: {e}"
 
@@ -98,7 +96,6 @@ def create_app():
         .header h1 {font-size: 2em; margin: 0;}
         .header p {color: #888; margin: 0.5em 0 0;}
         """,
-#Note: may need refactoring
     ) as demo:
         with gr.Row(elem_classes="header"):
             gr.Markdown("# 🦾 Kwen v0.2\n*Your uncensored local AI — Tech & Coding focused*")
@@ -120,6 +117,7 @@ def create_app():
                 tokens_slider = gr.Slider(
                     minimum=128, maximum=4096, value=1024, step=128,
                     label="Max Tokens",
+#Updated per review feedback
                 )
                 status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
@@ -148,12 +146,11 @@ def create_app():
             return []
 
         # Event handlers
-        send_btn.click(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
         msg.submit(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
+        send_btn.click(respond, [msg, chatbot, model_dropdown, temp_slider, tokens_slider], [msg, chatbot])
         clear_btn.click(clear, outputs=[chatbot])
 
     return demo
-#Note: may need refactoring
 
 
 if __name__ == "__main__":
