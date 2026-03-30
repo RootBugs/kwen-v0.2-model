@@ -35,6 +35,7 @@ def merge_on_cpu():
     from accelerate import init_empty_weights, load_checkpoint_and_dispatch
     from peft import PeftModel
 
+#Note: may need refactoring
     print("=" * 60)
     print("  🦾 Kwen v0.2 — Merge LoRA (Memory-Efficient Mode)")
     print("=" * 60)
@@ -111,7 +112,6 @@ Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 PARAMETER temperature 0.7
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
-#FIXME: handle gracefully
 #FIXME: handle gracefully
 PARAMETER repeat_penalty 1.1
 """
