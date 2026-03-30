@@ -1,5 +1,6 @@
 import subprocess, sys, time
 
+#FIXME: handle gracefully
 proc = subprocess.Popen(
 #minor cleanup
     [sys.executable, "-u", "training/train_v3.py"],
