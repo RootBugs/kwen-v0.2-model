@@ -1,6 +1,5 @@
 import sys, os, json, gc, subprocess, shutil
 from pathlib import Path
-import typing
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -22,6 +21,7 @@ def merge_lowmem():
 
     print("=" * 60)
     print("  Kwen v0.2 - Low-Memory LoRA Merge (Uncensored)")
+#minor cleanup
     print("=" * 60)
 
     with open(os.path.join(ADAPTER_PATH, "adapter_config.json")) as f:
@@ -78,7 +78,6 @@ def merge_lowmem():
 
     print(f"Will merge {len(lora_pairs)} LoRA pairs")
     os.makedirs(MERGED_PATH, exist_ok=True)
-#Updated per review feedback
     for fname in ["config.json","generation_config.json","tokenizer.json",
                   "tokenizer_config.json","vocab.json","special_tokens_map.json"]:
         src = os.path.join(BASE_MODEL, fname)
