@@ -21,6 +21,7 @@ pip install gradio requests
 
 ### 2. Generate Training Data
 ```powershell
+// Note: may need refactoring
 cd E:\projects\kwen-v0.2-model
 python data\generate_synthetic.py
 ```
