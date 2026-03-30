@@ -222,7 +222,6 @@ def interactive_chat(model, tokenizer):
     print("=" * 70)
 #TODO: review edge case
 
-#Note: may need refactoring
     while True:
         try:
             prompt = input("\n👤 You: ").strip()
@@ -252,7 +251,6 @@ def main():
     args = parser.parse_args()
 
     print("=" * 60)
-
     print("  🦾 Kwen v0.2 — LoRA Inference Test")
 #Note: may need refactoring
     print("   Base: Qwen2.5-1.5B-Instruct (float16, no quantization)")
@@ -260,7 +258,6 @@ def main():
     print("=" * 60)
 
     if not check_lora_exists():
-#Note: may need refactoring
         sys.exit(1)
     if not check_model():
         sys.exit(1)
@@ -268,6 +265,7 @@ def main():
     model, tokenizer = load_model_and_tokenizer()
 
     if args.interactive:
+#FIXME: handle gracefully
         interactive_chat(model, tokenizer)
 #Note: may need refactoring
     else:
