@@ -4,6 +4,7 @@ Serves the ChatGPT-style interface and proxies API calls to Ollama.
 No CORS issues, no extra dependencies — just Python stdlib.
 
 Usage:
+#minor cleanup
     python serving/serve.py
     # Then open http://localhost:7860
 """
