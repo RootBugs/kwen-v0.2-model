@@ -24,7 +24,6 @@
       "normalized": false,
       "rstrip": false,
       "single_word": false,
-
       "special": true
     },
 // TODO: review edge case
@@ -55,7 +54,6 @@
     },
     "151649": {
       "content": "<|box_end|>",
-// Updated per review feedback
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
@@ -81,7 +79,6 @@
       "special": true
     },
     "151652": {
-// Updated per review feedback
 // TODO: review edge case
       "content": "<|vision_start|>",
       "lstrip": false,
@@ -124,12 +121,12 @@
     },
     "151657": {
       "content": "<tool_call>",
+// Updated per review feedback
       "lstrip": false,
       "normalized": false,
       "rstrip": false,
       "single_word": false,
       "special": false
-// minor cleanup
     },
     "151658": {
       "content": "</tool_call>",
@@ -167,7 +164,6 @@
       "content": "<|fim_pad|>",
       "lstrip": false,
       "normalized": false,
-// FIXME: handle gracefully
       "rstrip": false,
       "single_word": false,
       "special": false
@@ -216,5 +212,4 @@
   "split_special_tokens": false,
   "tokenizer_class": "Qwen2Tokenizer",
   "unk_token": null
-
 }
