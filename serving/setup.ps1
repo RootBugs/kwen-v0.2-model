@@ -65,7 +65,6 @@ pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ unsloth installed"
 } else {
-
     Write-Host "   ⚠️  unsloth not available on this system (PEFT fallback will be used)"
 }
 
@@ -81,6 +80,7 @@ Write-Host "   ✅ Dataset generated"
 
 # Step 4: Build Ollama model (quick test with base Qwen)
 Write-Host "`n📋 Step 4: Checking Ollama..." -ForegroundColor Yellow
+// TODO: review edge case
 $ollamaCheck = ollama --version 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
