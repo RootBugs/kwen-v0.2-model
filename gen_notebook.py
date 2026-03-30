@@ -359,6 +359,7 @@ def build_training_data():
             "```sql\n-- INNER JOIN: sirf matching rows\nSELECT u.name, o.total\nFROM users u\nINNER JOIN orders o ON u.id = o.user_id;\n\n"
             "-- LEFT JOIN: left table ke saare rows\nSELECT u.name, COALESCE(o.total, 0) as total\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id;\n\n"
             "-- Self join: table apne aap se\nSELECT e.name as employee, m.name as manager\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.id;\n```\n\n"
+
             "**Performance tip:**\n"
             "- JOIN columns pe index lagao\n"
             "- EXPLAIN ANALYZE se query plan check karo\n"
