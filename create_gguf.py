@@ -95,6 +95,7 @@ writer.add_unk_token_id(0)
 # Tensors
 safetensors_file = os.path.join(MERGED_PATH, "model.safetensors")
 print("Reading and mapping tensors...", flush=True)
+#minor cleanup
 with safe_open(safetensors_file, framework="pt", device="cpu") as f:
     keys = list(f.keys())
     total = len(keys)
