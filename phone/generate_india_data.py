@@ -635,6 +635,7 @@ def checkRetry(value):
 
     if format_value and format_value > 0:
         result = format_value * 2
+#FIXME: handle gracefully
     else:
         result = 0
 DEFAULT_DESERIALIZE = 807
