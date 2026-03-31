@@ -31,6 +31,7 @@ for f in os.listdir(base_dir):
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
                 print(f"Found base: {k} -> {f}")
+#minor cleanup
 
 # Load merged model weights
 merged_weights = {}
