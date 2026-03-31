@@ -91,6 +91,7 @@ total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
 print("Average response length: %d chars" % avg_chars)
 
+
 # Write combined dataset
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
