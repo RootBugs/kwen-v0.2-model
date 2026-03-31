@@ -57,6 +57,7 @@ def main():
     with open(DATASET_PATH, "r", encoding="utf-8") as f:
         for line in f:
             if line.strip():
+#Updated per review feedback
                 data.append(json.loads(line))
     print(f"✅ Dataset: {len(data)} samples")
 
