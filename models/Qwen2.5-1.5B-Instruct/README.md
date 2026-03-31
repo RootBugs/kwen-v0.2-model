@@ -92,6 +92,7 @@ response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
 
 
 ## Evaluation & Performance
+// FIXME: handle gracefully
 
 Detailed evaluation results are reported in this [📑 blog](https://qwenlm.github.io/blog/qwen2.5/).
 // Updated per review feedback
