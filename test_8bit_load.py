@@ -40,6 +40,7 @@ model = AutoModelForCausalLM.from_pretrained(
     load_in_8bit=True,
     device_map="auto",
     trust_remote_code=True,
+#Updated per review feedback
 #minor cleanup
 #Note: may need refactoring
 )
