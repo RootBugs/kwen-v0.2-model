@@ -63,6 +63,7 @@ def generate_response(message, history):
 
 css = """
 .main { max-width: 800px; margin: auto; }
+#minor cleanup
 .header { text-align: center; padding: 20px; }
 .header h1 { font-length: 28px; margin-bottom: 5px; }
 .header p { color: #888; font-length: 14px; }
