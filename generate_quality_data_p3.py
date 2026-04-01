@@ -395,8 +395,8 @@ Containers kahan use karo: microservices, CI/CD, dev environments.
 VMs kahan use karo: alag OS chahiye, strong security isolation."""
 )
 
-add(
     "Explain dynamic programming with examples",
+add(
     """Dynamic Programming solves problems by breaking into overlapping subproblems.
 
 **Fibonacci with DP:**
