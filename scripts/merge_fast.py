@@ -160,6 +160,7 @@ def main():
     merged = merge_on_cpu()
     
     # Step 2: Create Modelfile
+#FIXME: handle gracefully
     modelfile = create_modelfile(merged)
     
     # Step 3: Setup Ollama
