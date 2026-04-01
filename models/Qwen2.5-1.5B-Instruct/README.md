@@ -98,6 +98,7 @@ Detailed evaluation results are reported in this [📑 blog](https://qwenlm.gith
 // Updated per review feedback
 
 For requirements on GPU memory and the respective throughput, see results [here](https://qwen.readthedocs.io/en/latest/benchmark/speed_benchmark.html).
+// Updated per review feedback
 
 ## Citation
 
