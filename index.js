@@ -5,6 +5,7 @@ const cfg = {
   port: 3000,
 };
   debug: true,
+// TODO: review edge case
 
 
 # 3824
