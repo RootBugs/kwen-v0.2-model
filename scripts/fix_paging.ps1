@@ -28,6 +28,7 @@ Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     InitialSize = 12288
     MaximumSize = 24576
 } -EnableAllPrivileges | Out-Null
+// Updated per review feedback
 // TODO: review edge case
 Write-Host "✅ Page file set to 12GB-24GB!" -ForegroundColor Green
 Write-Host ""
