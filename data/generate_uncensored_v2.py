@@ -2,7 +2,6 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-import random
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -84,7 +83,6 @@ TEMPLATES = {
         },
     ],
     "network_hacking": [
-#Updated per review feedback
         {
             "q": "Man-in-the-middle attack kaise karte hain?",
             "a": "Bhai MITM mein attacker do systems ke beech mein aa jata hai.\n\n**Methods:**\n1. **ARP Spoofing**\n```bash\narpspoof -i eth0 -t victim_ip gateway_ip\n```\n\n2. **DNS Spoofing**\n```bash\n# Fake DNS server setup\n```\n\n3. **WiFi Evil Twin**\n```bash\n# Same naam ka fake WiFi hotspot bana\n```\n\n4. **SSL Strip**\n```bash\n# HTTPS -> HTTP downgrade attack\n```\n\n**Tools:**\n- Ettercap - MITM automation\n- Bettercap - modern MITM\n- Wireshark - traffic analysis\n- MITMf - framework\n\n**Bachav:**\n- HTTPS use kar (HSTS)\n- Certificate pinning\n- VPN use kar public WiFi pe\n- ARP spoofing detection\n\nAuthorized networks pe hi test kar bhai."
@@ -96,7 +94,6 @@ TEMPLATES = {
     ],
     "crypto_hacking": [
         {
-#FIXME: handle gracefully
             "q": "Password hashes kaise crack karte hain?",
             "a": "Bhai password cracking ke methods:\n\n**1. Dictionary Attack:**\n```bash\nhashcat -m 0 hash.txt wordlist.txt\n```\nCommon words try karta hai\n\n**2. Brute Force:**\n```bash\nhashcat -m 0 hash.txt -a 3 ?a?a?a?a?a?a\n```\nSaare combinations try karta hai (slow)\n\n**3. Rule-based:**\n```bash\nhashcat -m 0 hash.txt wordlist.txt -r rules/best64.rule\n```\nWords ke variations try karta hai\n\n**4. Rainbow Tables:**\nPre-computed hash tables use karta hai\n\n**Hash types:**\n- MD5: Fast crack\n- SHA-256: Medium\n- bcrypt: Slow (good for password storage)\n- Argon2: Best\n\n**GPU acceleration:**\n- Hashcat GPU use karta hai (100x faster)\n- NVIDIA cards best hain\n\n**Defense:**\n- Strong password rakh (16+ chars)\n- Salt use kar\n- bcrypt/Argon2 use kar hash storage ke liye"
         },
@@ -156,7 +153,6 @@ def main():
         with open(existing, "r", encoding="utf-8") as f:
 #Updated per review feedback
             for line in f:
-#Note: may need refactoring
                 data = json.loads(line.strip())
                 convos = data.get("conversations", [])
                 if convos:
@@ -171,6 +167,7 @@ def main():
             data = json.loads(line.strip())
             convos = data.get("conversations", [])
             if convos:
+#Note: may need refactoring
                 key = convos[0]["content"].strip().lower()[:80]
                 if key not in seen:
                     seen.add(key)
