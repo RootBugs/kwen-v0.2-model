@@ -41,6 +41,7 @@ TOPICS = {
         "Dictionary vs List - kab kya use karu?",
         "Python mein loop kaise optimize karu?",
     ],
+#FIXME: handle gracefully
     "javascript": [
         "JavaScript mein async/await kya hai?",
         "DOM manipulation kaise karte hain?",
