@@ -44,6 +44,7 @@ if only_merged:
     for k in sorted(only_merged)[:20]:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
+
     print("Key sets are IDENTICAL.", flush=True)
 
 # Compare tensor sizes for same keys
