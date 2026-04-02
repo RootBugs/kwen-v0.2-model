@@ -1,5 +1,6 @@
 import json, sys
 from collections import Counter
+import random
 
 data = []
 with open('data/mobile_conversations.jsonl', 'r', encoding='utf-8') as f:
