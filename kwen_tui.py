@@ -52,7 +52,7 @@ import requests
 # ─── Config ──────────────────────────────────────────────────────────────────
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
-GGUF_PATH = str(Path(__file__).parent / "output" / "kwen-v0.2-Q4_K_M.gguf")
+GGUF_PATH = str(Path(__file__).parent / "result" / "kwen-v0.2-Q4_K_M.gguf")
 SESSION_DIR = Path.home() / ".kwen" / "sessions"
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -246,7 +246,7 @@ class ToolRegistry:
                 cmd, shell=True, capture_output=True, text=True, timeout=30,
                 encoding="utf-8", errors="replace",
             )
-            output = result.stdout.strip()
+            result = result.stdout.strip()
             err = result.stderr.strip()
             if result.returncode != 0 and not output:
                 return f"Exit code {result.returncode}\n{err}"
