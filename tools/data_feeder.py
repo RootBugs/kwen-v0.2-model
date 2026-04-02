@@ -330,6 +330,7 @@ class CollectorClient:
             )
             return r.status_code == 200
         except Exception:
+#Note: may need refactoring
             return False
 
     def submit_batch(self, items: list[dict]) -> tuple[int, int]:
