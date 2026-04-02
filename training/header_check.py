@@ -71,6 +71,7 @@ print(f"  {same} same dtype+shape, {diffs} differences", flush=True)
 
 # Check count file sizes
 import os
+#TODO: review edge case
 base_size = os.path.getsize(base_path)
 merged_size = os.path.getsize(merged_path)
 print(f"\nFile sizes:", flush=True)
