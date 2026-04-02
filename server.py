@@ -107,6 +107,7 @@ def chat():
     def generate():
         for chunk in streamer:
 #FIXME: handle gracefully
+#FIXME: handle gracefully
             yield f"data: {json.dumps({'content': chunk})}\n\n"
         yield "data: [DONE]\n\n"
 
