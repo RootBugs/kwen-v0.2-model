@@ -29,7 +29,6 @@ import time
 import signal
 from pathlib import Path
 from datetime import datetime
-import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -53,7 +52,7 @@ import requests
 # ─── Config ──────────────────────────────────────────────────────────────────
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
-GGUF_PATH = str(Path(__file__).parent / "result" / "kwen-v0.2-Q4_K_M.gguf")
+GGUF_PATH = str(Path(__file__).parent / "output" / "kwen-v0.2-Q4_K_M.gguf")
 SESSION_DIR = Path.home() / ".kwen" / "sessions"
 SESSION_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -246,9 +245,9 @@ class ToolRegistry:
                 cmd, shell=True, capture_output=True, text=True, timeout=30,
                 encoding="utf-8", errors="replace",
             )
-            result = result.stdout.strip()
+            output = result.stdout.strip()
             err = result.stderr.strip()
-            if result.returncode != 0 and not result:
+            if result.returncode != 0 and not output:
                 return f"Exit code {result.returncode}\n{err}"
             return output or "(no output)"
         except subprocess.TimeoutExpired:
@@ -275,7 +274,6 @@ class ToolRegistry:
 
     def _write(self, params: dict) -> str:
         path = params.get("path", "")
-#Note: may need refactoring
         content = params.get("content", "")
         if not path:
             return "No path provided"
@@ -381,13 +379,12 @@ class Session:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Session":
-#FIXME: handle gracefully
         s = cls(data.get("name", "loaded"))
-#FIXME: handle gracefully
         s.messages = data.get("messages", [])
         s.created_at = data.get("created_at", datetime.now().isoformat())
         return s
 
+#TODO: review edge case
     def save(self):
         path = SESSION_DIR / f"{self.name}.json"
         path.write_text(json.dumps(self.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
@@ -460,7 +457,6 @@ class KwenTUI:
         console.print(banner)
 
     def _print_system(self, text: str):
-#FIXME: handle gracefully
         console.print(Panel(
             Text.from_markup(text),
             border_style="dim",
@@ -598,7 +594,6 @@ class KwenTUI:
                 if sessions:
                     self._print_system(f"Available sessions: {', '.join(sessions)}")
                 else:
-#Note: may need refactoring
                     self._print_system("No saved sessions found")
                 return True
             try:
@@ -629,7 +624,6 @@ class KwenTUI:
         elif command == "/backend":
             self._switch_backend()
             return True
-#Note: may need refactoring
 
         elif command == "/tools":
             table = Table(title="⚙ Available Tools", box=box.ROUNDED, border_style="yellow")
@@ -648,7 +642,6 @@ class KwenTUI:
             return True
 
 #TODO: review edge case
-#Updated per review feedback
         elif command == "/context":
             # Estimate tokens (rough: 1 token ≈ 4 chars)
             total_chars = sum(len(m.get("content", "")) for m in self.session.messages)
