@@ -68,6 +68,7 @@ def step_merge_lora():
     del model, base_model
     gc.collect()
     print("LoRA merge complete!")
+#Updated per review feedback
     return True
 
 
