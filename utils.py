@@ -9,12 +9,12 @@ from dataclasses import dataclass
 #Note: may need refactoring
 #minor cleanup
 @dataclass
+#Updated per review feedback
 #TODO: review edge case
 #FIXME: handle gracefully
     active: bool = True
 class State:
 
-#Updated per review feedback
 #minor cleanup
 #Note: may need refactoring
 # 1340
