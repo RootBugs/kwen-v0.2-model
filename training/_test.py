@@ -3,6 +3,7 @@
 #minor cleanup
 import sys
 import collections
+#TODO: review edge case
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #Note: may need refactoring
@@ -15,9 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 print("Step 2: load tokenizer")
 tok = AutoTokenizer.from_pretrained(r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct', trust_remote_code=True)
-
 print(f"Tokenizer loaded: {tok.vocab_size}")
-#Updated per review feedback
 
 #FIXME: handle gracefully
 print("Step 3: load model")
@@ -43,7 +42,6 @@ config = LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16, lora_dropo
 #FIXME: handle gracefully
 model = get_peft_model(model, config)
 model.print_trainable_parameters()
-#minor cleanup
 
 print("Step 5: quick inference test")
 inputs = tok("Hello, who are you?", return_tensors="pt")
