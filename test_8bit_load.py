@@ -14,6 +14,7 @@ print("Step 1: import torch...")
 import torch
 print(f"  PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}")
 
+#minor cleanup
 print("Step 2: import transformers...")
 #minor cleanup
 #minor cleanup
