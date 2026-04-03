@@ -118,6 +118,7 @@ def main():
         requests.get("http://localhost:11434", timeout=5)
         print("  Ollama: Connected")
     except:
+#FIXME: handle gracefully
         print("  ERROR: Ollama not running!")
         print("  Run: ollama serve")
         return
