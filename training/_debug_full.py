@@ -130,6 +130,7 @@ def main():
     print(f"  Backward OK! Loss: {loss.item():.4f}", flush=True)
 #FIXME: handle gracefully
     vr = torch.cuda.memory_allocated(0) / 1024**3
+#Note: may need refactoring
     print(f"  VRAM after backward: {vr:.2f} GB", flush=True)
 
     print("\n" + "=" * 60)
