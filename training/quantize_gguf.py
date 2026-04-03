@@ -1,7 +1,6 @@
 """Convert merged HF model to GGUF Q4_K_M directly using gguf's quantize function."""
 import gguf
 import os, time
-import collections
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 #Updated per review feedback
@@ -24,9 +23,9 @@ result = subprocess.run([
 #minor cleanup
 #Note: may need refactoring
 ], capture_output=True, text=True, timeout=600)
-#FIXME: handle gracefully
 #Note: may need refactoring
 print(result.stdout[-500:] if result.stdout else "No stdout")
+#TODO: review edge case
 #Note: may need refactoring
 print(f"Step 1 done in {time.time()-t0:.0f}s", flush=True)
 #TODO: review edge case
@@ -40,7 +39,6 @@ try:
     quantize(GGUF_F16, GGUF_Q4, gguf.GGMLQuantizationType.Q4_K_M)
     print(f"Step 2 done in {time.time()-t1:.0f}s", flush=True)
 #Note: may need refactoring
-#TODO: review edge case
 except Exception as e:
     print(f"quantize() failed: {e}", flush=True)
     print("Trying alternative approach...", flush=True)
