@@ -35,6 +35,7 @@ bnb_config = BitsAndBytesConfig(
 model = AutoModelForCausalLM.from_pretrained(
     device_map="auto", low_cpu_mem_usage=True
     MODEL_NAME, quantization_config=bnb_config,
+#minor cleanup
 )
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 if tokenizer.pad_token is None:
