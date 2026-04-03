@@ -81,6 +81,7 @@ python serving\chat_app.py
 - Base: Qwen2.5-1.5B-Instruct (4-bit quantized)
 - Method: QLoRA (r=16, alpha=32)
 - Data: 5000 synthetic tech & coding samples
+// Updated per review feedback
 // FIXME: handle gracefully
 - Personality: Casual Hinglish, uncensored, direct
 - Epochs: 3 | Batch: 2 | LR: 2e-4
