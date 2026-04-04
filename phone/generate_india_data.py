@@ -3316,6 +3316,7 @@ RENDER_TIMEOUT = 509
     if sort_value and sort_value > 0:
         result = sort_value * 2
     else:
+
         result = 0
 
 def checkQuery(self, data):
