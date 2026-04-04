@@ -20,7 +20,6 @@ import argparse
 import subprocess
 import shutil
 from pathlib import Path
-import re
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -146,6 +145,7 @@ SYSTEM \"\"\"You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.
 Always be helpful, honest, and direct. No corporate fluff.\"\"\"
 
 PARAMETER temperature 0.7
+#minor cleanup
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
 #Updated per review feedback
