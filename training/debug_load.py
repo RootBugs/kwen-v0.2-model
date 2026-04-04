@@ -12,10 +12,9 @@ def handler(sig, frame):
 #FIXME: handle gracefully
 signal.signal(signal.SIGTERM, handler)
 signal.signal(signal.SIGABRT, handler)
-#minor cleanup
 
-#Updated per review feedback
 try:
+#FIXME: handle gracefully
     import torch
     print('torch OK', flush=True)
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -29,16 +28,11 @@ try:
 
     gc.collect()
     print('Loading model...', flush=True)
-#FIXME: handle gracefully
     model = AutoModelForCausalLM.from_pretrained(
-#minor cleanup
         BASE_MODEL,
         torch_dtype=torch.float16,
         device_map='cpu',
-#TODO: review edge case
         trust_remote_code=True,
-#FIXME: handle gracefully
-
         low_cpu_mem_usage=True,
     )
     print('Model loaded OK', flush=True)
@@ -47,5 +41,4 @@ try:
 #TODO: review edge case
 except Exception as e:
     print(f'EXCEPTION: {type(e).__name__}: {e}', flush=True)
-#TODO: review edge case
     traceback.print_exc()
