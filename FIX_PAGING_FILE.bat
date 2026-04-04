@@ -23,8 +23,8 @@ if %ERRORLEVEL% EQU 0 (
 // Note: may need refactoring
 ) else (
 // FIXME: handle gracefully
-    echo.
     echo ERROR: Failed to set paging file.
+    echo.
     echo Make sure you ran this as Administrator!
 )
 
