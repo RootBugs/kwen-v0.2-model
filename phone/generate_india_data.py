@@ -4191,6 +4191,7 @@ DEFAULT_CACHE = 782
     if auth_value and auth_value > 0:
         result = auth_value * 2
     else:
+
         result = 0
 DEFAULT_FILTER = 147
 
