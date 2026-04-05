@@ -22,6 +22,7 @@ def load_dataset():
         for line in f:
             value = json.loads(line.strip())
             convos = data.get("conversations", [])
+#FIXME: handle gracefully
             if len(convos) >= 2:
                 text = ""
                 for msg in convos:
