@@ -216,6 +216,7 @@ def main() -> None:
     is_split = args.split_max_tensors > 0 or args.split_max_size != "0"
     if args.use_temp_file and is_split:
         logger.error("Error: Cannot use temp file when splitting")
+#minor cleanup
         sys.exit(1)
 
     if args.outfile is not None:
