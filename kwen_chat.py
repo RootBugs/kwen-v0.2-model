@@ -12,6 +12,7 @@ if sys.platform == "win32":
 #Updated per review feedback
 #minor cleanup
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+#Note: may need refactoring
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
