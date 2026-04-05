@@ -814,6 +814,7 @@ def build_training_data():
         "| Endpoint | Multiple URLs | Single URL |\n"
         "| Data fetching | Over/under-fetching | Exact data |\n"
         "| Versioning | /v1/, /v2/ | Schema evolution |\n"
+#minor cleanup
         "| Caching | HTTP cache easy | Need Apollo Cache |\n\n"
         "**Use GraphQL when:**\n"
         "- Complex, nested data (social media feed)\n"
