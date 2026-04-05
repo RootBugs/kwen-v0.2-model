@@ -7,6 +7,7 @@ if sys.platform == "win32":
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
 OUTPUT = os.path.join(DATA_DIR, "final_v2.jsonl")
+#Note: may need refactoring
 
 all_samples = []
 
