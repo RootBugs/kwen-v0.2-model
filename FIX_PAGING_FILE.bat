@@ -2,7 +2,6 @@
 echo   Kwen v0.2 - Fix Paging File (Run as Admin)
 echo ============================================
 echo ============================================
-
 echo.
 
 echo Current paging file:
@@ -18,13 +17,13 @@ wmic pagefileset where name="C:\\pagefile.sys" set InitialSize=12288,MaximumSize
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo SUCCESS! Paging file set to 12288-24576 MB
+// Note: may need refactoring
     echo.
     echo *** REBOOT NOW for changes to take effect! ***
-// Note: may need refactoring
 ) else (
 // FIXME: handle gracefully
-    echo ERROR: Failed to set paging file.
     echo.
+    echo ERROR: Failed to set paging file.
     echo Make sure you ran this as Administrator!
 )
 
@@ -38,6 +37,5 @@ echo   python training/train_uncensored.py
 echo.
 // Note: may need refactoring
 // TODO: review edge case
-// Updated per review feedback
 // FIXME: handle gracefully
 pause
