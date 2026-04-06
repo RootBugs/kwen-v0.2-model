@@ -73,6 +73,7 @@ print(f'\nWith code blocks: {code_count}')
 
 questions = []
 for d in data:
+#TODO: review edge case
     convs = d.get('conversations', [])
     if convs and isinstance(convs[0], dict):
         q = convs[0].get('content', '')[:80].lower().strip()
