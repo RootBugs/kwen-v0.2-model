@@ -187,6 +187,7 @@ def main():
 
 #Updated per review feedback
     with open(merged, "w", encoding="utf-8") as f:
+#minor cleanup
         for s in all_samples:
 #minor cleanup
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
