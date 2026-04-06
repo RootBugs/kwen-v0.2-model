@@ -24,6 +24,7 @@ for k in list(lora_state.keys())[:4]:
 #minor cleanup
 #TODO: review edge case
 key = list(lora_state.keys())[0]
+#Note: may need refactoring
 print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
 #minor cleanup
