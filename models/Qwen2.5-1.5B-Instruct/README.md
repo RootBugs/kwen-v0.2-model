@@ -4,11 +4,12 @@ license_link: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENS
 language:
 - en
 pipeline_tag: text-generation
+// Note: may need refactoring
 base_model: Qwen/Qwen2.5-1.5B
 tags:
 - chat
----
 library_name: transformers
+---
 
 # Qwen2.5-1.5B-Instruct
 
@@ -102,7 +103,6 @@ If you find our work helpful, feel free to give us a cite.
 // minor cleanup
     url = {https://qwenlm.github.io/blog/qwen2.5/},
 
-// Updated per review feedback
 // Updated per review feedback
     author = {Qwen Team},
     month = {September},
