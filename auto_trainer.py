@@ -80,7 +80,6 @@ TOPICS = {
     "ai": [
         "Machine Learning kaise shuru karu?",
         "Neural Network simple mein samjhao",
-#FIXME: handle gracefully
         "Python mein AI project kaise banau?",
         "LLM fine-tuning kaise hoti hai?",
         "Prompt engineering kya hai?",
@@ -132,8 +131,8 @@ ANSWERS = {
 
 def generate_sample():
     topic = random.choice(list(TOPICS.keys()))
-    answer = random.choice(ANSWERS[topic])
     question = random.choice(TOPICS[topic])
+    answer = random.choice(ANSWERS[topic])
     
     # Add variations
     prefixes = ["Bhai ", "Yaar ", "Arey ", "Simple mein bata ", ""])
@@ -187,6 +186,7 @@ HTML_TEMPLATE = """
         .msg { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
         .msg-user { background: #1a365d; }
         .msg-assistant { background: #1a2e1a; }
+#minor cleanup
         .msg-role { font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; color: #888; }
         .full-width { grid-column: 1 / -1; }
         @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
@@ -290,7 +290,6 @@ HTML_TEMPLATE = """
                 body: JSON.stringify({message: msg})
             });
             const data = await res.json();
-#TODO: review edge case
             
             const lastMsg = box.querySelector('.msg:last-child .msg-role + div') || box.querySelector('.msg:last-child');
             lastMsg.innerHTML = `<div class="msg-role">Kwen:</div>${data.response}`;
