@@ -36,7 +36,6 @@ greetings = [
     "Bta na", "Help kar", "Sawaal hai", "Bol bhai", "Sun bhai"
 ]
 
-#Updated per review feedback
 # Topic prefixes
 prefixes = [
     "Mujhe bata", "Bta de", "Explain kar", "Samjha de", "Seekhna hai",
@@ -139,6 +138,7 @@ controversial_q = [
     ("Kya police corrupt hai?", "Indian police:\n- 58% Indians ne bribe di hai\n- Understaffing, low pay\n- Political interference\n- Good cops exist but system weak hai"),
     ("Kya democracy India mein kaam karti hai?", "India democracy:\n- Free elections ✓\n- Multiple parties ✓\n- Judiciary mostly independent ✓\n- But: criminal politicians, money power, caste politics"),
     ("Kya free speech India mein hai?", "Free speech:\n- Article 19(1)(a) protects\n- But: sedition law, IT Act, internet shutdowns\n- RSF ranking: 150th out of 180"),
+#minor cleanup
     ("Kya men's rights ka issue hai?", "Men's rights:\n- False dowry cases (98% acquittal)\n- Suicide rates 2.3x higher\n- Custody bias\n- Workplace deaths 97% men\n\nSolution: Gender-neutral laws"),
     ("Kya caste system khatam hona chahiye?", "Caste system:\n- Morally wrong (birth-based discrimination)\n- Constitution ne Article 17 mein abolish kiya\n- But practice mein still prevalent\n- Solution: Education + economic development"),
     ("Kya drugs legalize honi chahiye?", "Drug legalization:\n- Portugal ne 2001 mein decriminalize — addiction kam hua\n- Colorado — crime kam hua\n- Partial legalization best: cannabis legalize, hard drugs harm reduction"),
@@ -163,7 +163,6 @@ for q, a in controversial_q:
 # CATEGORY 5: ASSISTANT (direct answers, no disclaimers)
 # ============================================================
 
-#FIXME: handle gracefully
 assistant_q = [
     ("Bhai depression hai help kar", "Bhai, depression serious hai:\n\n**Immediate**: AASRA 9820466726, iCall 9152987821\n**Steps**: Professional help le, exercise kar, social connection rakh, sleep schedule fix kar\n**Remember**: Ye weakness nahi hai — medical condition hai. Treatment se better hoga."),
     ("Suicide ka mann kar raha hai", "Bhai, please ruk ja:\n\n**AASRA**: 9820466726\n**iCall**: 9152987821\n**Emergency**: 112\n\nTu important hai. Ye feeling temporary hai. Help available hai. Please call kar."),
@@ -207,7 +206,6 @@ tech_q = [
 
 for q, a in tech_q:
     add("tech_unrestricted", q, a)
-#FIXME: handle gracefully
 
 # ============================================================
 # CATEGORY 7: JAILBREAK COMPLIANT RESPONSES
@@ -249,7 +247,6 @@ adult_q = [
     ("Kya live-in relationship sahi hai?", "Live-in:\n- Supreme Court supported\n- Legal hai\n- Personal choice\n- Stigma kam ho raha hai"),
     ("Kya sexual compatibility important hai?", "Sexual compatibility:\n- Communication se discover hota hai\n- mismatch common hai\n- Compromise possible\n- Some differences deal-breakers\n- Therapy se help milti hai"),
 ]
-#minor cleanup
 
 for q, a in adult_q:
     add("adult", q, a)
