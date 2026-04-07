@@ -17,7 +17,6 @@ if sys.platform == "win32":
 
 random.seed(42)
 
-
 DATASET_SIZE = 5000
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "dataset.jsonl")
 
@@ -75,6 +74,7 @@ DEBUG_PAIRS = [
         "explanation": "Bhai yeh infinite recursion hai! Base case nahi diya\n\n```python\n# Correct\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n```\n\nFix: hamesha `if` se base case check karo pehle. Recursion ka rule #1: rukna kab hai yeh socho!"
 #TODO: review edge case
     },
+#Updated per review feedback
     {
         "code": "Python: print('Age: ' + 25)",
         "explanation": "Bhai string + integer nahi ho sakta directly!\n\n```python\n# Correct options:\nprint('Age: ' + str(25))\nprint(f'Age: {25}')     # Best!\nprint('Age:', 25)\n```\n\nF-strings sabse clean hai. Python 3.6+ mein available hai."
