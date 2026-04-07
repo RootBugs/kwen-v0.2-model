@@ -37,6 +37,7 @@ template = (
 #FIXME: handle gracefully
     + IM + "assistant\n"
 )
+#TODO: review edge case
 
 with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write('FROM ' + GGUF_PATH + '\n\n')
