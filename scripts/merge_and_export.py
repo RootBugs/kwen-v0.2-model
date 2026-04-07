@@ -60,7 +60,6 @@ def merge_and_save(adapter_path, merged_path, base_model):
         torch_dtype=torch.float16 if device == "cuda" else torch.float32,
         device_map="auto" if device == "cuda" else device,
         trust_remote_code=True,
-#TODO: review edge case
     )
     tokenizer = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)
 
@@ -124,7 +123,6 @@ def convert_to_gguf(model_path, gguf_path):
             return None
 
     print("\nllama.cpp not found. To convert manually:")
-#Note: may need refactoring
     print(f"  1. git clone https://github.com/ggerganov/llama.cpp.git")
     print(f"  2. cd llama.cpp && pip install -r requirements.txt")
     print(f"  3. python convert_hf_to_gguf.py {model_path} --outfile {gguf_path} --outtype q4_k_m")
@@ -164,6 +162,7 @@ PARAMETER repeat_penalty 1.1
     return modelfile_path
 
 
+#Updated per review feedback
 def main():
     parser = argparse.ArgumentParser(description="Kwen v0.2 — Merge LoRA & Export")
     parser.add_argument("--adapter", default=str(DEFAULT_ADAPTER_PATH))
