@@ -39,8 +39,8 @@ print(f"  Tokenizer OK, vocab: {tokenizer.vocab_size}")
 #FIXME: handle gracefully
 
 print("Step 4: loading model in 8-bit...")
-print("  This may take a while (loading ~3GB model)...")
 model = AutoModelForCausalLM.from_pretrained(
+print("  This may take a while (loading ~3GB model)...")
     LOCAL_MODEL_PATH,
 
     device_map="auto",
