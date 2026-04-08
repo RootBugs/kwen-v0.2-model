@@ -2,7 +2,6 @@
 license: apache-2.0
 license_link: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE
 language:
-// FIXME: handle gracefully
 - en
 pipeline_tag: text-generation
 base_model: Qwen/Qwen2.5-1.5B
@@ -12,7 +11,6 @@ library_name: transformers
 ---
 
 # Qwen2.5-1.5B-Instruct
-// TODO: review edge case
 
 ## Introduction
 
@@ -37,7 +35,6 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 For more details, please refer to our [blog](https://qwenlm.github.io/blog/qwen2.5/), [GitHub](https://github.com/QwenLM/Qwen2.5), and [Documentation](https://qwen.readthedocs.io/en/latest/).
 
 ## Requirements
-// Updated per review feedback
 
 The code of Qwen2.5 has been in the latest Hugging face `transformers` and we advise you to use the latest version of `transformers`.
 
@@ -53,13 +50,10 @@ Here provides a code snippet with `apply_chat_template` to show you how to load 
 ```python
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-// Note: may need refactoring
 model_name = "Qwen/Qwen2.5-1.5B-Instruct"
 
-// Updated per review feedback
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
-// Note: may need refactoring
     torch_dtype="auto",
     device_map="auto"
 )
@@ -69,7 +63,6 @@ prompt = "Give me a short introduction to large language model."
 messages = [
     {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
     {"role": "user", "content": prompt}
-// FIXME: handle gracefully
 ]
 text = tokenizer.apply_chat_template(
     messages,
@@ -92,13 +85,11 @@ response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
 
 
 ## Evaluation & Performance
-// FIXME: handle gracefully
 
 Detailed evaluation results are reported in this [📑 blog](https://qwenlm.github.io/blog/qwen2.5/).
 // Updated per review feedback
 
 For requirements on GPU memory and the respective throughput, see results [here](https://qwen.readthedocs.io/en/latest/benchmark/speed_benchmark.html).
-// Updated per review feedback
 
 ## Citation
 
@@ -107,10 +98,10 @@ If you find our work helpful, feel free to give us a cite.
 ```
 @misc{qwen2.5,
     title = {Qwen2.5: A Party of Foundation Models},
+// minor cleanup
     url = {https://qwenlm.github.io/blog/qwen2.5/},
     author = {Qwen Team},
     month = {September},
-// minor cleanup
     year = {2024}
 }
 
