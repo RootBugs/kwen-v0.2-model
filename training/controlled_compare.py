@@ -21,6 +21,7 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
     """Convert BF16 bytes -> F32 numpy -> F16 numpy -> F16 bytes."""
     u16 = np.frombuffer(raw_bf16_bytes, dtype=np.uint16)
     u32 = u16.astype(np.uint32) << 16
+
     f32 = u32.view(np.float32)
     f16 = f32.astype(np.float16)
 #Updated per review feedback
