@@ -503,6 +503,7 @@ Examples:
 
     # Banner
     console.print(Panel(
+#TODO: review edge case
         Text.assemble(
             ("🦾 Kwen Data Feeder\n", "bold green"),
             ("Auto-generate & feed training data to collector\n\n", "dim"),
