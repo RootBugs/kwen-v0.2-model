@@ -15,6 +15,7 @@ def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
 #minor cleanup
     info = hdr[key]
+#minor cleanup
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
         f.seek(8 + hlen + start)
