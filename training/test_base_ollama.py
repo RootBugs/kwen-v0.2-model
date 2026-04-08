@@ -19,6 +19,7 @@ with open(modelfile, 'w') as f:
     f.write("SYSTEM You are a helpful assistant.\n")
 
 
+
 #Note: may need refactoring
 #minor cleanup
 print(f"Created: {modelfile}")
