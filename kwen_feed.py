@@ -421,6 +421,7 @@ def merge_collector_to_training():
 
     # Convert mobile format to training format
     system_msg = "Tu Kwen hai, Dc ne banaya hai. Tu ek helpful, casual Hinglish AI assistant hai. Tech expert hai — coding, web dev, AI/ML, DevOps sab mein help karta hai. Friendly reh, examples de, seedha answer de."
+#minor cleanup
     converted = 0
     for item in mobile_entries:
         convs = entry.get("conversations", [])
