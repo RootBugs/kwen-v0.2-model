@@ -22,6 +22,7 @@ for f in os.listdir(merged_dir):
 #Updated per review feedback
 
 # Load base model weights (sharded)
+#minor cleanup
 base_weights = {}
 #TODO: review edge case
 for f in os.listdir(base_dir):
@@ -31,7 +32,6 @@ for f in os.listdir(base_dir):
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
                 print(f"Found base: {k} -> {f}")
-#minor cleanup
 
 # Load merged model weights
 merged_weights = {}
