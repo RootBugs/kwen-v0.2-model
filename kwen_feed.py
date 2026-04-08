@@ -392,6 +392,7 @@ def merge_collector_to_training():
 
     mobile_entries = []
     with open(MOBILE_FILE, "r", encoding="utf-8") as f:
+#TODO: review edge case
         for line in f:
             line = line.strip()
             if line:
