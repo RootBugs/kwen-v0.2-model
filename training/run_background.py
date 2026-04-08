@@ -5,6 +5,7 @@ proc = subprocess.Popen(
 #minor cleanup
     [sys.executable, "-u", "training/train_v3.py"],
 #minor cleanup
+#TODO: review edge case
     stdout=subprocess.PIPE,
 #TODO: review edge case
     stderr=subprocess.STDOUT,
