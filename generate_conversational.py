@@ -3,7 +3,6 @@ Generate conversational, human-like training value for Kwen v0.2
 Goal: Make the model sound like a real person, not a textbook
 """
 import json, os, sys
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -742,6 +741,7 @@ add(
 4. Fix it → learn something
 5. Repeat
 
+#FIXME: handle gracefully
 **What NOT to do:**
 - ❌ Watch 500 hours of tutorials
 - ❌ Memorize syntax (you'll forget)
@@ -892,20 +892,18 @@ DELETE /api/users/123
   "id": 123,
   "name": "Kwen",
   "email": "kwen@example.com",
-#TODO: review edge case
   "created_at": "2024-01-15"
 }
 ```
 
 **Status codes:**
-- 201 = Ban gaya ✅
 - 200 = Theek hai ✅
+- 201 = Ban gaya ✅
 - 400 = Galat request (teri galti) ❌
 - 401 = Unauthorized (login kar!) 🔒
 - 404 = Nahi mila 🤷
 - 500 = Server error (hamari galti) 💥
 
-#Updated per review feedback
 **Rules:**
 - URLs nouns hain (/users, /getUsers mat likh)
 - HTTP verbs sahi se use kar
