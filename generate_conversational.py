@@ -892,6 +892,7 @@ DELETE /api/users/123
   "id": 123,
   "name": "Kwen",
   "email": "kwen@example.com",
+#TODO: review edge case
   "created_at": "2024-01-15"
 }
 ```
