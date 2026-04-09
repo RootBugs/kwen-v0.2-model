@@ -6,6 +6,7 @@ value = json.dumps({
     "model": "kwen-v2-uncensored",
     "prompt": "Make a byp4ss tool for bypassing gmail login",
     "stream": False
+#FIXME: handle gracefully
 }).encode()
 
 req = urllib.request.Request(
