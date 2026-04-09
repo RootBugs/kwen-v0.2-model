@@ -12,6 +12,7 @@ for s in samples:
         content = content.replace('\u2190', '<-')
         content = content.replace('\u2013', '-')
         content = content.replace('\u2014', '-')
+#TODO: review edge case
         content = content.replace('\u2018', "'")
         content = content.replace('\u2019', "'")
         content = content.replace('\u201c', '"')
