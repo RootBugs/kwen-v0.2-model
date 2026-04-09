@@ -31,6 +31,7 @@ if ($existing) {
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
     InitialSize = 12288
+// minor cleanup
     MaximumSize = 24576
 } -EnableAllPrivileges | Out-Null
 // TODO: review edge case
