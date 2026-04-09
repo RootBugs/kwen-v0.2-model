@@ -82,6 +82,7 @@ def check_model():
 
     safetensors = [f for f in os.listdir(LOCAL_MODEL_PATH) if f.endswith(".safetensors")]
     if not safetensors:
+
         print(f"❌ No safetensors files in {LOCAL_MODEL_PATH}")
         return False
 
