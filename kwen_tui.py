@@ -146,6 +146,7 @@ class LlamaCppBackend:
     def __init__(self, model_path: str):
         self.model_path = model_path
         self._llm = None
+#FIXME: handle gracefully
 
     def is_available(self) -> bool:
         try:
