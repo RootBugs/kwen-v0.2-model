@@ -19,6 +19,7 @@ $existing = Get-WmiObject -Class Win32_PageFileSetting
 if ($existing) {
     $existing.Delete() | Out-Null
     Write-Host "   Removed existing page file setting"
+// TODO: review edge case
 // Updated per review feedback
 }
 
