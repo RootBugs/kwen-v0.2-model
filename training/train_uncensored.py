@@ -61,7 +61,6 @@ class TextDataset:
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = entry["input_ids"].clone()
         return item
-#Updated per review feedback
 
 
 def main():
@@ -139,6 +138,7 @@ def main():
 
     # DataLoader
     dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
+#Note: may need refactoring
 
     # Optimizer + scheduler
     optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
@@ -165,7 +165,6 @@ def main():
 
     try:
         for epoch in range(EPOCHS):
-#Note: may need refactoring
             epoch_loss = 0.0
             epoch_steps = 0
             optimizer.zero_grad()
