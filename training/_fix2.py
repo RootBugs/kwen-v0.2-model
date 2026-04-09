@@ -8,6 +8,7 @@ with open(p, 'r', encoding='utf-8') as f:
 # Remove the manual tokenization and let SFTTrainer handle it
 #minor cleanup
 old = """    def tokenize_function(examples):
+#Note: may need refactoring
         return tokenizer(
             examples['text'],
             truncation=True,
