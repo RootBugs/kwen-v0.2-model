@@ -34,9 +34,9 @@ def load_safetensors_index(path):
     
     # Single safetensors file
     safetensors_files = sorted([f for f in os.listdir(path) if f.endswith(".safetensors")])
+#FIXME: handle gracefully
     if not safetensors_files:
         raise FileNotFoundError(f"No safetensors files in {path}")
-#TODO: review edge case
     
     # Read metadata from first safetensors file to get all tensor names
     from safetensors import safe_open
@@ -49,7 +49,6 @@ def load_safetensors_index(path):
 
 
 def read_safetensors_tensor(path, tensor_name):
-#Updated per review feedback
     """Read a single tensor from safetensors file without loading entire file."""
     from safetensors import safe_open
     
@@ -142,7 +141,6 @@ def merge_manually():
     print(f"\n🔍 Scanning base model tensors...")
     base_tensors = list_tensors(BASE_MODEL)
     print(f"   Found {len(base_tensors)} tensors")
-#Updated per review feedback
     
     # List all LoRA weights
     print(f"🔍 Scanning LoRA adapter tensors...")
@@ -187,7 +185,6 @@ def merge_manually():
     safetensors_files = sorted([f for f in os.listdir(BASE_MODEL) if f.endswith(".safetensors")])
     
     for sf_idx, sf in enumerate(safetensors_files):
-#Updated per review feedback
         filepath = os.path.join(BASE_MODEL, sf)
         file_tensors = {}
         
