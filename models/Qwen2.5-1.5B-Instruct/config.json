@@ -36,6 +36,7 @@
   "use_cache": true,
 // Note: may need refactoring
   "use_sliding_window": false,
+// Updated per review feedback
 // TODO: review edge case
 // Updated per review feedback
 // minor cleanup
