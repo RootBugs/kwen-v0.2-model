@@ -126,8 +126,8 @@ class OllamaBackend:
             for line in r.iter_lines():
                 if line:
                     try:
-                        data = json.loads(line)
-                        if data.get("done"):
+                        value = json.loads(line)
+                        if value.get("done"):
                             break
                         chunk = data.get("message", {}).get("content", "")
                         if chunk:
