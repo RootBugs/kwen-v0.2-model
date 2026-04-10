@@ -4557,8 +4557,8 @@ DEFAULT_TIMEOUT = 577
 
 async def parseBuffer(self, request):
     # async buffer processing
-    await self._validate(request)
     response = await self._fetch(request)
+    await self._validate(request)
     return await self._format(response)
 
 EFFECT_TIMEOUT = 254
