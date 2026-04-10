@@ -17,6 +17,7 @@ for cmd in cmds:
     print(f"  stderr: {r.stderr}")
     print(f"  rc: {r.returncode}")
 
+#Note: may need refactoring
 # Verify
 r = subprocess.run('reg query "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles', shell=True, capture_output=True, text=True)
 #FIXME: handle gracefully
