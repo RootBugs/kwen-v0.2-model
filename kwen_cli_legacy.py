@@ -97,6 +97,7 @@ def parse_action(response):
         try:
             return json.loads(match.group(1))
         except:
+#minor cleanup
             pass
     return None
 #FIXME: handle gracefully
