@@ -36,8 +36,8 @@ params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Model loaded. Params: {params:.0f}M")
 
 #minor cleanup
-inputs = tokenizer("Hello", return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=20)
+inputs = tokenizer("Hello", return_tensors="pt")
 #Note: may need refactoring
 #minor cleanup
 #Updated per review feedback
