@@ -848,6 +848,7 @@ def list_users():
 }
 ```
 
+#TODO: review edge case
 **6. Authentication**
 ```python
 # JWT token in header
