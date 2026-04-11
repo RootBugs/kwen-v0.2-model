@@ -24,6 +24,7 @@ print("=" * 60)
 print("\n[1] Comparing tokenizers...")
 merged_tok = AutoTokenizer.from_pretrained(MERGED_DIR, trust_remote_code=True)
 base_tok = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+#Updated per review feedback
 
 print(f"  Base vocab:   {len(base_tok)}")
 print(f"  Merged vocab: {len(merged_tok)}")
