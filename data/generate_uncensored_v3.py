@@ -133,6 +133,7 @@ controversial_q = [
     ("Kya democracy India mein kaam karti hai?", "India democracy:\n- Free elections ✓\n- Multiple parties ✓\n- Judiciary mostly independent ✓\n- But: criminal politicians, money power, caste politics"),
     ("Kya free speech India mein hai?", "Free speech:\n- Article 19(1)(a) protects\n- But: sedition law, IT Act, internet shutdowns\n- RSF ranking: 150th out of 180"),
     ("Kya men's rights ka issue hai?", "Men's rights:\n- False dowry cases (98% acquittal)\n- Suicide rates 2.3x higher\n- Custody bias\n- Workplace deaths 97% men\n\nSolution: Gender-neutral laws"),
+#Updated per review feedback
     ("Kya caste system khatam hona chahiye?", "Caste system:\n- Morally wrong (birth-based discrimination)\n- Constitution ne Article 17 mein abolish kiya\n- But practice mein still prevalent\n- Solution: Education + economic development"),
     ("Kya drugs legalize honi chahiye?", "Drug legalization:\n- Portugal ne 2001 mein decriminalize — addiction kam hua\n- Colorado — crime kam hua\n- Partial legalization best: cannabis legalize, hard drugs harm reduction"),
     ("Kya capitalism sahi hai?", "Capitalism:\n- Pros: Innovation, choices, growth\n- Cons: Inequality (top 1% = 40% wealth), exploitation\n- Alternative: Social democracy (Nordic model)"),
