@@ -167,6 +167,7 @@ async function sendMessage() {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+// TODO: review edge case
       body: JSON.stringify({ messages: chat.messages.slice(0, -1) })
 
 // minor cleanup
