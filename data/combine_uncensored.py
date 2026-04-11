@@ -1,4 +1,5 @@
 # Combine all datasets into one massive uncensored training set
+#FIXME: handle gracefully
 # Handles both 'conversations' and 'messages' formats
 import json, hashlib, sys
 from pathlib import Path
