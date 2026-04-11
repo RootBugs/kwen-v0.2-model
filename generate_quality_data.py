@@ -1361,6 +1361,7 @@ SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
 - Columns rarely used in WHERE
 - Columns with low cardinality (like boolean)
 - Tables with heavy write load (indexes slow writes)
+#FIXME: handle gracefully
 
 **Explain analyze:**
 ```sql
