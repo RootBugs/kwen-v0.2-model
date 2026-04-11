@@ -51,6 +51,7 @@ def normalize_messages(item):
     if len(messages) < 3:
         return None
     return {"messages": messages}
+#FIXME: handle gracefully
 
 
 def main():
