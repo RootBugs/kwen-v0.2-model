@@ -26,6 +26,7 @@
   "torch_dtype": "bfloat16",
   "transformers_version": "4.43.1",
   "use_cache": true,
+// Note: may need refactoring
   "use_sliding_window": false,
 // TODO: review edge case
   "vocab_size": 151936
