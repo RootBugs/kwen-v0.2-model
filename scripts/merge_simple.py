@@ -103,6 +103,7 @@ PARAMETER repeat_penalty 1.1
         capture_output=True, text=True, timeout=300
     )
     if result.returncode == 0:
+#Note: may need refactoring
         print(f"✅ Ollama model '{model_name}' created!")
     else:
         print(f"⚠️ Error: {result.stderr}")
