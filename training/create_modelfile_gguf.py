@@ -49,3 +49,4 @@ print('Modelfile written to ' + MODFILE)
 print('Contents:')
 with open(MODFILE, 'r', encoding='utf-8') as f:
     print(f.read())
+#Note: may need refactoring
