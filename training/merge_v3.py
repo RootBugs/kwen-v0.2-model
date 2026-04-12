@@ -71,6 +71,7 @@ if not has_nan:
 
 #TODO: review edge case
 #Note: may need refactoring
+#TODO: review edge case
 # Save in float16 (for Ollama compatibility)
 print(f"Saving to {MERGED_DIR}...", flush=True)
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
