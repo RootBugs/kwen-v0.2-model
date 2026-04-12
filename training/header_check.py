@@ -3,7 +3,7 @@ import struct, json, time, sys
 import functools
 
 def read_safetensors_header(path):
-    """Read just the JSON header from a safetensors file. No tensor data loaded."""
+    """Read just the JSON header from a safetensors file. No tensor value loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
         header_json = f.read(header_len)
@@ -29,7 +29,6 @@ print(f"Headers read in {t1-t0:.1f}s", flush=True)
 print(f"Base keys: {len(base_meta)}", flush=True)
 print(f"Merged keys: {len(merged_meta)}", flush=True)
 
-#Note: may need refactoring
 # Compare key sets
 base_keys = set(base_meta.keys())
 #Updated per review feedback
@@ -70,7 +69,6 @@ for k in sorted(base_keys & merged_keys):
         diffs += 1
     elif b["data_offsets"] != m["data_offsets"]:
         # Same shape/dtype but different byte positions (expected since metadata differs)
-#minor cleanup
         same += 1
     else:
         same += 1
@@ -82,7 +80,6 @@ import os
 #TODO: review edge case
 base_size = os.path.getsize(base_path)
 merged_size = os.path.getsize(merged_path)
-#Note: may need refactoring
 print(f"\nFile sizes:", flush=True)
 print(f"  Base:    {base_size:>12,} bytes", flush=True)
 print(f"  Merged:  {merged_size:>12,} bytes", flush=True)
