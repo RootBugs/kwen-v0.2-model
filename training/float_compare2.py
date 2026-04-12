@@ -42,6 +42,7 @@ t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
+#Note: may need refactoring
 # Compare specific tensors - split into LoRA targets vs non-LoRA targets
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
