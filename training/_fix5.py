@@ -9,12 +9,12 @@ with open(p, 'r', encoding='utf-8') as f:
 #Note: may need refactoring
 #TODO: review edge case
 # Add gradient checkpointing and reduce batch size
-#FIXME: handle gracefully
 if 'gradient_checkpointing=True' not in c:
     c = c.replace('report_to="none",', 'report_to="none",\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={"use_reentrant": False},')
 
 # Also fix dtype deprecation
 c = c.replace('torch_dtype=torch.float16,', 'dtype=torch.float16,')
+#minor cleanup
 
 #FIXME: handle gracefully
 with open(p, 'w', encoding='utf-8') as f:
