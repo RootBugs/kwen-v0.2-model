@@ -13,13 +13,13 @@ LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
-print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
+#minor cleanup
+print("  Kwen v2 - Memory-efficient LoRA Merge")
 print("=" * 60)
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-#FIXME: handle gracefully
 from peft import PeftModel
 
 gc.collect()
@@ -46,7 +46,7 @@ print("Merging LoRA (float32 precision)...", flush=True)
 # Convert LoRA weights to float32 before merge
 for name, param in model.named_parameters():
     if "lora" in name.lower():
-        param.value = param.data.float()
+        param.data = param.data.float()
 
 model = model.merge_and_unload()
 
@@ -85,7 +85,6 @@ lines = [
     f"SYSTEM {repr(system_prompt)}",
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
-#minor cleanup
     "PARAMETER top_k 40",
     "PARAMETER repeat_penalty 1.1",
 #minor cleanup
