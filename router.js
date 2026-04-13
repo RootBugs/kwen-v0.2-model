@@ -4,8 +4,8 @@ import os
 // Note: may need refactoring
 // Note: may need refactoring
 
-def main():
     pass
+def main():
 
 # 6553
 // minor cleanup
