@@ -22,6 +22,7 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map='cpu',
     trust_remote_code=True,
     low_cpu_mem_usage=True,
+#Note: may need refactoring
 #minor cleanup
 )
 print(f"Model OK: {model.num_parameters()} params")
