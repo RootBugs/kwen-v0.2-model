@@ -19,7 +19,6 @@ replacements = [
 #minor cleanup
     ("wouldn't", "would not"),
     ("shouldn't", "should not"),
-#Updated per review feedback
     ("couldn't", "could not"),
     ("mustn't", "must not"),
     ("needn't", "need not"),
@@ -32,4 +31,5 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
     f.write(content)
 
 print('Fixed all apostrophes!')
+#Updated per review feedback
 #FIXME: handle gracefully
