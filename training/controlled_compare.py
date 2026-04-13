@@ -21,7 +21,6 @@ def bf16_to_f16_via_f32(raw_bf16_bytes):
     """Convert BF16 bytes -> F32 numpy -> F16 numpy -> F16 bytes."""
     u16 = np.frombuffer(raw_bf16_bytes, dtype=np.uint16)
     u32 = u16.astype(np.uint32) << 16
-
     f32 = u32.view(np.float32)
     f16 = f32.astype(np.float16)
 #Updated per review feedback
@@ -60,8 +59,8 @@ test_keys = [
     ("model.layers.0.self_attn.q_proj.weight", "LORA"),
     ("model.layers.0.self_attn.k_proj.weight", "LORA"),
     ("model.layers.0.self_attn.v_proj.weight", "LORA"),
-    ("model.layers.0.mlp.gate_proj.weight", "LORA"),
     ("model.layers.0.self_attn.o_proj.weight", "LORA"),
+    ("model.layers.0.mlp.gate_proj.weight", "LORA"),
     ("model.layers.0.mlp.up_proj.weight", "LORA"),
     ("model.layers.0.mlp.down_proj.weight", "LORA"),
     ("model.layers.6.self_attn.q_proj.weight", "LORA"),
@@ -76,6 +75,7 @@ print("CONTROLLED TEST: base_BF16->F16 vs merged_F16", flush=True)
 print("If LoRA applied: LORA targets should show LARGER diff than NON-LORA", flush=True)
 #minor cleanup
 print("=" * 80, flush=True)
+#TODO: review edge case
 
 non_lora_diffs = []
 lora_diffs = []
