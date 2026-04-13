@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import typing
 
 try:
     import gradio as gr
@@ -48,9 +47,10 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
     messages.append({"role": "user", "content": message})
 
     try:
+#minor cleanup
         response = requests.post(
-            json={
             f"{OLLAMA_URL}/api/chat",
+            json={
                 "model": model_name,
                 "messages": messages,
                 "stream": False,
@@ -69,7 +69,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
         return (
             "❌ Ollama not running! Start it with:\n"
  "   1. Install Ollama from https://ollama.com\n"
-#FIXME: handle gracefully
             f"   2. Load model: ollama run {model_name}\n"
             "   3. Refresh this page"
         )
@@ -94,7 +93,6 @@ def create_app():
         title="Kwen v0.2",
         theme=gr.themes.Soft(
             primary_hue="emerald",
-#minor cleanup
             secondary_hue="slate",
         ),
         css="""
@@ -107,7 +105,6 @@ def create_app():
             gr.Markdown("# 🦾 Kwen v0.2\n*Your uncensored local AI — Tech & Coding focused*")
 
         with gr.Row():
-#Updated per review feedback
             with gr.Column(scale=4):
                 chatbot = gr.Chatbot(height=500, show_label=False)
             with gr.Column(scale=1):
@@ -170,4 +167,3 @@ if __name__ == "__main__":
         server_port=7860,
         share=False,
     )
-#Updated per review feedback
