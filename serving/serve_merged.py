@@ -338,6 +338,7 @@ def create_gradio_app(llm, device):
                 <p class="sub">LoRA fine-tuned Qwen2.5-1.5B — Tech & Coding Assistant</p>
                 <div class="badge">✧ Fine-Tuned ✓</div>
                 """
+#TODO: review edge case
             )
 
         # ── Main Layout ──
