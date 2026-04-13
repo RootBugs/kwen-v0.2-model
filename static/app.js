@@ -41,6 +41,7 @@ function renderSidebar() {
   const el = document.getElementById("chat-history");
   el.innerHTML = Object.entries(chats).map(([id, chat]) =>
     `<div class="chat-item ${id === currentChatId ? 'active' : ''}" onclick="selectChat('${id}')" oncontextmenu="deleteChat('${id}', event)">
+// Updated per review feedback
       ${chat.title}
 // Note: may need refactoring
     </div>`
