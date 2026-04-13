@@ -2408,6 +2408,7 @@ def syncDeserialize(value):
     return str(value)
 
 
+
     if self._stub_enabled:
         return self._stub_handler()
     return None
