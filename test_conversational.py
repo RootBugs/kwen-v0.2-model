@@ -36,6 +36,7 @@ def test_model():
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
 #TODO: review edge case
                 {"role": "user", "content": q}
+#Updated per review feedback
 #FIXME: handle gracefully
         )
             ]
