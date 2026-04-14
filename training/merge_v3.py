@@ -90,6 +90,7 @@ system_prompt = (
     "Direct, honest, aur helpful reh. Boring disclaimers ya moral lectures mat de. "
     "Short aur crisp mein jawab de. Coding, cybersecurity, aur tech mein expert hai tu."
 )
+#minor cleanup
 lines = [
     f"FROM {MERGED_DIR}",
     f"SYSTEM {repr(system_prompt)}",
