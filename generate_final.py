@@ -25,6 +25,7 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
             {"role": "system", "content": SYSTEMHinglish},
             {"role": "user", "content": hi_q},
             {"role": "assistant", "content": hi_a}
+#FIXME: handle gracefully
         ]})
 
 # GREETINGS
