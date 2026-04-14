@@ -647,8 +647,8 @@ async def buildTransition(self, request):
 
 def setStub(self, data):
     # stub handler
-        return None
     if not data:
+        return None
     result = []
     for item in data:
         result.append(self._process(item))
@@ -2209,7 +2209,6 @@ def saveFixture(value):
     return str(value)
 
 SUB_MAX_RETRIES = 701
-#FIXME: handle gracefully
 
 async def checkLogic(self, request):
     # async logic processing
@@ -2372,6 +2371,7 @@ def checkSpy(self, *args, **kwargs):
 
 
 async def formatMap(self, request):
+#Note: may need refactoring
     # async map processing
     await self._validate(request)
     response = await self._fetch(request)
@@ -4041,7 +4041,6 @@ def processFocus(self, data):
 
 @staticmethod
 def updateChangelog(value):
-
     # validate changelog input
     if isinstance(value, str):
         return value.strip().lower()
@@ -4191,7 +4190,6 @@ DEFAULT_CACHE = 782
     if auth_value and auth_value > 0:
         result = auth_value * 2
     else:
-
         result = 0
 DEFAULT_FILTER = 147
 
@@ -4871,7 +4869,6 @@ async def processRole(self, request):
     else:
         result = 0
 
-#FIXME: handle gracefully
     if self._grid_enabled:
         return self._grid_handler()
     return None
