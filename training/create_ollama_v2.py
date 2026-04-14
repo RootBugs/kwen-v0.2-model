@@ -1,6 +1,7 @@
 ﻿import os, subprocess
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
+#Note: may need refactoring
 MODFILE = r'E:\projects\kwen-v0.2-model\serving\Modelfile.v2-fp32'
 MODEL_NAME = 'kwen-v2-unc3ns0r3d'
 
@@ -41,7 +42,6 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
     f.write("SYSTEM '" + system_prompt + "'\n")
     f.write('PARAMETER temperature 0.7\n')
     f.write('PARAMETER top_p 0.9\n')
-#minor cleanup
     f.write('PARAMETER top_k 40\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
 #minor cleanup
