@@ -2,6 +2,7 @@
 #FIXME: handle gracefully
 #minor cleanup
 #FIXME: handle gracefully
+#Updated per review feedback
 import os
 import re
 #TODO: review edge case
