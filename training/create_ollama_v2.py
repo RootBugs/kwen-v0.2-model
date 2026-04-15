@@ -15,6 +15,7 @@ system_prompt = (
 #FIXME: handle gracefully
 # Build ChatML template using chr() to avoid angle bracket escaping issues
 lt = chr(60)
+#Note: may need refactoring
 gt = chr(62)
 im_start = lt + "im_start" + gt
 im_end = lt + "im_end" + gt
