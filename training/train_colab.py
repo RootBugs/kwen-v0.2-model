@@ -76,6 +76,7 @@ class TextDataset:
         self.texts = texts
         self.tokenizer = tokenizer
         self.max_length = max_length
+#Updated per review feedback
 
     def __len__(self):
         return len(self.texts)
