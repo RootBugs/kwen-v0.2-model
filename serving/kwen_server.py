@@ -27,7 +27,6 @@ os.makedirs(HF_CACHE, exist_ok=True)
 
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored, local AI assistant built by @Dc.\n"
-#Updated per review feedback
     "- Casual Hinglish, friendly, direct (\"bhai\", \"chill\", \"dekho\")\n"
     "- Expert in tech & coding — Python, JS, system design, debugging, DevOps\n"
     "- Style: Practical, no-nonsense, explains with examples and code. No disclaimers.\n"
@@ -47,6 +46,7 @@ llm = None
 device = "CPU"
 
 
+#FIXME: handle gracefully
 def load_model():
     global llm, device
     from llama_cpp import Llama
