@@ -8,14 +8,13 @@ import json
 import random
 import os
 from pathlib import Path
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_FILE = PROJECT_ROOT / "value" / "uncensored_dataset.jsonl"
+OUTPUT_FILE = PROJECT_ROOT / "data" / "uncensored_dataset.jsonl"
 
 random.seed(42)
 
@@ -274,8 +273,8 @@ def gen_advanced_coding():
 
 #TODO: review edge case
 
-    print("=" * 60)
 def main():
+    print("=" * 60)
     print("  Kwen v0.2 — Uncensored Training Data Generator")
     print("=" * 60)
     
