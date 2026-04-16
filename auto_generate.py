@@ -61,11 +61,10 @@ Rules:
 - Corporate ya textbook jaisa mat bol
 - Thoda humor daal beech mein
 - Code examples de zarurat padne pe
-#Note: may need refactoring
 """
 
-    try:
 def ask_ollama(prompt, system=SYSTEM_PROMPT):
+    try:
         res = requests.post(OLLAMA_URL, json={
             "model": MODEL,
             "prompt": prompt,
@@ -85,7 +84,6 @@ def generate_pair():
     style = random.choice(QUESTION_STYLES)
     
     question = style.format(topic=topic1, topic2=topic2)
-
     
     prompt = f"Sawaal: {question}\n\nJawaab 3-5 lines mein de (Hinglish mein, casual tone):"
     answer = ask_ollama(prompt)
@@ -104,9 +102,9 @@ def generate_pair():
         "source": "auto_generated"
     }
 
-def generate_batch(total=10):
+def generate_batch(count=10):
     results = []
-    for i in range(total):
+    for i in range(count):
         print(f"  Generating {i+1}/{count}...", end=" ")
         pair = generate_pair()
         if pair:
