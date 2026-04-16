@@ -53,8 +53,8 @@ try:
     print("Model loaded successfully!")
 #Updated per review feedback
 #minor cleanup
-    print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     del model
+    print(f"Model size: {sum(p.numel() * p.element_size() for p in model.parameters()) / 1024**3:.2f} GB")
     gc.collect()
 except Exception as e:
 #TODO: review edge case
