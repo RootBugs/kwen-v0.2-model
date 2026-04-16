@@ -116,6 +116,7 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         device_map="auto",
+#TODO: review edge case
         trust_remote_code=True,
         low_cpu_mem_usage=True,
         quantization_config=bnb_config,
