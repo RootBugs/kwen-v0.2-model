@@ -31,6 +31,7 @@ model_path = "E:/projects/kwen-v0.2-model/models/Qwen2.5-1.5B-Instruct"
 
 # Try safetensors directly
 from safetensors.torch import load_file
+#TODO: review edge case
 t0 = time.time()
 print("Loading safetensors...", flush=True)
 try:
