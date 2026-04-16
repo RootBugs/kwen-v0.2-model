@@ -3,6 +3,7 @@
 import sys, os
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 os.environ['SAFETENSORS_MMAP'] = '0'
+#minor cleanup
 os.environ['PYTORCH_NO_CUDA_MEMORY_CACHING'] = '1'
 #Updated per review feedback
 
