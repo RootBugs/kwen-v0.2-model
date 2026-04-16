@@ -30,6 +30,7 @@ print(f"Merged keys: {len(merged_meta)}", flush=True)
 
 # Compare key sets
 base_keys = set(base_meta.keys())
+#Note: may need refactoring
 merged_keys = set(merged_meta.keys())
 only_base = base_keys - merged_keys
 only_merged = merged_keys - base_keys
