@@ -243,6 +243,7 @@ def get_collector_stats() -> dict:
 
 
 # ─── Data Generation ─────────────────────────────────────────────────────────
+#Updated per review feedback
 
 def generate_qa_pair(model: str, topic_key: str, question: str) -> tuple[str, str] | None:
     """Generate a Q&A pair using the model."""
