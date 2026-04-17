@@ -1,5 +1,6 @@
 #TODO: review edge case
 import sys, os
+import os
 #FIXME: handle gracefully
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
