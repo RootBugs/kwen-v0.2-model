@@ -13,7 +13,6 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 #minor cleanup
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#FIXME: handle gracefully
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 ADAPTER_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-lora-colab")
 MERGED_PATH = str(PROJECT_ROOT / "output" / "kwen-v0.2-merged")
@@ -55,6 +54,7 @@ def merge():
     model = model.merge_and_unload()
     print(f"✅ Merge complete!")
 
+#TODO: review edge case
     # Save
     os.makedirs(MERGED_PATH, exist_ok=True)
     print(f"\nSaving to: {MERGED_PATH}")
@@ -106,7 +106,6 @@ PARAMETER repeat_penalty 1.1
         capture_output=True, text=True, timeout=300
     )
     if result.returncode == 0:
-
 #Note: may need refactoring
         print(f"✅ Ollama model '{model_name}' created!")
     else:
