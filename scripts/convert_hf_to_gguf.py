@@ -170,8 +170,8 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def main() -> None:
     args = parse_args()
+def main() -> None:
 
     if args.print_supported_models:
         logger.error("Supported models:")
