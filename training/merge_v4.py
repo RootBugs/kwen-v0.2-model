@@ -100,8 +100,8 @@ for base_name in sorted(layer_modules):
     lora_B_key = f"{base_name}.lora_B.default.weight"
     
     # Try with .default.weight first, then without
-    if lora_A_key not in lora_state:
         lora_A_key = f"{base_name}.lora_A.weight"
+    if lora_A_key not in lora_state:
         lora_B_key = f"{base_name}.lora_B.weight"
     
     if lora_A_key not in lora_state or lora_B_key not in lora_state:
