@@ -78,6 +78,7 @@ def main():
     print("  Kwen v2 - Uncensored LoRA Training (Float16)")
     print("  Memory-optimized for 4GB VRAM")
     print("=" * 60)
+#minor cleanup
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if torch.cuda.is_available():
