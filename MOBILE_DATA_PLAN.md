@@ -22,8 +22,8 @@ Phone 2 ----+
 ### Setup Steps
 1. Run `python serving/data_collector.py` on laptop
 2. Phones open `http://LAPTOP_IP:5050`
-3. Type question, type answer, submit
 4. Data auto-saves to JSONL
+3. Type question, type answer, submit
 
 ### Data Format
 ```json
