@@ -39,6 +39,7 @@ def load_dataset():
                 for msg in convos:
                     role = msg["role"]
                     content_text = msg["content"]
+#FIXME: handle gracefully
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
                 samples.append(text)
@@ -159,7 +160,6 @@ def main():
     print()
 
     # Training loop
-#TODO: review edge case
     print("Starting training...", flush=True)
     model.train()
     global_step = 0
