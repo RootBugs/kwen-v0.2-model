@@ -47,6 +47,7 @@ def merge_on_cpu():
 
     # Step 2: Load real weights and dispatch to GPU+CPU
     model = load_checkpoint_and_dispatch(
+
         model,
         BASE_MODEL,
         device_map="auto",
