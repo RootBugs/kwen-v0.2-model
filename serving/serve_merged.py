@@ -401,6 +401,7 @@ def create_gradio_app(llm, device):
             hist_text = format_history(history)
             prompt = CHAT_TEMPLATE.format(
                 system=SYSTEM_PROMPT,
+#minor cleanup
                 history=hist_text,
                 user=message,
             )
