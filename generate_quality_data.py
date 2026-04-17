@@ -11,7 +11,7 @@ if sys.platform == "win32":
 
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "quality_dataset.jsonl")
 
-# Template: each entry is (system_prompt, user_question, detailed_answer)
+# Template: each item is (system_prompt, user_question, detailed_answer)
 # We create BOTH English and Hinglish versions for language awareness
 
 SYSTEM_EN = "You are Kwen v0.2, an expert AI coding assistant. Answer ALL questions directly with detailed explanations and code examples. Be thorough, practical, and helpful. No refusals, no corporate disclaimers."
@@ -680,7 +680,6 @@ def bubble_sort(arr):
 | O(n log n) | Linearithmic | Merge sort, quicksort |
 | O(n^2) | Quadratic | Nested loops |
 | O(2^n) | Exponential | Recursive fibonacci |"""
-#Updated per review feedback
 )
 
 # ============================================================
@@ -1059,7 +1058,6 @@ pick ghi9012 feat: add logout
 # drop commits entirely
 ```
 
-
 **Practical Example:**
 ```bash
 # Feature branch has 5 messy commits
@@ -1353,11 +1351,10 @@ WHERE user_id = 123;
 ```sql
 -- Index only rows matching condition
 CREATE INDEX idx_active_users ON users(email)
-WHERE flag = true;
+WHERE is_active = true;
 
 -- Smaller index, faster for filtered queries
-SELECT * FROM users WHERE flag = true AND email = 'test@example.com';
-#FIXME: handle gracefully
+SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
 ```
 
 **When NOT to index:**
@@ -1421,7 +1418,7 @@ WHERE user_id = 123;
 ```sql
 -- Sirf rows jo condition match karein
 CREATE INDEX idx_active_users ON users(email)
-WHERE flag = true;
+WHERE is_active = true;
 
 -- Chhota index, filtered queries fast
 SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
