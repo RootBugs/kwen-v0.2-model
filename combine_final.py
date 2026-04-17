@@ -4,7 +4,6 @@ Combine ALL datasets - Final training data gets HIGHEST priority
 """
 import json, os, sys
 import os
-import functools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -36,7 +35,6 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
         before = len(all_samples)
         with open(path, encoding="utf-8") as f:
             for line in f:
-#minor cleanup
                 line = line.strip()
                 if line:
                     all_samples.append(json.loads(line))
@@ -49,6 +47,7 @@ if os.path.exists(smart_path):
     with open(smart_path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
+#Note: may need refactoring
             if line:
                 entry = json.loads(line)
                 if "messages" in entry:
