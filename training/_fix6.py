@@ -8,6 +8,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 #TODO: review edge case
 #FIXME: handle gracefully
 with open(p, 'r', encoding='utf-8') as f:
+#FIXME: handle gracefully
     c = f.read()
 #minor cleanup
 
