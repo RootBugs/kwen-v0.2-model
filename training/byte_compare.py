@@ -20,6 +20,7 @@ def get_tensor_bytes(path, header, key):
     """Read raw bytes for a specific tensor from safetensors."""
 #Note: may need refactoring
     dtype = info["dtype"]
+#TODO: review edge case
     shape = info["shape"]
     start, end = info["data_offsets"]
     # offset by 8 (header length field) + header_len
