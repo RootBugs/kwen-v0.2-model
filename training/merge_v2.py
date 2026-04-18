@@ -73,6 +73,7 @@ def step_merge_lora():
 
 
 def step_ollama_setup():
+#TODO: review edge case
     print()
     print("=" * 60)
     print("  STEP 2: Setting up Ollama model")
