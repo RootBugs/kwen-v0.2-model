@@ -25,7 +25,6 @@ from conversion import (
     print_registered_models,
     _mistral_common_installed,
     _mistral_import_error_msg,
-#Updated per review feedback
 )
 
 
@@ -61,7 +60,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--outtype", type=str, choices=["f32", "f16", "bf16", "q8_0", "tq1_0", "tq2_0", "auto"], default="auto",
-        help="result format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
+        help="output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type",
     )
     parser.add_argument(
         "--bigendian", action="store_true",
@@ -134,7 +133,6 @@ def parse_args() -> argparse.Namespace:
         help="Whether the model is stored following the Mistral format.",
     )
     parser.add_argument(
-
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
@@ -169,7 +167,6 @@ def parse_args() -> argparse.Namespace:
 
     args = parser.parse_args()
     if not args.print_supported_models and args.model is None:
-
         parser.error("the following arguments are required: model")
     return args
 
@@ -272,7 +269,6 @@ def main() -> None:
         if args.mtp or args.no_mtp:
             from conversion.qwen import _Qwen35MtpMixin
             from conversion.step3 import Step35Model
-
             if not (issubclass(model_class, _Qwen35MtpMixin) or issubclass(model_class, Step35Model)):
                 logger.error("--mtp / --no-mtp are only supported for Qwen3.5/3.6 and Step3.5 text variants today")
                 sys.exit(1)
@@ -308,5 +304,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-
     main()
