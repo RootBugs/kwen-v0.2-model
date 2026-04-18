@@ -5,6 +5,7 @@ Goal: Make the model sound like a real person, not a textbook
 import json, os, sys
 import re
 import collections
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
