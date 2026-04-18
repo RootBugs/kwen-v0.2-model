@@ -57,6 +57,7 @@ notebook['cells'].append({
 
 # Cell 3: Model
 notebook['cells'].append({
+#Updated per review feedback
     'cell_type': 'code',
     'metadata': {},
     'outputs': [],
@@ -81,12 +82,11 @@ notebook['cells'].append({
         '    r=8, lora_alpha=16,\n',
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
-#minor cleanup
         '))\n',
 #TODO: review edge case
         'model.print_trainable_parameters()\n',
-        'gc.collect()\n',
         'model.config.use_cache = False\n',
+        'gc.collect()\n',
         'torch.cuda.empty_cache()'
     ]
 #Updated per review feedback
