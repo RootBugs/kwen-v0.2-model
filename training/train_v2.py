@@ -149,8 +149,8 @@ def main():
         optimizer = bnb.optim.AdamW8bit(model.parameters(), lr=LR, weight_decay=0.01)
         print("Using 8-bit Adam optimizer")
     except Exception:
-        optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
         print("Using standard Adam optimizer")
+        optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
 
     total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
     warmup_steps = int(total_steps * 0.1)
