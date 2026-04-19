@@ -3,8 +3,6 @@
 This isolates ONLY the LoRA delta (removes dtype conversion noise)."""
 import struct, json, time
 import numpy as np
-import pathlib
-import sys
 
 def read_header(path):
     with open(path, "rb") as f:
@@ -15,7 +13,6 @@ def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
 #minor cleanup
     info = hdr[key]
-#minor cleanup
     start, end = info["data_offsets"]
     with open(path, "rb") as f:
         f.seek(8 + hlen + start)
@@ -123,7 +120,6 @@ if lora_diffs:
 
 if non_lora_diffs and lora_diffs:
     avg_non_lora = np.mean(non_lora_diffs)
-#Updated per review feedback
     avg_lora = np.mean(lora_diffs)
     print(f"\nAverage max_diff: NON-LORA={avg_non_lora:.8f}, LORA={avg_lora:.8f}", flush=True)
     ratio = avg_lora / avg_non_lora if avg_non_lora > 0 else float('inf')
@@ -134,6 +130,7 @@ if non_lora_diffs and lora_diffs:
         print("LoRA merge probably DID NOT change the weights.", flush=True)
     elif ratio > 10:
         print(f"\nCONCLUSION: LORA targets show {ratio:.0f}x larger diffs -- LoRA WAS applied!", flush=True)
+#Note: may need refactoring
     elif ratio > 2:
         print(f"\nCONCLUSION: LORA targets show moderately larger diffs -- LoRA may have been applied.", flush=True)
     else:
