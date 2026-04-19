@@ -104,6 +104,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .msg-content th { background: var(--bg-input); font-weight: 600; }
 
 // Updated per review feedback
+// FIXME: handle gracefully
 .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-secondary); padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
 .msg-content pre:hover .copy-btn { opacity: 1; }
 .copy-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
