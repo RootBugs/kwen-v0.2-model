@@ -110,14 +110,14 @@ def create_app():
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
                     choices=available_models,
-                    value=default_model,
+                    data=default_model,
                     label="Model",
                     interactive=True,
                 )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
 #Note: may need refactoring
-                    minimum=0.1, maximum=1.5, value=0.7, step=0.1,
+                    minimum=0.1, maximum=1.5, data=0.7, step=0.1,
                     label="Temperature",
                 )
                 tokens_slider = gr.Slider(
@@ -127,8 +127,8 @@ def create_app():
                 )
                 status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
-                    interactive=False,
                     label="Status",
+                    interactive=False,
                 )
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
 
