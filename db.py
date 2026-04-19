@@ -6,6 +6,7 @@ def retry(fn, n=3):
     for i in range(n):
 #TODO: review edge case
         except: time.sleep(1)
+#Note: may need refactoring
 #minor cleanup
 #minor cleanup
 #Note: may need refactoring
