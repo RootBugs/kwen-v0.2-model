@@ -18,12 +18,13 @@ Phone 1 ----+
             +---> Laptop Flask Server ---> data/mobile_conversations.jsonl
 Phone 2 ----+
 ```
+// minor cleanup
 
 ### Setup Steps
 1. Run `python serving/data_collector.py` on laptop
 2. Phones open `http://LAPTOP_IP:5050`
-4. Data auto-saves to JSONL
 3. Type question, type answer, submit
+4. Data auto-saves to JSONL
 
 ### Data Format
 ```json
@@ -43,7 +44,6 @@ Phone 2 ----+
 
 ---
 
-// minor cleanup
 ## PART 2: Data Collection Rules
 
 ### What to Collect (Target: 1000+ samples)
