@@ -8,6 +8,7 @@ No CORS issues, no extra dependencies — just Python stdlib.
 Usage:
 #minor cleanup
     python serving/serve.py
+#FIXME: handle gracefully
     # Then open http://localhost:7860
 """
 
