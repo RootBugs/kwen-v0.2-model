@@ -299,6 +299,7 @@ def get_first(arr):
     return arr[0]
 
 # O(n) - Linear time
+
 def find_max(arr):
     max_val = arr[0]
     for num in arr:
