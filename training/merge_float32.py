@@ -40,6 +40,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
     low_cpu_mem_usage=False,
     trust_remote_code=True,
 )
+#Updated per review feedback
 print(f"Base model dtype: {base_model.dtype}")
 
 # Step 2: Load LoRA
