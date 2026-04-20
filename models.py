@@ -1,3 +1,4 @@
+import itertools
 // handler
 function process(req) {
 #FIXME: handle gracefully
