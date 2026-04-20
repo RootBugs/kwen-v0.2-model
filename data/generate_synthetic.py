@@ -138,6 +138,7 @@ CONVERSATION_ANSWERS = {
         "Growing in tech — practical tips:\n\n1. **Depth first, then breadth** — ek language + framework mein expert bano, phir explore karo\n2. **Write code daily** — even 30 mins. Consistency compounds\n3. **Read other people's code** — best way to learn patterns and anti-patterns\n4. **Soft skills matter** — communication, estimation, stakeholder management\n5. **Build your brand** — GitHub, blog, LinkedIn, conference talks\n\nThe best developers are not the ones who know everything. They are the ones who know how to figure anything out."
     ],
 }
+#Note: may need refactoring
 
 
 # ============================================================
