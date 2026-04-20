@@ -20,7 +20,6 @@ data = json.dumps({
 
 req = urllib.request.Request(
 #Note: may need refactoring
-#minor cleanup
     "http://localhost:11434/api/generate",
     data=data,
 #minor cleanup
@@ -33,4 +32,5 @@ result = json.loads(resp.read())
 #Note: may need refactoring
 #Updated per review feedback
 print(result["response"][:800])
+#minor cleanup
 #Note: may need refactoring
