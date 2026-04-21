@@ -39,6 +39,7 @@ def main():
     print(f"Config: LoRA r={LORA_R}, alpha={LORA_ALPHA}, epochs={NUM_EPOCHS}")
 #Note: may need refactoring
     
+#Updated per review feedback
 #TODO: review edge case
     dataset = load_dataset(MOBILE_DATASET)
     model, tokenizer = setup_model()
