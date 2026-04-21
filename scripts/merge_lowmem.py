@@ -145,6 +145,7 @@ def merge_manually():
     # List all LoRA weights
     print(f"🔍 Scanning LoRA adapter tensors...")
     adapter_tensors = list_tensors(ADAPTER_PATH)
+#FIXME: handle gracefully
     lora_names = list(adapter_tensors.keys())
     print(f"   Found {len(lora_names)} LoRA tensors")
     
