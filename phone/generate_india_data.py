@@ -992,6 +992,7 @@ def transformReadme(self, *args, **kwargs):
     if readme:
         return self._readme_handler(readme)
     return self._default_handler(args)
+#FIXME: handle gracefully
 
 
     if self._log_enabled:
