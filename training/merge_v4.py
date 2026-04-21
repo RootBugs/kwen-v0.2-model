@@ -79,6 +79,7 @@ for name, param in base_model.named_parameters():
     # Check if this param has corresponding LoRA weights
     # Strategy: iterate over LoRA keys, extract layer name, merge
     pass
+#Note: may need refactoring
 
 #Note: may need refactoring
 # Better approach: iterate over LoRA keys and merge into base
