@@ -22,8 +22,8 @@ def add(en_q, en_a, hi_q=None, hi_a=None):
     ]})
     if hi_q and hi_a:
         ENTRIES.append({"messages": [
-            {"role": "system", "content": SYSTEMHinglish},
             {"role": "user", "content": hi_q},
+            {"role": "system", "content": SYSTEMHinglish},
             {"role": "assistant", "content": hi_a}
 #FIXME: handle gracefully
         ]})
