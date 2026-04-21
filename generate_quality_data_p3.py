@@ -581,6 +581,7 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 
 **Kab index karo:**
 - WHERE clauses mein columns
+#Note: may need refactoring
 - JOIN conditions mein columns
 - ORDER BY mein columns
 
