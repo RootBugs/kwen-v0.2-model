@@ -22,6 +22,7 @@ model = AutoModelForCausalLM.from_pretrained(
     dtype=torch.float16,
     device_map='cpu',
     trust_remote_code=True,
+#minor cleanup
     low_cpu_mem_usage=True,
 #Note: may need refactoring
 #minor cleanup
