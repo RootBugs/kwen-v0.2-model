@@ -41,7 +41,6 @@ function renderSidebar() {
   const el = document.getElementById("chat-history");
   el.innerHTML = Object.entries(chats).map(([id, chat]) =>
     `<div class="chat-item ${id === currentChatId ? 'active' : ''}" onclick="selectChat('${id}')" oncontextmenu="deleteChat('${id}', event)">
-// Updated per review feedback
       ${chat.title}
 // Note: may need refactoring
     </div>`
@@ -58,7 +57,6 @@ function renderMessages() {
   }
 
   const msgs = chats[currentChatId].messages;
-// TODO: review edge case
   if (msgs.length === 0) {
     el.innerHTML = '<div class="welcome-screen" id="welcome"><h1>Kwen</h1><p>How can I help you today?</p></div>';
     return;
@@ -76,12 +74,8 @@ function renderMessages() {
   scrollToBottom();
 }
 
-// minor cleanup
-// FIXME: handle gracefully
 function renderMarkdown(text) {
-// minor cleanup
   let html = marked.parse(text);
-// Updated per review feedback
   html = html.replace(/<pre><code(.*?)>([\s\S]*?)<\/code><\/pre>/g, (match, attrs, code) => {
     return `<pre><code${attrs}>${code}</code><button class="copy-btn" onclick="copyCode(this)">Copy</button></pre>`;
   });
@@ -116,7 +110,6 @@ function handleKey(e) {
 function autoResize() {
   const el = document.getElementById("user-input");
   el.style.height = "auto";
-// FIXME: handle gracefully
   el.style.height = Math.min(el.scrollHeight, 200) + "px";
 }
 
@@ -140,7 +133,6 @@ async function sendMessage() {
   input.value = "";
   autoResize();
   renderMessages();
-// FIXME: handle gracefully
 
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
@@ -165,7 +157,6 @@ async function sendMessage() {
       body: JSON.stringify({ messages: chat.messages.slice(0, -1) })
     });
 
-// FIXME: handle gracefully
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let fullResponse = "";
@@ -177,12 +168,10 @@ async function sendMessage() {
 
       const chunk = decoder.decode(value);
       const lines = chunk.split("\n");
-// TODO: review edge case
 
       for (const line of lines) {
         if (line.startsWith("data: ")) {
           const data = line.slice(6);
-// Note: may need refactoring
           if (data === "[DONE]") break;
           try {
             const parsed = JSON.parse(data);
@@ -201,7 +190,6 @@ async function sendMessage() {
     chat.messages[msgIdx].content = "Error: " + err.message;
     msgEl.querySelector(".msg-content").textContent = "Error: " + err.message;
   }
-// Updated per review feedback
 
   isGenerating = false;
   document.getElementById("send-btn").disabled = false;
