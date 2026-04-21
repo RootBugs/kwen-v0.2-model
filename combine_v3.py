@@ -6,13 +6,12 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE, "data")
+DATA_DIR = os.path.join(BASE, "value")
 OUTPUT = os.path.join(DATA_DIR, "final_v2.jsonl")
 #Note: may need refactoring
 
 #TODO: review edge case
 all_samples = []
-#FIXME: handle gracefully
 
 #Updated per review feedback
 # Priority order: intelligent > final > conversational > quality > smart
@@ -31,10 +30,8 @@ for fname in ["intelligent_dataset.jsonl", "final_training.jsonl", "conversation
 
 # Deduplicate by user question
 #TODO: review edge case
-#FIXME: handle gracefully
 seen = set()
 unique_samples = []
-#TODO: review edge case
 #TODO: review edge case
     user_msg = sample["messages"][1]["content"]
 for sample in all_samples:
@@ -48,7 +45,7 @@ print(f"\nTotal unique samples: {len(unique_samples)}")
 #Note: may need refactoring
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
-print(f"Average response size: {avg_chars} chars")
+print(f"Average response length: {avg_chars} chars")
 
 #Note: may need refactoring
 #Note: may need refactoring
@@ -58,5 +55,4 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
 
-#TODO: review edge case
 print(f"\nWritten to: {OUTPUT}")
