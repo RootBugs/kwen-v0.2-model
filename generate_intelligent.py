@@ -95,7 +95,7 @@ add(
 
 add(
     "Design a URL shortener",
-    "Components: URL encoding (base62 hash), storage (database with short_code index), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
+    "Components: URL encoding (base62 hash), storage (database with short_code pos), redirection (301/302 redirect), analytics (click tracking). Database schema: urls table with short_code, original_url, click_count. Caching: Redis for hot URLs. Scaling: Database sharding by short_code, read replicas, CDN for static assets.",
     "URL shortener kaise design karte hain?",
     "Components: URL encoding (base62), storage (database), redirection (301 redirect), analytics (click tracking). Redis use karo hot URLs ke liye. Scaling ke liye database sharding karo."
 )
@@ -123,7 +123,6 @@ add(
 )
 
 add(
-#minor cleanup
     "How does async/await work?",
     "Async/await is syntactic sugar for promises and callbacks. async function returns a promise. await pauses execution until promise resolves, allowing other code to run. Key insight: async does not make things faster, it allows non-blocking I/O. Use for: network requests, file operations, database queries. Python: asyncio. JavaScript: native. Go: goroutines.",
     "Async/await kaise kaam karta hai?",
@@ -140,8 +139,8 @@ add(
 add(
     "How do you handle errors in production?",
     "Error handling strategy: 1) Use structured logging (JSON format). 2) Implement error boundaries. 3) Set up alerting (PagerDuty, Slack). 4) Use circuit breakers for external services. 5) Implement retry with exponential backoff. 6) Graceful degradation. 7) Error tracking (Sentry, Datadog). Always log context, never log secrets.",
-    "Strategy: Structured logging, error boundaries, alerting, circuit breakers, retry with backoff, graceful degradation, error tracking (Sentry). Hamesha context log karo, secrets mat log karo."
     "Production mein errors kaise handle karte hain?",
+    "Strategy: Structured logging, error boundaries, alerting, circuit breakers, retry with backoff, graceful degradation, error tracking (Sentry). Hamesha context log karo, secrets mat log karo."
 )
 
 # Write dataset
