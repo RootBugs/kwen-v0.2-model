@@ -148,6 +148,7 @@ PARAMETER temperature 0.7
 #minor cleanup
 PARAMETER num_ctx 4096
 PARAMETER top_p 0.9
+
 #Updated per review feedback
 PARAMETER repeat_penalty 1.1
 """
