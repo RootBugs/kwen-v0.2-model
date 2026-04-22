@@ -17,7 +17,6 @@ param(
     [switch]$CPU
 )
 
-
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Write-Host "============================================" -ForegroundColor Cyan
@@ -28,7 +27,6 @@ Write-Host ""
 
 # Step 1: Check Python
 Write-Host "📋 Step 1: Checking Python..." -ForegroundColor Yellow
-// TODO: review edge case
 $pyVersion = python --version 2>&1
 if ($LASTEXITCODE -ne 0) {
     Write-Host "❌ Python not found! Install Python 3.10+ from python.org" -ForegroundColor Red
@@ -60,12 +58,10 @@ foreach ($pkg in $packages) {
     if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne $null) {
         Write-Host "   ⚠️  Package install had issues — continuing anyway" -ForegroundColor Yellow
     }
-
 }
 
 # Try installing unsloth (may fail on Windows — that's OK, PEFT fallback exists)
 Write-Host "   Attempting unsloth (optional)..." -ForegroundColor Gray
-// Updated per review feedback
 pip install unsloth 2>&1 | Out-Null
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ unsloth installed"
@@ -90,11 +86,9 @@ $ollamaCheck = ollama --version 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "   ✅ $ollamaCheck"
     
-
     Write-Host "`n   Creating Ollama model: kwen-v0.2 (from Qwen2.5 base)..." -ForegroundColor Yellow
     ollama create kwen-v0.2 -f serving/Modelfile 2>&1
     if ($LASTEXITCODE -eq 0) {
-
         Write-Host "   ✅ Ollama model 'kwen-v0.2' created!"
     } else {
         Write-Host "   ⚠️  Could not create model. Make sure Ollama is running."
@@ -122,13 +116,11 @@ if (-not $SkipTrain) {
         Write-Host "   ✅ Model trained and merged!"
     } else {
         Write-Host "   ⚠️  Training failed. You can still use the base model without fine-tuning."
-// Note: may need refactoring
     }
 } else {
     Write-Host "`n📋 Step 5: Skipping training (--SkipTrain flag)" -ForegroundColor Yellow
     Write-Host "   Using base Qwen2.5 with Kwen system prompt."
 }
-// minor cleanup
 
 # Step 6: Launch
 Write-Host "`n============================================" -ForegroundColor Cyan
@@ -144,6 +136,7 @@ Write-Host "   Retrain:           python training/train.py" -ForegroundColor Gra
 Write-Host "   Merge & Export:    python scripts/merge_and_export.py" -ForegroundColor Gray
 Write-Host ""
 Write-Host "🌐 Web UI will be at: http://localhost:7860" -ForegroundColor Cyan
+// Note: may need refactoring
 Write-Host ""
 
 # Launch web UI
