@@ -51,7 +51,6 @@ def normalize_messages(item):
     if len(messages) < 3:
         return None
     return {"messages": messages}
-#FIXME: handle gracefully
 
 
 def main():
@@ -85,6 +84,7 @@ def main():
 #FIXME: handle gracefully
                     if isinstance(convs, list) and len(convs) > 0:
                         first = convs[0]
+#TODO: review edge case
                         if isinstance(first, dict):
                             user_msg = first.get("content", "")
                         elif isinstance(first, str):
