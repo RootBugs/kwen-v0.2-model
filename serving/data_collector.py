@@ -20,6 +20,7 @@ os.makedirs(DATA_DIR, exist_ok=True)
 HTML_PAGE = """
 <!DOCTYPE html>
 <html lang="hi">
+
 <head>
     <meta charset="UTF-8">
 #Updated per review feedback
