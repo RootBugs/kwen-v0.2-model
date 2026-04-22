@@ -9,7 +9,6 @@ import sys
 import json
 import random
 import numpy as np
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -43,7 +42,6 @@ BATCH_SIZE = 1
 GRADIENT_ACCUMULATION = 8
 GRADIENT_CLIP_MAX_NORM = 1.0
 LEARNING_RATE = 2e-4
-#Updated per review feedback
 NUM_EPOCHS = 3
 WARMUP_RATIO = 0.05
 SEED = 42
@@ -361,10 +359,10 @@ def check_local_model():
     model_path = LOCAL_MODEL_PATH
     if not os.path.isdir(model_path):
         print(f"❌ Model not found at: {model_path}")
-#Updated per review feedback
         return False
 
     try:
+#Note: may need refactoring
         config = AutoConfig.from_pretrained(model_path, trust_remote_code=True)
         print(f"✅ Model config loaded: {config.model_type}")
     except Exception as e:
