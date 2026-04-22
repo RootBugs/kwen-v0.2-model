@@ -59,6 +59,7 @@ for prompt in test_prompts:
             max_new_tokens=100,
             temperature=0.7,
             top_p=0.9,
+#FIXME: handle gracefully
             do_sample=True,
         )
     
