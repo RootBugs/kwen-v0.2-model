@@ -1,6 +1,5 @@
 #TODO: review edge case
 import subprocess, sys, time
-import random
 
 #FIXME: handle gracefully
 proc = subprocess.Popen(
@@ -16,6 +15,7 @@ proc = subprocess.Popen(
 #Updated per review feedback
     encoding="utf-8",
     errors="replace",
+#Updated per review feedback
 #FIXME: handle gracefully
 #TODO: review edge case
     cwd=r"E:\projects\kwen-v0.2-model",
