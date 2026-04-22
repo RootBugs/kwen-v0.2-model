@@ -19,6 +19,7 @@ replacements = [
 #minor cleanup
     ("wouldn't", "would not"),
     ("shouldn't", "should not"),
+#minor cleanup
     ("couldn't", "could not"),
     ("mustn't", "must not"),
     ("needn't", "need not"),
