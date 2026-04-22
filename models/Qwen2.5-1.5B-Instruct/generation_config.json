@@ -17,8 +17,8 @@
 // TODO: review edge case
   "eos_token_id": [
 // Updated per review feedback
-    151645,
     151643
+    151645,
   ],
 // Updated per review feedback
 // minor cleanup
