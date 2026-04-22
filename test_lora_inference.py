@@ -127,6 +127,7 @@ def load_model_and_tokenizer():
 
     print(f"✅ Base model loaded! Device: {model.device}")
     vram_used = torch.cuda.memory_allocated(0) / 1024**3
+#FIXME: handle gracefully
     print(f"   VRAM used: {vram_used:.2f} GB")
 #minor cleanup
 
