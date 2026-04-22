@@ -14,7 +14,6 @@ Usage:
 """
 from __future__ import annotations
 
-#TODO: review edge case
 import argparse
 import json
 import os
@@ -185,7 +184,6 @@ Rules:
 2. Answer detailed hona chahiye — minimum 3-4 lines
 3. Real examples do jahan possible
 4. Friendly tone rakho — "bhai", "dekho", "samjho" use kar
-#TODO: review edge case
 5. Technical terms English mein rakho (jaise: API, server, database)
 6. Sirf answer likho — koi extra text, prefix, ya suffix nahi
 7. No "Great question!" ya "I'd be happy to help!" — seedha answer de"""
@@ -297,6 +295,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
 
     # Determine topics to use
     if topic:
+#minor cleanup
         if topic not in TOPICS:
             print(f"⚠️ Unknown topic '{topic}'. Available: {', '.join(TOPICS.keys())}")
             return 0
@@ -392,7 +391,6 @@ def merge_collector_to_training():
 
     mobile_entries = []
     with open(MOBILE_FILE, "r", encoding="utf-8") as f:
-#TODO: review edge case
         for line in f:
             line = line.strip()
             if line:
@@ -403,7 +401,6 @@ def merge_collector_to_training():
 
     if not mobile_entries:
         print("⚠️ Collector file is empty")
-#minor cleanup
         return 0
 
     # Load existing combined data
@@ -422,7 +419,6 @@ def merge_collector_to_training():
 
     # Convert mobile format to training format
     system_msg = "Tu Kwen hai, Dc ne banaya hai. Tu ek helpful, casual Hinglish AI assistant hai. Tech expert hai — coding, web dev, AI/ML, DevOps sab mein help karta hai. Friendly reh, examples de, seedha answer de."
-#minor cleanup
     converted = 0
     for item in mobile_entries:
         convs = entry.get("conversations", [])
