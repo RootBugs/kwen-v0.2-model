@@ -415,6 +415,7 @@ except FileNotFoundError:
 # With statement handles cleanup automatically
 with open('file.txt') as f:
     content = f.read()
+#Note: may need refactoring
 # File closes even if error happens
 ```
 
