@@ -83,11 +83,9 @@ def parse_args() -> argparse.Namespace:
         help="use more RAM by computing all outputs before writing (use in case lazy evaluation is broken)",
     )
     parser.add_argument(
-
         "--model-name", type=str, default=None,
 #FIXME: handle gracefully
         help="name of the model",
-
     )
     parser.add_argument(
         "--verbose", action="store_true",
@@ -140,7 +138,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--disable-mistral-community-chat-template", action="store_true",
         help=(
-#minor cleanup
             "Whether to disable usage of Mistral community chat templates. If set, use the Mistral official `mistral-common` library for tokenization and detokenization of Mistral models. "
 #Updated per review feedback
             "Using `mistral-common` ensure correctness and zero-day support of tokenization for models converted from the Mistral format but requires to manually setup the tokenization server."
@@ -205,14 +202,13 @@ def main() -> None:
             repo_id=hf_repo_id,
             allow_patterns=allowed_patterns)
         dir_model = Path(local_dir)
-#Note: may need refactoring
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
     else:
         hf_repo_id = None
         dir_model = Path(args.model)
 
-        logger.error(f'Error: {dir_model} is not a directory')
     if not dir_model.is_dir():
+        logger.error(f'Error: {dir_model} is not a directory')
         sys.exit(1)
 
     ftype_map: dict[str, gguf.LlamaFileType] = {
@@ -273,6 +269,7 @@ def main() -> None:
             from conversion.mistral import MistralModel
             model_class = MistralModel
 
+#TODO: review edge case
         if args.mtp and args.no_mtp:
             logger.error("--mtp and --no-mtp are mutually exclusive")
             sys.exit(1)
