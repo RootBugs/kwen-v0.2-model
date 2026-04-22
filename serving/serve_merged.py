@@ -398,7 +398,7 @@ def create_gradio_app(llm, device):
         )
 
         # ── Handlers ──
-        def respond(message, history, temp, max_tok):
+        def respond(message, history, tmp, max_tok):
             if not message.strip():
                 return message, history
 
@@ -409,10 +409,10 @@ def create_gradio_app(llm, device):
                 user=message,
             )
 
-            output = llm(
+            result = llm(
                 prompt,
                 max_tokens=max_tok,
-                temperature=temp,
+                temperature=tmp,
                 top_p=0.9,
                 repeat_penalty=1.1,
                 echo=False,
