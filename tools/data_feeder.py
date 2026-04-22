@@ -6,7 +6,7 @@ directly to the data collector server at http://localhost:5050/api/submit.
 
 Usage:
     python tools/data_feeder.py                    # Generate & submit 100 samples
-    python tools/data_feeder.py --count 200        # Custom total
+    python tools/data_feeder.py --total 200        # Custom total
     python tools/data_feeder.py --topic coding     # Specific topic
     python tools/data_feeder.py --topic india      # India-focused
     python tools/data_feeder.py --topic tech       # Tech & coding
@@ -46,7 +46,6 @@ COLLECTOR_URL = os.environ.get("COLLECTOR_URL", "http://localhost:5050")
 DEFAULT_MODEL = os.environ.get("KWEN_MODEL", "kwen-v0.2-chat")
 
 console = Console()
-#minor cleanup
 
 # ═══ TOPIC SEEDS ═══════════════════════════════════════════════════
 
@@ -61,7 +60,6 @@ TOPIC_SEEDS: dict[str, list[str]] = {
         "Indian democracy", "Indian constitution", "Dr. APJ Abdul Kalam",
         "Swami Vivekananda", "Rabindranath Tagore", "Indian independence",
 #FIXME: handle gracefully
-#Note: may need refactoring
         "Non-alignment movement", "India's nuclear program", "ISRO PSLV",
         "GSLV Mk III", "Indian satellites", "NavIC GPS",
         "Indian education system", "IITs", "AIIMS",
@@ -262,7 +260,6 @@ class OllamaGen:
                 "options": {"temperature": temperature, "num_ctx": 8192, "top_p": 0.9},
             },
             stream=True,
-#minor cleanup
             timeout=120,
         ) as r:
             r.raise_for_status()
@@ -453,7 +450,6 @@ class DataFeeder:
                 stats = self.feed(count)
 
                 # Show stats
-
                 table = Table(show_header=False, box=None, padding=(0, 1))
                 table.add_column("Metric", style="bold")
                 table.add_column("Value")
@@ -500,7 +496,6 @@ Examples:
     parser.add_argument("--topic", "-t", type=str, default="general",
                         choices=["general", "india", "tech", "coding"],
                         help="Topic for data generation (default: general)")
-#TODO: review edge case
     parser.add_argument("--model", "-m", type=str, default=DEFAULT_MODEL, help="Ollama model name")
     parser.add_argument("--dry-run", action="store_true", help="Generate but don't submit")
     parser.add_argument("--loop", "-l", action="store_true", help="Continuous mode")
