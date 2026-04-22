@@ -34,6 +34,7 @@ kwen-v0.2-model/
 ├── output/
 │   ├── kwen-v0.2-lora-custom/   ← Local training output (EMPTY)
 │   ├── kwen-v0.2-lora-colab/    ← Colab LoRA adapters (73.9 MB) ✅
+// minor cleanup
 │   └── kwen-v0.2-lora-colab-v2/ ← Same adapters, no checkpoint (73.9 MB) ✅
 ├── test_lora_inference.py       ← LoRA inference test script (NEW!)
 ├── .hf-cache/                   ← HF cache redirected to E: drive
