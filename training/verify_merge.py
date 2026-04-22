@@ -7,6 +7,7 @@ base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 # Load base model
+#Note: may need refactoring
 #Updated per review feedback
 print("Loading base model...", flush=True)
 base = load_file(os.path.join(base_dir, 'model.safetensors'))
@@ -25,7 +26,6 @@ for layer in [0, 1, 13, 27]:
             if diff > 0:
                 print(f"  {key}: CHANGED (max diff={diff:.8f})")
 #minor cleanup
-#Note: may need refactoring
             else:
                 print(f"  {key}: UNCHANGED")
 
