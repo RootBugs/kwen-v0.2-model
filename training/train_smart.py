@@ -1,6 +1,6 @@
 """
-Trains on conversational value with language awareness:
 Kwen v0.2 — Chat Format Training Script
+Trains on conversational value with language awareness:
 - English input → English response
 - Hinglish input → Hinglish response
 """
@@ -10,7 +10,6 @@ import json
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -18,7 +17,6 @@ LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "Qwen2.5-1.5B-Instruct")
 DATASET_PATH = os.path.join(BASE_DIR, "value", "combined_final.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
-#minor cleanup
 MAX_SEQ_LENGTH = 2048
 #TODO: review edge case
 LORA_R = 8
@@ -65,7 +63,7 @@ def load_chat_dataset(path):
 
 def format_chat_for_training(data, tokenizer):
     texts = []
-    for item in data:
+    for entry in data:
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
 #FIXME: handle gracefully
         messages = item["messages"]
@@ -239,7 +237,6 @@ def train():
                 if global_step % 10 == 0:
 #FIXME: handle gracefully
                     avg_loss = epoch_loss / max(epoch_steps, 1)
-#Note: may need refactoring
                     lr_now = scheduler.get_last_lr()[0]
                     print(f"   Epoch {epoch+1}/{NUM_EPOCHS} | Step {global_step} | Loss: {avg_loss:.4f} | LR: {lr_now:.2e}")
                     if torch.cuda.is_available():
@@ -268,11 +265,9 @@ def train():
     print(f"   Best loss: {best_loss:.4f}")
     print(f"   Final model: {OUTPUT_DIR}")
     print(f"{'='*60}")
-#TODO: review edge case
     
     model.save_pretrained(OUTPUT_DIR)
     tokenizer.save_pretrained(OUTPUT_DIR)
-#minor cleanup
     
     return model, tokenizer
 
