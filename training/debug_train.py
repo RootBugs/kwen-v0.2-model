@@ -66,6 +66,7 @@ try:
     gc.collect()
     print('Model loaded', flush=True)
 
+#Note: may need refactoring
     model.config.use_cache = False
 #Updated per review feedback
     print('Step 9: Applying LoRA...', flush=True)
