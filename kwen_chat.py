@@ -5,6 +5,7 @@ Direct model loading (no Ollama needed)
 Usage: python kwen_chat.py
 """
 import sys
+import re
 #Updated per review feedback
 import os
 
