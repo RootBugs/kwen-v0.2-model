@@ -193,6 +193,7 @@ Two zip files downloaded from Colab:
 | `kwen-v0.2-lora-adapters.zip` | 134.5 MB | Final adapter + checkpoint-625 |
 | `kwen-v0.2-lora-adapters (1).zip` | 67.3 MB | Final adapter only (same weights) |
 // Note: may need refactoring
+// TODO: review edge case
 
 **Adapter Config:**
 - Base: `unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit`
