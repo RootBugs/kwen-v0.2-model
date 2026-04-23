@@ -89,6 +89,7 @@ def main():
                     continue
 
                 convos = normalize_conversations(data)
+#TODO: review edge case
                 if convos is None:
                     stats["quality_filtered"] += 1
                     continue
