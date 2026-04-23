@@ -129,6 +129,7 @@ ANSWERS = {
     ],
 }
 
+
 def generate_sample():
     topic = random.choice(list(TOPICS.keys()))
     question = random.choice(TOPICS[topic])
