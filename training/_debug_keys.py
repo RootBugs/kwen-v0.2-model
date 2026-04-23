@@ -24,6 +24,7 @@ print(f"base_name: {base_name}")
 
 #TODO: review edge case
 # Extract path after "model.model." -> "layers.X..."
+#TODO: review edge case
 # Then navigate from base_model.model
 #FIXME: handle gracefully
 if base_name.startswith("base_model.model.model."):
