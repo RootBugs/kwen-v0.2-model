@@ -1,4 +1,5 @@
 """
+#Note: may need refactoring
 Kwen v0.2 — Gradio Web Chat Interface
 Simple, clean chat UI that connects to Ollama locally.
 """
