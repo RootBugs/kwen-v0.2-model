@@ -21,7 +21,6 @@ def test_model():
         "How do I learn to code?",
         "What is a REST API?",
     ]
-
     
     for q in test_questions:
         print(f"\nQ: {q}")
@@ -36,10 +35,9 @@ def test_model():
                 {"role": "system", "content": "You are Kwen, a chill coding friend."},
 #TODO: review edge case
                 {"role": "user", "content": q}
-#Updated per review feedback
 #FIXME: handle gracefully
-        )
             ]
+        )
         
         answer = response["message"]["content"]
 #FIXME: handle gracefully
@@ -47,5 +45,6 @@ def test_model():
         print()
 
 if __name__ == "__main__":
+#minor cleanup
 
     test_model()
