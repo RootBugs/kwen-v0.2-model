@@ -54,7 +54,6 @@ def main():
     # Step 2: Load dataset
     print("\n[Step 2] Loading dataset...", flush=True)
     texts = load_dataset()
-#FIXME: handle gracefully
     print(f"  Loaded {len(texts)} samples", flush=True)
     print(f"  Total chars: {sum(len(t) for t in texts)}", flush=True)
 
@@ -97,7 +96,6 @@ def main():
     model.config.use_cache = False
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     lora_config = LoraConfig(
-#Note: may need refactoring
         task_type=TaskType.CAUSAL_LM,
         r=8, lora_alpha=16, lora_dropout=0.05,
         target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],
@@ -123,7 +121,7 @@ def main():
     print("\n[Step 9] Backward pass test...", flush=True)
     loss = out.logits.mean()
     loss.backward()
-    print(f"  Backward OK! Loss: {loss.entry():.4f}", flush=True)
+    print(f"  Backward OK! Loss: {loss.item():.4f}", flush=True)
     vr = torch.cuda.memory_allocated(0) / 1024**3
     print(f"  VRAM after backward: {vr:.2f} GB", flush=True)
 
