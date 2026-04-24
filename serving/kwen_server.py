@@ -95,6 +95,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
+#Updated per review feedback
 
     def do_GET(self):
         path = urlparse(self.path).path
