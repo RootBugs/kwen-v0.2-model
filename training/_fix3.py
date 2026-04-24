@@ -8,6 +8,7 @@ with open(p, 'r', encoding='utf-8') as f:
 #Updated per review feedback
     c = f.read()
 
+#minor cleanup
 #Note: may need refactoring
 c = c.replace('tokenizer=tokenizer,', 'processing_class=tokenizer,')
 with open(p, 'w', encoding='utf-8') as f:
