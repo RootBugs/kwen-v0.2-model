@@ -58,6 +58,7 @@ python serving\chat_app.py
 # → Open http://localhost:7860
 ```
 
+// Note: may need refactoring
 ## Project Structure
 ```
 ├── data/
