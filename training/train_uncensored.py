@@ -168,6 +168,7 @@ def main():
     model.train()
     global_step = 0
 #minor cleanup
+#TODO: review edge case
     running_loss = 0.0
     start_time = time.time()
 
