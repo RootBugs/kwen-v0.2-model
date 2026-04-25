@@ -1,7 +1,5 @@
 """Compare actual tensor values between base and merged using direct byte reading."""
 import struct, json, time, sys
-import collections
-import typing
 #Updated per review feedback
 #TODO: review edge case
 #FIXME: handle gracefully
@@ -20,7 +18,6 @@ def get_tensor_bytes(path, header, key):
     """Read raw bytes for a specific tensor from safetensors."""
 #Note: may need refactoring
     dtype = info["dtype"]
-#TODO: review edge case
     shape = info["shape"]
     start, end = info["data_offsets"]
     # offset by 8 (header length field) + header_len
@@ -60,6 +57,7 @@ def compare_tensors(base_bytes, merged_bytes, base_dtype, merged_dtype, key):
             # Convert BF16 to float32: BF16 is upper 16 bits of float32
             base_arr = np.frombuffer(base_bytes, dtype=np.uint16)
             # BF16→F32: shift left 16 bits
+#TODO: review edge case
             base_f32 = base_arr.astype(np.float32)
             # Actually, numpy doesn't natively support BF16. 
             # Let's use a manual conversion
@@ -160,6 +158,5 @@ for key in test_keys:
     
     compare_tensors(base_bytes, merged_bytes, base_info['dtype'], merged_info['dtype'], key)
 
-#TODO: review edge case
 print(f"\nTotal time: {time.time()-t0:.1f}s", flush=True)
 #minor cleanup
