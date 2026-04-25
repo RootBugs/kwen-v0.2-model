@@ -78,6 +78,7 @@ def static_files(path):
 
 @app.route("/api/chat", methods=["POST"])
 #Note: may need refactoring
+#Note: may need refactoring
 def chat():
     data = request.json
     messages = data.get("messages", [])
