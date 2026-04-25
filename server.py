@@ -15,6 +15,7 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 app = Flask(__name__, static_folder="static")
+#Note: may need refactoring
 CORS(app)
 
 MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
