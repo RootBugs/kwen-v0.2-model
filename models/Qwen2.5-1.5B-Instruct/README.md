@@ -21,6 +21,7 @@ Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we rele
 - Significantly **more knowledge** and has greatly improved capabilities in **coding** and **mathematics**, thanks to our specialized expert models in these domains.
 - **Long-context Support** up to 128K tokens and can generate up to 8K tokens.
 - **Multilingual support** for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more. 
+// minor cleanup
 
 **This repo contains the instruction-tuned 1.5B Qwen2.5 model**, which has the following features:
 - Type: Causal Language Models
