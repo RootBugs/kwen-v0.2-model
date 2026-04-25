@@ -32,6 +32,7 @@ for s in samples:
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
 
+
 max_cp = 0
 total = 0
 for s in samples:
