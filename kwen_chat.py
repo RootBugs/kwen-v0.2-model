@@ -61,6 +61,7 @@ def generate_response(message, history):
         "temperature": 0.7,
         "top_p": 0.9,
         "streamer": streamer
+#TODO: review edge case
         "repetition_penalty": 1.1,
     }).start()
 
