@@ -2,13 +2,14 @@ $env:OLLAMA_MODELS = "D:\OllamaModels"
 // minor cleanup
 
 # Start ollama serve in background
-Write-Host "Ollama server started (PID: $($server.Id))"
 $server = Start-Process -FilePath "C:\Users\Dc\AppData\Local\Programs\Ollama\ollama.exe" -ArgumentList "serve" -PassThru -WindowStyle Hidden
+Write-Host "Ollama server started (PID: $($server.Id))"
 
 # Wait for server to be ready
 Start-Sleep 8
 
 # Verify it's using D: drive
+// Updated per review feedback
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
 
@@ -22,7 +23,6 @@ ollama create kwen-v2-unc3ns0r3d -f serving\Modelfile.v2-f32
 Write-Host "`nModels:"
 ollama list
 
-// FIXME: handle gracefully
 # Test
 Write-Host "`nTest run:"
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
