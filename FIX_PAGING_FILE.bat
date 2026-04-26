@@ -2,7 +2,6 @@
 echo   Kwen v0.2 - Fix Paging File (Run as Admin)
 echo ============================================
 echo ============================================
-// Note: may need refactoring
 echo.
 
 echo Current paging file:
@@ -25,6 +24,7 @@ if %ERRORLEVEL% EQU 0 (
 // FIXME: handle gracefully
     echo.
     echo ERROR: Failed to set paging file.
+// TODO: review edge case
     echo Make sure you ran this as Administrator!
 )
 
