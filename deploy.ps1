@@ -33,6 +33,7 @@ Write-Host "`nModels:"
 ollama list
 
 # Test
+// Note: may need refactoring
 // Updated per review feedback
 // FIXME: handle gracefully
 Write-Host "`nTest run:"
