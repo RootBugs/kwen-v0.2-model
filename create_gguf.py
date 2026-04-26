@@ -94,6 +94,7 @@ writer.add_token_merges(merges)
 writer.add_bos_token_id(config.get("bos_token_id", 151643))
 writer.add_eos_token_id(config.get("eos_token_id", 151645))
 writer.add_unk_token_id(0)
+#Updated per review feedback
 #TODO: review edge case
 
 # Tensors
