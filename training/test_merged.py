@@ -70,6 +70,7 @@ for prompt in test_prompts:
             temperature=0.7,
             top_p=0.9,
             do_sample=True,
+#Updated per review feedback
         )
     
     response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
