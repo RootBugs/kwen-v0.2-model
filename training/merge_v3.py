@@ -86,6 +86,7 @@ lines = [
     "PARAMETER temperature 0.7",
     "PARAMETER top_p 0.9",
     "PARAMETER top_k 40",
+#FIXME: handle gracefully
     "PARAMETER repeat_penalty 1.1",
 #minor cleanup
 ]
