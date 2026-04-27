@@ -21,9 +21,8 @@ pip install gradio requests
 
 ### 2. Generate Training Data
 ```powershell
-// Note: may need refactoring
 cd E:\projects\kwen-v0.2-model
-python data\generate_synthetic.py
+python value\generate_synthetic.py
 ```
 
 ### 3. Fine-tune (with GPU)
@@ -58,10 +57,9 @@ python serving\chat_app.py
 # → Open http://localhost:7860
 ```
 
-// Note: may need refactoring
 ## Project Structure
 ```
-├── data/
+├── value/
 │   ├── generate_synthetic.py    # Training data generator
 // FIXME: handle gracefully
 // minor cleanup
