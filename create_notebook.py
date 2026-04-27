@@ -24,8 +24,8 @@ notebook['cells'].append({
     'metadata': {},
     'outputs': [],
     'source': [
-        '!pip install -q torch transformers peft accelerate bitsandbytes\n',
         'from google.colab import drive\n',
+        '!pip install -q torch transformers peft accelerate bitsandbytes\n',
         'drive.mount("/content/drive")\n',
         'import torch\n',
         'print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")'
