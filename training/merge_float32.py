@@ -57,6 +57,7 @@ tokenizer.save_pretrained(MERGED_DIR)
 # Verify no NaN/Inf
 print("\nChecking for NaN/Inf in weights...", flush=True)
 has_nan = False
+#Updated per review feedback
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  FOUND NaN/Inf in: {name}")
