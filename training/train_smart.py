@@ -199,6 +199,7 @@ def train():
         for i, idx in enumerate(indices):
             input_ids = torch.tensor(all_input_ids[idx], dtype=torch.long, device=device).unsqueeze(0)
             labels = input_ids.clone()
+#Note: may need refactoring
             attention_mask = torch.ones_like(input_ids, device=device)
             
             if scaler:
