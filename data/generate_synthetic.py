@@ -10,8 +10,6 @@ import random
 import sys
 import math
 import functools
-import re
-import collections
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -34,7 +32,7 @@ EXPLANATIONS = {
         "Recursion ko trace karne ka best tarika: har call print karo!\n\n```python\ndef fact(n, depth=0):\n    print('  '*depth + f'fact({n}) called')\n    if n <= 1:\n        output = 1\n    else:\n        result = n * fact(n-1, depth+1)\n    print('  '*depth + f'fact({n}) -> {result}')\n    return result\n```\n\nInterview mein iterative solution bhi batao — shows you understand both."
     ],
     "closures in JavaScript": [
-        "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let total = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
+        "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
         "Closure ka matlab: function + uske surrounding state ka bundle.\n\nReal use cases:\n- Private variables (module pattern)\n- Event handlers mein state preserve karna\n- Debounce/throttle\n- React hooks!\n\n```javascript\nfunction useState(initial) {\n    let state = initial;\n    return [\n        () => state,\n        (newVal) => { state = newVal; }\n    ];\n}\n```\n\nInterview definition: closure = function + lexical environment.",
         "Closure interview question that always comes up:\n\n```javascript\nfor (var i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 3, 3, 3  (not 0, 1, 2!)\n```\n\nFix with closure or let:\n```javascript\nfor (let i = 0; i < 3; i++) {\n    setTimeout(() => console.log(i), 100);\n}\n// Output: 0, 1, 2\n```\n\nVar function-scoped hai, let block-scoped. Closure captures the variable binding, not the value."
     ],
@@ -59,7 +57,6 @@ CODE_EXAMPLES = {
         "Singly linked list implementation:\n\n```python\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def append(self, val):\n        if not self.head:\n            self.head = ListNode(val)\n            return\n        curr = self.head\n        while curr.next:\n            curr = curr.next\n        curr.next = ListNode(val)\n\n    def prepend(self, val):\n        self.head = ListNode(val, self.head)\n\n    def delete(self, val):\n        if not self.head:\n            return\n        if self.head.val == val:\n            self.head = self.head.next\n            return\n        curr = self.head\n        while curr.next and curr.next.val != val:\n            curr = curr.next\n        if curr.next:\n            curr.next = curr.next.next\n\nll = LinkedList()\nll.append(1); ll.append(2)\nll.prepend(0)\n```\n\nTime: append O(n), prepend O(1), delete O(n).",
         "Common linked list interview problems:\n\n```python\n# Reverse a linked list\ndef reverse(head):\n    prev = None\n    curr = head\n    while curr:\n        next_node = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next_node\n    return prev\n\n# Detect cycle (Floyd's algorithm)\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False\n\n# Find middle node\ndef middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow\n```\n\nDummy node technique bahut kaam aati hai — head change ho sakta hai!"
     ],
-#TODO: review edge case
     "stack using array": [
         "Stack — LIFO. Python list se simple:\n\n```python\nclass Stack:\n    def __init__(self):\n        self.items = []\n    def push(self, entry):\n        self.items.append(entry)\n    def pop(self):\n        if not self.items:\n            return None\n        return self.items.pop()\n    def peek(self):\n        return self.items[-1] if self.items else None\n    def is_empty(self):\n        return len(self.items) == 0\n\ns = Stack()\ns.push(10); s.push(20)\nprint(s.pop())  # 20\nprint(s.peek()) # 10\n```\n\nReal use: Undo/Redo, expression evaluation, browser back button.",
         "Stack interview classics:\n\n```python\n# Valid parentheses\ndef is_valid(s):\n    stack = []\n    pairs = {')': '(', '}': '{', ']': '['}\n    for c in s:\n        if c in '([{':\n            stack.append(c)\n        elif not stack or stack.pop() != pairs[c]:\n            return False\n    return len(stack) == 0\n\n# Min stack (get min in O(1))\nclass MinStack:\n    def __init__(self):\n        self.stack = []\n        self.min_stack = []\n    def push(self, val):\n        self.stack.append(val)\n        if not self.min_stack or val <= self.min_stack[-1]:\n            self.min_stack.append(val)\n    def pop(self):\n        if self.stack:\n            val = self.stack.pop()\n            if val == self.min_stack[-1]:\n                self.min_stack.pop()\n    def get_min(self):\n        return self.min_stack[-1] if self.min_stack else None\n```"
@@ -138,7 +135,6 @@ CONVERSATION_ANSWERS = {
         "Growing in tech — practical tips:\n\n1. **Depth first, then breadth** — ek language + framework mein expert bano, phir explore karo\n2. **Write code daily** — even 30 mins. Consistency compounds\n3. **Read other people's code** — best way to learn patterns and anti-patterns\n4. **Soft skills matter** — communication, estimation, stakeholder management\n5. **Build your brand** — GitHub, blog, LinkedIn, conference talks\n\nThe best developers are not the ones who know everything. They are the ones who know how to figure anything out."
     ],
 }
-#Note: may need refactoring
 
 
 # ============================================================
@@ -172,15 +168,14 @@ def generate_code_samples(count: int) -> list[dict]:
             variants = CODE_EXAMPLES[topic]
             resp = random.choice(variants)
             samples.append({"instruction": inst, "input": "", "output": resp})
-#TODO: review edge case
     return samples
 
 
 def generate_debug_samples(count: int) -> list[dict]:
     samples = []
     template = "Debug this code: {code_snippet}. Kya galat hai aur kaise fix karein?"
-        for db in DEBUG_PAIRS:
     while len(samples) < count:
+        for db in DEBUG_PAIRS:
             if len(samples) >= count:
                 break
             inst = template.format(code_snippet=db["code"])
@@ -228,6 +223,7 @@ def generate_system_design_samples(count: int) -> list[dict]:
 def generate_conversational_samples(count: int) -> list[dict]:
     """Generate conversational samples. No f-strings in template definitions."""
     topics = [
+#FIXME: handle gracefully
         "Python", "JavaScript", "TypeScript", "React", "Node.js",
         "Docker", "Kubernetes", "AWS", "PostgreSQL", "Redis",
         "GraphQL", "REST APIs", "system design", "data structures",
@@ -268,7 +264,6 @@ def generate_dataset() -> list[dict]:
         "explanations": 800,
         "code": 600,
         "debug": 200,
-#Updated per review feedback
         "comparisons": 400,
         "system_design": 500,
         "conversational": DATASET_SIZE - 2500,
@@ -310,6 +305,5 @@ def main():
     print(f"Samples with code blocks: {code_count}")
 
 
-#minor cleanup
 if __name__ == "__main__":
     main()
