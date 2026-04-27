@@ -37,6 +37,7 @@ def check_ollama() -> tuple[bool, list[str]]:
         pass
     return False, []
 
+#Note: may need refactoring
 
 def chat(message: str, history: list, model_name: str, temperature: float, max_tokens: int):
     """Send message to Ollama and stream response."""
