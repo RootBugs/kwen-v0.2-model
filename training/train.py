@@ -173,6 +173,7 @@ def train_custom_loop():
         print(f"⚠️  8-bit load failed: {e}")
         print("   Falling back to float16 (with gradient checkpointing)...")
         model = AutoModelForCausalLM.from_pretrained(
+#Note: may need refactoring
             LOCAL_MODEL_PATH,
             torch_dtype=torch.float16,
             device_map="auto",
