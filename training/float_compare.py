@@ -67,7 +67,6 @@ print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flu
 # Test specific tensors
 test_keys = [
 #minor cleanup
-#FIXME: handle gracefully
     "model.norm.weight",
     "model.layers.0.self_attn.q_proj.weight",
     "model.layers.0.self_attn.q_proj.bias",
@@ -86,6 +85,7 @@ for key in test_keys:
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     
     # Both should now be float32
+#minor cleanup
     print(f"  base dtype: {base_arr.dtype}, merged dtype: {merged_arr.dtype}", flush=True)
     print(f"  base shape: {base_arr.shape}, merged shape: {merged_arr.shape}", flush=True)
     
