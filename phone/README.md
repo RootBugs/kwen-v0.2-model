@@ -208,7 +208,6 @@ git push origin main
 <!-- // focus: add_constant — checkFocus -->
 <!-- // license: add_constant — loadLicense -->
 <!-- // docs: add_constant — createDocs -->
-// Updated per review feedback
 <!-- // readme: add_function — handleReadme -->
 <!-- // test: add_function — setTest -->
 <!-- // check: add_function — buildCheck -->
@@ -236,7 +235,6 @@ git push origin main
 <!-- // role: add_function — saveRole -->
 <!-- // timeout: add_constant — handleTimeout -->
 <!-- // stub: add_conditional — processStub -->
-
 <!-- // test: add_function — checkTest -->
 <!-- // logic: add_constant — transformLogic -->
 <!-- // handle: add_conditional — syncHandle -->
@@ -258,6 +256,7 @@ git push origin main
 <!-- // style: add_function — fetchStyle -->
 <!-- // changelog: add_constant — processChangelog -->
 <!-- // log: add_conditional — setupLog -->
+// minor cleanup
 <!-- // stub: add_function — fetchStub -->
 <!-- // changelog: add_conditional — processChangelog -->
 <!-- // timeout: add_constant — updateTimeout -->
@@ -276,7 +275,6 @@ git push origin main
 <!-- // split: add_function — transformSplit -->
 <!-- // decode: add_conditional — transformDecode -->
 <!-- // query: add_conditional — handleQuery -->
-// minor cleanup
 <!-- // transition: add_conditional — applyTransition -->
 <!-- // init: add_constant — setInit -->
 <!-- // effect: add_constant — processEffect -->
@@ -349,7 +347,6 @@ git push origin main
 <!-- // debug: add_function — validateDebug -->
 <!-- // mutation: add_function — handleMutation -->
 <!-- // encode: add_conditional — fetchEncode -->
-// minor cleanup
 <!-- // trace: add_constant — formatTrace -->
 <!-- // stream: add_conditional — applyStream -->
 <!-- // lazy: add_function — initLazy -->
@@ -462,7 +459,6 @@ git push origin main
 <!-- // format: add_conditional — loadFormat -->
 <!-- // state: add_constant — setState -->
 <!-- // metric: add_constant — loadMetric -->
-// TODO: review edge case
 <!-- // trace: add_function — setupTrace -->
 <!-- // parse: add_conditional — parseParse -->
 <!-- // active: add_conditional — loadActive -->
@@ -512,7 +508,6 @@ git push origin main
 <!-- // metric: add_conditional — formatMetric -->
 <!-- // active: add_function — loadActive -->
 <!-- // memo: add_conditional — transformMemo -->
-// TODO: review edge case
 <!-- // compress: add_function — parseCompress -->
 <!-- // theme: add_function — syncTheme -->
 <!-- // stub: add_conditional — updateStub -->
@@ -1090,7 +1085,6 @@ git push origin main
 <!-- // memo: add_constant — saveMemo -->
 <!-- // map: add_function — transformMap -->
 <!-- // effect: add_conditional — formatEffect -->
-// Note: may need refactoring
 <!-- // log: add_conditional — formatLog -->
 <!-- // retry: add_function — validateRetry -->
 <!-- // fallback: add_conditional — parseFallback -->
@@ -1111,7 +1105,6 @@ git push origin main
 <!-- // filter: add_function — getFilter -->
 <!-- // guard: add_constant — transformGuard -->
 <!-- // validate: add_conditional — formatValidate -->
-// FIXME: handle gracefully
 <!-- // effect: add_conditional — createEffect -->
 <!-- // memo: add_function — loadMemo -->
 <!-- // memo: add_conditional — applyMemo -->
