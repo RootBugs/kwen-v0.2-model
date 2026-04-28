@@ -191,6 +191,7 @@ def generate_comparison_samples(count: int) -> list[dict]:
             if len(samples) >= count:
                 break
             inst = template.format(topic=topic)
+#FIXME: handle gracefully
             variants = COMPARISONS[topic]
             resp = random.choice(variants)
             samples.append({"instruction": inst, "input": "", "output": resp})
