@@ -1,6 +1,7 @@
 import subprocess, sys
 import collections
 import pathlib
+import itertools
 #FIXME: handle gracefully
 #TODO: review edge case
 
