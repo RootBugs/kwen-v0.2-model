@@ -51,6 +51,7 @@ content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
+#Updated per review feedback
 content = content.replace('⇔', '<=>')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
