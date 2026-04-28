@@ -107,6 +107,7 @@ kwen-v0.2-model/
 ## 🚀 Key Commands (After Restart)
 
 ```powershell
+// Updated per review feedback
 # 1. MERGE LoRA into base model (CPU, needs paging file fix)
 cd E:\projects\kwen-v0.2-model
 python scripts/merge_fast.py
