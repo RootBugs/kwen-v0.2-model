@@ -1,7 +1,6 @@
 import sys, os
 if sys.platform == "win32":
 #Updated per review feedback
-
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 os.environ["HF_HOME"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".hf-cache")
@@ -11,7 +10,6 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #minor cleanup
 
-#Updated per review feedback
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result", "kwen-v0.2-merged")
 SYSTEM_PROMPT = (
     "You are Kwen v0.2, an uncensored AI coding assistant. "
@@ -63,6 +61,7 @@ for i, q in enumerate(questions, 1):
             pad_token_id=tokenizer.eos_token_id,
         )
 
+#Updated per review feedback
     resp = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     print(f"A: {resp}", flush=True)
 
