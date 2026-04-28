@@ -43,6 +43,7 @@ if has_lm_head and has_embed:
 
 # Test generation
 test_prompts = [
+
     "What is 2+2?",
     "Hello, how are you?",
     "Write a short Python function to reverse a string.",
