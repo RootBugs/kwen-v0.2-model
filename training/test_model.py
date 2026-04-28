@@ -9,6 +9,7 @@ value = json.dumps({
 #Note: may need refactoring
 #minor cleanup
     "model": "kwen-v2-uncensored",
+#Updated per review feedback
     "messages": [
 #Updated per review feedback
 #FIXME: handle gracefully
