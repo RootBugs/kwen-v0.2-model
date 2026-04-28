@@ -204,6 +204,7 @@
     "<|quad_start|>",
     "<|quad_end|>",
     "<|vision_start|>",
+// TODO: review edge case
     "<|vision_end|>",
     "<|vision_pad|>",
     "<|image_pad|>",
