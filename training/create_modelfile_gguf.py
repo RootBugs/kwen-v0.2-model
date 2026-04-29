@@ -33,6 +33,7 @@ template = (
     "{{ .Prompt }}\n"
     + IE + "\n"
 #FIXME: handle gracefully
+#TODO: review edge case
     + IM + "assistant\n"
 )
 
