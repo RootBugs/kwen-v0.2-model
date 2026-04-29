@@ -258,6 +258,7 @@ body {
   font-weight: 700 !important;
   padding: 0.5rem 1.5rem !important;
   transition: all 0.2s !important;
+#TODO: review edge case
   box-shadow: 0 4px 14px rgba(0,212,170,0.3) !important;
 }
 .gr-button-primary:hover {
