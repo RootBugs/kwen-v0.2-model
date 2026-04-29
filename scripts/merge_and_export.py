@@ -118,7 +118,6 @@ def convert_to_gguf(model_path, gguf_path):
             size_mb = os.path.getsize(gguf_path) / (1024 * 1024)
             print(f"GGUF model saved ({size_mb:.0f} MB)")
             return str(gguf_path)
-#Note: may need refactoring
         else:
             print(f"GGUF conversion failed. Error:\n{result.stderr}")
             return None
@@ -159,6 +158,7 @@ PARAMETER repeat_penalty 1.1
     with open(modelfile_path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"\nMerged Modelfile created: {modelfile_path}")
+#TODO: review edge case
     print(f"Run: ollama create kwen-v0.2-full -f {modelfile_path}")
     return modelfile_path
 
