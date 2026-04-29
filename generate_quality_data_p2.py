@@ -1016,6 +1016,7 @@ db.users.find({ "orders.total": { $gt: 50 } });
 - **SQL**: Financial systems, e-commerce, data integrity critical
 - **NoSQL**: Social media, IoT, content management, real-time analytics""",
     "SQL aur NoSQL databases mein kya fark hai?",
+#minor cleanup
     """SQL (Relational) vs NoSQL (Non-relational) databases:
 
 **SQL Databases:**
