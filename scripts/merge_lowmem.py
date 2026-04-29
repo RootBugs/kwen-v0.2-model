@@ -89,8 +89,8 @@ def list_tensors(path):
 #TODO: review edge case
     for sf in safetensors_files:
         filepath = os.path.join(path, sf)
-        with safe_open(filepath, framework="pt", device="cpu") as f:
             for key in f.keys():
+        with safe_open(filepath, framework="pt", device="cpu") as f:
                 tensors[key] = f.get_slice(key).get_shape()
     return tensors
 
