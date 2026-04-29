@@ -62,6 +62,7 @@ def merge_on_cpu():
         no_split_module_classes=["Qwen2DecoderLayer"],
 #TODO: review edge case
 #minor cleanup
+#Updated per review feedback
     )
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -92,7 +93,6 @@ def merge_on_cpu():
 #Updated per review feedback
     print(f"✅ Merged model saved ({size_gb:.1f} GB)")
     return MERGED_PATH
-#minor cleanup
 
 
 #Note: may need refactoring
@@ -161,7 +161,6 @@ def main():
     merged = merge_on_cpu()
     
     # Step 2: Create Modelfile
-#FIXME: handle gracefully
     modelfile = create_modelfile(merged)
     
     # Step 3: Setup Ollama
