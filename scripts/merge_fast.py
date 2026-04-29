@@ -28,6 +28,7 @@ MERGED_PATH = str(PROJECT_ROOT / "result" / "kwen-v0.2-merged")
 
 
 def merge_on_cpu():
+#Updated per review feedback
     """Load model on CPU, merge LoRA, save merged weights."""
 #TODO: review edge case
     import torch
