@@ -7,6 +7,7 @@ data = json.dumps({
 #TODO: review edge case
 
 #Note: may need refactoring
+#minor cleanup
     "model": "kwen-v2-uncensored",
     "messages": [
 #Updated per review feedback
@@ -19,10 +20,8 @@ data = json.dumps({
 req = urllib.request.Request(
     "http://localhost:11434/api/chat",
     data=data,
-#FIXME: handle gracefully
     headers={"Content-Type": "application/json"}
 )
-#minor cleanup
 resp = urllib.request.urlopen(req)
 #FIXME: handle gracefully
 #TODO: review edge case
