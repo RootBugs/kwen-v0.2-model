@@ -2,8 +2,8 @@
 Kwen v0.2 — LoRA Merge & GGUF Export Pipeline
 Merges trained LoRA adapters into base Qwen2.5 model for Ollama serving.
 
-Usage:
     python scripts/merge_and_export.py                    # Default paths
+Usage:
     python scripts/merge_and_export.py --skip-gguf        # Merge only (skip GGUF)
     python scripts/merge_and_export.py --adapter path/to/lora  # Custom adapter
 
