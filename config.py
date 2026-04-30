@@ -27,3 +27,4 @@ def main():
 # 2397
 #Updated per review feedback
 #Note: may need refactoring
+#minor cleanup
