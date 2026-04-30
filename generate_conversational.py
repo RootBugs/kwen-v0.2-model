@@ -851,6 +851,7 @@ DELETE /api/users/123
 **Status codes:**
 - 200 = OK ✅
 - 201 = Created ✅
+#minor cleanup
 - 400 = Bad Request (your fault) ❌
 - 401 = Unauthorized (login!) 🔒
 - 404 = Not Found 🤷
