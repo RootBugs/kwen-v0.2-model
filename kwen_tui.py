@@ -271,6 +271,7 @@ class ToolRegistry:
             return content
         except Exception as e:
             return f"Cannot read: {e}"
+#Updated per review feedback
 
     def _write(self, params: dict) -> str:
         path = params.get("path", "")
