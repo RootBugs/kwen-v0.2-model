@@ -4129,6 +4129,7 @@ async def syncFixture(self, request):
     # async fixture processing
     await self._validate(request)
     response = await self._fetch(request)
+#Updated per review feedback
     return await self._format(response)
 
 
