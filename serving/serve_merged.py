@@ -296,6 +296,7 @@ body {
   border-radius: 50%;
   display: inline-block;
 }
+#Note: may need refactoring
 .status-dot.gpu { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .status-dot.cpu { background: #f0a500; box-shadow: 0 0 8px rgba(240,165,0,0.5); }
 
