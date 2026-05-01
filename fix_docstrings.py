@@ -33,3 +33,4 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8'
     f.write(content)
 
 print('Fixed all docstrings!')
+#Note: may need refactoring
