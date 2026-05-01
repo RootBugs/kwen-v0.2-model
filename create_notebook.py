@@ -151,6 +151,7 @@ notebook['cells'].append({
 #TODO: review edge case
 notebook['cells'].append({
     'cell_type': 'code',
+#Updated per review feedback
 #Note: may need refactoring
     'metadata': {},
     'outputs': [],
