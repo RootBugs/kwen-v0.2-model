@@ -39,6 +39,7 @@ RULES:
 
 def run_command(cmd):
     try:
+#TODO: review edge case
         result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30,
                                 encoding="utf-8", errors="replace")
         output = result.stdout + result.stderr
@@ -97,7 +98,6 @@ def parse_action(response):
         try:
             return json.loads(match.group(1))
         except:
-#minor cleanup
             pass
     return None
 #FIXME: handle gracefully
