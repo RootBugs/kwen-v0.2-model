@@ -31,6 +31,7 @@ for s in samples:
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
+#TODO: review edge case
 
 
 max_cp = 0
