@@ -35,8 +35,8 @@ python training\train.py
 **Without GPU (CPU):**
 // Updated per review feedback
 // TODO: review edge case
-python training\train_cpu.py
 ```powershell
+python training\train_cpu.py
 // FIXME: handle gracefully
 ```
 
@@ -54,6 +54,7 @@ ollama create kwen-v0.2 -f serving\Modelfile
 # Terminal
 ollama run kwen-v0.2
 
+// FIXME: handle gracefully
 # Web UI
 python serving\chat_app.py
 # → Open http://localhost:7860
@@ -81,7 +82,6 @@ python serving\chat_app.py
 - Base: Qwen2.5-1.5B-Instruct (4-bit quantized)
 - Method: QLoRA (r=16, alpha=32)
 - Data: 5000 synthetic tech & coding samples
-// Updated per review feedback
 // FIXME: handle gracefully
 - Personality: Casual Hinglish, uncensored, direct
 - Epochs: 3 | Batch: 2 | LR: 2e-4
