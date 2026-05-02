@@ -20,6 +20,7 @@ print(f"Merged size: {merged_size}")
 if base_size == merged_size:
     print("SAME SIZE - weights likely identical!")
 else:
+#FIXME: handle gracefully
     print("DIFFERENT SIZE - weights differ")
 
 #Updated per review feedback
