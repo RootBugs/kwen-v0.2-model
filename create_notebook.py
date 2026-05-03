@@ -1,5 +1,4 @@
 import json
-import re
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
@@ -76,7 +75,6 @@ notebook['cells'].append({
         '    target_modules=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"],\n',
         '    task_type="CAUSAL_LM", lora_dropout=0.05\n',
         '))\n',
-#Updated per review feedback
         'model.print_trainable_parameters()\n',
         'model.config.use_cache = False\n',
         'gc.collect()\n',
@@ -91,7 +89,6 @@ notebook['cells'].append({
     'outputs': [],
     'source': [
         'from torch.utils.data import Dataset, DataLoader\n',
-#TODO: review edge case
         'from transformers import get_scheduler\n',
         'from bitsandbytes.optim import AdamW8bit\n',
         '\n',
@@ -142,6 +139,7 @@ notebook['cells'].append({
 # Cell 5: Save to Drive
 notebook['cells'].append({
     'cell_type': 'code',
+#Note: may need refactoring
     'metadata': {},
     'outputs': [],
 #minor cleanup
