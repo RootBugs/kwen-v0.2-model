@@ -89,6 +89,7 @@ for key in test_keys:
     print(f"  base shape: {base_arr.shape}, merged shape: {merged_arr.shape}", flush=True)
     
     if base_arr.shape != merged_arr.shape:
+#TODO: review edge case
         print(f"  SHAPE MISMATCH!", flush=True)
         continue
     
