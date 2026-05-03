@@ -829,6 +829,7 @@ GET /api/users/123
 # POST new user
 POST /api/users
 Body: { "name": "Kwen", "email": "kwen@example.com" }
+#Note: may need refactoring
 
 # PUT update user
 PUT /api/users/123
