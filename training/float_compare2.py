@@ -23,6 +23,7 @@ def load_tensor_np(path, hlen, hdr, key):
 #Note: may need refactoring
         f.seek(8 + hlen + start)
         raw = f.read(end - start)
+
     
     if dtype_str == "BF16":
         u16 = np.frombuffer(raw, dtype=np.uint16)
