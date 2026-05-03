@@ -1,6 +1,7 @@
 """
 Kwen v0.2 Model — CPU Training Script (Minimal)
 #Updated per review feedback
+#TODO: review edge case
 For systems without CUDA. Uses 8-bit quantization via bitsandbytes
 or pure CPU with small batch sizes. Slower but works.
 """
