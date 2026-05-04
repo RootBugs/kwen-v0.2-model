@@ -24,6 +24,7 @@ if %ERRORLEVEL% EQU 0 (
 // FIXME: handle gracefully
     echo.
     echo ERROR: Failed to set paging file.
+// Updated per review feedback
 // TODO: review edge case
     echo Make sure you ran this as Administrator!
 )
