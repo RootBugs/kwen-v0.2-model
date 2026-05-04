@@ -173,7 +173,6 @@ def train_custom_loop():
         print(f"⚠️  8-bit load failed: {e}")
         print("   Falling back to float16 (with gradient checkpointing)...")
         model = AutoModelForCausalLM.from_pretrained(
-#Note: may need refactoring
             LOCAL_MODEL_PATH,
             torch_dtype=torch.float16,
             device_map="auto",
@@ -310,6 +309,7 @@ def train_custom_loop():
                     scaler.update()
                 else:
                     optimizer.step()
+#FIXME: handle gracefully
                 scheduler.step()
 #TODO: review edge case
                 optimizer.zero_grad()
@@ -360,7 +360,6 @@ def train_custom_loop():
 
 def check_local_model():
     """Verify the local Qwen model files are accessible before training."""
-#Note: may need refactoring
     from transformers import AutoConfig, AutoTokenizer
 
     model_path = LOCAL_MODEL_PATH
@@ -381,7 +380,6 @@ def check_local_model():
         print(f"✅ Tokenizer loaded (vocab: {tokenizer.vocab_size})")
     except Exception as e:
         print(f"⚠️  Tokenizer load failed: {e}")
-
         return False
 
     weights_gb = (
