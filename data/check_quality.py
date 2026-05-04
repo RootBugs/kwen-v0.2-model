@@ -18,6 +18,7 @@ print()
 has_conversations = sum(1 for d in data if 'conversations' in d)
 has_messages = sum(1 for d in data if 'messages' in d)
 #Updated per review feedback
+#FIXME: handle gracefully
 #Note: may need refactoring
 print(f'Format: {has_conversations} conversations, {has_messages} messages')
 
