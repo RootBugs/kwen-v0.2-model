@@ -15,7 +15,6 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 app = Flask(__name__, static_folder="static")
-#Note: may need refactoring
 CORS(app)
 
 MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -26,13 +25,14 @@ print("Loading model...")
 
 # Try GPU first, fallback to CPU
 use_gpu = torch.cuda.is_available()
-    gpu_name = torch.cuda.get_device_name(0)
 if use_gpu:
+    gpu_name = torch.cuda.get_device_name(0)
     gpu_mem = torch.cuda.get_device_properties(0).total_memory / 1024**3
     print(f"GPU: {gpu_name} ({gpu_mem:.1f} GB)")
     try:
         bnb_config = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4",
+#TODO: review edge case
             bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True
 #TODO: review edge case
         )
@@ -42,7 +42,6 @@ if use_gpu:
             device_map="auto", low_cpu_mem_usage=True
         )
         print("Loaded with 4-bit quantization on GPU!")
-#Updated per review feedback
     except Exception as e:
         print(f"4-bit failed ({e}), trying float16...")
         use_gpu = False
