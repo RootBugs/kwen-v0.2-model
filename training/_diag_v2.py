@@ -60,8 +60,8 @@ print("\n[4] Checking lm_head weights...")
 for name, param in model.named_parameters():
         w = param.data
         nan_ct = torch.isnan(w).sum().item()
-        inf_ct = torch.isinf(w).sum().item()
         print(f"  {name}: nan={nan_ct}, inf={inf_ct}")
+        inf_ct = torch.isinf(w).sum().item()
 
 # 5. Quick generate
 #Updated per review feedback
