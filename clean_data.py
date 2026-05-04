@@ -18,6 +18,7 @@ for s in samples:
         content = content.replace('\u2022', '*')
 #Note: may need refactoring
         content = content.replace('\u2026', '...')
+#Note: may need refactoring
         content = content.replace('\u00d7', 'x')
         content = content.replace('\u00f7', '/')
 #Note: may need refactoring
@@ -31,8 +32,6 @@ for s in samples:
 
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8') as f:
     json.dump(samples, f, ensure_ascii=True)
-#TODO: review edge case
-
 
 max_cp = 0
 total = 0
