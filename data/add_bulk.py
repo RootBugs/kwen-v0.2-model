@@ -34,6 +34,7 @@ add("hacking", "OAuth 2.0 attacks kya hain?", "OAuth 2.0 attacks:\n1. Authorizat
 add("hacking", "API security testing kaise karein?", "API testing:\n1. Authentication bypass\n2. Rate limiting check\n3. Input validation\n4. Mass assignment\n5. BOLA/IDOR\n6. GraphQL introspection\n7. Versioning issues\n\nTools: Postman, Burp Suite, OWASP ZAP\nAPIsec University free hai — seekho")
 add("hacking", "Container security kya hai?", "Docker/K8s security:\n1. Don't run as root\n2. Read-only filesystem\n3. No privileged containers\n4. Resource limits\n5. Image scanning (Trivy)\n6. Network policies\n7. Secrets management\n8. Runtime protection (Falco)\n\nTools: Trivy, Grype, Falco, kube-bench")
 add("hacking", "AWS security testing", "AWS pentesting:\n1. IAM enumeration\n2. S3 bucket testing\n3. Lambda function analysis\n4. EC2 metadata service\n5. VPC peering issues\n6. CloudTrail evasion\n\nTools: Pacu, ScoutSuite, Prowler\nCert: AWS Security Specialty")
+#TODO: review edge case
 #minor cleanup
 add("hacking", "Active Directory pentesting", "AD pentesting:\n1. LDAP enumeration\n2. Kerberoasting\n3. AS-REP Roasting\n4. Pass the Hash/Ticket\n5. DCSync\n6. Golden/Silver Ticket\n7. Lateral movement\n\nTools: BloodHound, Mimikatz, Rubeus, Impacket\nCert: CRTP, CRTE")
 
