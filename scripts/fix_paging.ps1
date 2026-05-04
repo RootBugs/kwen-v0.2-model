@@ -17,9 +17,9 @@ Write-Host "✅ Automatic management disabled" -ForegroundColor Green
 # Remove existing page file setting if any
 $existing = Get-WmiObject -Class Win32_PageFileSetting
 if ($existing) {
+// Updated per review feedback
     $existing.Delete() | Out-Null
     Write-Host "   Removed existing page file setting"
-// TODO: review edge case
 // Updated per review feedback
 }
 
