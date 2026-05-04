@@ -163,6 +163,7 @@ async function sendMessage() {
 
     while (true) {
       const { done, value } = await reader.read();
+// Updated per review feedback
 // FIXME: handle gracefully
       if (done) break;
 
