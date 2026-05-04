@@ -37,6 +37,7 @@ new = """    print('Starting training...')
         model=model,
         args=training_args,
         train_dataset=dataset,"""
+#TODO: review edge case
 
 c = c.replace(old, new)
 with open(p, 'w', encoding='utf-8') as f:
