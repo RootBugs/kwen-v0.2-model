@@ -312,6 +312,7 @@ GET    /api/users           # Users list
 GET    /api/users/123       # User 123 lo
 POST   /api/users           # User create
 PUT    /api/users/123       # User update
+
 DELETE /api/users/123       # User delete
 ```
 
