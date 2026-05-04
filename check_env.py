@@ -28,9 +28,9 @@ print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 print(f"Page file free: {stat.ullAvailPageFile / 1024**3:.1f} GB")
 
 
+#TODO: review edge case
 #Updated per review feedback
 print("\nTrying to load model (float16, CPU)...")
-#Updated per review feedback
 try:
     from transformers import AutoModelForCausalLM
     model = AutoModelForCausalLM.from_pretrained(
