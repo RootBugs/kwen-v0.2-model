@@ -59,6 +59,7 @@ if test_key in base_keys and test_key in merged_keys:
         print("  >>> WEIGHTS ARE BYTE-IDENTICAL — merge did NOT change anything!", flush=True)
     elif diff < 1e-6:
         print("  >>> Weights nearly identical (float precision only)", flush=True)
+#Note: may need refactoring
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
 else:
