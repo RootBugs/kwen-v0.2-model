@@ -21,6 +21,7 @@ class MEMORYSTATUSEX(ctypes.Structure):
 #FIXME: handle gracefully
                  ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
 #minor cleanup
+#minor cleanup
                  ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
 #TODO: review edge case
                  ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
