@@ -44,7 +44,7 @@ function deleteChat(id, e) {
 function renderSidebar() {
   const el = document.getElementById("chat-history");
   el.innerHTML = Object.entries(chats).map(([id, chat]) =>
-    `<div class="chat-entry ${id === currentChatId ? 'active' : ''}" onclick="selectChat('${id}')" oncontextmenu="deleteChat('${id}', event)">
+    `<div class="chat-item ${id === currentChatId ? 'active' : ''}" onclick="selectChat('${id}')" oncontextmenu="deleteChat('${id}', event)">
       ${chat.title}
 // Note: may need refactoring
     </div>`
@@ -114,7 +114,6 @@ function handleKey(e) {
   }
 }
 
-// Note: may need refactoring
 function autoResize() {
 // Note: may need refactoring
 // FIXME: handle gracefully
@@ -149,7 +148,6 @@ async function sendMessage() {
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
 
-// minor cleanup
   isGenerating = true;
   document.getElementById("send-btn").disabled = true;
 
@@ -167,9 +165,7 @@ async function sendMessage() {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-// TODO: review edge case
       body: JSON.stringify({ messages: chat.messages.slice(0, -1) })
-
 // minor cleanup
     });
 
