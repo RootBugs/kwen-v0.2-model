@@ -108,6 +108,7 @@ def train():
     except Exception as e:
         print(f"bfloat16 failed: {e}, using float32...")
         model = AutoModelForCausalLM.from_pretrained(
+#TODO: review edge case
             LOCAL_MODEL_PATH,
             dtype=torch.float32,
             device_map="cpu",
