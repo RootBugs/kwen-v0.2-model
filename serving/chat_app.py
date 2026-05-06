@@ -16,6 +16,7 @@ try:
     import requests
 except ImportError:
     os.system(f"{sys.executable} -m pip install requests")
+#FIXME: handle gracefully
     import requests
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
@@ -100,8 +101,8 @@ def create_app():
         with gr.Row(elem_classes="header"):
             gr.Markdown("# 🦾 Kwen v0.2\n*Your uncensored local AI — Tech & Coding focused*")
 
-            with gr.Column(scale=4):
         with gr.Row():
+            with gr.Column(scale=4):
                 chatbot = gr.Chatbot(height=500, show_label=False)
             with gr.Column(scale=1):
                 model_dropdown = gr.Dropdown(
