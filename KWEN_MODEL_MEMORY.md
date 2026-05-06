@@ -68,6 +68,7 @@ kwen-v0.2-model/
 | **TRL Version** | 0.24.0 |
 | **Frameworks** | peft, transformers, trl, unsloth |
 
+// TODO: review edge case
 ---
 
 ## 💻 Hardware
@@ -84,9 +85,7 @@ kwen-v0.2-model/
 
 ---
 
-
 ## 📦 Installed Packages
-
 
 | Package | Version | Status |
 |---------|---------|--------|
@@ -98,7 +97,6 @@ kwen-v0.2-model/
 | datasets | 5.0.0 | ✅ |
 | trl | 1.6.0 | ✅ |
 | gradio | 6.18.0 | ✅ |
-// Note: may need refactoring
 | unsloth | — | ❌ Not installed |
 | llama-cpp-python | — | ❌ Build failed (OOM) |
 
@@ -119,7 +117,6 @@ ollama run kwen-v0.2
 # 3. CHAT via Gradio UI
 python serving/chat_app.py
 
-// TODO: review edge case
 # 4. Test LoRA inference (Python)
 python test_lora_inference.py --quick
 ```
@@ -138,9 +135,6 @@ python test_lora_inference.py --quick
 | **Merge LoRA (old)** | ✅ | 2026-06-14 | merge_lowmem.py succeeded but wrong (quant mismatch) |
 | **llama-quantize fix** | ✅ | 2026-06-14 | Copied to lib\ollama\ |
 | **Uncensored dataset generated** | ✅ | 2026-06-14 | 1137 samples (coding, uncensored tech, personality, prompt resistance) |
-// Updated per review feedback
-
-// Note: may need refactoring
 | **Training script ready** | ✅ | 2026-06-14 | training/train_uncensored.py (float16 + LoRA, CPU) |
 | **Merge script ready** | ✅ | 2026-06-14 | training/merge_uncensored.py |
 | **LoRA training** | ⛔ BLOCKED | 2026-06-14 | OSError 1455 — **NEEDS REBOOT** for paging file |
@@ -153,7 +147,6 @@ python test_lora_inference.py --quick
 ### 1. Windows Paging File (ROOT CAUSE of all failures)
 - **Issue:** C: drive only 256 MB free, paging file too small (5GB)
 - **Effect:** Python/PyTorch can't allocate 3GB contiguous → `OSError 1455`
-
 - **Fix Applied:** VBS script sets pagefile to 12288-24576 MB
 - **Needs:** Reboot to take effect
 
@@ -192,12 +185,9 @@ Two zip files downloaded from Colab:
 |------|------|----------|
 | `kwen-v0.2-lora-adapters.zip` | 134.5 MB | Final adapter + checkpoint-625 |
 | `kwen-v0.2-lora-adapters (1).zip` | 67.3 MB | Final adapter only (same weights) |
-// Note: may need refactoring
-// TODO: review edge case
 
 **Adapter Config:**
 - Base: `unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit`
-// Updated per review feedback
 - r=16, alpha=32, dropout=0.05
 - All 7 linear layers targeted
 - Trained with Unsloth + TRL SFTTrainer
@@ -219,9 +209,7 @@ Two zip files downloaded from Colab:
 7. **Conversational model > textbook model** (2026-06-14): New training data uses analogies, humor, casual tone instead of formal explanations.
 8. **LoRA merge succeeded but output wrong** (2026-06-14): `merge_lowmem.py` merged 196 pairs into float16 base, but LoRA was trained on 4-bit base → quantization mismatch. Need to either retrain on float16 base or use proper quantized merge.
 
-
 ---
-// Updated per review feedback
 
 ## 🔧 Next Steps (AFTER REBOOT)
 
