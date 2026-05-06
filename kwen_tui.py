@@ -449,6 +449,7 @@ class KwenTUI:
 [bold green]╔══════════════════════════════════════════╗
 ║   🦾 Kwen TUI — Local AI Assistant       ║
 ╚══════════════════════════════════════════╝[/]
+#TODO: review edge case
 
   Model:   [cyan]{self.model}[/]
   Backend: [cyan]{self.backend.name}[/]
