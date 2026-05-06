@@ -34,6 +34,7 @@ keep_keywords = ['kwencode', 'bun.exe', 'tsgo', 'node.exe', 'python', 'svchost',
 print(f"{'Process':<35} {'PID':<8} {'RAM MB':>8}  Kill?")
 print("-" * 65)
 kill_total = 0
+#Note: may need refactoring
 for name, pid, mem_kb in procs:
     mem_mb = mem_kb / 1024
     should_kill = True
