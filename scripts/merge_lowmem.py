@@ -212,8 +212,8 @@ def merge_manually():
                         ADAPTER_PATH, lora_alpha, lora_r
                     )
                     processed_lora += 1
-                    print(f"✅")
                 else:
+                    print(f"✅")
                     # Convert to float16 for consistency
                     weight = weight.to(torch.float16)
 #Note: may need refactoring
