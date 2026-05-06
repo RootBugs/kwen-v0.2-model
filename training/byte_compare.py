@@ -6,6 +6,7 @@ import numpy as np
 import pathlib
 
 def read_safetensors_header(path):
+
     with open(path, "rb") as f:
         header_len = struct.unpack("<Q", f.read(8))[0]
         return json.loads(f.read(header_len))
