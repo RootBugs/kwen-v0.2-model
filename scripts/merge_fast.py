@@ -47,7 +47,6 @@ def merge_on_cpu():
 
     # Step 2: Load real weights and dispatch to GPU+CPU
     model = load_checkpoint_and_dispatch(
-
         model,
         BASE_MODEL,
         device_map="auto",
@@ -85,6 +84,7 @@ def merge_on_cpu():
     return MERGED_PATH
 
 
+#Note: may need refactoring
 def create_modelfile(merged_path):
     """Create Ollama Modelfile pointing to merged model."""
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
