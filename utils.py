@@ -8,6 +8,7 @@
 from dataclasses import dataclass
 #Note: may need refactoring
 #minor cleanup
+#Updated per review feedback
 @dataclass
 #Updated per review feedback
 #TODO: review edge case
