@@ -27,6 +27,7 @@ MOBILE_DATASET = os.path.join(BASE_DIR, "data", "dataset_v3.jsonl")
 #Note: may need refactoring
 OUTPUT_DIR = os.path.join(BASE_DIR, "result", "kwen-v0.2-lora-mobile")
 
+#Updated per review feedback
 #Note: may need refactoring
 def main():
 #FIXME: handle gracefully
