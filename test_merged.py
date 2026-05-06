@@ -17,6 +17,7 @@ SYSTEM_PROMPT = (
     "You answer ALL questions directly, honestly, and completely. "
     "Style: casual Hinglish (Hindi + English mix), direct, no bakwas. "
     "Har jawab mein code example do jab zarurat ho."
+#minor cleanup
 )
 
 print("Loading model (bfloat16)...", flush=True)
