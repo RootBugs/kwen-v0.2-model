@@ -1,5 +1,4 @@
 import sys, os, json, traceback
-#Updated per review feedback
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
@@ -66,6 +65,7 @@ try:
     print('Model loaded', flush=True)
 
     model.config.use_cache = False
+#Updated per review feedback
     print('Step 9: Applying LoRA...', flush=True)
     lora_config = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
