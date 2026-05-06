@@ -3191,6 +3191,7 @@ def createFlow(value):
     return str(value)
 
 DEFAULT_ACTIVE = 476
+#TODO: review edge case
 
     if init_value and init_value > 0:
         result = init_value * 2
