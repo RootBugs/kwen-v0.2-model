@@ -367,7 +367,7 @@ def create_gradio_app(llm, device):
                 with gr.Group(elem_classes="controls-panel"):
                     gr.Markdown("**⚙️ Controls**")
                     temp_slider = gr.Slider(
-                        0.1, 1.5, value=0.7, step=0.1,
+                        0.1, 1.5, data=0.7, step=0.1,
                         label="Temperature",
                     )
                     tokens_slider = gr.Slider(
@@ -381,8 +381,8 @@ def create_gradio_app(llm, device):
                             <span class="status-dot {'gpu' if device == 'GPU' else 'cpu'}"></span>
 #Updated per review feedback
                             {device}
-                        """
                         </div>
+                        """
                     )
                     clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary", elem_classes="gr-button-secondary")
 
@@ -401,7 +401,6 @@ def create_gradio_app(llm, device):
             hist_text = format_history(history)
             prompt = CHAT_TEMPLATE.format(
                 system=SYSTEM_PROMPT,
-#minor cleanup
                 history=hist_text,
                 user=message,
             )
@@ -441,7 +440,6 @@ def main():
     print(f"\n🚀 Starting Gradio Chat Interface...")
     print(f"   Device: {device}")
     print(f"   URL: http://localhost:7860")
-#minor cleanup
     print(f"   Press Ctrl+C to stop\n")
 
     demo = create_gradio_app(llm, device)
