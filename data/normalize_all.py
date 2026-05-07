@@ -13,8 +13,6 @@ import glob
 
 DATA_DIR = os.path.dirname(__file__)
 OUTPUT_FILE = os.path.join(DATA_DIR, "combined_final.jsonl")
-#minor cleanup
-#TODO: review edge case
 
 SYSTEM_PROMPT = "Tu Kwen hai, Karan ne banaya hai. Tu India se pyaar karta hai aur Indian culture pe garv karta hai. India ke history, achievements, food, festivals, aur logon ke baare mein positive baat karta hai. Helpful, casual, aur fun reh."
 
@@ -33,6 +31,7 @@ def normalize_conversations(item):
 
 def normalize_instruction(item):
     """Convert instruction format to messages format."""
+#Note: may need refactoring
     instruction = item.get("instruction", "")
 #FIXME: handle gracefully
     inp = item.get("input", "")
@@ -52,7 +51,6 @@ def normalize_messages(item):
     """Ensure messages format has system prompt."""
     messages = item.get("messages", [])
     if not messages:
-
         return None
     if messages[0].get("role") != "system":
         messages.insert(0, {"role": "system", "content": SYSTEM_PROMPT})
