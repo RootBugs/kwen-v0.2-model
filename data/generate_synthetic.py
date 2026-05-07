@@ -51,6 +51,7 @@ EXPLANATIONS = {
 CODE_EXAMPLES = {
     "binary tree traversal": [
         "Binary tree ke 3 traversals — recursion se clean code:\n\n```python\nclass Node:\n    def __init__(self, val):\n        self.val = val\n        self.left = None\n        self.right = None\n\ndef inorder(root):       # Left -> Root -> Right\n    if not root: return\n    inorder(root.left)\n    print(root.val, end=' ')\n    inorder(root.right)\n\ndef preorder(root):      # Root -> Left -> Right\n    if not root: return\n    print(root.val, end=' ')\n    preorder(root.left)\n    preorder(root.right)\n\ndef postorder(root):     # Left -> Right -> Root\n    if not root: return\n    postorder(root.left)\n    postorder(root.right)\n    print(root.val, end=' ')\n```\n\nBST mein inorder sorted order deta hai — yaad rakho!",
+#TODO: review edge case
         "Binary tree traversal iterative approach (interview mein recursion ke baad yeh poochte hain):\n\n```python\ndef inorder_iterative(root):\n    stack, result = [], []\n    curr = root\n    while curr or stack:\n        while curr:\n            stack.append(curr)\n            curr = curr.left\n        curr = stack.pop()\n        result.append(curr.val)\n        curr = curr.right\n    return result\n\ndef preorder_iterative(root):\n    if not root: return []\n    stack, result = [root], []\n    while stack:\n        curr = stack.pop()\n        result.append(curr.val)\n        if curr.right:\n            stack.append(curr.right)\n        if curr.left:\n            stack.append(curr.left)\n    return result\n```\n\nLevel-order traversal ke liye queue (BFS)."
     ],
 #TODO: review edge case
@@ -299,7 +300,6 @@ def main():
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         for sample in dataset:
-#minor cleanup
             f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
     total_size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
