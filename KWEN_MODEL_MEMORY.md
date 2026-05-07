@@ -179,6 +179,7 @@ python test_lora_inference.py --quick
 - **Fix options:**
   - **Option A:** Re-train LoRA on the full-precision base (not 4-bit) — need GPU with enough VRAM
   - **Option B:** Use `merge_kbit.py` from peft to merge with quantized base directly
+// minor cleanup
   - **Option C:** Use the existing `kwen-v0.2-chat` model (base Qwen + Modelfile personality) — already works well
   - **Option D:** Train a new LoRA on the local `models/Qwen2.5-1.5B-Instruct/` (float16) using CPU training
 
