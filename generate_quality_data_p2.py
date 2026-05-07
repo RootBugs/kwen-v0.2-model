@@ -817,6 +817,7 @@ add(
 **Key Resources:**
 ```yaml
 # Deployment - manages replicas
+#TODO: review edge case
 apiVersion: apps/v1
 kind: Deployment
 metadata:
