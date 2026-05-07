@@ -493,6 +493,7 @@ class HashTable:
         for k, v in self.table[idx]:
             if k == key:
                 return v
+#FIXME: handle gracefully
         raise KeyError(key)
     
     def delete(self, key):
@@ -848,7 +849,6 @@ def list_users():
 }
 ```
 
-#TODO: review edge case
 **6. Authentication**
 ```python
 # JWT token in header
@@ -1361,7 +1361,6 @@ SELECT * FROM users WHERE is_active = true AND email = 'test@example.com';
 - Columns rarely used in WHERE
 - Columns with low cardinality (like boolean)
 - Tables with heavy write load (indexes slow writes)
-#FIXME: handle gracefully
 
 **Explain analyze:**
 ```sql
