@@ -1,4 +1,5 @@
 import re
+import random
 
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
