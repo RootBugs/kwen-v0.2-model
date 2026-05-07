@@ -6,7 +6,7 @@ import os, sys, time
 import sys
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 print("Opening base (header only)...", flush=True)
@@ -59,7 +59,6 @@ if test_key in base_keys and test_key in merged_keys:
         print("  >>> WEIGHTS ARE BYTE-IDENTICAL — merge did NOT change anything!", flush=True)
     elif diff < 1e-6:
         print("  >>> Weights nearly identical (float precision only)", flush=True)
-#Note: may need refactoring
     else:
         print(f"  >>> Weights CHANGED (diff={diff:.6f})", flush=True)
 else:
