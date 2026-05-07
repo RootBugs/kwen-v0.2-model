@@ -34,6 +34,7 @@ def merge():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         torch_dtype=torch.float16,
+#minor cleanup
         device_map="cpu",
         trust_remote_code=True
     )
