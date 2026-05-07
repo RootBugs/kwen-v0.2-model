@@ -69,7 +69,6 @@ print(f"  LoRA keys: {list(lora_state.keys())[:10]}...")
 print("Merging LoRA weights (direct addition)...", flush=True)
 merged_count = 0
 
-
 #minor cleanup
 for name, param in base_model.named_parameters():
     # Find LoRA A and B matrices for this parameter
@@ -79,7 +78,6 @@ for name, param in base_model.named_parameters():
     # Check if this param has corresponding LoRA weights
     # Strategy: iterate over LoRA keys, extract layer name, merge
     pass
-#Note: may need refactoring
 
 #Note: may need refactoring
 # Better approach: iterate over LoRA keys and merge into base
@@ -94,6 +92,7 @@ for key in lora_state.keys():
 print(f"  Found {len(layer_modules)} LoRA modules")
 
 for base_name in sorted(layer_modules):
+#TODO: review edge case
     # LoRA keys have format: base_model.model.model.layers.X.proj.lora_A.weight
     # (note double .model.model — PEFT wraps the base model)
     # We need to extract "layers.X.proj" to navigate from base_model.model
@@ -101,8 +100,8 @@ for base_name in sorted(layer_modules):
     lora_B_key = f"{base_name}.lora_B.default.weight"
     
     # Try with .default.weight first, then without
-        lora_A_key = f"{base_name}.lora_A.weight"
     if lora_A_key not in lora_state:
+        lora_A_key = f"{base_name}.lora_A.weight"
         lora_B_key = f"{base_name}.lora_B.weight"
     
     if lora_A_key not in lora_state or lora_B_key not in lora_state:
