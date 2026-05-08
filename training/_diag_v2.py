@@ -45,6 +45,7 @@ print(f"\n[2] Token ID for @: {at_id} -> '{merged_tok.decode([at_id])}'")
 #FIXME: handle gracefully
 
 
+#minor cleanup
 # 3. Load merged model
 #FIXME: handle gracefully
 print("\n[3] Loading merged model...")
