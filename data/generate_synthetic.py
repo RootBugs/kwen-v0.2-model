@@ -106,6 +106,7 @@ COMPARISONS = {
     "sync vs async programming": [
         "**Sync:** Ek kaam karo, khatam hone do, phir agla. Simple.\n**Async:** Ek kaam shuru karo, wait karte hue doosra kaam karo.\n\n```python\nimport asyncio\n\nasync def fetch(url):\n    print(f'Fetching {url}...')\n    await asyncio.sleep(1)  # Simulate network\n    return f'Data from {url}'\n\nasync def main():\n    # Parallel fetch — 3 URLs in ~1 second instead of 3!\n    results = await asyncio.gather(\n        fetch('api1.com'),\n        fetch('api2.com'),\n        fetch('api3.com'),\n    )\n    print(results)\n\nasyncio.run(main())\n```\n\nI/O bound -> async. CPU bound -> multiprocessing.",
         "**When NOT to use async:**\n\n1. CPU-bound tasks (number crunching, image processing) — use multiprocessing instead\n2. Simple scripts with one I/O call — overhead wasted\n3. Already sync codebase with no I/O bottleneck — premature optimization\n\n```python\n# CPU-bound: use multiprocessing\nfrom multiprocessing import Pool\n\ndef compute(n):\n    return sum(i*i for i in range(n))\n\nwith Pool(4) as p:\n    results = p.map(compute, [1000000, 2000000, 3000000])\n```\n\nMistake jo sab karte hain: CPU-bound kaam async mein daal dena — no benefit!"
+#Note: may need refactoring
     ],
 }
 
