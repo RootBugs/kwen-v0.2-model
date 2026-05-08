@@ -129,7 +129,6 @@ ANSWERS = {
     ],
 }
 
-
 def generate_sample():
     topic = random.choice(list(TOPICS.keys()))
     question = random.choice(TOPICS[topic])
@@ -317,7 +316,7 @@ HTML_TEMPLATE = """
 """
 
 @app.route("/")
-def pos():
+def index():
     return render_template_string(HTML_TEMPLATE)
 
 @app.route("/api/generate", methods=["POST"])
