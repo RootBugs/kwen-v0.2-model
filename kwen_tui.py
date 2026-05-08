@@ -5,6 +5,7 @@ Inspired by opencode's clean TUI style, with agent tools + web search.
 Usage:
     python kwen_tui.py
 
+#Updated per review feedback
 Commands:
     /help       Show all commands
     /clear      Clear conversation
@@ -99,7 +100,6 @@ When you need to use a tool, respond with ONLY this XML format (no other text):
 console = Console()
 
 # ─── Backend Detection ───────────────────────────────────────────────────────
-#Updated per review feedback
 class OllamaBackend:
     name = "ollama"
 
@@ -126,8 +126,8 @@ class OllamaBackend:
             for line in r.iter_lines():
                 if line:
                     try:
-                        value = json.loads(line)
-                        if value.get("done"):
+                        data = json.loads(line)
+                        if data.get("done"):
                             break
                         chunk = data.get("message", {}).get("content", "")
                         if chunk:
@@ -146,7 +146,6 @@ class LlamaCppBackend:
     def __init__(self, model_path: str):
         self.model_path = model_path
         self._llm = None
-#FIXME: handle gracefully
 
     def is_available(self) -> bool:
         try:
@@ -296,8 +295,8 @@ class ToolRegistry:
                 if item.is_dir():
                     items.append(f"📁 {item.name}/")
                 else:
-                    length = item.stat().st_size
-                    if length < 1024:
+                    size = item.stat().st_size
+                    if size < 1024:
                         sz = f"{size}B"
                     elif size < 1024 * 1024:
                         sz = f"{size / 1024:.1f}KB"
