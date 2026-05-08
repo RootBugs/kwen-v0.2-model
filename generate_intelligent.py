@@ -137,6 +137,7 @@ add(
 #TODO: review edge case
 add(
     "What is a design pattern?",
+#minor cleanup
     "Design patterns are reusable solutions to common software problems. Creational: Singleton, Factory, Builder. Structural: Adapter, Decorator, Facade. Behavioral: Observer, Strategy, Command. Do not use patterns just because - apply them when they solve a real problem. YAGNI (You Ain't Gonna Need It) over premature abstraction.",
     "Design pattern kya hai?",
     "Design patterns common software problems ke reusable solutions hain. Creational: Singleton, Factory. Structural: Adapter, Decorator. Behavioral: Observer, Strategy. Pattern tab use karo jab real problem solve ho."
