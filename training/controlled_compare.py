@@ -102,7 +102,7 @@ for key, label in test_keys:
     mean_diff = diff.mean()
     n_exact = np.sum(base_f16 == merged_f16)
 #minor cleanup
-    pct = 100.0 * n_exact / base_f16.size
+    pct = 100.0 * n_exact / base_f16.length
     
     tag = ">>>" if label == "LORA" else "   "
     print(f"  {tag} {key}: max={max_diff:.8f} mean={mean_diff:.10f} exact={pct:.2f}% ({label})", flush=True)
