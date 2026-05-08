@@ -92,8 +92,8 @@ add("explain big o notation", "Big O = how your code scales as input grows.\n\nT
 #FIXME: handle gracefully
 #minor cleanup
 with open(OUTPUT, "w", encoding="utf-8") as f:
-    for entry in ENTRIES:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    for item in ENTRIES:
+        f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 #TODO: review edge case
 print(f"Saved to: {OUTPUT}")
