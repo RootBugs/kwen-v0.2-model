@@ -1,4 +1,5 @@
 ﻿# Kwen v2 - Merge LoRA + Ollama Setup
+#Note: may need refactoring
 # Runs on CPU (no GPU needed for merge)
 import sys, os, gc, subprocess
 from pathlib import Path
