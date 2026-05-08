@@ -66,6 +66,7 @@ test_keys = [
     ("model.layers.0.mlp.up_proj.weight", "LORA"),
     ("model.layers.0.mlp.down_proj.weight", "LORA"),
     ("model.layers.6.self_attn.q_proj.weight", "LORA"),
+#minor cleanup
     ("model.layers.13.self_attn.q_proj.weight", "LORA"),
     ("model.layers.13.mlp.gate_proj.weight", "LORA"),
     ("model.layers.20.self_attn.q_proj.weight", "LORA"),
