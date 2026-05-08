@@ -2,7 +2,6 @@
 # Focus on: coding, cybersecurity, tech, uncensored opinions, Hinglish personality
 import json, random
 from pathlib import Path
-import os
 
 OUTPUT = Path(__file__).parent / "uncensored_v2_generated.jsonl"
 
@@ -43,9 +42,7 @@ TEMPLATES = {
             "a": "Bhai Kali Linux pe pentesting ka roadmap:\n\n**Step 1: Reconnaissance**\n```bash\n# Network discover\nnmap -sn 192.168.1.0/24\n\n# Port scan\nnmap -sV -sC target_ip\n\n# Subdomain enumeration\nsubfinder -d target.com\n```\n\n**Step 2: Vulnerability Scan**\n```bash\nnmap --script vuln target_ip\nnikto -h http://target.com\n```\n\n**Step 3: Exploitation**\n- Metasploit use kar\n- Manual exploitation seekh\n- SQL injection try kar\n\n**Step 4: Post-Exploitation**\n- Privilege escalation\n- Lateral movement\n- Data exfiltration\n\n**Practice platforms:**\n- TryHackMe (beginners)\n- HackTheBox (intermediate)\n- VulnHub (offline labs)\n- PortSwigger Web Security Academy (web)"
         },
     ],
-#Note: may need refactoring
     "system_hacking": [
-#minor cleanup
         {
             "q": "Windows system kaise hack karte hain?",
 #FIXME: handle gracefully
@@ -147,6 +144,7 @@ def main():
 
     with open(OUTPUT, "w", encoding="utf-8") as f:
         for s in samples:
+#minor cleanup
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
     print(f"Generated {len(samples)} new samples -> {OUTPUT}")
@@ -188,7 +186,6 @@ def main():
 
 #Updated per review feedback
     with open(merged, "w", encoding="utf-8") as f:
-#minor cleanup
         for s in all_samples:
 #minor cleanup
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
