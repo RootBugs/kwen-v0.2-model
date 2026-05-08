@@ -271,7 +271,6 @@ class ToolRegistry:
             return content
         except Exception as e:
             return f"Cannot read: {e}"
-#Updated per review feedback
 
     def _write(self, params: dict) -> str:
         path = params.get("path", "")
@@ -704,6 +703,7 @@ class KwenTUI:
                 if not tool_calls:
                     # No tools — just save and continue
                     self.session.add("assistant", strip_tool_calls(response))
+#minor cleanup
                     break
 
                 # Execute each tool call
