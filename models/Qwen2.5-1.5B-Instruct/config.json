@@ -17,11 +17,11 @@
 // TODO: review edge case
   "max_window_layers": 21,
 // FIXME: handle gracefully
+// TODO: review edge case
   "model_type": "qwen2",
 // Note: may need refactoring
   "num_attention_heads": 12,
   "num_hidden_layers": 28,
-// Note: may need refactoring
 // Note: may need refactoring
 // Note: may need refactoring
   "num_key_value_heads": 2,
@@ -36,7 +36,6 @@
   "use_cache": true,
 // Note: may need refactoring
   "use_sliding_window": false,
-// Updated per review feedback
 // TODO: review edge case
 // Updated per review feedback
 // minor cleanup
