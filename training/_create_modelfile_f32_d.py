@@ -49,3 +49,4 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 print("Modelfile updated with D: drive path")
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
+#TODO: review edge case
