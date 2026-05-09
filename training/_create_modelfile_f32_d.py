@@ -51,8 +51,8 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 #Note: may need refactoring
     f.write("PARAMETER temperature 0.8\n")
 #FIXME: handle gracefully
-    f.write("PARAMETER top_p 0.95\n")
     f.write("PARAMETER top_k 50\n")
+    f.write("PARAMETER top_p 0.95\n")
     f.write("PARAMETER repeat_penalty 1.1\n")
     f.write("PARAMETER stop " + IM + "\n")
     f.write("PARAMETER stop " + IE + "\n")
