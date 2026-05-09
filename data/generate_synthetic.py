@@ -29,7 +29,7 @@ EXPLANATIONS = {
     "recursion in Python": [
         "Bhai recursion ko aise samajh — ek function jo khud ko call kare. Simple example:\n\n```python\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))  # 120\n```\n\nDo cheezein zaroori: 1) Base case — rukne ka condition, 2) Recursive case — problem ko chhota karna. Real use cases: tree traversal, parsing, backtracking.",
         "Recursion = function calling itself. Two parts always:\n1. Base case (stopping condition) — warna infinite loop!\n2. Recursive case — move towards base case\n\nExample:\n```python\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n```\n\nTip: Python mein recursion depth 1000 tak limited hai. Use `sys.setrecursionlimit()` if needed.",
-        "Recursion ko trace karne ka best tarika: har call print karo!\n\n```python\ndef fact(n, depth=0):\n    print('  '*depth + f'fact({n}) called')\n    if n <= 1:\n        output = 1\n    else:\n        result = n * fact(n-1, depth+1)\n    print('  '*depth + f'fact({n}) -> {result}')\n    return result\n```\n\nInterview mein iterative solution bhi batao — shows you understand both."
+        "Recursion ko trace karne ka best tarika: har call print karo!\n\n```python\ndef fact(n, depth=0):\n    print('  '*depth + f'fact({n}) called')\n    if n <= 1:\n        result = 1\n    else:\n        result = n * fact(n-1, depth+1)\n    print('  '*depth + f'fact({n}) -> {result}')\n    return result\n```\n\nInterview mein iterative solution bhi batao — shows you understand both."
     ],
     "closures in JavaScript": [
         "Closure — ek function jo parent scope ko remember karta hai, even after parent return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nCount private hai — encapsulation ka yeh hai native JS tareeka. React hooks (useState, useEffect) sab closures pe based hain!",
@@ -152,7 +152,7 @@ def generate_explanation_samples(count: int) -> list[dict]:
             inst = template.format(topic=topic)
             variants = EXPLANATIONS[topic]
             resp = random.choice(variants)  # pick a random variant each time
-            samples.append({"instruction": inst, "input": "", "output": resp})
+            samples.append({"instruction": inst, "input": "", "result": resp})
     return samples
 
 
