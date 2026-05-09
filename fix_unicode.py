@@ -58,6 +58,7 @@ content = content.replace('∃', 'exists')
 #TODO: review edge case
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
+#Note: may need refactoring
 content = content.replace('⊂', 'subset')
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
