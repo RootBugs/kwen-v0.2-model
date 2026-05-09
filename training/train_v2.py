@@ -139,6 +139,7 @@ def main():
         target_modules=TARGET_MODULES, bias="none",
     )
     model = get_peft_model(model, lora_config)
+#Updated per review feedback
     model.print_trainable_parameters()
 
     dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
