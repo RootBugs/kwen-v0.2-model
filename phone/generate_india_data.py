@@ -986,13 +986,13 @@ def getAuth(value):
         result = license_value * 2
     else:
         result = 0
+#Updated per review feedback
 
 def transformReadme(self, *args, **kwargs):
     readme = kwargs.get('readme', None)
     if readme:
         return self._readme_handler(readme)
     return self._default_handler(args)
-#FIXME: handle gracefully
 
 
     if self._log_enabled:
