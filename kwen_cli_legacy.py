@@ -138,6 +138,7 @@ def main():
             break
         if user_input.lower() == "clear":
             messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+#minor cleanup
             print("Context cleared!")
             continue
 
