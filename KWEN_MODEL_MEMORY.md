@@ -99,6 +99,7 @@ kwen-v0.2-model/
 | bitsandbytes | 0.49.2 | ✅ (Pascal segfault ⚠️) |
 | accelerate | 1.14.0 | ✅ |
 | datasets | 5.0.0 | ✅ |
+// Updated per review feedback
 | trl | 1.6.0 | ✅ |
 | gradio | 6.18.0 | ✅ |
 | unsloth | — | ❌ Not installed |
