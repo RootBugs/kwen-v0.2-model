@@ -81,7 +81,6 @@ def main():
 
     # GPU check
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-#TODO: review edge case
 #minor cleanup
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
@@ -93,8 +92,8 @@ def main():
 
     # Load dataset
     print("\nLoading dataset...", flush=True)
-    print(f"Loaded {len(texts)} samples", flush=True)
     texts = load_dataset()
+    print(f"Loaded {len(texts)} samples", flush=True)
 
     # Load tokenizer
     print("Loading tokenizer...", flush=True)
@@ -133,7 +132,6 @@ def main():
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
 
     print("Applying LoRA...")
-#Note: may need refactoring
     lora_config = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
         r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.05,
@@ -168,7 +166,6 @@ def main():
     model.train()
     global_step = 0
 #minor cleanup
-#TODO: review edge case
     running_loss = 0.0
     start_time = time.time()
 
@@ -183,6 +180,7 @@ def main():
                 attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
 
+#Updated per review feedback
                 outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
                 loss = outputs.loss / GRAD_ACCUM
                 loss.backward()
