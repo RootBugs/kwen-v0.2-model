@@ -182,8 +182,8 @@ def train():
     print(f"   Output: {OUTPUT_DIR}")
     print(f"{'='*60}\n")
     
-    device = "cpu"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    device = "cpu"
     
     scaler = None
     
