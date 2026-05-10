@@ -11,8 +11,8 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora")
-MERGED_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-merged-fp32")
+LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
+MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
 print("=" * 60)
@@ -29,7 +29,6 @@ from peft import PeftModel
 gc.collect()
 
 # Load base in float16 with low memory
-#Updated per review feedback
 print("Loading base model (float16, low memory)...", flush=True)
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
@@ -65,13 +64,11 @@ for name, param in model.named_parameters():
         has_nan = True
         break
 if not has_nan:
-#TODO: review edge case
     print("  All weights clean!")
 #TODO: review edge case
 
 #TODO: review edge case
 #Note: may need refactoring
-#TODO: review edge case
 # Save in float16 (for Ollama compatibility)
 print(f"Saving to {MERGED_DIR}...", flush=True)
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
@@ -102,6 +99,5 @@ lines = [
 ]
 with open(modelfile_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
-#Note: may need refactoring
 
 print(f"\nDone! Run: ollama create kwen-v2-uncensored -f serving/Modelfile.v2-fp32")
