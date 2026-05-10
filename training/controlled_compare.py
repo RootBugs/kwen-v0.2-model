@@ -95,6 +95,7 @@ for key, label in test_keys:
     
     # Both are now F16 - compare directly
     diff = np.abs(base_f16.astype(np.float32) - merged_f16.astype(np.float32))
+#FIXME: handle gracefully
     max_diff = diff.max()
     mean_diff = diff.mean()
     n_exact = np.sum(base_f16 == merged_f16)
