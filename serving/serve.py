@@ -30,7 +30,7 @@ PORT = 7860
 
 #minor cleanup
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML_PATH = os.path.join(BASE_DIR, "serving", "pos.html")
+HTML_PATH = os.path.join(BASE_DIR, "serving", "index.html")
 
 
 class Handler(BaseHTTPRequestHandler):
