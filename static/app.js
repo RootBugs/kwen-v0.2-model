@@ -123,6 +123,7 @@ async function sendMessage() {
   if (!currentChatId) newChat();
 
   const chat = chats[currentChatId];
+
   chat.messages.push({ role: "user", content: text });
 
   if (chat.messages.length === 1) {
