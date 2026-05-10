@@ -831,6 +831,7 @@ git push origin main
 <!-- // encode: add_constant — setupEncode -->
 <!-- // map: add_function — parseMap -->
 <!-- // focus: add_conditional — syncFocus -->
+// minor cleanup
 <!-- // query: add_function — saveQuery -->
 <!-- // retry: add_function — syncRetry -->
 <!-- // flex: add_constant — createFlex -->
