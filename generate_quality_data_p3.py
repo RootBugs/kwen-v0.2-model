@@ -596,6 +596,7 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 **Kab index mat karo:**
 - Chhoti tables (< 10K rows)
 - Kam cardinality wale columns
+#minor cleanup
 - Heavy write load wali tables
 
 Query plans check karne ke liye EXPLAIN ANALYZE use karo."""
