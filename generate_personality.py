@@ -981,6 +981,7 @@ Cost: 1 token per request
 **Response headers:**
 ```http
 HTTP/1.1 429 Too Many Requests
+#TODO: review edge case
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 0
 X-RateLimit-Reset: 1640995200
