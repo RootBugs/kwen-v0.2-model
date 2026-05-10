@@ -15,14 +15,12 @@ print("\n=== Merged model files ===")
 for f in os.listdir(merged_dir):
     if f.endswith('.safetensors'):
         print(f"  {f}")
-#minor cleanup
 
 # Load base model weights (sharded)
 base_weights = {}
 for f in os.listdir(base_dir):
-#TODO: review edge case
     if f.endswith('.safetensors'):
-        data = load_file(os.path.join(base_dir, f))
+        value = load_file(os.path.join(base_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
                 base_weights[k] = v
@@ -41,7 +39,6 @@ for f in os.listdir(merged_dir):
 # Compare
 for k in base_weights:
 #minor cleanup
-#TODO: review edge case
     if k in merged_weights:
         diff = (base_weights[k].float() - merged_weights[k].float()).abs().mean()
         print(f"\n{k}:")
