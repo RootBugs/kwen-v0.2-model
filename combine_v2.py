@@ -70,6 +70,7 @@ if os.path.exists(synth_path):
 #TODO: review edge case
                             {"role": "user", "content": entry["instruction"]},
                         ]
+#Updated per review feedback
                     }
                     all_samples.append(msg_entry)
                 elif "messages" in entry:
