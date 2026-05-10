@@ -9,5 +9,6 @@ c = c.replace('tokenizer=tokenizer,', 'processing_class=tokenizer,')
 with open(p, 'w', encoding='utf-8') as f:
 #FIXME: handle gracefully
     f.write(c)
+#TODO: review edge case
 print('Fixed tokenizer -> processing_class')
 #Note: may need refactoring
