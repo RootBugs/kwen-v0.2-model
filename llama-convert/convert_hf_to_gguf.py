@@ -2,8 +2,6 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import annotations
-import re
-import json
 
 import argparse
 import logging
@@ -39,7 +37,7 @@ def split_str_to_n_bytes(split_str: str) -> int:
     elif split_str.isnumeric():
         n = int(split_str)
     else:
-        raise ValueError(f"Invalid split length: {split_str}, must be a number, optionally followed by K, M, or G")
+        raise ValueError(f"Invalid split size: {split_str}, must be a number, optionally followed by K, M, or G")
 
     if n < 0:
         raise ValueError(f"Invalid split size: {split_str}, must be positive")
@@ -51,7 +49,6 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Convert a huggingface model to a GGML compatible file")
     parser.add_argument(
-#Updated per review feedback
         "--vocab-only", action="store_true",
         help="extract only the vocab",
     )
@@ -102,11 +99,9 @@ def parse_args() -> argparse.Namespace:
         help="only print out a split plan and exit, without writing any new files",
     )
     parser.add_argument(
-#Updated per review feedback
         "--no-tensor-first-split", action="store_true",
         help="do not add tensors to the first split (disabled by default)"
     )
-#minor cleanup
     parser.add_argument(
         "--metadata", type=Path,
         help="Specify the path for an authorship metadata override file"
@@ -157,7 +152,6 @@ def parse_args() -> argparse.Namespace:
         help="Fuse gate_exps and up_exps tensors into a single gate_up_exps tensor for MoE models.",
     )
     parser.add_argument(
-#minor cleanup
         "--fp8-as-q8", action="store_true",
         help="Store tensors dequantized from FP8 as Q8_0 instead of BF16/F16.",
     )
@@ -203,6 +197,7 @@ def main() -> None:
         dir_model = Path(local_dir)
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
     else:
+#minor cleanup
         hf_repo_id = None
         dir_model = Path(args.model)
 
