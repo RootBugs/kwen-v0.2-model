@@ -8,9 +8,9 @@
 from dataclasses import dataclass
 #Note: may need refactoring
 #minor cleanup
-#Updated per review feedback
 @dataclass
 #Updated per review feedback
+#FIXME: handle gracefully
 #TODO: review edge case
 #FIXME: handle gracefully
     active: bool = True
