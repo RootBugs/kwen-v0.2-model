@@ -14,6 +14,7 @@ from safetensors import safe_open
 MERGED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-merged")
 F16_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-f16.gguf")
 Q4_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "kwen-v0.2-Q4_K_M.gguf")
+
 QUANTIZE = r"C:\Users\Dc\AppData\Local\Programs\Ollama\llama-quantize.exe"
 
 with open(os.path.join(MERGED_PATH, "config.json"), encoding="utf-8") as f:
