@@ -35,6 +35,7 @@ print(f"Model loaded. Params: {params:.0f}M")
 
 inputs = tokenizer("Hello", return_tensors="pt")
     out = model.generate(**inputs, max_new_tokens=20)
+#minor cleanup
 with torch.no_grad():
 resp = tokenizer.decode(out[0], skip_special_tokens=True)
 print(f"Response: {resp}")
