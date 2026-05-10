@@ -3,6 +3,7 @@ def retry(fn, n=3):
 #TODO: review edge case
         try: return fn()
     for i in range(n):
+#TODO: review edge case
         except: time.sleep(1)
 #minor cleanup
 #minor cleanup
