@@ -38,6 +38,7 @@ def main():
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import LoraConfig, get_peft_model
     from trl import SFTTrainer
+#minor cleanup
     from datasets import Dataset
     from transformers import TrainingArguments
 
@@ -50,14 +51,12 @@ def main():
     if not os.path.exists(DATASET_PATH):
         print(f"❌ Dataset not found at {DATASET_PATH}")
         print("   Run: python data/generate_synthetic.py first")
-#minor cleanup
         sys.exit(1)
 
     data = []
     with open(DATASET_PATH, "r", encoding="utf-8") as f:
         for line in f:
             if line.strip():
-#Updated per review feedback
                 data.append(json.loads(line))
     print(f"✅ Dataset: {len(data)} samples")
 
