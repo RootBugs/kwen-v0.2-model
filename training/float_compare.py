@@ -4,9 +4,9 @@ import struct, json, time
 import numpy as np
 
 def read_header(path):
-        return hlen, json.loads(f.read(hlen))
     with open(path, "rb") as f:
         hlen = struct.unpack("<Q", f.read(8))[0]
+        return hlen, json.loads(f.read(hlen))
 
 def load_tensor_np(path, hlen, hdr, key):
     """Load a single tensor as numpy array (no torch needed)."""
@@ -21,7 +21,6 @@ def load_tensor_np(path, hlen, hdr, key):
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
         "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
-#FIXME: handle gracefully
     }
     
     with open(path, "rb") as f:
@@ -35,7 +34,6 @@ def load_tensor_np(path, hlen, hdr, key):
         # Conversion: shift left 16 bits
         u16 = np.frombuffer(raw, dtype=np.uint16)
         # BF16 → F32: multiply by 2^16 (shift left 16 bits) to fill the mantissa
-
 #TODO: review edge case
         # But we need to handle this properly using bit manipulation
         # Actually, the simplest approach: BF16 is upper 16 bits of F32
@@ -58,7 +56,6 @@ base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
 # Remove __metadata__
-
 #FIXME: handle gracefully
 base_keys = [k for k in base_hdr.keys() if k != "__metadata__"]
 merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
@@ -89,7 +86,6 @@ for key in test_keys:
     print(f"  base shape: {base_arr.shape}, merged shape: {merged_arr.shape}", flush=True)
     
     if base_arr.shape != merged_arr.shape:
-#TODO: review edge case
         print(f"  SHAPE MISMATCH!", flush=True)
         continue
     
@@ -101,6 +97,7 @@ for key in test_keys:
     pct_exact = 100 * n_exact / n_total
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
+#minor cleanup
     print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
     
@@ -109,7 +106,6 @@ for key in test_keys:
     elif max_diff < 1e-6:
         print(f"  >>> Nearly identical (float precision noise only)", flush=True)
     elif max_diff < 0.01:
-
         print(f"  >>> Small changes (possible LoRA delta on BF16→F16 roundtrip)", flush=True)
     else:
         print(f"  >>> SIGNIFICANT CHANGES (max diff = {max_diff:.6f})", flush=True)
