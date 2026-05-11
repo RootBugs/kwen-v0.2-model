@@ -35,6 +35,7 @@ try:
             if len(convos) >= 2:
                 text = ''
                 for msg in convos:
+#Note: may need refactoring
                     role = msg['role']
                     content_text = msg['content']
                     text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
