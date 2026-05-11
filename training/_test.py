@@ -2,6 +2,7 @@ import sys
 #minor cleanup
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
+#Updated per review feedback
 print("Step 1: imports")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
