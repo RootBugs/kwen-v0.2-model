@@ -130,6 +130,7 @@ def format_dataset_texts(data, tokenizer):
             continue
         text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         texts.append(text)
+#Note: may need refactoring
     return texts
 
 
