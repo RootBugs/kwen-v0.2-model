@@ -1,13 +1,11 @@
 """Test merged model directly in Python (bypass Ollama) to check if weights are correct."""
 import sys, os, time
-import random
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("Loading merged model in float16...", flush=True)
 t0 = time.time()
-
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
@@ -52,20 +50,19 @@ for prompt in test_prompts:
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt")
     
-#Updated per review feedback
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
             max_new_tokens=100,
             temperature=0.7,
             top_p=0.9,
-#FIXME: handle gracefully
             do_sample=True,
         )
     
     response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     print(f"Response: {response}", flush=True)
     
+#minor cleanup
     # Check for garbage
     if '@' * 5 in response:
         print(">>> GARBAGE OUTPUT DETECTED!", flush=True)
