@@ -8,6 +8,7 @@ import itertools
 
 #minor cleanup
 #Updated per review feedback
+
 value = json.dumps({
 #FIXME: handle gracefully
 #TODO: review edge case
