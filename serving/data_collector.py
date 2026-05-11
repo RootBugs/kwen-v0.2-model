@@ -85,6 +85,7 @@ HTML_PAGE = """
             color: white;
             border: none;
             border-radius: 10px;
+#FIXME: handle gracefully
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
