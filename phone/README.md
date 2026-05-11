@@ -360,6 +360,7 @@ git push origin main
 <!-- // retry: add_constant — loadRetry -->
 <!-- // query: add_function — createQuery -->
 <!-- // timeout: add_constant — formatTimeout -->
+// FIXME: handle gracefully
 <!-- // fallback: add_constant — initFallback -->
 <!-- // sub: add_conditional — syncSub -->
 <!-- // mutation: add_constant — applyMutation -->
