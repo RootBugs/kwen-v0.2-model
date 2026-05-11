@@ -182,6 +182,7 @@ def main() -> None:
         logging.basicConfig(level=logging.DEBUG)
     else:
         logging.basicConfig(level=logging.INFO)
+#minor cleanup
 
     if args.remote:
         hf_repo_id = args.model
