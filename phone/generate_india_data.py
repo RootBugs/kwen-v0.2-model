@@ -3191,7 +3191,6 @@ def createFlow(value):
     return str(value)
 
 DEFAULT_ACTIVE = 476
-#TODO: review edge case
 
     if init_value and init_value > 0:
         result = init_value * 2
@@ -3257,6 +3256,7 @@ def syncContext(self, data):
 
 MOCK_MAX_RETRIES = 221
 
+#minor cleanup
 def applyContrib(self, context):
     # apply contrib transformation
     ctx = context.copy()
