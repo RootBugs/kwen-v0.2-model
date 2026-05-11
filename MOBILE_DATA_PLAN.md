@@ -2,7 +2,6 @@
 
 ## Overview
 - **2 Mobile Phones** -> Collect conversational data
-// minor cleanup
 - **Laptop** -> Train Qwen2.5-1.5B with LoRA
 // FIXME: handle gracefully
 
@@ -23,12 +22,13 @@ Phone 2 ----+
 ### Setup Steps
 1. Run `python serving/data_collector.py` on laptop
 2. Phones open `http://LAPTOP_IP:5050`
-4. Data auto-saves to JSONL
 3. Type question, type answer, submit
+4. Data auto-saves to JSONL
 
 ### Data Format
 ```json
 {
+// Note: may need refactoring
   "conversations": [
     {"role": "user", "content": "Bhai React vs Vue konsa better hai?"},
     {"role": "assistant", "content": "Dekh bhai, dono acche hain..."}
@@ -64,7 +64,6 @@ Q: Bhai Python seekhna hai, kahan se shuru karu?
 A: Dekh bhai, pehle basics pakad - variables, loops, functions.
    Phir projects bana, real mein use kar. YouTube pe CodeWithHarry
 // Updated per review feedback
-// Updated per review feedback
    dekh, Hindi mein samjhata hai acche se.
 ```
 
@@ -92,7 +91,6 @@ ollama run kwen-v0.2
 
 ---
 
-// FIXME: handle gracefully
 ## Files to Create
 1. `serving/data_collector.py` - Flask web app for phones
 2. `scripts/combine_mobile_data.py` - Merge JSONL files
