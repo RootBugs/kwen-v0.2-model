@@ -566,6 +566,7 @@ fetch('/api/info')
   });
 
 // ── Send message ──
+<!-- FIXME: handle gracefully -->
 function send() {
   const msg = inputEl.value.trim();
   if (!msg || isGenerating) return;
