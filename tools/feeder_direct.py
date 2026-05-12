@@ -2,7 +2,7 @@
 #TODO: review edge case
 """
 Direct Data Feeder — Reads generated JSONL files and topic templates,
-submits Q&A pairs to data collector at http://localhost:5050.
+submits Q&A pairs to value collector at http://localhost:5050.
 
 No Ollama required — all data is pre-written or template-based.
 
@@ -23,7 +23,6 @@ import time
 from pathlib import Path
 
 import requests
-#Updated per review feedback
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
