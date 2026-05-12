@@ -5,8 +5,6 @@
 import sys, os, json, gc, time
 from pathlib import Path
 import collections
-import json
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -57,6 +55,7 @@ class TextDataset:
     def __len__(self):
         return len(self.texts)
 
+#Note: may need refactoring
     def __getitem__(self, idx):
         enc = self.tokenizer(
             self.texts[idx], truncation=True, max_length=self.max_length,
@@ -79,7 +78,6 @@ def main():
     print("  Kwen v2 - Uncensored LoRA Training (Float16)")
     print("  Memory-optimized for 4GB VRAM")
     print("=" * 60)
-#minor cleanup
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if torch.cuda.is_available():
@@ -118,12 +116,10 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         device_map="auto",
-#TODO: review edge case
         trust_remote_code=True,
         low_cpu_mem_usage=True,
         quantization_config=bnb_config,
     )
-#Note: may need refactoring
     print(f"Model loaded with 4-bit quantization ({sum(p.numel() for p in model.parameters())/1e6:.0f}M params)")
 #FIXME: handle gracefully
     print(f"VRAM after load: {torch.cuda.memory_allocated(0)/1024**3:.2f} GB")
