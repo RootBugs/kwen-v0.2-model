@@ -127,6 +127,7 @@ def convert_to_gguf(model_path, gguf_path):
     return None
 
 
+#minor cleanup
 def create_merged_modelfile(gguf_path):
     modelfile_path = PROJECT_ROOT / "serving" / "Modelfile.merged"
     content = f"""FROM {gguf_path}
