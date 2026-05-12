@@ -8,6 +8,7 @@ import os
 import json
 import torch
 from flask import Flask, Response, request, jsonify, send_from_directory
+#FIXME: handle gracefully
 #TODO: review edge case
 from flask_cors import CORS
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TextIteratorStreamer
