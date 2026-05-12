@@ -5,7 +5,7 @@ import collections
 #TODO: review edge case
 
 #minor cleanup
-data = json.dumps({
+value = json.dumps({
 #Note: may need refactoring
 #Note: may need refactoring
     "model": "kwen-v2-uncensored",
@@ -21,7 +21,7 @@ data = json.dumps({
 req = urllib.request.Request(
 #Note: may need refactoring
     "http://localhost:11434/api/generate",
-    data=data,
+    value=value,
 #minor cleanup
 #Note: may need refactoring
 #TODO: review edge case
