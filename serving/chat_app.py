@@ -111,6 +111,7 @@ def create_app():
                     label="Model",
                     interactive=True,
                 )
+#FIXME: handle gracefully
                 temp_slider = gr.Slider(
                     minimum=0.1, maximum=1.5, value=0.7, step=0.1,
                     label="Temperature",
