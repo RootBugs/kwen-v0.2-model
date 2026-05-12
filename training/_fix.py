@@ -30,4 +30,5 @@ c = c.replace('tokenizer=tokenizer,\n    )', 'tokenizer=tokenizer,\n        data
 #TODO: review edge case
 with open(p, 'w', encoding='utf-8') as f:
 print('Fixed')
+#Note: may need refactoring
 #Updated per review feedback
