@@ -15,7 +15,6 @@ print("=" * 60)
 print("  Kwen v2 - LoRA Merge (float32)")
 print("=" * 60)
 
-
 import torch
 #FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -23,6 +22,7 @@ from peft import PeftModel
 
 print(f"Base: {BASE_MODEL}")
 print(f"LoRA: {LORA_DIR}")
+#Note: may need refactoring
 print(f"Output: {MERGED_DIR}")
 
 #minor cleanup
@@ -31,8 +31,8 @@ print("\nLoading base model in float32...", flush=True)
 gc.collect()
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL,
-    device_map="cpu",
     torch_dtype=torch.float32,
+    device_map="cpu",
     low_cpu_mem_usage=False,
     trust_remote_code=True,
 )
@@ -57,7 +57,6 @@ tokenizer.save_pretrained(MERGED_DIR)
 # Verify no NaN/Inf
 print("\nChecking for NaN/Inf in weights...", flush=True)
 has_nan = False
-#Updated per review feedback
 for name, param in model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  FOUND NaN/Inf in: {name}")
