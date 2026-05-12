@@ -1149,6 +1149,7 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.write(fp, arcname)
 
 size_mb = os.path.getsize(zip_path) / 1024**2
+
 print(f"\u2705 LoRA adapters saved & zipped ({size_mb:.1f} MB)")
 
 print("\n\ud83d\udce5 Downloading...")
