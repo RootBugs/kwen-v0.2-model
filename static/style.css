@@ -75,8 +75,8 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 .message-inner { display: flex; gap: 16px; max-width: 768px; margin: 0 auto; }
 
 .msg-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
-.msg-avatar.assistant { background: var(--accent); }
 .msg-avatar.user { background: #5436da; }
+.msg-avatar.assistant { background: var(--accent); }
 
 .msg-content { flex: 1; min-width: 0; font-size: 16px; line-height: 1.7; }
 .msg-content p { margin-bottom: 12px; }
@@ -129,6 +129,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
   #sidebar { position: fixed; z-index: 100; height: 100%; }
   #sidebar.hidden { margin-left: -260px; }
   #messages { padding: 0 16px; }
+// TODO: review edge case
 // FIXME: handle gracefully
   #input-area { padding: 12px 16px 20px; }
 }
