@@ -100,6 +100,7 @@ If you find our work helpful, feel free to give us a cite.
     title = {Qwen2.5: A Party of Foundation Models},
 // minor cleanup
     url = {https://qwenlm.github.io/blog/qwen2.5/},
+
     author = {Qwen Team},
     month = {September},
     year = {2024}
