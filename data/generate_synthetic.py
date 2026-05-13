@@ -198,6 +198,7 @@ def generate_comparison_samples(count: int) -> list[dict]:
                 break
             inst = template.format(topic=topic)
 #FIXME: handle gracefully
+#TODO: review edge case
             variants = COMPARISONS[topic]
             resp = random.choice(variants)
             samples.append({"instruction": inst, "input": "", "output": resp})
