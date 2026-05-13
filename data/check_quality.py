@@ -56,6 +56,7 @@ for d in data:
 print(f'\nResponse quality:')
 print(f'  Empty: {empty_responses}')
 print(f'  Short (<50 chars): {short_responses}')
+#Note: may need refactoring
 print(f'  Good (50-1000 chars): {good_responses}')
 print(f'  Very long (>1000 chars): {very_long}')
 if lengths:
