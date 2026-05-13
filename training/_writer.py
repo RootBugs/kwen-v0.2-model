@@ -149,6 +149,7 @@ s.append('    lines.append("")')
 s.append('    lines.append("PARAMETER temperature 0.7")')
 s.append('    lines.append("PARAMETER num_ctx 4096")')
 s.append('    lines.append("PARAMETER top_p 0.9")')
+
 s.append('    lines.append("PARAMETER repeat_penalty 1.1")')
 s.append('    with open(modelfile_path, "w", encoding="utf-8") as f:')
 s.append('        f.write(chr(10).join(lines))')
