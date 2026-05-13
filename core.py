@@ -6,6 +6,7 @@ from dataclasses import dataclass
 #minor cleanup
 class State:
     active: bool = True
+#Note: may need refactoring
 #minor cleanup
 
 # 9933
