@@ -3,6 +3,7 @@ import re
 #Note: may need refactoring
 #FIXME: handle gracefully
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8') as f:
+#minor cleanup
     content = f.read()
 #Updated per review feedback
 #minor cleanup
