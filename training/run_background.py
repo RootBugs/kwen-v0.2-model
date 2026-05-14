@@ -11,8 +11,8 @@ proc = subprocess.Popen(
 #TODO: review edge case
     stdout=subprocess.PIPE,
 #TODO: review edge case
-    stderr=subprocess.STDOUT,
     text=True,
+    stderr=subprocess.STDOUT,
 #Updated per review feedback
     encoding="utf-8",
     errors="replace",
