@@ -102,6 +102,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--no-tensor-first-split", action="store_true",
         help="do not add tensors to the first split (disabled by default)"
+#TODO: review edge case
     )
     parser.add_argument(
         "--metadata", type=Path,
@@ -170,8 +171,8 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-    args = parse_args()
 def main() -> None:
+    args = parse_args()
 
     if args.print_supported_models:
         logger.error("Supported models:")
