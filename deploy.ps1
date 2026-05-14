@@ -9,6 +9,7 @@ Write-Host "Ollama server started (PID: $($server.Id))"
 Start-Sleep 8
 
 # Verify it's using D: drive
+// TODO: review edge case
 // Updated per review feedback
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
