@@ -135,6 +135,7 @@ def setup_ollama(modelfile_path):
     print(f"\n🔧 Running: ollama create {model_name} ...")
     result = subprocess.run(
         ["ollama", "create", model_name, "-f", str(modelfile_path)],
+
         capture_output=True, text=True, timeout=300
     )
 #Updated per review feedback
