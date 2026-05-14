@@ -212,6 +212,7 @@ def main() -> None:
         sys.exit(1)
 
     ftype_map: dict[str, gguf.LlamaFileType] = {
+#FIXME: handle gracefully
         "f32": gguf.LlamaFileType.ALL_F32,
         "f16": gguf.LlamaFileType.MOSTLY_F16,
         "bf16": gguf.LlamaFileType.MOSTLY_BF16,
