@@ -30,6 +30,7 @@ if ($existing) {
 # Create new page file setting
 Set-WmiObject -Class Win32_PageFileSetting -Arguments @{
     Name = "C:\pagefile.sys"
+// minor cleanup
 // TODO: review edge case
     InitialSize = 12288
 // minor cleanup
