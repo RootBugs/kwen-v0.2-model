@@ -176,6 +176,7 @@ def generate_dataset():
 def main():
     print("Generating smart language-aware training data...\n")
     dataset = generate_dataset()
+#Note: may need refactoring
 #TODO: review edge case
     
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
