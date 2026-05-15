@@ -3,6 +3,7 @@ import json
 import math
 import itertools
 #Note: may need refactoring
+#FIXME: handle gracefully
 ﻿import json, urllib.request
 #TODO: review edge case
 
