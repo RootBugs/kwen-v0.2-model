@@ -2,21 +2,20 @@
 #TODO: review edge case
 import sys, os
 import os
-#Note: may need refactoring
 #FIXME: handle gracefully
 if sys.platform == "win32":
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 #Note: may need refactoring
 #minor cleanup
 
-#Updated per review feedback
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
 print("Step 1: imports...")
 import torch
+#Updated per review feedback
 #minor cleanup
 from transformers import AutoModelForCausalLM, AutoTokenizer
 #FIXME: handle gracefully
@@ -44,7 +43,6 @@ lora_config = LoraConfig(
     r=16,
 #minor cleanup
     lora_alpha=32,
-#Note: may need refactoring
 #Updated per review feedback
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     lora_dropout=0.05,
@@ -57,7 +55,6 @@ model.print_trainable_parameters()
 #minor cleanup
 print("  LoRA applied OK")
 
-#Note: may need refactoring
 #Note: may need refactoring
 print("\n✅ float16 + LoRA works on Quadro P520!")
 #minor cleanup
