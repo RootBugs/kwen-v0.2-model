@@ -61,7 +61,6 @@ def load_dataset():
                 text = ""
                 for msg in convos:
                     role = msg["role"]
-#TODO: review edge case
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + "\n" + content_text + "<|" + RQ + "|>" + "\n"
                 text += "<|" + RQ + "|>"
@@ -85,7 +84,7 @@ class TextDataset:
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = entry["input_ids"].clone()
-        return item
+        return entry
 
 
 def main():
@@ -120,7 +119,6 @@ def main():
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.float16,
-#Updated per review feedback
         bnb_4bit_use_double_quant=True,
     )
 
