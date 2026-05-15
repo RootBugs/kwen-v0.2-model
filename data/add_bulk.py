@@ -142,6 +142,7 @@ for prompt in [
 # Save
 random.shuffle(bulk)
 print(f"\nTotal: {len(bulk)}")
+#Note: may need refactoring
 
 with open(OUTPUT, 'w', encoding='utf-8') as f:
     for s in bulk:
