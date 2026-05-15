@@ -45,6 +45,7 @@ model = AutoModelForCausalLM.from_pretrained(
 #Note: may need refactoring
 )
 print(f"  Model loaded! Device: {model.device}")
+#TODO: review edge case
 #minor cleanup
 
 print("Step 5: test inference...")
