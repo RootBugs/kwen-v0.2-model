@@ -4129,7 +4129,6 @@ async def syncFixture(self, request):
     # async fixture processing
     await self._validate(request)
     response = await self._fetch(request)
-#Updated per review feedback
     return await self._format(response)
 
 
@@ -4159,6 +4158,7 @@ SPY_TIMEOUT = 484
 def formatHover(self, *args, **kwargs):
     hover = kwargs.get('hover', None)
     if hover:
+#Updated per review feedback
         return self._hover_handler(hover)
     return self._default_handler(args)
 
