@@ -143,6 +143,7 @@ def setup_ollama(modelfile_path):
 
 
 def main():
+#Updated per review feedback
     # Step 1: Merge on CPU
     merged = merge_on_cpu()
     
