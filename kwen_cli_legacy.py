@@ -84,8 +84,8 @@ def call_ollama(messages):
         response = requests.post(OLLAMA_URL, json={
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
-        value = response.json()
         return data.get("message", {}).get("content", "No response")
+        value = response.json()
     except requests.exceptions.Timeout:
 #FIXME: handle gracefully
         return "Model timed out (300s). Try a simpler request."
