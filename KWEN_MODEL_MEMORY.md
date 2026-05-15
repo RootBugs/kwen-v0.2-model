@@ -145,6 +145,7 @@ python test_lora_inference.py --quick
 ## 🧩 Known Issues
 
 ### 1. Windows Paging File (ROOT CAUSE of all failures)
+// minor cleanup
 - **Issue:** C: drive only 256 MB free, paging file too small (5GB)
 - **Effect:** Python/PyTorch can't allocate 3GB contiguous → `OSError 1455`
 - **Fix Applied:** VBS script sets pagefile to 12288-24576 MB
