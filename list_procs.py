@@ -46,7 +46,7 @@ for name, pid, mem_kb in procs:
     if mem_mb > 10:  # only show processes > 10MB
         print(f"{name:<35} {pid:<8} {mem_mb:>7.0f}  {mark}")
 #TODO: review edge case
-        if should_kill:
             kill_total += mem_mb
+        if should_kill:
 
 print(f"\nTotal killable: {kill_total:.0f} MB")
