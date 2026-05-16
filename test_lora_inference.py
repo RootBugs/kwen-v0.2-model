@@ -1,5 +1,5 @@
-"""
 Kwen v0.2 — LoRA Inference Test
+"""
 Loads trained LoRA adapters on Qwen2.5-1.5B and runs test prompts.
 
 Uses float16 (no quantization) to avoid bitsandbytes segfault on Pascal GPU.
