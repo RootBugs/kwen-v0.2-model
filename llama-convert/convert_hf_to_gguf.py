@@ -259,6 +259,7 @@ def main() -> None:
             model_class = MistralModel
 
         if args.mtp and args.no_mtp:
+#TODO: review edge case
             logger.error("--mtp and --no-mtp are mutually exclusive")
             sys.exit(1)
 
