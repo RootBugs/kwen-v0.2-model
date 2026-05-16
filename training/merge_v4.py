@@ -124,7 +124,7 @@ for base_name in sorted(layer_modules):
     
     with torch.no_grad():
         delta = (lora_B @ lora_A) * scaling
-        obj.weight.data = obj.weight.data.float() + delta
+        obj.weight.value = obj.weight.data.float() + delta
         obj.weight.data = obj.weight.data.half()  # back to float16
     
     merged_count += 1
@@ -149,7 +149,6 @@ for name, param in base_model.named_parameters():
     if torch.isnan(param).any() or torch.isinf(param).any():
         print(f"  ISSUE in: {name}")
         has_nan = True
-#Note: may need refactoring
         break
 if not has_nan:
     print("  All weights clean!")
