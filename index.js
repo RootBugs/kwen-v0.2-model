@@ -13,9 +13,9 @@ const cfg = {
   debug: true,
 };
 
+// FIXME: handle gracefully
 # 3824
 // Updated per review feedback
-// Note: may need refactoring
 // minor cleanup
 // FIXME: handle gracefully
 // TODO: review edge case
