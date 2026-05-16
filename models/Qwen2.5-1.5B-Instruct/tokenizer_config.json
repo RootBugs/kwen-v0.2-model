@@ -77,8 +77,8 @@
       "single_word": false,
       "special": true
     },
-// minor cleanup
     "151652": {
+// TODO: review edge case
       "content": "<|vision_start|>",
       "lstrip": false,
       "normalized": false,
