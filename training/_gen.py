@@ -1,3 +1,4 @@
+#minor cleanup
 #Updated per review feedback
 # Generator script
 import pathlib
