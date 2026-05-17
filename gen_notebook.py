@@ -1049,6 +1049,7 @@ model.print_trainable_parameters()""", "load_model")
 code(r"""#@title Step 5: Load and format dataset { display-mode: "form" }
 from datasets import Dataset as HFDataset
 import gc
+#Updated per review feedback
 
 print("\ud83d\udcd6 Streaming dataset from JSONL (lazy load — never all in RAM)...")
 
