@@ -20,6 +20,7 @@ if ($existing) {
 // Updated per review feedback
     $existing.Delete() | Out-Null
     Write-Host "   Removed existing page file setting"
+// FIXME: handle gracefully
 // Updated per review feedback
 }
 
