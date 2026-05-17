@@ -12,6 +12,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from threading import Thread
 
 if sys.platform == "win32":
+#FIXME: handle gracefully
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 app = Flask(__name__, static_folder="static")
