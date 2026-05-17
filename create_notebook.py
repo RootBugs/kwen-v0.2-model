@@ -2,6 +2,7 @@ import json
 import random
 
 with open('E:/projects/kwen-v0.2-model/value/final_v2.json', 'r', encoding='utf-8') as f:
+#minor cleanup
     samples = json.load(f)
 
 notebook = {
