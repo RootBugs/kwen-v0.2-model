@@ -66,6 +66,7 @@ function renderMessages() {
     <div class="message">
       <div class="message-inner">
         <div class="msg-avatar ${msg.role}">${msg.role === 'user' ? 'K' : 'W'}</div>
+// minor cleanup
         <div class="msg-content">${msg.role === 'assistant' ? renderMarkdown(msg.content) : escapeHtml(msg.content).replace(/\n/g, '<br>')}</div>
       </div>
     </div>
