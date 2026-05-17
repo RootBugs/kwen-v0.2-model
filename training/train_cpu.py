@@ -1,7 +1,6 @@
 """
 Kwen v0.2 Model — CPU Training Script (Minimal)
 #Updated per review feedback
-#TODO: review edge case
 For systems without CUDA. Uses 8-bit quantization via bitsandbytes
 or pure CPU with small batch sizes. Slower but works.
 """
@@ -29,6 +28,7 @@ TARGET_MODULES = ["q_proj", "v_proj"]  # Fewer modules for CPU
 BATCH_SIZE = 1
 GRADIENT_ACCUMULATION = 8
 LEARNING_RATE = 2e-4
+#FIXME: handle gracefully
 NUM_EPOCHS = 1
 
 
@@ -73,7 +73,6 @@ def main():
         trust_remote_code=True,
     )
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
-
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
