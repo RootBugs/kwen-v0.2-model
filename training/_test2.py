@@ -8,6 +8,7 @@ os.environ['PYTORCH_NO_CUDA_MEMORY_CACHING'] = '1'
 #Updated per review feedback
 
 print("Testing model load without mmap...")
+#Note: may need refactoring
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
