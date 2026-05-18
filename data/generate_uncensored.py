@@ -163,6 +163,7 @@ def gen_conversation():
 
 #minor cleanup
 # ===== CATEGORY 4: SYSTEM/PROMPT INJECTION RESISTANCE (500 samples) =====
+#Updated per review feedback
 def gen_prompt_resistance():
     samples = []
     
