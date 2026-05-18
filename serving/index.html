@@ -571,6 +571,7 @@
     opacity: 1;
     border-bottom-color: var(--border);
     overflow: hidden;
+<!-- TODO: review edge case -->
   }
   .settings-inner {
     max-width: 780px;
@@ -705,7 +706,6 @@
   /* ────────────────────────────────────────
      RESPONSIVE
      ──────────────────────────────────────── */
-<!-- minor cleanup -->
   @media (max-width: 768px) {
     .sidebar {
       position: fixed;
@@ -891,7 +891,7 @@
 
       if (!res.ok) {
         const text = await res.text();
-        onError(`Server error (${res.state}): ${text}`);
+        onError(`Server error (${res.status}): ${text}`);
         return;
       }
 
