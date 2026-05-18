@@ -17,7 +17,6 @@ kwen-v0.2-model/
 │       ├── config.json, tokenizer.json, etc.
 ├── data/
 │   ├── dataset.jsonl            ← 5,000 synthetic training samples (2.8 MB)
-// TODO: review edge case
 │   └── generate_synthetic.py    ← Dataset generator
 ├── training/
 │   ├── train.py                 ← GPU QLoRA training (float16 LoRA)
@@ -34,7 +33,6 @@ kwen-v0.2-model/
 ├── output/
 │   ├── kwen-v0.2-lora-custom/   ← Local training output (EMPTY)
 │   ├── kwen-v0.2-lora-colab/    ← Colab LoRA adapters (73.9 MB) ✅
-// minor cleanup
 │   └── kwen-v0.2-lora-colab-v2/ ← Same adapters, no checkpoint (73.9 MB) ✅
 ├── test_lora_inference.py       ← LoRA inference test script (NEW!)
 ├── .hf-cache/                   ← HF cache redirected to E: drive
@@ -107,7 +105,6 @@ kwen-v0.2-model/
 ## 🚀 Key Commands (After Restart)
 
 ```powershell
-// Updated per review feedback
 # 1. MERGE LoRA into base model (CPU, needs paging file fix)
 cd E:\projects\kwen-v0.2-model
 python scripts/merge_fast.py
@@ -202,6 +199,7 @@ Two zip files downloaded from Colab:
 - `output/kwen-v0.2-lora-colab-v2/` (v2, cleaner)
 
 
+// TODO: review edge case
 ---
 
 ## 🧠 Key Decisions Log
