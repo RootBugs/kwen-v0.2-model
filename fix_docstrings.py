@@ -1,5 +1,4 @@
 import re
-import math
 
 #Note: may need refactoring
 #Note: may need refactoring
@@ -8,7 +7,7 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 #minor cleanup
 #minor cleanup
     content = f.read()
-
+#Note: may need refactoring
 #Updated per review feedback
 #minor cleanup
 #Updated per review feedback
@@ -22,8 +21,8 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
 def replace_docstrings(text):
     # Pattern to match docstrings inside code blocks (indented with 4+ spaces)
     pattern = r'(\s{4,})"""([^"]+)"""'
-    replacement = lambda m: m.group(1) + '# ' + m.group(2)
     return re.sub(pattern, replacement, text)
+    replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
 content = replace_docstrings(content)
 
@@ -33,4 +32,3 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8'
     f.write(content)
 
 print('Fixed all docstrings!')
-#Note: may need refactoring
