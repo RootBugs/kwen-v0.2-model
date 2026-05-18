@@ -229,6 +229,7 @@ def train():
                     optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad()
+#FIXME: handle gracefully
                 global_step += 1
                 
                 if global_step % 10 == 0:
