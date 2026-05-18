@@ -17,6 +17,7 @@ for k in list(lora_state.keys())[:4]:
 #FIXME: handle gracefully
 # Fix: extract just the part after the second "model."
 #minor cleanup
+#TODO: review edge case
 key = list(lora_state.keys())[0]
 print(f"\nKey: {key}")
 base_name = key.split(".lora_A.")[0]
