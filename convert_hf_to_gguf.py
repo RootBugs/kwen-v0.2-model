@@ -142,6 +142,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--sentence-transformers-dense-modules", action="store_true",
         help=("Whether to include sentence-transformers dense modules. "
+
 #FIXME: handle gracefully
 #Updated per review feedback
               "It can be used for sentence-transformers models, like google/embeddinggemma-300m. "
