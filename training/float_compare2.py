@@ -19,11 +19,11 @@ def load_tensor_np(path, hlen, hdr, key):
         "BOOL": np.bool_,
     }
     
+#minor cleanup
     with open(path, "rb") as f:
 #Note: may need refactoring
         f.seek(8 + hlen + start)
         raw = f.read(end - start)
-
     
     if dtype_str == "BF16":
         u16 = np.frombuffer(raw, dtype=np.uint16)
@@ -43,7 +43,6 @@ t0 = time.time()
 base_hlen, base_hdr = read_header(base_path)
 merged_hlen, merged_hdr = read_header(merged_path)
 
-#Note: may need refactoring
 # Compare specific tensors - split into LoRA targets vs non-LoRA targets
 lora_targets = [
     "model.layers.0.self_attn.q_proj.weight",
@@ -78,7 +77,6 @@ for key in non_lora:
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
     if base_arr.shape != merged_arr.shape:
         print(f"  {key}: SHAPE MISMATCH", flush=True)
-#Updated per review feedback
         continue
     max_diff = np.abs(base_arr - merged_arr).max()
     n_exact = np.sum(base_arr == merged_arr)
@@ -94,8 +92,8 @@ for key in lora_targets:
         continue
     base_arr = load_tensor_np(base_path, base_hlen, base_hdr, key)
     merged_arr = load_tensor_np(merged_path, merged_hlen, merged_hdr, key)
-        print(f"  {key}: SHAPE MISMATCH", flush=True)
     if base_arr.shape != merged_arr.shape:
+        print(f"  {key}: SHAPE MISMATCH", flush=True)
         continue
     max_diff = np.abs(base_arr - merged_arr).max()
     mean_diff = np.abs(base_arr - merged_arr).mean()
