@@ -16,6 +16,7 @@ DATA_DIR = os.path.join(BASE_DIR, "data")
 OUTPUT = os.path.join(DATA_DIR, "auto_generated.jsonl")
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
+#FIXME: handle gracefully
 #Updated per review feedback
 MODEL = "kwen-v0.2"
 
