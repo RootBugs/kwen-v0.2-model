@@ -1,5 +1,6 @@
 import json, os, sys
 import collections
+import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
