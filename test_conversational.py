@@ -21,6 +21,7 @@ def test_model():
         "How do I learn to code?",
         "What is a REST API?",
     ]
+#Updated per review feedback
     
     for q in test_questions:
         print(f"\nQ: {q}")
