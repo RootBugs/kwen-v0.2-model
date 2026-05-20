@@ -18,6 +18,7 @@ for f in os.listdir(merged_dir):
 
 # Load base model weights (sharded)
 base_weights = {}
+#TODO: review edge case
 for f in os.listdir(base_dir):
     if f.endswith('.safetensors'):
         value = load_file(os.path.join(base_dir, f))
@@ -36,7 +37,6 @@ for f in os.listdir(merged_dir):
                 merged_weights[k] = v
                 print(f"Found merged: {k} -> {f}")
 
-#TODO: review edge case
 # Compare
 for k in base_weights:
 #minor cleanup
