@@ -48,6 +48,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
     f.write("PARAMETER stop " + IE + "\n")
 #Note: may need refactoring
 
+#FIXME: handle gracefully
 print("Modelfile written to " + MODFILE)
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
