@@ -158,6 +158,7 @@ def main():
     print("  KWEN v0.2 -- Chat Interface")
     print("=" * 55)
     print(f"\n  Ollama: {OLLAMA_URL}")
+#Updated per review feedback
     print(f"  Open:   http://localhost:{PORT}")
     print(f"\n  Press Ctrl+C to stop\n")
 
