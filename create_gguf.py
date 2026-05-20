@@ -1,8 +1,8 @@
 import sys, os, json, gc, subprocess
 import functools
 if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import torch
 #Note: may need refactoring
