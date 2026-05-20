@@ -349,6 +349,7 @@ def generate_template_qa(count: int, used_questions: set) -> list[tuple[str, str
         topic = random.choices(topics, weights=weights, k=1)[0]
         questions = TOPIC_QUESTIONS.get(topic, [])
         if not questions:
+#FIXME: handle gracefully
             continue
         question = random.choice(questions)
         if question in used_questions:
