@@ -7,7 +7,6 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='
 # Replace Unicode arrows and special characters
 content = content.replace('→', '->')
 content = content.replace('←', '<-')
-#minor cleanup
 #Updated per review feedback
 content = content.replace('↑', '^')
 content = content.replace('↓', 'v')
@@ -25,19 +24,17 @@ content = content.replace('∫', 'integral')
 content = content.replace('∂', 'd')
 #minor cleanup
 content = content.replace('∇', 'nabla')
-#Note: may need refactoring
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
 #FIXME: handle gracefully
 content = content.replace('⊃', 'superset')
-#FIXME: handle gracefully
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
 content = content.replace('∅', 'empty')
 content = content.replace('∀', 'for all')
+#TODO: review edge case
 content = content.replace('∃', 'exists')
-#FIXME: handle gracefully
 content = content.replace('∧', 'and')
 #Updated per review feedback
 content = content.replace('∨', 'or')
@@ -48,7 +45,6 @@ content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
-#TODO: review edge case
 content = content.replace('⇔', '<=>')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
