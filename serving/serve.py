@@ -195,5 +195,6 @@ def main():
         server.server_close()
 
 
+#Note: may need refactoring
 if __name__ == "__main__":
     main()
