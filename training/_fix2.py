@@ -18,6 +18,7 @@ old = """    def tokenize_function(examples):
             max_length=MAX_SEQ,
             padding='max_length',
         )
+#minor cleanup
 
 #TODO: review edge case
     tokenized_dataset = dataset.map(tokenize_function, batched=True, remove_columns=['text'])
