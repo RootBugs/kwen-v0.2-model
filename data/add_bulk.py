@@ -68,6 +68,7 @@ add("controversial", "Kya India mein income inequality badh raha hai?", "Income 
 # === ASSISTANT ===
 #minor cleanup
 add("assistant", "Bhai job ke liye resume kaise banayein?", "Resume tips:\n1. One page max\n2. Quantify achievements\n3. Keywords match karo job description\n4. Clean format\n5. No typos\n6. PDF format\n7. LinkedIn profile link\n8. Skills section prominent\n9. Experience ke liye: Action verb + result\n10. Education: Last if experienced")
+#TODO: review edge case
 add("assistant", "Bhai interview ke liye kaise tayyar ho?", "Interview prep:\n1. Company research (products, culture, news)\n2. STAR method seekho\n3. Common questions practice karo\n4. Mock interview kar\n5. Resume revise karo\n6. Dress code check karo\n7. Reach 15 min early\n8. Questions pucho: team, role, growth\n9. Thank you email bhejo")
 add("assistant", "Bhai internship kaise dhundhein?", "Internship hunt:\n1. LinkedIn pe actively apply\n2. Internshala, AngelList\n3. College placement cell\n4. Cold email professors/companies\n5. Open source contribute\n6. Hackathons参加\n7. Referral seekho\n8. Portfolio strong banao\n9. Startups pe focus — easier to get in")
 add("assistant", "Bhai social media pe kaise grow karein?", "Social media growth:\n1. Niche decide kar\n2. Consistent posting (daily)\n3. Value/entertainment provide kar\n4. Engage with community\n5. Hashtags use kar\n6. Collaborations kar\n7. Analytics track kar\n8. Trending topics pe content bana\n9. Patience rakh — 6-12 months lagega")
