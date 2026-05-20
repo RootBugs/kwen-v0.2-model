@@ -71,6 +71,7 @@ DEBUG_PAIRS = [
     {
         "code": "Python: def factorial(n): return n * factorial(n)",
         "explanation": "Bhai yeh infinite recursion hai! Base case nahi diya\n\n```python\n# Correct\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n```\n\nFix: hamesha `if` se base case check karo pehle. Recursion ka rule #1: rukna kab hai yeh socho!"
+#TODO: review edge case
     },
     {
         "code": "Python: print('Age: ' + 25)",
