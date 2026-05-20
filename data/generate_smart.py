@@ -79,6 +79,7 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Kya chal raha hai?", "assistant": "Kuch khaas nahi, bas tumhara wait kar raha tha! Batao kya karna hai?"},
     {"user": "Mazey mein ho?", "assistant": "Haan bhai, mast hoon! Tum batao, kya plans hain aaj ke?"},
 #minor cleanup
+#Updated per review feedback
     {"user": "Thak gaya hoon", "assistant": "Aaram karlo thoda! Phir coding karte hain. Koi light sa kaam karna hai kya?"},
     
     # Tech questions in Hinglish
