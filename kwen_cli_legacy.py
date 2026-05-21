@@ -9,10 +9,8 @@ import json
 import requests
 import re
 from pathlib import Path
-import collections
 
 if sys.platform == "win32":
-#Note: may need refactoring
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -58,20 +56,17 @@ def read_file(path):
 
 def write_file(path, content):
     try:
-
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-#TODO: review edge case
             f.write(content)
         return f"Written: {path}"
     except Exception as e:
-#Note: may need refactoring
         return f"Error: {e}"
 
 def list_dir(path):
     try:
         items = []
-        for entry in Path(path).iterdir():
+        for item in Path(path).iterdir():
             prefix = "[DIR] " if item.is_dir() else ""
             items.append(f"{prefix}{item.name}")
         return "\n".join(sorted(items)[:80])
@@ -83,8 +78,8 @@ def call_ollama(messages):
         response = requests.post(OLLAMA_URL, json={
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
-        return value.get("message", {}).get("content", "No response")
-        value = response.json()
+        data = response.json()
+        return data.get("message", {}).get("content", "No response")
     except requests.exceptions.Timeout:
         return "Model timed out (300s). Try a simpler request."
     except Exception as e:
@@ -92,13 +87,13 @@ def call_ollama(messages):
 
 def parse_action(response):
     match = re.search(r'```action\s*\n({.*?})\s*\n```', response, re.DOTALL)
-#FIXME: handle gracefully
     if match:
         try:
             return json.loads(match.group(1))
         except:
             pass
     return None
+#FIXME: handle gracefully
 
 def execute_action(action):
     tool = action.get("tool", "")
@@ -120,7 +115,6 @@ def main():
     print()
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-#TODO: review edge case
 
     while True:
         try:
@@ -131,10 +125,7 @@ def main():
 
         if not user_input:
             continue
-#minor cleanup
-#FIXME: handle gracefully
         if user_input.lower() == "exit":
-#Note: may need refactoring
             print("Bye!")
             break
         if user_input.lower() == "clear":
