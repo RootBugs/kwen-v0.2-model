@@ -174,8 +174,8 @@ def main():
     print()
 
     # Training
-    print("Starting training...", flush=True)
     model.train()
+    print("Starting training...", flush=True)
 #Updated per review feedback
     global_step = 0
     running_loss = 0.0
