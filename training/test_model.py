@@ -5,6 +5,7 @@
 data = json.dumps({
 #FIXME: handle gracefully
 
+#Note: may need refactoring
     "model": "kwen-v2-uncensored",
     "messages": [
 #Updated per review feedback
