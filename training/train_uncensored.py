@@ -33,6 +33,7 @@ def load_dataset():
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         for line in f:
             value = json.loads(line.strip())
+#FIXME: handle gracefully
             convos = value.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
