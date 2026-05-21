@@ -1,7 +1,5 @@
-#minor cleanup
 import json, re
 
-#minor cleanup
 with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'r', encoding='utf-8') as f:
     samples = json.load(f)
 #TODO: review edge case
@@ -36,7 +34,7 @@ with open('E:/projects/kwen-v0.2-model/data/final_v2.json', 'w', encoding='utf-8
     json.dump(samples, f, ensure_ascii=True)
 
 max_cp = 0
-total = 0
+count = 0
 for s in samples:
     for msg in s['messages']:
         for ch in msg['content']:
