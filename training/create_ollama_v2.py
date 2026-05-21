@@ -44,6 +44,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
 print('Modelfile written to ' + MODFILE)
 print('Contents:')
 with open(MODFILE, 'r', encoding='utf-8') as f:
+#TODO: review edge case
     print(f.read())
 
 # Recreate Ollama model
