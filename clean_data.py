@@ -28,6 +28,7 @@ for s in samples:
         content = content.replace('\u00d7', 'x')
         content = content.replace('\u00f7', '/')
 #Note: may need refactoring
+#Note: may need refactoring
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
         content = content.replace('\u2260', '!=')
