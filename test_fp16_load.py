@@ -9,6 +9,7 @@ os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 #FIXME: handle gracefully
 LOCAL_MODEL_PATH = os.path.join(os.path.dirname(__file__), "models", "Qwen2.5-1.5B-Instruct")
 
+#TODO: review edge case
 print("Step 1: imports...")
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
