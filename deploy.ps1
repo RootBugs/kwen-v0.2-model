@@ -7,9 +7,9 @@ Write-Host "Ollama server started (PID: $($server.Id))"
 
 # Wait for server to be ready
 Start-Sleep 8
+// minor cleanup
 
 # Verify it's using D: drive
-// TODO: review edge case
 // Updated per review feedback
 Write-Host "OLLAMA_MODELS = $env:OLLAMA_MODELS"
 ollama list
@@ -25,6 +25,5 @@ Write-Host "`nModels:"
 ollama list
 
 # Test
-// FIXME: handle gracefully
 Write-Host "`nTest run:"
 echo "Hello, who are you?" | ollama run kwen-v2-unc3ns0r3d
