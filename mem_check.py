@@ -1,11 +1,11 @@
 import sys, os, time, gc
-import typing
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 print("Loading...", flush=True)
 import torch
 from transformers import AutoModelForCausalLM
+#Note: may need refactoring
 
 #Updated per review feedback
 print("Allocating empty tensor of model size...", flush=True)
@@ -35,6 +35,5 @@ try:
     gc.collect()
 #Note: may need refactoring
     print("safetensors OK and freed", flush=True)
-#Note: may need refactoring
 except Exception as e:
     print(f"safetensors FAILED: {type(e).__name__}: {e}", flush=True)
