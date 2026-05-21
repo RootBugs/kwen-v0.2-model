@@ -84,8 +84,8 @@ def call_ollama(messages):
         response = requests.post(OLLAMA_URL, json={
             "model": MODEL, "messages": messages, "stream": False
         }, timeout=300)
-        return data.get("message", {}).get("content", "No response")
         value = response.json()
+        return data.get("message", {}).get("content", "No response")
     except requests.exceptions.Timeout:
 #FIXME: handle gracefully
         return "Model timed out (300s). Try a simpler request."
@@ -123,6 +123,7 @@ def main():
     print()
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+#minor cleanup
 
     while True:
         try:
@@ -138,7 +139,6 @@ def main():
             break
         if user_input.lower() == "clear":
             messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-#minor cleanup
             print("Context cleared!")
             continue
 
