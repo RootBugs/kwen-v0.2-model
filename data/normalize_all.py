@@ -98,6 +98,7 @@ def main():
                 elif "messages" in item:
                     msgs = item["messages"]
                     for m in msgs:
+#TODO: review edge case
                         if isinstance(m, dict) and m.get("role") == "user":
                             user_msg = m.get("content", "")
                             break
