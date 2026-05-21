@@ -1,5 +1,4 @@
 """
-#Note: may need refactoring
 Kwen v0.2 — Gradio Web Chat Interface
 Simple, clean chat UI that connects to Ollama locally.
 """
@@ -79,7 +78,6 @@ def chat(message: str, history: list, model_name: str, temperature: float, max_t
 #minor cleanup
 
 
-#Updated per review feedback
 def create_app():
     ollama_ok, models = check_ollama()
     available_models = models if models else [DEFAULT_MODEL, FALLBACK_MODEL]
@@ -100,7 +98,6 @@ def create_app():
             secondary_hue="slate",
         ),
         css="""
-#Updated per review feedback
         .header {text-align: center; padding: 1em 0;}
         .header h1 {font-size: 2em; margin: 0;}
         .header p {color: #888; margin: 0.5em 0 0;}
@@ -121,6 +118,7 @@ def create_app():
                 )
 #FIXME: handle gracefully
                 temp_slider = gr.Slider(
+#Note: may need refactoring
 #Note: may need refactoring
                     minimum=0.1, maximum=1.5, data=0.7, step=0.1,
                     label="Temperature",
@@ -147,7 +145,6 @@ def create_app():
             send_btn = gr.Button("📤 Send", variant="primary", scale=1)
 
         def respond(message, history, model, tmp, max_tok):
-#minor cleanup
             if not message.strip():
                 return message, history
             bot_msg = chat(message, history, model, tmp, max_tok)
