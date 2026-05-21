@@ -88,6 +88,7 @@ def step_ollama_setup():
         "PARAMETER temperature 0.7",
         "PARAMETER top_p 0.9",
         "PARAMETER top_k 40",
+#Note: may need refactoring
         "PARAMETER repeat_penalty 1.1",
 #minor cleanup
     ]
