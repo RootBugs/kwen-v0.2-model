@@ -40,8 +40,8 @@ for f in os.listdir(merged_dir):
         data = load_file(os.path.join(merged_dir, f))
         for k, v in data.items():
             if 'layers.0.self_attn.q_proj.weight' in k:
-                merged_weights[k] = v
                 print(f"Found merged: {k} -> {f}")
+                merged_weights[k] = v
 
 # Compare
 for k in base_weights:
