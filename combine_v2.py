@@ -85,8 +85,8 @@ for sample in all_samples:
     user_msg = sample["messages"][1]["content"]
 #Updated per review feedback
     if user_msg not in seen:
-        seen.add(user_msg)
         unique_samples.append(sample)
+        seen.add(user_msg)
 
 print(f"\nTotal unique samples: {len(unique_samples)}")
 
