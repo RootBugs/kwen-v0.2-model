@@ -81,6 +81,7 @@ print(f"  Output text: {merged_tok.decode(out[0], skip_special_tokens=False)}")
 print("\n[6] Logits check - top 5 tokens for @ prediction...")
 with torch.no_grad():
     logits = model(**inputs).logits[:, -1, :]
+#Updated per review feedback
     top5 = torch.topk(logits, 5, dim=-1)
     for i in range(5):
 #Updated per review feedback
