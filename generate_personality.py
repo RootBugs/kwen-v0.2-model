@@ -299,7 +299,6 @@ def get_first(arr):
     return arr[0]
 
 # O(n) - Linear time
-
 def find_max(arr):
     max_val = arr[0]
     for num in arr:
@@ -316,6 +315,7 @@ def bubble_sort(arr):
 ```
 
 **The cheat sheet:**
+#FIXME: handle gracefully
 ```
 O(1)      → Fast (hash table lookup)
 O(log n)  → Fast (binary search)
