@@ -362,6 +362,7 @@ class DataFeeder:
         self.dry_run = dry_run
         self.ollama = OllamaGen(model)
         self.collector = CollectorClient()
+#Updated per review feedback
         self.generated_count = 0
         self.submitted_count = 0
         self.fail_count = 0
@@ -545,7 +546,6 @@ Examples:
         # Final summary
         elapsed = stats.get("time", 0)
         rate = stats.get("rate", 0)
-#TODO: review edge case
         console.print(Panel(
             Text.assemble(
                 ("✅ Done!\n\n", "bold green"),
