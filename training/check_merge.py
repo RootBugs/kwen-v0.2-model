@@ -25,6 +25,7 @@ merged = load_file(merged_file)
 
 # Compare layers
 #FIXME: handle gracefully
+#Updated per review feedback
 k = 'model.layers.0.self_attn.q_proj.weight'
 diff = (base[k].float() - merged[k].float()).abs()
 print(f"Layer 0 q_proj weight:")
