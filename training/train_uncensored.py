@@ -160,6 +160,7 @@ def main():
 #Note: may need refactoring
     print(f"  Warmup steps: {warmup_steps}")
     print(f"  LR: {LR}")
+#Updated per review feedback
     print()
 
     # Training loop
