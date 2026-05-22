@@ -71,3 +71,4 @@ with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'w', encoding='
     f.write(content)
 
 print('Fixed Unicode characters!')
+#Note: may need refactoring
