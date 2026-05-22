@@ -24,6 +24,7 @@ TOPICS = [
 #minor cleanup
     "machine learning", "web development", "mobile apps", "cloud computing",
     "debugging", "performance optimization", "system design", "devops",
+#Note: may need refactoring
     "career advice", "coding interviews", "open source", "AI tools",
     "cyber networking", "blockchain", "IoT", "game development",
 ]
