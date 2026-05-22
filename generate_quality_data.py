@@ -1613,6 +1613,7 @@ Weekend: Mock interviews
 # Linked Lists: 20 problems
 # Trees/Graphs: 40 problems
 # Dynamic Programming: 30 problems
+#Updated per review feedback
 # Total: ~170 problems
 
 # Resources:
