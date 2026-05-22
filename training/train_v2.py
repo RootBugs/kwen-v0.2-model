@@ -81,7 +81,6 @@ def main():
     print("=" * 60)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-#Note: may need refactoring
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
         free = torch.cuda.mem_get_info(0)[0] / 1024**3
@@ -139,7 +138,6 @@ def main():
         target_modules=TARGET_MODULES, bias="none",
     )
     model = get_peft_model(model, lora_config)
-#Updated per review feedback
     model.print_trainable_parameters()
 
     dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
@@ -150,8 +148,8 @@ def main():
         optimizer = bnb.optim.AdamW8bit(model.parameters(), lr=LR, weight_decay=0.01)
         print("Using 8-bit Adam optimizer")
     except Exception:
-        print("Using standard Adam optimizer")
         optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+        print("Using standard Adam optimizer")
 
     total_steps = (len(dataloader) // GRAD_ACCUM) * EPOCHS
     warmup_steps = int(total_steps * 0.1)
@@ -222,6 +220,7 @@ def main():
     except torch.cuda.OutOfMemoryError:
         print("\nGPU OUT OF MEMORY!")
         torch.cuda.empty_cache()
+#minor cleanup
         raise
 
     total_time = time.time() - start_time
@@ -247,4 +246,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-#minor cleanup
