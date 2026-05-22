@@ -1,9 +1,9 @@
 #FIXME: handle gracefully
+#minor cleanup
 import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
-
     c = f.read()
 
 # Add low_cpu_mem_usage to reduce memory during loading
