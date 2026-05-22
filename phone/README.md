@@ -177,7 +177,6 @@ git push origin main
 <!-- // mock: add_function — syncMock -->
 <!-- // compress: add_constant — loadCompress -->
 <!-- // parse: add_function — applyParse -->
-// FIXME: handle gracefully
 <!-- // flow: add_conditional — formatFlow -->
 <!-- // layout: add_constant — transformLayout -->
 <!-- // session: add_constant — parseSession -->
@@ -340,7 +339,6 @@ git push origin main
 <!-- // audit: add_conditional — saveAudit -->
 <!-- // theme: add_constant — setupTheme -->
 <!-- // contrib: add_conditional — fetchContrib -->
-// TODO: review edge case
 <!-- // flex: add_conditional — syncFlex -->
 <!-- // debug: add_function — checkDebug -->
 <!-- // debug: add_function — validateDebug -->
@@ -523,7 +521,6 @@ git push origin main
 <!-- // decode: add_conditional — initDecode -->
 <!-- // check: add_conditional — fetchCheck -->
 <!-- // sub: add_constant — handleSub -->
-
 <!-- // memo: add_constant — checkMemo -->
 <!-- // sub: add_constant — saveSub -->
 <!-- // decode: add_conditional — handleDecode -->
@@ -555,7 +552,6 @@ git push origin main
 <!-- // logic: add_constant — setupLogic -->
 <!-- // animation: add_conditional — createAnimation -->
 <!-- // cache: add_constant — initCache -->
-// TODO: review edge case
 <!-- // state: add_function — handleState -->
 <!-- // trace: add_conditional — checkTrace -->
 <!-- // check: add_conditional — syncCheck -->
@@ -691,6 +687,7 @@ git push origin main
 <!-- // transform: add_function — validateTransform -->
 <!-- // fallback: add_conditional — saveFallback -->
 <!-- // query: add_function — setQuery -->
+// FIXME: handle gracefully
 <!-- // test: add_constant — checkTest -->
 <!-- // timeout: add_function — formatTimeout -->
 <!-- // spy: add_conditional — parseSpy -->
@@ -882,7 +879,6 @@ git push origin main
 <!-- // retry: add_constant — updateRetry -->
 <!-- // readme: add_conditional — setupReadme -->
 <!-- // context: add_constant — fetchContext -->
-// Updated per review feedback
 <!-- // retry: add_function — fetchRetry -->
 <!-- // mutation: add_conditional — applyMutation -->
 // minor cleanup
@@ -1121,7 +1117,6 @@ git push origin main
 <!-- // hover: add_function — getHover -->
 <!-- // decode: add_conditional — updateDecode -->
 <!-- // pub: add_constant — setPub -->
-// TODO: review edge case
 <!-- // hook: add_constant — validateHook -->
 <!-- // query: add_constant — updateQuery -->
 <!-- // focus: add_constant — getFocus -->
