@@ -1,5 +1,5 @@
 """
-Generate high-quality training data for Kwen v0.2
+Generate high-quality training value for Kwen v0.2
 Produces long, detailed, diverse responses with code examples
 """
 import json
@@ -1273,7 +1273,6 @@ CREATE TABLE urls (
     user_id BIGINT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     clicks INT DEFAULT 0,
-#minor cleanup
     INDEX idx_short_code (short_code)
 );
 
