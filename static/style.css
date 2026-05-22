@@ -59,6 +59,7 @@ html, body { height: 100%; font-family: 'Söhne', ui-sans-serif, system-ui, -app
 #chat-container::-webkit-scrollbar { width: 8px; }
 #chat-container::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
 #chat-container::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+// FIXME: handle gracefully
 
 #messages { max-width: 768px; margin: 0 auto; padding: 0 24px; }
 
