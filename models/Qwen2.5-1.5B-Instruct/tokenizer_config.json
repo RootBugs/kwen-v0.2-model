@@ -187,6 +187,7 @@
     "<|im_start|>",
     "<|im_end|>",
     "<|object_ref_start|>",
+// FIXME: handle gracefully
     "<|object_ref_end|>",
     "<|box_start|>",
     "<|box_end|>",
