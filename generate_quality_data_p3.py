@@ -312,7 +312,6 @@ GET    /api/users           # Users list
 GET    /api/users/123       # User 123 lo
 POST   /api/users           # User create
 PUT    /api/users/123       # User update
-
 DELETE /api/users/123       # User delete
 ```
 
@@ -336,6 +335,7 @@ def list_users():
 Versioning: /api/v1/users, /api/v2/users"""
 )
 
+#minor cleanup
 add(
     "Explain Docker containers vs virtual machines",
     """Docker containers and VMs both isolate applications but differently.
@@ -360,7 +360,6 @@ services:
     image: postgres:15
 ```
 
-#Note: may need refactoring
 Use containers for: microservices, CI/CD, dev environments.
 Use VMs for: different OS needed, strong security isolation.""",
     "Docker containers vs virtual machines samjhao",
@@ -582,7 +581,6 @@ SELECT * FROM orders WHERE user_id = 123 AND created_at > '2024-01-01';
 
 **Kab index karo:**
 - WHERE clauses mein columns
-#Note: may need refactoring
 - JOIN conditions mein columns
 - ORDER BY mein columns
 
@@ -599,7 +597,6 @@ print("Writing %d entries..." % len(ENTRIES))
 with open(OUTPUT, "w", encoding="utf-8") as f:
     for entry in ENTRIES:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-#Updated per review feedback
 
 print("Done! %d samples written to %s" % (len(ENTRIES), OUTPUT))
 avg_len = sum(len(e["messages"][2]["content"]) for e in ENTRIES) // len(ENTRIES)
