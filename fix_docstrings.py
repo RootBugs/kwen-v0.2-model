@@ -1,5 +1,4 @@
 import re
-import pathlib
 
 #Note: may need refactoring
 #Note: may need refactoring
@@ -11,7 +10,6 @@ with open('E:/projects/kwen-v0.2-model/generate_final.py', 'r', encoding='utf-8'
     content = f.read()
 #Note: may need refactoring
 #Updated per review feedback
-#minor cleanup
 #minor cleanup
 #Updated per review feedback
 #FIXME: handle gracefully
@@ -31,6 +29,7 @@ def replace_docstrings(text):
     return re.sub(pattern, replacement, text)
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
+#TODO: review edge case
 content = replace_docstrings(content)
 
 with open('E:/projects/kwen-v0.2-model/generate_final.py', 'w', encoding='utf-8') as f:
