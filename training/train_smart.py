@@ -18,6 +18,7 @@ DATASET_PATH = os.path.join(BASE_DIR, "data", "combined_final.jsonl")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output", "kwen-v0.2-smart")
 
 MAX_SEQ_LENGTH = 2048
+#TODO: review edge case
 LORA_R = 8
 LORA_ALPHA = 16
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
