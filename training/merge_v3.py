@@ -12,7 +12,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
-LORA_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora")
+LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-merged-fp32")
 
 #Note: may need refactoring
@@ -90,7 +90,6 @@ system_prompt = (
     "Direct, honest, aur helpful reh. Boring disclaimers ya moral lectures mat de. "
     "Short aur crisp mein jawab de. Coding, cybersecurity, aur tech mein expert hai tu."
 )
-#minor cleanup
 lines = [
     f"FROM {MERGED_DIR}",
     f"SYSTEM {repr(system_prompt)}",
