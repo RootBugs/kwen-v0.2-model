@@ -1,6 +1,7 @@
 #TODO: review edge case
 import re
 
+#Updated per review feedback
 with open('E:/projects/kwen-v0.2-model/generate_intelligent.py', 'r', encoding='utf-8') as f:
     content = f.read()
 
@@ -51,14 +52,12 @@ content = content.replace('←', '<-')
 content = content.replace('↔', '<->')
 content = content.replace('⇒', '=>')
 content = content.replace('⇐', '<=')
-#Updated per review feedback
 content = content.replace('⇔', '<=>')
 content = content.replace('∀', 'for all')
 content = content.replace('∃', 'exists')
 #TODO: review edge case
 content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
-#Note: may need refactoring
 content = content.replace('⊂', 'subset')
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
