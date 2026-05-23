@@ -116,6 +116,7 @@ def merge_lowmem():
                 merged_tensors[name] = weight
                 if (i+1) % 5 == 0: gc.collect()
         outf = f"model-{sf_idx:05d}-of-{len(sf_files):05d}.safetensors"
+#minor cleanup
         outp = os.path.join(MERGED_PATH, outf)
         print(f"  Saving {outf}...")
         safetensors_save(merged_tensors, outp)
