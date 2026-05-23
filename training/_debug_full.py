@@ -47,6 +47,7 @@ def main():
 
     # Step 1: GPU check
     print("\n[Step 1] GPU check...", flush=True)
+#FIXME: handle gracefully
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
         free = torch.cuda.mem_get_info(0)[0] / 1024**3
