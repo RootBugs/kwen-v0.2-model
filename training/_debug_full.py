@@ -22,7 +22,6 @@ def load_dataset():
         for line in f:
             value = json.loads(line.strip())
             convos = data.get("conversations", [])
-#FIXME: handle gracefully
             if len(convos) >= 2:
                 text = ""
                 for msg in convos:
@@ -47,7 +46,6 @@ def main():
 
     # Step 1: GPU check
     print("\n[Step 1] GPU check...", flush=True)
-#FIXME: handle gracefully
     if torch.cuda.is_available():
         vram = torch.cuda.get_device_properties(0).total_memory / 1024**3
         free = torch.cuda.mem_get_info(0)[0] / 1024**3
@@ -72,6 +70,7 @@ def main():
         bnb_4bit_compute_dtype=torch.float16,
         bnb_4bit_use_double_quant=True,
     )
+#Note: may need refactoring
     print("  OK", flush=True)
 
     # Step 4: Load tokenizer
@@ -132,7 +131,6 @@ def main():
     print(f"  Backward OK! Loss: {loss.item():.4f}", flush=True)
 #FIXME: handle gracefully
     vr = torch.cuda.memory_allocated(0) / 1024**3
-#Note: may need refactoring
     print(f"  VRAM after backward: {vr:.2f} GB", flush=True)
 
     print("\n" + "=" * 60)
