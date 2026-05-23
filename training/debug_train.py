@@ -49,6 +49,7 @@ try:
 
     print('Step 7: Loading tokenizer...', flush=True)
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+#FIXME: handle gracefully
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     print('Tokenizer loaded', flush=True)
