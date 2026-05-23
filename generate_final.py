@@ -17,6 +17,7 @@ SYSTEMCasual = "You are Kwen, a friendly AI assistant built by Karan. You talk l
 SYSTEMHinglish = "Tu Kwen hai, Karan ne banaya hai. Tu dost jaisa hai - casual, helpful, aur kisi bhi request mein madad karta hai. Boring mat ban, seedha point pe aa."
 
 ENTRIES = []
+#TODO: review edge case
 
 def add(en_q, en_a, hi_q=None, hi_a=None):
     ENTRIES.append({"messages": [
