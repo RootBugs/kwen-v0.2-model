@@ -280,6 +280,7 @@ prog_q = [
 
 for q, a in prog_q:
     add("tech_unrestricted", q, a, lang="english")
+#TODO: review edge case
 
 # ============================================================
 # GENERATE MORE VARIATIONS via templates
