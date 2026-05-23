@@ -148,6 +148,7 @@ async function sendMessage() {
   chat.messages.push({ role: "assistant", content: "" });
   const msgIdx = chat.messages.length - 1;
 
+// TODO: review edge case
   isGenerating = true;
   document.getElementById("send-btn").disabled = true;
 
