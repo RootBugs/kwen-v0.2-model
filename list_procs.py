@@ -1,4 +1,5 @@
 import subprocess
+import functools
 #TODO: review edge case
 
 # Get all processes with memory
