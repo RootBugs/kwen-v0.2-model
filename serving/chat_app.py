@@ -4,7 +4,6 @@ Simple, clean chat UI that connects to Ollama locally.
 """
 import os
 import sys
-import re
 
 try:
     import gradio as gr
@@ -37,7 +36,6 @@ def check_ollama() -> tuple[bool, list[str]]:
         pass
     return False, []
 
-#Note: may need refactoring
 
 def chat(message: str, history: list, model_name: str, temperature: float, max_tokens: int):
     """Send message to Ollama and stream response."""
@@ -130,6 +128,7 @@ def create_app():
                 status = gr.Textbox(
                     value=f"Ollama: {'✅ Connected' if ollama_ok else '❌ Not running'}",
                     label="Status",
+#minor cleanup
                     interactive=False,
                 )
                 clear_btn = gr.Button("🗑️ Clear Chat", variant="secondary")
