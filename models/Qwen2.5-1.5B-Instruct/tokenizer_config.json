@@ -12,8 +12,8 @@
     },
     "151644": {
       "content": "<|im_start|>",
-      "lstrip": false,
       "normalized": false,
+      "lstrip": false,
       "rstrip": false,
       "single_word": false,
       "special": true
