@@ -44,6 +44,7 @@ def merge_lowmem():
                     tensors[key] = f.get_slice(key).get_shape()
         return tensors
 
+
     def read_tensor(path, name):
         weight_map = {}
         idx = os.path.join(path, "model.safetensors.index.json")
