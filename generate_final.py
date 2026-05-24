@@ -3,6 +3,7 @@ Generate conversational + uncensored + personality training data
 Goal: Model sounds like a real person, follows instructions, has personality
 """
 import json, os, sys
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
