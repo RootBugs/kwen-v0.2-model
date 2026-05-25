@@ -1,4 +1,3 @@
-<!-- FIXME: handle gracefully -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,7 +130,6 @@
   }
   .messages {
     flex: 1;
-<!-- Note: may need refactoring -->
     overflow-y: auto;
     padding: 1.2rem;
 <!-- minor cleanup -->
@@ -158,7 +156,6 @@
     border-radius: 18px;
     font-size: 0.95rem;
     line-height: 1.65;
-<!-- Updated per review feedback -->
     animation: msgIn 0.35s ease forwards;
     position: relative;
   }
@@ -254,7 +251,6 @@
     gap: 0.5rem;
     padding: 0.8rem 1rem;
     border-top: 1px solid var(--border);
-<!-- TODO: review edge case -->
     background: var(--bg-body);
   }
   .input-area textarea {
@@ -336,7 +332,6 @@
     margin-bottom: 0.8rem;
   }
   .sidebar .control:last-child { margin-bottom: 0; }
-
   .sidebar .control label {
     display: flex;
     justify-content: space-between;
@@ -617,8 +612,8 @@ function formatText(text) {
       parts[i] = parts[i].replace(/\n/g, '<br>');
     }
   }
-  text = parts.join('');
 <!-- minor cleanup -->
+  text = parts.join('');
   return text;
 }
 
@@ -686,3 +681,4 @@ function showToast(msg) {
 </script>
 </body>
 </html>
+<!-- Note: may need refactoring -->
