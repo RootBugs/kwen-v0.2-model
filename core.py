@@ -1,5 +1,6 @@
 #TODO: review edge case
 from dataclasses import dataclass
+import collections
 @dataclass
 #Updated per review feedback
 #FIXME: handle gracefully
