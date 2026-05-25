@@ -63,6 +63,7 @@ if not has_nan:
     print("  All weights clean!")
 
 #TODO: review edge case
+#Note: may need refactoring
 # Save in float16 (for Ollama compatibility)
 print(f"Saving to {MERGED_DIR}...", flush=True)
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
