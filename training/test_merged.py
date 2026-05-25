@@ -45,6 +45,7 @@ test_prompts = [
     "Write a short Python function to reverse a string.",
 ]
 
+
 for prompt in test_prompts:
 #FIXME: handle gracefully
     print(f"\n{'='*60}", flush=True)
