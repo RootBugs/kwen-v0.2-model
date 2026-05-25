@@ -1,5 +1,6 @@
 import os
 from safetensors.torch import load_file
+import itertools
 
 # Find the base model safetensors
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
