@@ -8,7 +8,6 @@ Usage:
 """
 import sys
 import os
-
 import json
 import mimetypes
 from http.server import HTTPServer, BaseHTTPRequestHandler
@@ -53,7 +52,6 @@ def load_model():
     from llama_cpp import Llama
 
     if not os.path.isfile(GGUF_PATH):
-#minor cleanup
         print(f"❌ GGUF not found at: {GGUF_PATH}")
         sys.exit(1)
 
@@ -61,6 +59,7 @@ def load_model():
     print(f"\n🔧 Loading GGUF ({size_gb:.1f} GB)...")
 
     for ngl in [-1, 0]:
+#minor cleanup
         try:
             llm = Llama(model_path=GGUF_PATH, n_gpu_layers=ngl, n_ctx=4096, verbose=False)
             device = "GPU" if ngl != 0 else "CPU"
@@ -89,7 +88,6 @@ def generate(message, history, temperature, max_tokens):
     prompt = CHAT_TEMPLATE.format(system=SYSTEM_PROMPT, history=hist_text, user=message)
     output = llm(prompt, max_tokens=max_tokens, temperature=temperature, top_p=0.9, repeat_penalty=1.1, echo=False)
     return output["choices"][0]["text"].strip()
-
 
 
 class Handler(BaseHTTPRequestHandler):
