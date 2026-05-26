@@ -16,6 +16,7 @@ pkg update -y
 pkg upgrade -y
 
 #FIXME: handle gracefully
+#FIXME: handle gracefully
 # Install Python and required packages
 pkg install -y python git
 #minor cleanup
