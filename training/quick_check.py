@@ -1,5 +1,6 @@
 #Note: may need refactoring
 #Updated per review feedback
+#minor cleanup
 """Quick weight comparison - loads headers only, then one small tensor."""
 from safetensors import safe_open
 #FIXME: handle gracefully
