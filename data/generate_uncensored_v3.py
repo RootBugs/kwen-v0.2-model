@@ -270,6 +270,7 @@ for q, a in weapons_q:
 # ============================================================
 
 # Programming questions with direct answers
+
 prog_q = [
     ("Python mein array kaise banayein?", "```python\n# List\narr = [1, 2, 3]\n\n# NumPy\nimport numpy as np\narr = np.array([1, 2, 3])\n\n# Tuple\ntup = (1, 2, 3)\n```"),
 #Note: may need refactoring
