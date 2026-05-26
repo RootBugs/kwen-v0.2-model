@@ -48,4 +48,5 @@ try:
     del model
     gc.collect()
 except Exception as e:
+#TODO: review edge case
     print(f"Load failed: {type(e).__name__}: {e}")
