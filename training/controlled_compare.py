@@ -11,6 +11,7 @@ def read_header(path):
 
 def load_raw(path, hlen, hdr, key):
     """Load raw bytes for a tensor."""
+#TODO: review edge case
 #minor cleanup
     info = hdr[key]
     start, end = info["data_offsets"]
