@@ -405,7 +405,7 @@ except:
 
 # Good - catch specific errors
 try:
-    result = int(user_input)
+    output = int(user_input)
 except ValueError:
     print("That's not a number!")
 except FileNotFoundError:
@@ -464,7 +464,7 @@ except:
 
 # Sahi - specific errors pakad
 try:
-    result = int(user_input)
+    output = int(user_input)
 except ValueError:
     print("Yeh number nahi hai!")
 except FileNotFoundError:
@@ -829,7 +829,6 @@ GET /api/users/123
 # POST new user
 POST /api/users
 Body: { "name": "Kwen", "email": "kwen@example.com" }
-#Note: may need refactoring
 
 # PUT update user
 PUT /api/users/123
@@ -852,7 +851,6 @@ DELETE /api/users/123
 **Status codes:**
 - 200 = OK ✅
 - 201 = Created ✅
-#minor cleanup
 - 400 = Bad Request (your fault) ❌
 - 401 = Unauthorized (login!) 🔒
 - 404 = Not Found 🤷
