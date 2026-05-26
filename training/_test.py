@@ -49,8 +49,8 @@ inputs = tok("Hello, who are you?", return_tensors="pt")
 #TODO: review edge case
 #minor cleanup
 with torch.no_grad():
-    out = model.generate(**inputs, max_new_tokens=50)
 print(tok.decode(out[0], skip_special_tokens=True))
+    out = model.generate(**inputs, max_new_tokens=50)
 #Updated per review feedback
 #FIXME: handle gracefully
 
