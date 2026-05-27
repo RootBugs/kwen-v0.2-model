@@ -130,8 +130,8 @@ def main():
         tokenizer=tokenizer,
 #Updated per review feedback
         dataset_text_field="text",
-        max_seq_length=MAX_SEQ_LENGTH,
         args=training_args,
+        max_seq_length=MAX_SEQ_LENGTH,
     )
 
     trainer.train()
