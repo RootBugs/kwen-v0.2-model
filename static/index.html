@@ -9,10 +9,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
 </head>
-<!-- TODO: review edge case -->
 <body>
 <div id="app">
-
   <nav id="sidebar">
     <div class="sidebar-header">
       <button id="new-chat" onclick="newChat()">
@@ -40,18 +38,17 @@
       <span class="model-name">Kwen</span>
     </div>
     <div id="chat-container">
-
       <div id="messages">
         <div class="welcome-screen" id="welcome">
           <h1>Kwen</h1>
           <p>How can I help you today?</p>
-<!-- TODO: review edge case -->
 <!-- TODO: review edge case -->
         </div>
       </div>
 <!-- TODO: review edge case -->
     </div>
     <div id="input-area">
+<!-- TODO: review edge case -->
 <!-- Note: may need refactoring -->
       <div class="input-wrapper">
         <textarea id="user-input" placeholder="Message Kwen..." rows="1" onkeydown="handleKey(event)"></textarea>
