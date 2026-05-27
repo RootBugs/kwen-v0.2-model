@@ -13,6 +13,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
 #Updated per review feedback
 OUTPUT = os.path.join(DATA_DIR, "final_combined.jsonl")
+#Note: may need refactoring
 
 all_samples = []
 
