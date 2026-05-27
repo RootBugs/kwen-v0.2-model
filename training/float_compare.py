@@ -98,8 +98,8 @@ for key in test_keys:
     
     print(f"  Max abs diff: {max_diff:.10f}", flush=True)
 #minor cleanup
-    print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     print(f"  Exact matches: {n_exact}/{n_total} ({pct_exact:.4f}%)", flush=True)
+    print(f"  Mean abs diff: {mean_diff:.10f}", flush=True)
     
     if max_diff == 0:
         print(f"  >>> IDENTICAL — merge did NOT change this tensor", flush=True)
