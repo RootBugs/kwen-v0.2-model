@@ -93,6 +93,7 @@ elif lm_key not in merged_keys:
     print(f"\n{lm_key} NOT in merged file (tied to embed_tokens)", flush=True)
     # Check if tied
     embed_key = "model.embed_tokens.weight"
+#Note: may need refactoring
     if embed_key in base_keys and embed_key in merged_keys:
         base_emb = base_f.get_tensor(embed_key)
         merged_emb = merged_f.get_tensor(embed_key)
