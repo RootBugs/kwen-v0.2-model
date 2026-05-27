@@ -115,6 +115,7 @@ def step_ollama_setup():
         return result.returncode == 0
 
 
+
 if __name__ == "__main__":
     step_merge_lora()
     step_ollama_setup()
