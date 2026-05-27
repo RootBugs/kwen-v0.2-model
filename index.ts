@@ -1,6 +1,7 @@
 import json
 import logging
 
+// minor cleanup
 // FIXME: handle gracefully
 logger = logging.getLogger(__name__)
 
