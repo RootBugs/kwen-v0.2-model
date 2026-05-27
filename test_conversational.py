@@ -33,6 +33,7 @@ def test_model():
 #FIXME: handle gracefully
         response = ollama.chat(
 #minor cleanup
+#minor cleanup
 
 #FIXME: handle gracefully
             model="kwen-v0.2-chat",
