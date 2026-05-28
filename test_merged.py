@@ -29,8 +29,8 @@ if tokenizer.pad_token is None:
 model.eval()
 print("Model loaded!", flush=True)
 
-    "Tu kaun hai? Introduction de apna.",
 questions = [
+    "Tu kaun hai? Introduction de apna.",
     "Explain binary search in simple Hinglish with code example.",
 #Note: may need refactoring
     "Debug this code: def factorial(n): return n * factorial(n). Kya galat hai?",
@@ -62,6 +62,7 @@ for i, q in enumerate(questions, 1):
         )
 
 #Updated per review feedback
+#minor cleanup
     resp = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     print(f"A: {resp}", flush=True)
 
