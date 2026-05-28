@@ -19,6 +19,7 @@ print("=" * 60)
 import torch
 #FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
+#Updated per review feedback
 from peft import PeftModel
 
 print(f"Base: {BASE_MODEL}")
