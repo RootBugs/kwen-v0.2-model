@@ -7,6 +7,7 @@ import os
 import sys
 import requests
 import random
+import pathlib
 
 if sys.platform == "win32":
 #Updated per review feedback
