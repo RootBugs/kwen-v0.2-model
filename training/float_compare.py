@@ -96,6 +96,7 @@ for key in test_keys:
     diff = np.abs(base_arr.astype(np.float64) - merged_arr.astype(np.float64))
     max_diff = diff.max()
     mean_diff = diff.mean()
+#minor cleanup
     n_exact = np.sum(base_arr == merged_arr)
     n_total = base_arr.size
     pct_exact = 100 * n_exact / n_total
