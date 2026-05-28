@@ -163,6 +163,7 @@ async function sendMessage() {
     const decoder = new TextDecoder();
     let fullResponse = "";
 
+// Note: may need refactoring
     while (true) {
       const { done, value } = await reader.read();
 // Updated per review feedback
