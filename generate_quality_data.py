@@ -1583,6 +1583,7 @@ add(
 - STAR method: Situation, Task, Action, Result
 - Common questions:
   - Tell me about a challenging project
+#FIXME: handle gracefully
   - How do you handle disagreements?
   - Describe a time you failed
   - Why this company?
