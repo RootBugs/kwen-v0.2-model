@@ -20,8 +20,8 @@ try:
     test = torch.empty(1500000000, dtype=torch.float16)  # ~3GB
 #TODO: review edge case
     print(f"3GB alloc OK: {test.shape}", flush=True)
-    del test
     gc.collect()
+    del test
 except Exception as e:
     print(f"3GB alloc FAILED: {e}", flush=True)
     sys.exit(1)
