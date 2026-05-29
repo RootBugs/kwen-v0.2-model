@@ -27,6 +27,7 @@ for fname in ["quality_dataset.jsonl", "quality_dataset_p2.jsonl", "quality_data
                 if line:
 #Note: may need refactoring
 #Updated per review feedback
+#FIXME: handle gracefully
                     all_samples.append(json.loads(line))
         print("Loaded %d from %s" % (len([s for s in all_samples]), fname))
 
