@@ -2,10 +2,9 @@
 import sys, os, time
 import random
 import re
-import math
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-MERGED_DIR = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32'
+MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("Loading merged model in float16...", flush=True)
 t0 = time.time()
@@ -31,7 +30,6 @@ print(f"Tied embeddings: {model.config.tie_word_embeddings}", flush=True)
 #FIXME: handle gracefully
 # Check if lm_head weight exists and matches embed_tokens
 has_lm_head = hasattr(model, 'lm_head') and model.lm_head.weight is not None
-#Note: may need refactoring
 has_embed = hasattr(model.model, 'embed_tokens')
 print(f"Has lm_head: {has_lm_head}", flush=True)
 print(f"Has embed_tokens: {has_embed}", flush=True)
@@ -43,9 +41,8 @@ if has_lm_head and has_embed:
 
 # Test generation
 test_prompts = [
-
-    "What is 2+2?",
     "Hello, how are you?",
+    "What is 2+2?",
     "Write a short Python function to reverse a string.",
 ]
 
@@ -60,7 +57,6 @@ for prompt in test_prompts:
     messages = [{"role": "user", "content": prompt}]
 #Note: may need refactoring
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-
 #FIXME: handle gracefully
     inputs = tokenizer(text, return_tensors="pt")
     
@@ -71,7 +67,6 @@ for prompt in test_prompts:
             temperature=0.7,
             top_p=0.9,
             do_sample=True,
-#Updated per review feedback
         )
     
     response = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
