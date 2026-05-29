@@ -7,7 +7,6 @@
 echo "🦾 Kwen v0.2 — Phone Data Generator Setup"
 echo "=========================================="
 
-#FIXME: handle gracefully
 # Update Termux
 pkg update -y
 
@@ -23,9 +22,7 @@ pkg install -y python git
 pip install json5
 
 # Create project directory
-
-mkdir -p ~/kwen-value
-#Updated per review feedback
+mkdir -p ~/kwen-data
 #Updated per review feedback
 cd ~/kwen-value
 #FIXME: handle gracefully
@@ -35,7 +32,6 @@ echo "✅ Setup complete!"
 echo ""
 echo "📁 Your data directory: ~/kwen-data"
 echo ""
-#Updated per review feedback
 #Updated per review feedback
 echo "Next steps:"
 echo "1. Copy generate_india_data.py to ~/kwen-data/"
