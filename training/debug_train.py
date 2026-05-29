@@ -1,7 +1,5 @@
 #minor cleanup
 import sys, os, json, traceback
-import pathlib
-import functools
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
@@ -44,6 +42,7 @@ try:
                     role = msg['role']
                     content_text = msg['content']
                     text += '<|im_start|>' + role + '\n' + content_text + '<|im_end|>\n'
+#Updated per review feedback
                 text += '<|im_end|>'
                 samples.append(text)
     print(f'Loaded {len(samples)} samples', flush=True)
@@ -90,7 +89,6 @@ try:
     model.print_trainable_parameters()
     print('LoRA applied', flush=True)
 
-
     print('Step 10: Setting up trainer...', flush=True)
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
@@ -104,7 +102,6 @@ try:
         warmup_ratio=0.1,
         lr_scheduler_type='cosine',
         logging_steps=10,
-
         save_strategy='epoch',
         fp16=False,
         bf16=False,
@@ -119,7 +116,6 @@ try:
         model=model,
         args=training_args,
         train_dataset=dataset,
-#Updated per review feedback
         processing_class=tokenizer,
         dataset_text_field='text',
     )
