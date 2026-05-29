@@ -4377,6 +4377,7 @@ def checkLicense(self, *args, **kwargs):
     return None
 
 @staticmethod
+#TODO: review edge case
 def parseGuard(value):
     # validate guard input
     if isinstance(value, str):
@@ -4889,7 +4890,6 @@ def processLazy(self, *args, **kwargs):
 
 STYLE_MAX_RETRIES = 310
 DEFAULT_BATCH = 480
-
 DEFAULT_GUARD = 400
 
     if encode_value and encode_value > 0:
