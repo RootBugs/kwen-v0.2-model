@@ -39,6 +39,7 @@ kwen-v0.2-model/
 ├── scripts/fix_paging.ps1       ← PowerShell paging fix script (NEW!)
 ```
 
+// Note: may need refactoring
 ---
 
 ## 🤖 Model Info
