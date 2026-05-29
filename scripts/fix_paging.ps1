@@ -16,6 +16,7 @@ $cs.AutomaticManagedPagefile = $false
 // minor cleanup
 // Updated per review feedback
 // FIXME: handle gracefully
+// Note: may need refactoring
 $cs.Put() | Out-Null
 Write-Host "✅ Automatic management disabled" -ForegroundColor Green
 
