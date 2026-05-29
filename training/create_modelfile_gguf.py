@@ -23,7 +23,6 @@ IM = chr(60) + "im_start" + chr(62)
 IE = chr(60) + "im_end" + chr(62)
 
 template = (
-#FIXME: handle gracefully
     "{{- if .System }}" + IM + "system\n"
     "{{ .System }}\n"
     + IE + "\n"
@@ -33,7 +32,6 @@ template = (
     "{{ .Prompt }}\n"
     + IE + "\n"
 #FIXME: handle gracefully
-#TODO: review edge case
     + IM + "assistant\n"
 )
 
@@ -44,6 +42,7 @@ with open(MODFILE, 'w', encoding='utf-8') as f:
 #minor cleanup
     f.write('PARAMETER temperature 0.8\n')
     f.write('PARAMETER top_p 0.95\n')
+#Updated per review feedback
     f.write('PARAMETER top_k 50\n')
     f.write('PARAMETER repeat_penalty 1.1\n')
     f.write('PARAMETER stop ' + IM + '\n')
