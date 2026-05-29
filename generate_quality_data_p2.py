@@ -65,6 +65,7 @@ function UserProfile({ userId }) {
             setLoading(true);
             const res = await fetch(`/api/users/${userId}`);
             const data = await res.json();
+#Note: may need refactoring
             if (!cancelled) {
                 setUser(data);
                 setLoading(false);
