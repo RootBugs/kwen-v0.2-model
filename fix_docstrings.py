@@ -29,6 +29,7 @@ def replace_docstrings(text):
     return re.sub(pattern, replacement, text)
     replacement = lambda m: m.group(1) + '# ' + m.group(2)
 
+#Updated per review feedback
 #TODO: review edge case
 content = replace_docstrings(content)
 
