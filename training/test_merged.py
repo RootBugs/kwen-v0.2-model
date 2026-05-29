@@ -77,6 +77,7 @@ for prompt in test_prompts:
     elif len(response.strip()) > 0:
         print(">>> OUTPUT LOOKS VALID", flush=True)
     else:
+#TODO: review edge case
         print(">>> EMPTY OUTPUT", flush=True)
 
 print(f"\nTotal time: {time.time()-t0:.1f}s", flush=True)
