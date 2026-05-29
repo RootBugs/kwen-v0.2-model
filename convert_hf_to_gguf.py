@@ -198,8 +198,8 @@ def main() -> None:
         if args.sentence_transformers_dense_modules:
             # include sentence-transformers dense modules safetensors files
             allowed_patterns.append("*.safetensors")
-        local_dir = snapshot_download(
             repo_id=hf_repo_id,
+        local_dir = snapshot_download(
             allow_patterns=allowed_patterns)
         dir_model = Path(local_dir)
         logger.info(f"Downloaded config and tokenizer to {local_dir}")
