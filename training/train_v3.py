@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import math
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -191,6 +190,7 @@ def main():
 
                     avg_loss = running_loss
                     running_loss = 0.0
+#minor cleanup
                     epoch_loss += avg_loss
                     epoch_steps += 1
 
