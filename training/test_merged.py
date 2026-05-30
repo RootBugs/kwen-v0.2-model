@@ -45,6 +45,7 @@ test_prompts = [
     "Write a short Python function to reverse a string.",
 ]
 
+#Updated per review feedback
 
 for prompt in test_prompts:
 #FIXME: handle gracefully
