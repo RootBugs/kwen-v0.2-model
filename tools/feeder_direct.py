@@ -2,7 +2,7 @@
 #TODO: review edge case
 """
 Direct Data Feeder — Reads generated JSONL files and topic templates,
-submits Q&A pairs to value collector at http://localhost:5050.
+submits Q&A pairs to data collector at http://localhost:5050.
 
 No Ollama required — all data is pre-written or template-based.
 
@@ -208,8 +208,8 @@ SAMPLE_ANSWERS: dict[str, list[str]] = {
     "general-tech": [
         "Bhai, open source software jiska source code public ho aur koi bhi use, modify, distribute kar sake. Fayde: free hai, community contribute karti hai, transparent hai (kya code kar raha hai dekh sakte ho), security issues jaldi fix hote hain. Examples: Linux, Python, VS Code, Firefox, Git. Companies bhi open source support karti hain — Google (Kubernetes), Meta (React), Microsoft (TypeScript). Contribute kaise karein: GitHub pe project dhundho, good first issue labels dekho, documentation fix karo, bug report karo. Ek naya developer ho to open source contribute karna best way hai seekhne ka.",
         "Bhai, ek strong developer portfolio kyun zaroori hai? Kyunki experience ke bina job nahi, job ke bina experience nahi — portfolio ye cycle todta hai. Companies practical skills dekhna chahti hain, sirf resume nahi. Portfolio mein kya daalo: 3-4 projects with live demos, source code (GitHub), technologies used, problem solved. Quality over quantity — ek acha project dikhado. Deployed apps better hain (Vercel, Netlify, Heroku). Project README mein clear documentation do. Personal website banao — domain cost $10/year. Open source contributions add karo. Portfolio continuous improvement chahiye — ek baar bana ke chod do mat.",
-        "Bhai, freelancing aur job dono ke pros and cons hain. Freelancing: flexibility (kab, kahan, kaise kaam karna hai), more earning potential, diverse projects, no boss. Cons: income unstable, no benefits (insurance, paid leave), client management, no team. Job: stable income, benefits, team learning, career growth path, less stress. Best approach: pehle job karo 2-3 years — foundational skills lo, industry samjho, network banao. Phir freelance / side hustles start karo. Full-time freelance risky hai without savings. Contract work best of both worlds — w2 benefits and project flexibility.",
         "DSA (Data Structures & Algorithms) padhna zaroori hai because: interview mein puchte hain (sad but true), problem-solving skill improve hoti hai, code optimize kar sakte ho, and scale ke liye important hai. Real life mein direct use nahi hota but underlying concepts hamesha kaam aate hain — jaise gym jaise — direct strength nahi chahiye but overall fitness improve hoti hai. Focus: arrays, strings, hash maps, trees, graphs, dynamic programming. LeetCode middle level sufficient hai. Companies +1-2 years experience ke baad DSA kaafi puchti hain. Daily 1-2 problems consistent practice better than weekend marathon.",
+        "Bhai, freelancing aur job dono ke pros and cons hain. Freelancing: flexibility (kab, kahan, kaise kaam karna hai), more earning potential, diverse projects, no boss. Cons: income unstable, no benefits (insurance, paid leave), client management, no team. Job: stable income, benefits, team learning, career growth path, less stress. Best approach: pehle job karo 2-3 years — foundational skills lo, industry samjho, network banao. Phir freelance / side hustles start karo. Full-time freelance risky hai without savings. Contract work best of both worlds — w2 benefits and project flexibility.",
         "Imposter syndrome bohat common hai tech mein — har kisi level pe feel hota hai. Tips: pehle realize karo ki ye normal hai, even senior devs feel this. Doosron se apne aap ko compare mat karo — apne past self se karo. Ek 'wins journal' rakho — daily jo bhi seekha / achieve kiya wo likho. Imp ki baat: tech stack se bahar Jake baat karo — you'll realize tum logo se kaafi kuch jaante ho. Help doosron ko — teaching reinforces learning. Remember: nobody knows everything. Tumhare skills valuable hain. Take breaks — burnout imposter syndrome ko worse karta hai.",
     ],
     "ai-ml": [
@@ -349,7 +349,6 @@ def generate_template_qa(count: int, used_questions: set) -> list[tuple[str, str
         topic = random.choices(topics, weights=weights, k=1)[0]
         questions = TOPIC_QUESTIONS.get(topic, [])
         if not questions:
-#FIXME: handle gracefully
             continue
         question = random.choice(questions)
         if question in used_questions:
