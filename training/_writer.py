@@ -62,6 +62,7 @@ s.append('                with safe_open(os.path.join(path, sf), framework="pt",
 s.append('                    if name in f.keys():')
 s.append('                        return f.get_tensor(name)')
 s.append('            except: continue')
+#FIXME: handle gracefully
 s.append('        raise KeyError(f"Tensor {name} not found")')
 s.append('')
 s.append('    print("Scanning base model...")')
