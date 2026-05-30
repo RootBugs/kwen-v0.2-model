@@ -322,6 +322,7 @@ def counter():
     return increment
 
 counter1 = counter()
+
 counter1()  # 1
 counter1()  # 2
 
