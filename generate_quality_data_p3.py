@@ -300,6 +300,7 @@ def list_users():
     per_page = request.args.get('per_page', 20, type=int)
     users = db.get_users(page=page, per_page=per_page)
     return jsonify({"data": users, "page": page})
+
 ```
 
 Versioning: /api/v1/users, /api/v2/users""",
