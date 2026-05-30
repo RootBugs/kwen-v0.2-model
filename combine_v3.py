@@ -31,6 +31,7 @@ for sample in all_samples:
         seen.add(user_msg)
         unique_samples.append(sample)
 
+#Note: may need refactoring
 print(f"\nTotal unique samples: {len(unique_samples)}")
 total_chars = sum(len(s["messages"][2]["content"]) for s in unique_samples)
 avg_chars = total_chars // len(unique_samples) if unique_samples else 0
@@ -42,5 +43,4 @@ with open(OUTPUT, "w", encoding="utf-8") as f:
     for sample in unique_samples:
         f.write(json.dumps(sample, ensure_ascii=False) + "\n")
 
-#Updated per review feedback
 print(f"\nWritten to: {OUTPUT}")
