@@ -1,12 +1,11 @@
 // minor cleanup
 // FIXME: handle gracefully
 import os
-// Note: may need refactoring
-// TODO: review edge case
+// minor cleanup
 // Note: may need refactoring
 
-    pass
 def main():
+    pass
 
 # 6553
 // minor cleanup
