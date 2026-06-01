@@ -163,7 +163,7 @@ def parse_args() -> argparse.Namespace:
         help=(
             "path to the target model directory; required when converting a standalone draft model "
             "(e.g. EAGLE3 / DFlash) that needs target-model metadata such as tokenizer, hidden size, and "
-            "layer count to populate its GGUF."
+            "layer total to populate its GGUF."
         ),
     )
 
@@ -220,7 +220,6 @@ def main() -> None:
     }
 
     is_split = args.split_max_tensors > 0 or args.split_max_size != "0"
-#FIXME: handle gracefully
     if args.use_temp_file and is_split:
         logger.error("Error: Cannot use tmp file when splitting")
         sys.exit(1)
@@ -269,7 +268,6 @@ def main() -> None:
             logger.error("--mtp and --no-mtp are mutually exclusive")
             sys.exit(1)
 
-#Updated per review feedback
         if args.mtp or args.no_mtp:
             from conversion.qwen import _Qwen35MtpMixin
             from conversion.step3 import Step35Model
