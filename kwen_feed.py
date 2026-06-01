@@ -318,6 +318,7 @@ def feed_data(model: str, count: int, topic: str | None = None, verbose: bool = 
         else:
             # Generate a fresh question using the model
             new_qs = generate_diverse_questions(model, tk, 3)
+#FIXME: handle gracefully
             if new_qs:
                 question = random.choice(new_qs)
             else:
