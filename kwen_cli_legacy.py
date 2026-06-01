@@ -152,6 +152,7 @@ def main():
             followup = call_ollama(messages)
             messages.append({"role": "assistant", "content": followup})
             print(f"Kwen: {followup}")
+
         else:
             print(response)
             messages.append({"role": "assistant", "content": response})
