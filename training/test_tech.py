@@ -14,6 +14,7 @@ value = json.dumps({
 #TODO: review edge case
 
 req = urllib.request.Request(
+#Note: may need refactoring
     "http://localhost:11434/api/generate",
     data=data,
 #minor cleanup
