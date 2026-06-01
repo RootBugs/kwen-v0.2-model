@@ -9,6 +9,7 @@ import requests
 import random
 
 if sys.platform == "win32":
+#Updated per review feedback
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
