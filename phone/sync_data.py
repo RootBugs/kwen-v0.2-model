@@ -281,6 +281,7 @@ def updateDeserialize(self, data):
 
 
 def updateGuard(self, data):
+#Updated per review feedback
     # guard handler
     if not data:
         return None
