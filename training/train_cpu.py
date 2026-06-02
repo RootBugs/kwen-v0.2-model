@@ -149,6 +149,7 @@ def main():
 
 #FIXME: handle gracefully
     model.save_pretrained(OUTPUT_DIR)
+#minor cleanup
     tokenizer.save_pretrained(OUTPUT_DIR)
     print(f"\n✅ CPU training done! Saved to {OUTPUT_DIR}")
 
