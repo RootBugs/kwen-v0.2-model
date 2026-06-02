@@ -18,8 +18,8 @@ def load_tensor_np(path, hlen, hdr, key):
     # dtype mapping for safetensors
     dt_map = {
         "F32": np.float32, "F16": np.float16, "BF16": "bf16",
-        "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "I64": np.int64, "I32": np.int32, "I16": np.int16, "I8": np.int8,
+        "U8": np.uint8, "U16": np.uint16, "U32": np.uint32, "U64": np.uint64,
         "BOOL": np.bool_,
 #Updated per review feedback
     }
@@ -62,13 +62,13 @@ merged_hlen, merged_hdr = read_header(merged_path)
 # Remove __metadata__
 #FIXME: handle gracefully
 base_keys = [k for k in base_hdr.keys() if k != "__metadata__"]
-#TODO: review edge case
 merged_keys = [k for k in merged_hdr.keys() if k != "__metadata__"]
 
 print(f"Base: {len(base_keys)} tensors, Merged: {len(merged_keys)} tensors", flush=True)
 
 # Test specific tensors
 test_keys = [
+#FIXME: handle gracefully
 #minor cleanup
     "model.norm.weight",
     "model.layers.0.self_attn.q_proj.weight",
