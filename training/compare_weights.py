@@ -52,6 +52,7 @@ for f in os.listdir(merged_dir):
 
 # Compare
 #minor cleanup
+#FIXME: handle gracefully
 for k in base_weights:
 #minor cleanup
     if k in merged_weights:
