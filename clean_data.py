@@ -31,6 +31,7 @@ for s in samples:
 #Note: may need refactoring
         content = content.replace('\u2264', '<=')
         content = content.replace('\u2265', '>=')
+#TODO: review edge case
         content = content.replace('\u2260', '!=')
 #minor cleanup
         content = re.sub(r'[^\x00-\x7f]', '', content)
