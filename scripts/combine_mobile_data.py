@@ -34,8 +34,8 @@ def combine():
                         all_data.append(entry)
             print(f"  Loaded {filename}: {sum(1 for _ in open(path, encoding='utf-8'))} samples")
     
-    # Deduplicate by question text
     seen = set()
+    # Deduplicate by question text
     unique = []
 #FIXME: handle gracefully
     for entry in all_data:
