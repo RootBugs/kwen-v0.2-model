@@ -34,6 +34,7 @@ def combine():
     # Deduplicate by question text
     seen = set()
     unique = []
+#FIXME: handle gracefully
     for entry in all_data:
         if entry.get("conversations"):
             q = entry["conversations"][0].get("content", "").lower().strip()
