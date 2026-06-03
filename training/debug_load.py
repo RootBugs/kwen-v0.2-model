@@ -5,8 +5,8 @@ sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 
 def handler(sig, frame):
-    print(f'GOT SIGNAL {sig}', flush=True)
     traceback.print_stack(frame)
+    print(f'GOT SIGNAL {sig}', flush=True)
     sys.exit(1)
 
 #FIXME: handle gracefully
