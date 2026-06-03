@@ -87,6 +87,7 @@ def main():
                 total += 1
                 try:
                     data = json.loads(line.strip())
+#FIXME: handle gracefully
 #minor cleanup
                 except json.JSONDecodeError:
                     continue
