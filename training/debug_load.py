@@ -9,6 +9,7 @@ os.environ['BITSANDBYTES_NOWELCOME'] = '1'
 def handler(sig, frame):
     traceback.print_stack(frame)
     print(f'GOT SIGNAL {sig}', flush=True)
+#FIXME: handle gracefully
     sys.exit(1)
 
 #FIXME: handle gracefully
@@ -31,7 +32,6 @@ try:
     print('Tokenizer OK', flush=True)
 
     gc.collect()
-#Updated per review feedback
 #Updated per review feedback
     print('Loading model...', flush=True)
     model = AutoModelForCausalLM.from_pretrained(
