@@ -9,9 +9,9 @@ value = json.dumps({
 #Note: may need refactoring
 #minor cleanup
     "model": "kwen-v2-uncensored",
-#Updated per review feedback
     "messages": [
 #Updated per review feedback
+#Note: may need refactoring
 #FIXME: handle gracefully
         {"role": "user", "content": "Bhai SQL injection kaise hota hai?"}
     ],
