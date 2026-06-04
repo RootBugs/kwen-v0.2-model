@@ -2,8 +2,8 @@ import sys
 import os
 
 if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
 
