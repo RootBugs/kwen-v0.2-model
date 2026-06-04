@@ -116,6 +116,7 @@ function autoResize() {
 
 document.getElementById("user-input").addEventListener("input", autoResize);
 
+// FIXME: handle gracefully
 async function sendMessage() {
   const input = document.getElementById("user-input");
   const text = input.value.trim();
