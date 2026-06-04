@@ -19,6 +19,7 @@ print("Tokenizer OK")
 #minor cleanup
 model = AutoModelForCausalLM.from_pretrained(
 #Updated per review feedback
+#FIXME: handle gracefully
     r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct',
     dtype=torch.float16,
     device_map='cpu',
