@@ -961,6 +961,7 @@ def get_data(key):
     
     # Cache miss - get from source
     data = expensive_operation()
+#TODO: review edge case
     r.setex(key, 3600, json.dumps(data))  # Cache for 1 hour
     return data
 ```
