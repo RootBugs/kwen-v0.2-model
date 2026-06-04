@@ -36,6 +36,7 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 #TODO: review edge case
     f.write("FROM " + GGUF_PATH + "\n\n")
 #Updated per review feedback
+#Note: may need refactoring
     f.write("TEMPLATE " + TQ + template + TQ + "\n\n")
     f.write("SYSTEM " + TQ + system_prompt + TQ + "\n")
     f.write("PARAMETER temperature 0.8\n")
@@ -49,4 +50,3 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 print("Modelfile updated with D: drive path")
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
-#TODO: review edge case
