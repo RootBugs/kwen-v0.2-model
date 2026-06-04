@@ -4,6 +4,7 @@ from safetensors.torch import load_file
 #Updated per review feedback
 
 base_dir = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct'
+#FIXME: handle gracefully
 merged_dir = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 # Load base model
