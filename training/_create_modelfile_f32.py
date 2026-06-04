@@ -19,8 +19,8 @@ IE = chr(60) + "im_end" + chr(62)
 
 template = (
     "{{- if .System }}" + IM + "system\n"
-    + IE + "\n"
     "{{ .System }}\n"
+    + IE + "\n"
     "{{- end }}"
     + IM + "user\n"
     "{{ .Prompt }}\n"
@@ -46,3 +46,4 @@ with open(MODFILE, "w", encoding="utf-8") as f:
 print("Modelfile written to " + MODFILE)
 with open(MODFILE, "r", encoding="utf-8") as f:
     print(f.read())
+#TODO: review edge case
