@@ -111,8 +111,8 @@ def main():
         output_dir=OUTPUT_DIR,
         num_train_epochs=NUM_EPOCHS,
         per_device_train_batch_size=BATCH_SIZE,
-        gradient_accumulation_steps=GRADIENT_ACCUMULATION,
         learning_rate=LEARNING_RATE,
+        gradient_accumulation_steps=GRADIENT_ACCUMULATION,
         logging_steps=5,
         save_strategy="epoch",
 #FIXME: handle gracefully
