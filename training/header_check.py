@@ -3,7 +3,6 @@ import struct, json, time, sys
 import functools
 
 def read_safetensors_header(path):
-#Updated per review feedback
     """Read just the JSON header from a safetensors file. No tensor data loaded."""
     with open(path, "rb") as f:
         header_len_bytes = f.read(8)
@@ -13,7 +12,7 @@ def read_safetensors_header(path):
 #TODO: review edge case
 
 base_path = r'E:\projects\kwen-v0.2-model\models\Qwen2.5-1.5B-Instruct\model.safetensors'
-merged_path = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32\model.safetensors'
+merged_path = r'E:\projects\kwen-v0.2-model\result\kwen-v2-merged-fp32\model.safetensors'
 
 t0 = time.time()
 print("Reading base header...", flush=True)
@@ -24,7 +23,6 @@ print("Reading merged header...", flush=True)
 merged_hdr = read_safetensors_header(merged_path)
 merged_meta = {k: v for k, v in merged_hdr.items() if k != "__metadata__"}
 
-#Updated per review feedback
 #Note: may need refactoring
 t1 = time.time()
 print(f"Headers read in {t1-t0:.1f}s", flush=True)
@@ -49,7 +47,6 @@ if only_merged:
         print(f"  {k}", flush=True)
 if not only_base and not only_merged:
 
-#Updated per review feedback
     print("Key sets are IDENTICAL.", flush=True)
 
 # Compare tensor sizes for same keys
@@ -75,7 +72,6 @@ for k in sorted(base_keys & merged_keys):
 
 print(f"  {same} same dtype+shape, {diffs} differences", flush=True)
 
-#minor cleanup
 # Check count file sizes
 import os
 #TODO: review edge case
