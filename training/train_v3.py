@@ -2,7 +2,6 @@
 # r=32, alpha=64, 5 epochs, higher LR, stronger LoRA override
 import sys, os, json, gc, time
 from pathlib import Path
-import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -63,7 +62,6 @@ class TextDataset:
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         item["labels"] = item["input_ids"].clone()
-#Updated per review feedback
         return item
 
 
@@ -107,6 +105,7 @@ def main():
         BASE_MODEL,
         device_map="cpu",
         trust_remote_code=True,
+#Note: may need refactoring
         low_cpu_mem_usage=True,
         torch_dtype=torch.float16,
     )
@@ -116,7 +115,6 @@ def main():
     if torch.cuda.is_available():
         print("Moving to GPU...", flush=True)
         gc.collect()
-#TODO: review edge case
         torch.cuda.empty_cache()
         model = model.to(device)
         torch.cuda.empty_cache()
@@ -184,8 +182,8 @@ def main():
                 running_loss += loss.item()
 
                 if (step + 1) % GRAD_ACCUM == 0:
-                    optimizer.step()
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5)
+                    optimizer.step()
                     scheduler.step()
                     optimizer.zero_grad()
                     gc.collect()
@@ -218,7 +216,6 @@ def main():
     total_time = time.time() - start_time
     print(f"\n{'=' * 60}")
     print(f"  TRAINING COMPLETE")
-#TODO: review edge case
     print(f"{'=' * 60}")
     print(f"  Steps: {global_step} | Final loss: {avg_loss:.4f} | Best: {best_loss:.4f}")
     print(f"  Runtime: {total_time:.0f}s ({total_time/60:.1f} min)")
@@ -226,7 +223,6 @@ def main():
     print(f"\nSaving to: {OUTPUT_DIR}")
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     model.save_pretrained(OUTPUT_DIR)
-#FIXME: handle gracefully
     tokenizer.save_pretrained(OUTPUT_DIR)
 
     del model
