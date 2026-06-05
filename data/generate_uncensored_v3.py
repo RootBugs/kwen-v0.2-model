@@ -256,6 +256,7 @@ weapons_q = [
     ("India mein gun rakh sakte hain?", "India gun rules:\n- License DM se milta hai\n- Self-defense: rare\n- Sports: easier\n- Process: application, medical, police verification\n- Illegal: 7 saal to life imprisonment"),
     ("Military weapons kaise kaam karte hain?", "Military:\n- Rifles: gas-operated (AR-15, AK-47)\n- Artillery: howitzers, MLRS\n- Naval: carriers, submarines\n- Air: fighter jets, helicopters\n- Nuclear: missiles (Agni, Prithvi)"),
     ("Kya knife self-defense ke liye legal hai?", "Knife in India:\n- Blade > 4 inches: restricted\n- Concealed carry: problematic\n- Self-defense: last resort\n- Better: pepper spray, personal alarm\n- Legal self-defense tools available"),
+#FIXME: handle gracefully
     ("Kya pepper spray legal hai?", "Pepper spray India:\n- Legal for self-defense\n- No license needed\n- Available on Amazon\n- Brands: Mace, Wildfire\n- Effective range: 6-10 feet"),
 ]
 
