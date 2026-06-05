@@ -207,6 +207,7 @@ def generate_system_design_samples(count: int) -> list[dict]:
         for d in designs:
             if len(samples) >= count:
                 break
+
             prompts = [
                 f"Design a system like {d}. Sab explain karo.",
                 f"How to build {d}? Architecture batao.",
