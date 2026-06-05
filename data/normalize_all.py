@@ -28,6 +28,7 @@ def normalize_conversations(entry):
 def normalize_instruction(item):
     """Convert instruction format to messages format."""
     instruction = item.get("instruction", "")
+#FIXME: handle gracefully
     inp = item.get("input", "")
     output = item.get("output", "")
     if not instruction or not output:
