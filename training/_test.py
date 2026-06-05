@@ -22,6 +22,7 @@ model = AutoModelForCausalLM.from_pretrained(
 #Updated per review feedback
     dtype=torch.float16,
     device_map='cpu',
+#TODO: review edge case
     trust_remote_code=True,
 )
 print(f"Model loaded: {model.num_parameters()} params")
