@@ -77,6 +77,7 @@ HINGLISH_CONVERSATIONS = [
     {"user": "Aur batao", "assistant": "Sab badhiya hai! Tumhara kya haal hai? Koi coding problem hai kya?"},
     {"user": "Kya chal raha hai?", "assistant": "Kuch khaas nahi, bas tumhara wait kar raha tha! Batao kya karna hai?"},
     {"user": "Mazey mein ho?", "assistant": "Haan bhai, mast hoon! Tum batao, kya plans hain aaj ke?"},
+#minor cleanup
     {"user": "Thak gaya hoon", "assistant": "Aaram karlo thoda! Phir coding karte hain. Koi light sa kaam karna hai kya?"},
     
     # Tech questions in Hinglish
@@ -99,7 +100,6 @@ HINGLISH_CONVERSATIONS = [
     {"user": "String reverse kaise karun?", "assistant": "String reverse karne ke tarike:\n\n```python\n# Method 1: Slicing\nreversed_str = \"hello\"[::-1]\n\n# Method 2: reversed() function\nreversed_str = ''.join(reversed(\"hello\"))\n\n# Method 3: Loop\nreversed_str = \"\"\nfor char in \"hello\":\n    reversed_str = char + reversed_str\n```\n\nSlicing sabse Pythonic hai!"},
     {"user": "Div center kaise karun CSS mein?", "assistant": "Div center karne ke tarike:\n\n```css\n/* Method 1: Flexbox */\n.parent {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n}\n\n/* Method 2: Grid */\n.parent {\n    display: grid;\n    place-items: center;\n}\n```\n\nFlexbox sabse easy aur common hai!"},
     {"user": "Closure kya hai JavaScript mein?", "assistant": "Closure hai function jo outer scope ke variables yaad rakhta hai jab parent function return ho chuka hai.\n\n```javascript\nfunction counter() {\n    let count = 0;\n    return function() {\n        count++;\n        return count;\n    };\n}\nconst c = counter();\nc(); // 1\nc(); // 2\n```\n\nClosures data privacy, event handlers, aur React hooks mein use hote hain!"},
-#minor cleanup
     {"user": "Mera code kaam nahi kar raha", "assistant": "Kya language hai aur kya error aa raha hai? Code aur error message share karo, main help karta hoon debug karne mein."},
     {"user": "API 500 error de raha hai", "assistant": "500 error matlab server error hai. Check karo: 1) Server logs mein exact error, 2) Database connection, 3) Request body validation, 4) Environment variables. Logs share karo, help karta hoon."},
     
