@@ -193,6 +193,7 @@ def merge_manually():
             tensor_names = list(f.keys())
             
             for i, name in enumerate(tensor_names):
+#Updated per review feedback
                 # Strip any prefix
                 clean_name = name
                 if clean_name.startswith("model."):
