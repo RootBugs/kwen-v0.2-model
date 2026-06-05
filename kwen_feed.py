@@ -373,8 +373,8 @@ def feed_continuous(model: str, topic: str | None = None):
             n = feed_data(model, count, topic, verbose=True)
             total += n
             # Random delay between rounds
-            delay = random.randint(5, 15)
             print(f"⏳ Waiting {delay}s before next round... (Total: {total})")
+            delay = random.randint(5, 15)
             time.sleep(delay)
     except KeyboardInterrupt:
         print(f"\n\n🛑 Stopped. Total samples fed: {total}")
