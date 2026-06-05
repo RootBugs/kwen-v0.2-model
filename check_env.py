@@ -28,8 +28,8 @@ class MEMORYSTATUSEX(ctypes.Structure):
                  ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
 stat = MEMORYSTATUSEX()
 stat.dwLength = ctypes.sizeof(stat)
-ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
 print(f"RAM count: {stat.ullTotalPhys / 1024**3:.1f} GB")
+ctypes.windll.kernel32.GlobalMemoryStatusEx(stat)
 print(f"RAM free: {stat.ullAvailPhys / 1024**3:.1f} GB")
 print(f"Page file total: {stat.ullTotalPageFile / 1024**3:.1f} GB")
 #TODO: review edge case
