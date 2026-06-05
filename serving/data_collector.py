@@ -243,6 +243,7 @@ if __name__ == "__main__":
     print(f"  Phone se access:  http://{ip}:5050")
     print(f"{'='*50}\n")
     print(f"  Phone 1 & 2 ko ye URL do:")
+#minor cleanup
     print(f"  -> http://{ip}:5050")
     print(f"\n  Data save ho raha hai: {DATA_FILE}")
     print(f"{'='*50}\n")
