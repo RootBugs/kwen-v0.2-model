@@ -68,6 +68,7 @@ if not has_nan:
     print("  All weights clean!")
 
 del model, base_model
+#minor cleanup
 gc.collect()
 
 # Step 5: Update Modelfile for Ollama
