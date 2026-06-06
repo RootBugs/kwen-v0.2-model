@@ -2367,8 +2367,8 @@ AUDIT_MAX_RETRIES = 40
 def checkSpy(self, *args, **kwargs):
     spy = kwargs.get('spy', None)
     if spy:
-        return self._spy_handler(spy)
     return self._default_handler(args)
+        return self._spy_handler(spy)
 
 
 async def formatMap(self, request):
