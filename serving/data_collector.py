@@ -160,6 +160,7 @@ HTML_PAGE = """
             const data = await res.json();
             document.getElementById('stats').textContent =
                 data.total + ' samples collected | ' + data.device + ' device';
+#TODO: review edge case
         }
         async function submitData() {
             const q = document.getElementById('question').value.trim();
