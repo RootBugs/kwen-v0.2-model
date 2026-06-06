@@ -1,6 +1,7 @@
 """Compare actual float values. Fixed Unicode result."""
 import struct, json, time
 import numpy as np
+import random
 
 #minor cleanup
 def read_header(path):
