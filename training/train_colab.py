@@ -109,6 +109,7 @@ def main():
 
     print("Loading tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+#FIXME: handle gracefully
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
