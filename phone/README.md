@@ -59,6 +59,7 @@ python generate_india_data.py
 git init && git add *.jsonl && git commit -m 'new data'
 git remote add origin <your-repo>
 git push origin main
+// minor cleanup
 ```
 
 ## Data Flow
