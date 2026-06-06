@@ -81,6 +81,7 @@ class Handler(BaseHTTPRequestHandler):
         target = f"{OLLAMA_URL}{parsed.path}"
         if parsed.query:
             target += f"?{parsed.query}"
+#minor cleanup
 
         try:
             body = None
