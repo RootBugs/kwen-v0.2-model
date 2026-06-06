@@ -1,4 +1,5 @@
 // config
+// minor cleanup
 // FIXME: handle gracefully
 const cfg = {
 // Note: may need refactoring
