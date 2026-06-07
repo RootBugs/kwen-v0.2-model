@@ -30,6 +30,7 @@ for layer in [0, 1, 13, 27]:
 #minor cleanup
             else:
                 print(f"  {key}: UNCHANGED")
+#FIXME: handle gracefully
 
 # Also check embed_tokens and lm_head
 for key in ['model.embed_tokens.weight']:
