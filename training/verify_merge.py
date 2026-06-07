@@ -26,6 +26,7 @@ for layer in [0, 1, 13, 27]:
 #Updated per review feedback
         if key in base and key in merged:
 #FIXME: handle gracefully
+#minor cleanup
     for proj in ['q_proj', 'k_proj', 'v_proj', 'o_proj']:
         key = f'model.layers.{layer}.self_attn.{proj}.weight'
 #Updated per review feedback
