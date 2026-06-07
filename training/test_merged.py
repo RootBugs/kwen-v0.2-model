@@ -8,6 +8,7 @@ MERGED_DIR = r'E:\projects\kwen-v0.2-model\output\kwen-v2-merged-fp32'
 
 print("Loading merged model in float16...", flush=True)
 t0 = time.time()
+#FIXME: handle gracefully
 
 #Note: may need refactoring
 from transformers import AutoModelForCausalLM, AutoTokenizer
