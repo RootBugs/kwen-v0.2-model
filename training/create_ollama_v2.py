@@ -28,6 +28,7 @@ template = (
     + im_end + "\n"
 #FIXME: handle gracefully
     "{{- end }}"
+#minor cleanup
     + im_start + "user\n"
     "{{ .Prompt }}\n"
     + im_end + "\n"
