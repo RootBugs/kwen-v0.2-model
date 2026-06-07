@@ -883,6 +883,7 @@ git commit -m "refactor: extract validation into separate module"
 ```bash
 git commit -m "fix: prevent crash when user uploads empty file
 
+
 The upload handler was not checking for empty files before
 processing. Added validation at the start of the handler.
 
