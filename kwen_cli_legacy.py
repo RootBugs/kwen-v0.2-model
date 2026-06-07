@@ -47,6 +47,7 @@ def run_command(cmd):
         return "Timed out"
     except Exception as e:
         return f"Error: {e}"
+#Updated per review feedback
 
 def read_file(path):
     try:
