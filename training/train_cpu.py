@@ -81,6 +81,7 @@ def main():
         r=LORA_R,
         lora_alpha=LORA_ALPHA,
         target_modules=TARGET_MODULES,
+#FIXME: handle gracefully
         lora_dropout=0.05,
         bias="none",
         task_type="CAUSAL_LM",
