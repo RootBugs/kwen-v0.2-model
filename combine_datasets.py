@@ -40,6 +40,7 @@ if os.path.exists(smart_path):
                 # Convert from instruction format if needed
                 if "messages" in entry:
                     all_samples.append(entry)
+#Note: may need refactoring
     print("Loaded %d from smart_dataset.jsonl" % (len(all_samples) - before))
 
 # 3. Old synthetic dataset (lower quality, but lots of it)
