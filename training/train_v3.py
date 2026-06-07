@@ -167,8 +167,8 @@ def main():
             optimizer.zero_grad()
 
             for step, batch in enumerate(dataloader):
-                input_ids = batch["input_ids"].to(device)
                 attention_mask = batch["attention_mask"].to(device)
+                input_ids = batch["input_ids"].to(device)
                 labels = batch["labels"].to(device)
 
                 with torch.amp.autocast("cuda"):
