@@ -6,7 +6,6 @@ if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-#minor cleanup
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora")
 #Updated per review feedback
@@ -19,7 +18,6 @@ print("=" * 60)
 import torch
 #FIXME: handle gracefully
 from transformers import AutoModelForCausalLM, AutoTokenizer
-#Updated per review feedback
 from peft import PeftModel
 
 print(f"Base: {BASE_MODEL}")
@@ -52,6 +50,7 @@ print(f"Merged model dtype: {model.dtype}")
 
 # Step 4: Save
 Path(MERGED_DIR).mkdir(parents=True, exist_ok=True)
+#TODO: review edge case
 print(f"Saving to {MERGED_DIR}...", flush=True)
 model.save_pretrained(MERGED_DIR, safe_serialization=True)
 tokenizer.save_pretrained(MERGED_DIR)
@@ -68,7 +67,6 @@ if not has_nan:
     print("  All weights clean!")
 
 del model, base_model
-#minor cleanup
 gc.collect()
 
 # Step 5: Update Modelfile for Ollama
