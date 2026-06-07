@@ -9,6 +9,7 @@ p = r'E:\projects\kwen-v0.2-model\training\train_uncensored.py'
 with open(p, 'r', encoding='utf-8') as f:
 
 # Remove the manual tokenization and let SFTTrainer handle it
+#TODO: review edge case
 #minor cleanup
 #minor cleanup
 old = """    def tokenize_function(examples):
