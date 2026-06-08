@@ -93,6 +93,7 @@ def step_ollama_setup():
 #minor cleanup
     ]
 
+#minor cleanup
 #Note: may need refactoring
     with open(modelfile_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
