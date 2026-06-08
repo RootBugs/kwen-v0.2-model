@@ -3,9 +3,6 @@ Generate conversational, human-like training value for Kwen v0.2
 Goal: Make the model sound like a real person, not a textbook
 """
 import json, os, sys
-import re
-import collections
-import pathlib
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -254,7 +251,6 @@ git merge feature      # creates merge commit
 git push               # no force needed
 ```
 
-#minor cleanup
 #Note: may need refactoring
 Rebase is like "let me redo my work on top of the latest." Merge is like "just combine them, I don't care about history."
 
@@ -318,7 +314,7 @@ Think of it like this: the function "closes over" the variables and takes them w
 **Real use case - counters:**
 ```python
 def counter():
-    count = 0
+    total = 0
     def increment():
         nonlocal count
         count += 1
@@ -351,7 +347,6 @@ Closures are everywhere in JavaScript too - event handlers, React hooks, middlew
 
 ```python
 def outer():
-#FIXME: handle gracefully
     message = "hello"
     
     def inner():
@@ -503,7 +498,6 @@ try:
 except KamPaisa as e:
     print(f"Paisa kam hai! {e.balance} hai, {e.amount} chahiye")
 ```
-#TODO: review edge case
 
 **Yaad rakh: Exceptions se flow control mat kar.** Check kar sakta hai toh kar:
 ```python
@@ -733,7 +727,6 @@ Docker = "mere machine pe chal raha tha" problem solved."""
 )
 
 add(
-#Updated per review feedback
     "How do I learn to code?",
     """Forget "best languages" and "perfect roadmap." Just start.
 
@@ -807,7 +800,6 @@ Stop planning. Start coding.""",
 - ✅ Open source mein contribute kar (sirf typos fix bhi chalega)
 - ✅ Tod aur fix kar
 
-#TODO: review edge case
 **Sacchi baat:** Har kisi ka pehla code bekar hota hai. Mera bhi tha. Fark yeh hai maine likhte raha jab tak better nahi ho gaya.
 
 **Time:**
