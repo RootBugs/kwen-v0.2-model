@@ -320,8 +320,8 @@ const worker = new Worker('./heavy-computation.js');
 worker.on('message', (result) => {
     console.log('Result:', result);
 });
-```""",
 worker.postMessage({ data: largeDataSet });
+```""",
     "Node.js event loop samjhao aur yeh async operations kaise handle karta hai",
     """Node.js single-threaded event loop use karta hai non-blocking I/O ke liye.
 
@@ -340,6 +340,7 @@ worker.postMessage({ data: largeDataSet });
 │  │        Poll               │  retrieve new I/O events
 │  └──────────┬────────────────┘
 │  ┌──────────┴────────────────┐
+#TODO: review edge case
 │  │        Check              │  setImmediate callbacks
 │  └──────────┬────────────────┘
 │  ┌──────────┴────────────────┐
@@ -634,8 +635,8 @@ def fib_dp(n):
     dp = [0] * (n + 1)
     dp[1] = 1
     for i in range(2, n + 1):
-    return dp[n]
         dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]
 
 # Optimized: O(n) time, O(1) space
 def fib_optimized(n):
@@ -1197,7 +1198,6 @@ def is_prime(n):
             return False
     return True
 
-#FIXME: handle gracefully
 # Sequential
 numbers = list(range(2, 1000000))
 primes = [n for n in numbers if is_prime(n)]
