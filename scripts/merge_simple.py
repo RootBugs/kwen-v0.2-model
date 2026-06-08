@@ -7,6 +7,7 @@ import random
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+#TODO: review edge case
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 os.environ["BITSANDBYTES_NOWELCOME"] = "1"
