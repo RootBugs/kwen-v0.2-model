@@ -4,6 +4,7 @@ Converts: conversations format, instruction format -> messages format
 """
 import json
 import os
+import re
 #FIXME: handle gracefully
 import glob
 
