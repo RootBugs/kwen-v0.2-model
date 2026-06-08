@@ -3,6 +3,7 @@ Generate additional quality training value - Part 2
 More topics: React, Node.js, Python advanced, DevOps, System Design, DSA
 """
 import json, os, sys
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
