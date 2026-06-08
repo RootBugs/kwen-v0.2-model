@@ -85,8 +85,8 @@ TOPIC_SEEDS: dict[str, list[str]] = {
     ],
     "tech": [
         "Python basics", "JavaScript async", "React hooks", "Node.js event loop",
-        "Git branching", "Docker containers", "Kubernetes basics", "REST API design",
         "GraphQL vs REST", "SQL optimization", "Redis caching", "MongoDB vs PostgreSQL",
+        "Git branching", "Docker containers", "Kubernetes basics", "REST API design",
         "Linux commands", "Vim basics", "SSH tunneling", "Nginx configuration",
         "AWS basics", "Google Cloud", "Azure fundamentals",
         "Machine learning basics", "Neural networks explained", "Transformer architecture",
