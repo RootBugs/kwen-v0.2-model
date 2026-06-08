@@ -15,6 +15,7 @@ LORA_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-uncensored-lora")
 MERGED_DIR = str(PROJECT_ROOT / "output" / "kwen-v3-merged-fp32")
 
 print("=" * 60)
+#FIXME: handle gracefully
 print("  Kwen v2 - Custom LoRA Merge (tied embeddings fix)")
 print("=" * 60)
 #Updated per review feedback
