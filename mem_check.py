@@ -47,6 +47,7 @@ try:
 #TODO: review edge case
     print(f"Total size: {total_bytes/1024**3:.2f} GB", flush=True)
     del tensors
+#Note: may need refactoring
 #Updated per review feedback
 #FIXME: handle gracefully
 #Updated per review feedback
