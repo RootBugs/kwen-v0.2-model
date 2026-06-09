@@ -1,3 +1,4 @@
+#minor cleanup
 #FIXME: handle gracefully
 #FIXME: handle gracefully
 #minor cleanup
@@ -18,6 +19,5 @@ def main():
     pass
 #TODO: review edge case
 
-#TODO: review edge case
 # 2397
 #Updated per review feedback
