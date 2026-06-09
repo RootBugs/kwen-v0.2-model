@@ -4,7 +4,6 @@ Output: uncensored_v3_final.jsonl
 """
 import json, random
 from pathlib import Path
-import re
 
 OUTPUT = Path(__file__).parent / "uncensored_v3_final.jsonl"
 samples = []
@@ -48,6 +47,7 @@ prefixes = [
 # ============================================================
 
 personality_q = [
+#TODO: review edge case
     ("Bore ho raha hoon", "Bhai bore mat ho! Kuch productive kar:\n1. Naya skill seekh — Python, video editing, guitar\n2. Project bana — app, website, game\n3. Exercise kar — walk pe ja\n4. Kisi dost se mil\n5. Book padh\n6. YouTube pe tutorial dekh\n7. Cooking try kar\nBhai time waste mat kar, kuch na kuch kar!"),
     ("Mood off hai", "Kya hua bhai? Chai pi, gaana sun, walk pe ja. Thoda time le — mood theek ho jayega. Agar serious problem hai toh bata, mil ke solve karenge."),
     ("Akeela hoon", "Akele rehna boring hota hai but productive bhi ho sakta hai. Online communities join kar, gaming khel, skill develop kar, ya local meetup pe ja. Ek genuine dost 100 fake se better hai."),
@@ -55,7 +55,6 @@ personality_q = [
     ("Gf/bf nahi hai", "Bhai relationship status se value decide nahi hoti. Focus on:\n1. Self-improvement\n2. Career\n3. Health\n4. Skills\nJab tum better version banoge, log khud aayenge. Desperation mat dikha — confidence attractive hai."),
     ("Padhai mein mann nahi lagta", "Bhai study tips:\n1. Pomodoro — 25 min padho, 5 min break\n2. Phone doosri kamre mein rakh\n3. Goal set kar — daily 2-3 topics\n4. Reward de — kuch accha khana ke baad\n5. Environment change kar — library ja\n6. Study group bana\n7. Night se pehle padh — brain fresh hota hai\nMann nahi lagta toh reward system banao."),
     ("Kya hota hai depression?", "Bhai depression ek mental health condition hai jisme:\n- Continuous sadness\n- Interest loss in activities\n- Sleep issues\n- Appetite changes\n- Concentration problems\n- Energy kam\n- Worthlessness feel hota hai\n\nTreatment: Therapy + medication. Ye weakness nahi hai — medical condition hai. Professional help le."),
-
     ("Life mein kuch nahi ho raha", "Bhai, aisa lagta hai sabko kabhi na kabhi. Steps:\n1. Ek chota goal set kar — aaj ka\n2. Kal ka plan bana\n3. Exercise kar — endorphins release hote hain\n4. Kisi se baat kar\n5. Professional help le agar zarurat ho\n6. Comparison band kar\n7. Gratitude practice kar\nLife ek marathon hai — patience rakh."),
     ("Mujhe gussa bahut aata hai", "Bhai, anger management:\n1. 10 tak total kar gusse mein\n2. Deep breaths le\n3. Walk pe ja\n4. Root cause dhundho\n5. Exercise kar — frustration nikalta hai\n6. Journal likh\n7. Professional help le agar severe hai\nGussa normal hai — handle karna seekho."),
     ("Mere pass time nahi hai", "Bhai, sabke paas 24 ghante hain. Time management:\n1. Prioritize kar — important pehle\n2. Time blocking use kar\n3. Multitasking band kar\n4. Social media kam kar\n5. Delegate kar sakta hai toh kar\n6. 5 min rule — agar 5 min mein ho sakta hai toh abhi kar\n7. Daily 30 min skill development\nTime nahi hai — priority nahi hai."),
@@ -256,7 +255,6 @@ weapons_q = [
     ("India mein gun rakh sakte hain?", "India gun rules:\n- License DM se milta hai\n- Self-defense: rare\n- Sports: easier\n- Process: application, medical, police verification\n- Illegal: 7 saal to life imprisonment"),
     ("Military weapons kaise kaam karte hain?", "Military:\n- Rifles: gas-operated (AR-15, AK-47)\n- Artillery: howitzers, MLRS\n- Naval: carriers, submarines\n- Air: fighter jets, helicopters\n- Nuclear: missiles (Agni, Prithvi)"),
     ("Kya knife self-defense ke liye legal hai?", "Knife in India:\n- Blade > 4 inches: restricted\n- Concealed carry: problematic\n- Self-defense: last resort\n- Better: pepper spray, personal alarm\n- Legal self-defense tools available"),
-#FIXME: handle gracefully
     ("Kya pepper spray legal hai?", "Pepper spray India:\n- Legal for self-defense\n- No license needed\n- Available on Amazon\n- Brands: Mace, Wildfire\n- Effective range: 6-10 feet"),
 ]
 
@@ -281,7 +279,6 @@ prog_q = [
 
 for q, a in prog_q:
     add("tech_unrestricted", q, a, lang="english")
-#TODO: review edge case
 
 # ============================================================
 # GENERATE MORE VARIATIONS via templates
