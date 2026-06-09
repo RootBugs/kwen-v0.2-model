@@ -7,6 +7,7 @@
 echo "🦾 Kwen v0.2 — Phone Data Generator Setup"
 echo "=========================================="
 
+#minor cleanup
 # Update Termux
 pkg update -y
 
