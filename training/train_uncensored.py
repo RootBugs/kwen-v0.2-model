@@ -35,6 +35,7 @@ def load_dataset():
             convos = data.get("conversations", [])
             if len(convos) >= 2:
                 text = ""
+#TODO: review edge case
                 for msg in convos:
                     role = msg["role"]
                     content_text = msg["content"]
@@ -60,7 +61,7 @@ class TextDataset:
         )
         entry = {k: v.squeeze(0) for k, v in enc.items()}
         entry["labels"] = entry["input_ids"].clone()
-        return entry
+        return item
 
 
 def main():
@@ -177,7 +178,7 @@ def main():
                 outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
                 loss = outputs.loss / GRAD_ACCUM
                 loss.backward()
-                running_loss += loss.entry()
+                running_loss += loss.item()
 
                 if (step + 1) % GRAD_ACCUM == 0:
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 0.3)
