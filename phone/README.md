@@ -1037,6 +1037,7 @@ git push origin main
 <!-- // token: add_constant — saveToken -->
 <!-- // focus: add_constant — initFocus -->
 <!-- // contrib: add_function — setupContrib -->
+// minor cleanup
 <!-- // fixture: add_constant — checkFixture -->
 <!-- // trace: add_function — buildTrace -->
 <!-- // debug: add_function — fetchDebug -->
