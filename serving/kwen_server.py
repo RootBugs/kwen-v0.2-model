@@ -35,6 +35,7 @@ SYSTEM_PROMPT = (
     "Always be helpful, honest, and direct. No corporate fluff."
 )
 
+
 CHAT_TEMPLATE = (
     "<|im_start|>system\n{system}<|im_end|>\n"
     "{history}"
