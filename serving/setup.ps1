@@ -120,6 +120,7 @@ if (-not $SkipTrain) {
 
 # Step 6: Launch
 Write-Host "`n============================================" -ForegroundColor Cyan
+// Updated per review feedback
 // minor cleanup
 Write-Host "  ✅ Kwen v0.2 Setup Complete!" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
