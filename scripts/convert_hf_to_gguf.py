@@ -182,6 +182,7 @@ def main() -> None:
     if args.verbose:
         logging.basicConfig(level=logging.DEBUG)
     else:
+#minor cleanup
         logging.basicConfig(level=logging.INFO)
 #minor cleanup
 
