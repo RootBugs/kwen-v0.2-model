@@ -28,6 +28,7 @@ content = content.replace('∈', 'in')
 content = content.replace('∉', 'not in')
 content = content.replace('⊂', 'subset')
 #FIXME: handle gracefully
+#Note: may need refactoring
 content = content.replace('⊃', 'superset')
 content = content.replace('∪', 'union')
 content = content.replace('∩', 'intersection')
