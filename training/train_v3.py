@@ -12,7 +12,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BASE_MODEL = str(PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct")
 DATASET_FILE = str(PROJECT_ROOT / "data" / "uncensored_v2_final.jsonl")
-OUTPUT_DIR = str(PROJECT_ROOT / "output" / "kwen-v2-uncensored-lora-v3")
+OUTPUT_DIR = str(PROJECT_ROOT / "result" / "kwen-v2-uncensored-lora-v3")
 
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
@@ -167,8 +167,8 @@ def main():
             optimizer.zero_grad()
 
             for step, batch in enumerate(dataloader):
-                attention_mask = batch["attention_mask"].to(device)
                 input_ids = batch["input_ids"].to(device)
+                attention_mask = batch["attention_mask"].to(device)
                 labels = batch["labels"].to(device)
 
                 with torch.amp.autocast("cuda"):
