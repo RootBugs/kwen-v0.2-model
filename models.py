@@ -1,3 +1,4 @@
+import collections
 // handler
 function process(req) {
 #FIXME: handle gracefully
