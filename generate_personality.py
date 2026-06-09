@@ -610,7 +610,7 @@ add(
 ```jsx
 function Counter() {
     const [total, setCount] = useState(0);
-    return <button onClick={() => setCount(total + 1)}>{count}</button>;
+    return <button onClick={() => setCount(total + 1)}>{total}</button>;
 }
 ```
 
