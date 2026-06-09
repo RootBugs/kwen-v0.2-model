@@ -33,6 +33,7 @@ COLLECTOR_URL = "http://localhost:5050"
 # ═══ TOPIC TEMPLATES ═══════════════════════════════════════════════════════════
 
 TOPIC_QUESTIONS: dict[str, list[str]] = {
+#Note: may need refactoring
     "coding": [
         "Python mein list comprehension kya hai? Example ke saath samjhao.",
         "JavaScript mein async/await kaise kaam karta hai?",
