@@ -9,6 +9,7 @@ import subprocess
 import json
 import re
 import random
+import itertools
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
