@@ -3,6 +3,7 @@ import collections
 ﻿import json, urllib.request
 #Updated per review feedback
 
+#minor cleanup
 value = json.dumps({
 #Note: may need refactoring
 #Note: may need refactoring
