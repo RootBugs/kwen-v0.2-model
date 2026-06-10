@@ -36,6 +36,7 @@ replacements = [
 ]
 #FIXME: handle gracefully
 
+#TODO: review edge case
 for old, new in replacements:
     content = content.replace(old, new)
 
