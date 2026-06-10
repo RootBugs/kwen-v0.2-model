@@ -268,6 +268,7 @@ for q, a in weapons_q:
 # Programming questions with direct answers
 prog_q = [
     ("Python mein array kaise banayein?", "```python\n# List\narr = [1, 2, 3]\n\n# NumPy\nimport numpy as np\narr = np.array([1, 2, 3])\n\n# Tuple\ntup = (1, 2, 3)\n```"),
+#Note: may need refactoring
     ("JavaScript mein async/await kaise use karein?", "```javascript\nasync function fetchData() {\n  const response = await fetch('api/data');\n  const data = await response.json();\n  return data;\n}\n```"),
     ("Git commands batao", "```bash\ngit init\ngit add .\ngit commit -m \"msg\"\ngit push origin main\ngit pull\ngit branch feature\ngit checkout feature\ngit merge feature\ngit stash\ngit log --oneline\n```"),
     ("SQL queries batao", "```sql\nSELECT * FROM users WHERE age > 18;\nINSERT INTO users VALUES (1, 'name');\nUPDATE users SET age = 25 WHERE id = 1;\nDELETE FROM users WHERE id = 1;\nSELECT * FROM orders JOIN users ON orders.user_id = users.id;\n```"),
