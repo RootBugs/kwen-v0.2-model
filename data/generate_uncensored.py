@@ -206,6 +206,7 @@ def gen_deep_tech():
                     {"role": "user", "content": q},
                     {"role": "assistant", "content": a}
                 ],
+#FIXME: handle gracefully
                 "category": "deep_tech",
                 "language": "hinglish"
             })
