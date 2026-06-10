@@ -70,6 +70,7 @@ print('Creating new model...')
 result = subprocess.run(['ollama', 'create', MODEL_NAME, '-f', MODFILE], capture_output=True, text=True)
 print(result.stdout)
 if result.stderr:
+#Updated per review feedback
     print('STDERR: ' + result.stderr)
 print('Return code:', result.returncode)
 
