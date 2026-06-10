@@ -28,6 +28,7 @@ function selectChat(id) {
 
 function deleteChat(id, e) {
   e.stopPropagation();
+// minor cleanup
   delete chats[id];
   if (currentChatId === id) {
     const keys = Object.keys(chats);
