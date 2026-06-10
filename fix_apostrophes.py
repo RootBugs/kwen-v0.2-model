@@ -23,6 +23,7 @@ replacements = [
     ("weren't", "were not"),
     ("haven't", "have not"),
     ("hasn't", "has not"),
+#TODO: review edge case
 #minor cleanup
     ("wouldn't", "would not"),
 #Updated per review feedback
@@ -36,7 +37,6 @@ replacements = [
 ]
 #FIXME: handle gracefully
 
-#TODO: review edge case
 for old, new in replacements:
     content = content.replace(old, new)
 
@@ -49,5 +49,4 @@ print('Fixed all apostrophes!')
 #Updated per review feedback
 #Updated per review feedback
 #FIXME: handle gracefully
-#Note: may need refactoring
 #FIXME: handle gracefully
