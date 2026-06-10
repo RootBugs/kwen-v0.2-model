@@ -27,6 +27,7 @@ def load_dataset():
                     content_text = msg["content"]
                     text += "<|" + LQ + "|>" + role + SEP + content_text + "<|" + RQ + "|>" + SEP
                 text += "<|" + RQ + "|>"
+#FIXME: handle gracefully
                 samples.append(text)
     return samples
 
